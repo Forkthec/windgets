@@ -459,6 +459,8 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **L4-02 · confirmación destructiva en rojo** · MB-10 pide quitar el Principal rojo de `wg-boton--peligro` (D13, G17: Destructivo con borde y texto `error`), pero quien lo usa es `Confirmacion` y la lista M-nn → variante es de MB-23 (pieza L4-07). Valor usado: `wg-boton--peligro` sin cambio en L4-02. Destino: L4-07.
 - **L4-02 · respaldo del Destructivo** · MB-10 dice que el respaldo `--wg-estado-vencida` de `--wg-error` sobra «con las 32 variables por tema», pero Rosa, Enfoque y los temas de tres colores aún no las tienen (TK-02, V-08). Valor usado: el respaldo se conserva. Destino: TK-02.
 - **L4-02 · capa de puntero sobre el borde** · En el Figma la capa de 14 % cubre todo el botón, borde incluido; como sombra interior cubre solo el interior (el borde `borde` es opaco y la diferencia no se ve). Valor usado: sombra interior. Destino: ninguno salvo que la comparación lo pida.
+- **L4-03 · separación entre el ícono y el mensaje del campo** · MB-11 da el ícono de 16 junto al mensaje (E19) y el alto total de 58, pero no la separación entre ícono y texto. Valor usado: 4 px (`--wg-unidad`). Destino: comparación de F8.
+- **L4-03 · familia de errores por campo** · MB-11 §8 propone los códigos `<CAMPO>_OBLIGATORIO`, `<CAMPO>_MUY_LARGO` y `<CAMPO>_INVALIDO` con textos PROPUESTA, pero cada formulario tiene ya los literales de su CA y el campo solo muestra el mensaje que recibe. Valor usado: ningún código ni texto nuevo en el componente; cada pieza de formulario (PL, PW, AC) los agrega en su bloque. Destino: esas piezas.
 
 ### Planificador (PL)
 

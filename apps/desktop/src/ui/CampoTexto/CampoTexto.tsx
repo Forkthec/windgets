@@ -1,4 +1,5 @@
 import { useId, useState, type InputHTMLAttributes } from 'react';
+import { IconoAlerta } from '../Iconos/Iconos';
 import { NombreEmergente } from '../NombreEmergente/NombreEmergente';
 
 export interface CampoTextoProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
@@ -108,7 +109,9 @@ export function CampoTexto({
         </span>
       )}
       {mensaje && (
+        // MB-11 (E19): el mensaje lleva el ícono de alerta de 16, para que el error no dependa solo del color.
         <span id={idMensaje} className="wg-campo__mensaje">
+          <IconoAlerta />
           {mensaje}
         </span>
       )}

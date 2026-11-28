@@ -304,21 +304,52 @@ body {
   background: var(--wg-accion);
   color: var(--wg-sobre-accion);
 }
+/* MB-11 (L4-03; F0 2118:831): 36 de alto, radio 9, relleno `superficie`, borde 1,5 `borde_campo`, 12 a cada lado y
+   texto de 14. Con el puntero encima el borde es `tinta` (A-27, más abajo); deshabilitado, borde `linea` y texto
+   `borde`; con error, borde de 2 `error` y el mensaje de 13 en `error` con el ícono de 16 (E19). El marcador va en
+   `texto`. Sin `borde_campo` ni `error` (temas de tres colores), `borde` y la vencida (el texto, en `tinta`). */
 .wg-campo__entrada {
-  min-height: var(--wg-grosor-control);
-  padding: 0 calc(var(--wg-unidad) * 3);
-  border: var(--wg-borde-ancho) solid var(--wg-borde);
-  border-radius: var(--wg-radio);
-  background: var(--wg-superficie-alta);
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 0 12px;
+  border: var(--wg-trazo-control) solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: var(--wg-radio-control);
+  background: var(--wg-superficie);
   color: var(--wg-tinta);
   font: inherit;
+  font-size: 14px;
+}
+input.wg-campo__entrada {
+  height: 36px;
+}
+textarea.wg-campo__entrada {
+  padding-block: 8px;
+}
+.wg-campo__entrada::placeholder {
+  color: var(--wg-texto);
+  opacity: 1;
+}
+.wg-campo__entrada:disabled {
+  border-color: var(--wg-linea);
+  color: var(--wg-borde);
+  cursor: not-allowed;
 }
 .wg-campo__entrada[aria-invalid='true'] {
-  border-color: var(--wg-estado-vencida);
+  border-color: var(--wg-trazo-error-campo-color);
   border-width: var(--wg-trazo-error-campo);
 }
 .wg-campo__mensaje {
-  color: var(--wg-tinta);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--wg-error, var(--wg-tinta));
+  font-size: 13px;
+}
+.wg-campo__mensaje > .wg-icono {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--wg-trazo-error-campo-color);
 }
 /* docs/rediseno.md RD-10 y RD-11: etiqueta con contador a la derecha, ayuda fija y marca de obligatorio. La « *» no
    tiene texto alternativo: el nombre del campo sigue siendo el del CA. */

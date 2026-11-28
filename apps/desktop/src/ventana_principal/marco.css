@@ -281,9 +281,8 @@ body[data-sesion] .wg-boton:where(:not(.wg-boton--icono)) {
   font-size: 14px;
   font-weight: 500;
 }
-/* MB-10 (L4-02) y MB-13 (L4-04): el botón y el interruptor tienen su forma, su deshabilitado y su anillo de foco en
-   `tokens.css` (E3, D6); aquí no se pisan. */
-body[data-sesion] .wg-campo__entrada:focus-visible,
+/* MB-10 (L4-02), MB-11 (L4-03) y MB-13 (L4-04): el botón, el campo y el interruptor tienen su forma, su deshabilitado
+   y su anillo de foco en `tokens.css` (E3, D6); aquí no se pisan. */
 .wg-menu__opcion:focus-visible,
 .wg-menu__ocultar:focus-visible,
 .wg-marco__ampliar:focus-visible,

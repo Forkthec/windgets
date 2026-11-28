@@ -42,3 +42,28 @@ describe('Campo de texto', () => {
     expect(document.querySelector('.wg-campo__etiqueta--obligatoria')).toBeTruthy();
   });
 });
+
+describe('MB-11 · Estados del campo', () => {
+  it('reposo: sin error ni mensaje, y el marcador se pasa tal cual', () => {
+    render(<CampoTexto etiqueta="Título" valor="" alCambiar={() => {}} placeholder="Escribe un título" />);
+    const campo = screen.getByLabelText('Título');
+    expect(campo.getAttribute('aria-invalid')).toBeNull();
+    expect(campo.getAttribute('placeholder')).toBe('Escribe un título');
+    expect(document.querySelector('.wg-campo__mensaje')).toBeNull();
+  });
+
+  it('error: `aria-invalid`, el mensaje literal bajo el campo y el ícono de alerta oculto al lector', () => {
+    render(<CampoTexto etiqueta="Título" valor="" alCambiar={() => {}} mensaje="Escribe el título." />);
+    const campo = screen.getByLabelText('Título');
+    expect(campo.getAttribute('aria-invalid')).toBe('true');
+    const mensaje = document.getElementById(campo.getAttribute('aria-describedby') ?? '') as HTMLElement;
+    expect(mensaje.textContent).toBe('Escribe el título.');
+    const icono = mensaje.querySelector('svg.wg-icono');
+    expect(icono?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('deshabilitado: el campo no se puede editar', () => {
+    render(<CampoTexto etiqueta="Título" valor="Hola" alCambiar={() => {}} disabled />);
+    expect(screen.getByLabelText<HTMLInputElement>('Título').disabled).toBe(true);
+  });
+});
