@@ -280,6 +280,21 @@ rechaza(*tw(width=99), "CHECK", "widget del tema: ancho 99")
 rechaza(*tw(height=99), "CHECK", "widget del tema: alto 99")
 rechaza(*tw(x=-1), "CHECK", "widget del tema: x negativa")
 db.execute(*tw())
+for tabla in ("theme", "applied_theme"):
+    valores = db.execute(f"SELECT widget_shape, widget_shadow, background_dim, background_blur_px FROM {tabla}").fetchone()
+    if valores != ("suaves", 0, 0, 0):
+        fallo(f"{tabla}: valores iniciales de personalizacion {valores}")
+    rechaza(f"UPDATE {tabla} SET background_dim = 20", (), "CHECK", f"{tabla}: oscurecimiento fuera de la lista")
+if db.execute("SELECT appearance_mode, appearance_palette_id, appearance_color_primary, appearance_color_secondary, "
+              "appearance_color_text, opacity_pct, font_size_override, clock_hour_cycle, calendar_week_start "
+              "FROM theme_widget").fetchone() != ("theme", None, None, None, None, 0, None, "h23", "monday"):
+    fallo("theme_widget: valores iniciales de apariencia y formato")
+rechaza("UPDATE theme_widget SET appearance_mode = 'free'", (), "CHECK", "color libre requiere los tres colores")
+rechaza("UPDATE theme_widget SET opacity_pct = 10", (), "CHECK", "opacidad fuera de la lista")
+if escalar("SELECT app_density FROM user_preference LIMIT 1") != "compact":
+    fallo("densidad inicial")
+rechaza("UPDATE user_preference SET app_density = 'grande'", (), "CHECK", "densidad fuera de la lista")
+ok("0013: valores iniciales de temas, widgets y densidad")
 rechaza(*tw(), "UNIQUE", "widget del tema: una fila por (tema, widget)")
 db.execute("DELETE FROM widget WHERE type = 'news'")
 db.execute("DELETE FROM widget WHERE id = ? AND is_default = 0", (CAR,))

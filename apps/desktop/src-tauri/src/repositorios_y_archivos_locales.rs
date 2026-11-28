@@ -22,7 +22,9 @@ const ESQUEMA: &str = include_str!("../sqlite_esquema.sql");
 
 /// Versión del esquema local (`PRAGMA user_version`, al final de `sqlite_esquema.sql`). Una base nueva nace con ella;
 /// una que ya existía se lleva a ella con [`migrar`].
-pub const VERSION_DEL_ESQUEMA: i64 = 10;
+pub const VERSION_DEL_ESQUEMA: i64 = 11;
+
+const MARCA_MIGRACION_11: &str = "-- Migracion local 11 (0013)";
 
 /// Una sentencia del esquema: el `CREATE TABLE` o los `CREATE … INDEX … ON` de una tabla, sacados de `ESQUEMA` para
 /// no repetir su definición.
@@ -65,7 +67,15 @@ async fn migrar(pool: &SqlitePool) -> Result<(), sqlx::Error> {
     if version < 9 {
         migrar_a_9(pool).await?;
     }
-    migrar_a_10(pool).await
+    if version < 10 {
+        migrar_a_10(pool).await?;
+    }
+    let (_, migracion) = ESQUEMA.split_once(MARCA_MIGRACION_11).ok_or_else(|| {
+        sqlx::Error::Protocol("Falta la migracion local 11 en el esquema".to_owned())
+    })?;
+    let mut tx = pool.begin().await?;
+    sqlx::raw_sql(migracion).execute(&mut *tx).await?;
+    tx.commit().await
 }
 
 async fn migrar_a_9(pool: &SqlitePool) -> Result<(), sqlx::Error> {
@@ -465,9 +475,13 @@ pub fn almacen_de_la_aplicacion() -> Box<dyn AlmacenDeSesion> {
 pub(crate) mod pruebas {
     use super::*;
 
+    fn esquema_version_10() -> &'static str {
+        ESQUEMA.split_once(MARCA_MIGRACION_11).unwrap().0
+    }
+
     /// Una base creada con el esquema anterior a la versión 9 (sin 'windi'), con un Reloj y su fila de tema.
     fn base_version_8() -> BaseLocal {
-        let anterior = ESQUEMA
+        let anterior = esquema_version_10()
             .replace(",'windi')", ")")
             .replace("PRAGMA user_version = 10;", "PRAGMA user_version = 0;");
         assert_ne!(anterior, ESQUEMA);
@@ -563,7 +577,7 @@ pub(crate) mod pruebas {
     /// `(tarjeta, etiqueta, segundo de creación, updated_seq)`. Las que la nube no ha confirmado (`updated_seq = 0`)
     /// tienen su alta pendiente.
     pub(crate) fn base_version_9(desfase_ms: i64, asignaciones: &[(u8, u8, u8, i64)]) -> BaseLocal {
-        let anterior = con_el_disparador_de_5(ESQUEMA)
+        let anterior = con_el_disparador_de_5(esquema_version_10())
             .replace("PRAGMA user_version = 10;", "PRAGMA user_version = 9;");
         base_con_asignaciones(&anterior, desfase_ms, asignaciones)
     }
@@ -702,7 +716,7 @@ pub(crate) mod pruebas {
             assert_eq!(textos(pool, ASIGNADAS).await, ids_de(&quedan));
             let en_cola = [(1, 2), (1, 4), (1, 5), (2, 3), (3, 1), (3, 2), (3, 3)];
             assert_eq!(textos(pool, EN_COLA).await, altas_de(&en_cola));
-            assert_eq!(version_y_cursor(pool).await, (10, 40));
+            assert_eq!(version_y_cursor(pool).await, (VERSION_DEL_ESQUEMA, 40));
             no_admite_una_cuarta(pool, 3, 4).await;
         });
     }
@@ -741,7 +755,7 @@ pub(crate) mod pruebas {
                 (2, 4),
             ];
             assert_eq!(textos(pool, ASIGNADAS).await, ids_de(&todas));
-            assert_eq!(version_y_cursor(pool).await, (10, 40));
+            assert_eq!(version_y_cursor(pool).await, (VERSION_DEL_ESQUEMA, 40));
         });
     }
 
@@ -767,7 +781,7 @@ pub(crate) mod pruebas {
     fn una_base_de_la_version_8_pasa_por_la_9_hasta_la_10_con_sus_asignaciones() {
         // Sin 'windi' y con el disparador de 5: la tarjeta 1 llega con 4 confirmadas, que se conservan; en la 2 sobra el
         // alta pendiente; la 3 tiene 3. Al final valen el widget de la 9 y el disparador de la 10.
-        let version_8 = con_el_disparador_de_5(ESQUEMA)
+        let version_8 = con_el_disparador_de_5(esquema_version_10())
             .replace(",'windi')", ")")
             .replace("PRAGMA user_version = 10;", "PRAGMA user_version = 0;");
         assert!(!version_8.contains("'windi'"));
@@ -804,7 +818,7 @@ pub(crate) mod pruebas {
             ];
             assert_eq!(textos(pool, ASIGNADAS).await, ids_de(&quedan));
             assert!(textos(pool, EN_COLA).await.is_empty());
-            assert_eq!(version_y_cursor(pool).await, (10, 40));
+            assert_eq!(version_y_cursor(pool).await, (VERSION_DEL_ESQUEMA, 40));
             sqlx::query(
                 "INSERT INTO widget (id, user_id, created_at, type, is_default) \
                  VALUES ('00000000-0000-4000-8000-0000000000c1', ?, '2026-11-01T00:00:00.000Z', 'windi', 0)",
