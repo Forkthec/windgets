@@ -535,6 +535,9 @@ pub const NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU: &str =
 // ── Planificador (PL) ──
 
 // ── Personalización y widgets (PW, MG) ──
+/// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
+/// `DECISIONES.md` PC-NUEVOS.
+pub const IMAGEN_NO_GUARDADA: &str = "No pudimos guardar la imagen. Intenta de nuevo.";
 
 // ── Configuración (CF) ──
 /// Falla de transporte al leer el inicio automático (`autostart_get`; CF-03, ruta R06). Texto PROPUESTA
@@ -804,6 +807,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ),
     // ── Planificador (PL) ──
     // ── Personalización y widgets (PW, MG) ──
+    ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     // ── Configuración (CF) ──
     (
         "NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO",
