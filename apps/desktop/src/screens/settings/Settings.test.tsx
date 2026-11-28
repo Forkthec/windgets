@@ -13,6 +13,8 @@ const CON_CAMBIOS =
 /** Abre Menú principal > Configuración con los cambios pendientes indicados. */
 async function abrirConfiguracion(pendientes: number): Promise<NucleoDelPlanificador> {
   const { nucleo, invocar, escuchar } = crearNucleo();
+  // Como el Núcleo real: `autostart_get` siempre responde (sin él sale el aviso de R06, CF-03).
+  nucleo.responder('autostart_get', () => ({ ok: true, value: { enabled: false } }));
   nucleo.responder('auth_get_sign_out_info', () => ({
     ok: true,
     value: { pending_count: pendientes },
@@ -225,6 +227,27 @@ describe('HE-16-HU02 · Alternar el inicio automático en la pantalla Configurac
       'No pudimos cambiar el inicio automático. Intenta de nuevo.',
     );
     expect(interruptor.getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('CF-04 · R05: si no se puede leer si hay cambios pendientes, sale el aviso de Error y no se abre M-11', async () => {
+    const nucleo = await abrirConfiguracion(0);
+    nucleo.responder('auth_get_sign_out_info', () => ({
+      ok: false,
+      error: {
+        code: 'auth.sign_out_failed',
+        message: 'No pudimos cerrar la sesión. Cierra la aplicación y vuelve a intentarlo.',
+      },
+    }));
+    fireEvent.click(
+      within(screen.getByRole('main', { name: 'Configuración' })).getByRole('button', {
+        name: 'Cerrar sesión',
+      }),
+    );
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'No pudimos cerrar la sesión. Cierra la aplicación y vuelve a intentarlo.',
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(llamadasA(nucleo, 'auth_sign_out')).toHaveLength(0);
   });
 
   it('HE-16-HU03-CA07 · No se pudo cerrar la sesión', async () => {

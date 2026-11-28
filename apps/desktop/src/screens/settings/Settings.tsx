@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useEnvioUnico } from '@/reglas/envio';
 import textos from '@/types/messages.es.json';
-import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
@@ -20,7 +19,6 @@ export function Settings() {
   const { invocar } = useNucleo();
   const mostrar = useMensajeDeResultado();
   const [inicio, setInicio] = useState<boolean | null>(null);
-  const [aviso, setAviso] = useState<string | null>(null);
 
   // IPC-DESK-10: el estado real de Windows, al abrir la pantalla (CA03). El Núcleo no declara errores, pero el
   // transporte puede fallar (CF-03, ruta R06): sale el aviso de Error con su propio texto, la pantalla deja de esperar y
@@ -64,7 +62,6 @@ export function Settings() {
 
   return (
     <main aria-label="Configuración" aria-busy={inicio === null && !sinLectura} className="wg-configuracion">
-      {aviso && <Aviso texto={aviso} />}
       {/* ET01 (HE-16-HU02): el interruptor «Inicio automático». docs/rediseno.md RD-41 (Figma 81:200, 81:201): el
           nombre a la izquierda y el interruptor a la derecha. */}
       <div className="wg-configuracion__fila wg-configuracion__inicio" data-testid="configuracion-inicio">
@@ -86,7 +83,8 @@ export function Settings() {
           Sesión
         </h2>
         <CerrarSesion
-          alFallar={setAviso}
+          // CF-04: los fallos de cerrar sesión salen en el aviso de Error de la ventana (MB-06), no en la pantalla.
+          alFallar={(mensaje) => mostrar(mensaje, 'error')}
           disparador={(abrir, enCurso) => (
             <Boton disabled={enCurso} onClick={abrir}>
               Cerrar sesión

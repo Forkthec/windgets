@@ -477,7 +477,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **CF-03 · texto del fallo al leer el inicio automático** · `autostart_get` no declara errores (IPC-DESK-10), pero el transporte puede fallar (R06) y la spec pide un texto propio PROPUESTA. Valor usado: «No pudimos leer el inicio automático. Intenta de nuevo.» (`NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO`, aviso de Error). Destino: Paula.
 - **CF-03 · interruptor tras un fallo de lectura** · La parte 10 pide que «el interruptor no quede oculto» y la parte 8, que «no se muestre un estado inventado». Valor usado: la pantalla deja de esperar (`aria-busy` en falso) y sale el aviso, pero el interruptor no se dibuja hasta que la lectura funcione (al volver a la ventana se lee de nuevo). Destino: Paula.
 - **CF-03 · cierre de los avisos** · La parte 10 pide que el Error no se cierre solo (G5) y que el Éxito se cierre a los 4 s: es el comportamiento del aviso de MB-06, que rehacen C3-01 y L4-01 (V-04). CF-03 solo usa el aviso de la ventana. Destino: C3-01 y L4-01.
-- **CF-03 · «Cerrar sesión» sigue con la caja de la pantalla** · El fallo de cerrar sesión aún sale en `Aviso` dentro de Configuración: lo pasa al aviso de la ventana CF-04. Destino: CF-04.
+- **CF-03 · «Cerrar sesión» sigue con la caja de la pantalla** · Resuelto en CF-04 (RD-125): el fallo sale en el aviso de la ventana.
 
 ### Windi (WI)
 

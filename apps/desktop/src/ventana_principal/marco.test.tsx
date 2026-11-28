@@ -55,6 +55,8 @@ async function abrir(inicial: keyof typeof PALETAS, aplicar = true): Promise<Nuc
           : [{ id: 'rubik', name: 'Rubik', thumbnail_url: '', is_cached: true }],
     }));
     n.responder('widget_list', () => ({ ok: true, value: [] }));
+    // CF-04: sin esta respuesta, «Cerrar sesión» muestra el aviso de Error en vez de abrir M-11.
+    n.responder('auth_get_sign_out_info', () => ({ ok: true, value: { pending_count: 0 } }));
     n.responder('sync_get_status', () => ({
       ok: true,
       value: { status: 'synced', pending_count: 0, last_sync_at: null },
