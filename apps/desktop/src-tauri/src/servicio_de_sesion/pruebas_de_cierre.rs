@@ -235,3 +235,26 @@ fn ca_he_16_hu03_et09() {
     assert!(archivos.exists());
     let _ = std::fs::remove_file(&no_se_borra);
 }
+
+#[test]
+fn cf_04r_sin_poder_leer_los_pendientes() {
+    // CF-04r (ruta R05): si no se pueden contar los cambios pendientes, el error es `auth.sign_out_failed` con el
+    // mensaje de G1m y no `internal.unexpected` sin texto.
+    let sesion = con_sesion();
+    let planificador = con_semilla();
+    let base = planificador.base();
+    bloquear(async {
+        sqlx::query("DROP TABLE pending_change")
+            .execute(base.pool().await.unwrap())
+            .await
+            .unwrap();
+    });
+    let e = bloquear(sesion.informacion_de_cierre(base)).unwrap_err();
+    assert_eq!(
+        (e.code, e.message.as_str()),
+        (
+            ErrorCode::AuthSignOutFailed,
+            "No pudimos cerrar la sesión. Cierra la aplicación y vuelve a intentarlo."
+        )
+    );
+}

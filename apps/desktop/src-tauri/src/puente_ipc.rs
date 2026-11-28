@@ -2714,8 +2714,7 @@ pub async fn auth_get_sign_out_info(
         nucleo
             .sesion
             .informacion_de_cierre(nucleo.planificador.base())
-            .await
-            .map_err(crate::servicio_del_planificador::de_sqlx),
+            .await,
     ))
 }
 

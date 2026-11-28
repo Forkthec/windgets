@@ -489,6 +489,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **AC-02 · contador del correo en el inicio de sesión** · El Figma no trae contador en el inicio de sesión; A9 pide contador en todo campo con límite (PROPUESTA de AC-02). Valor usado: «n/64», como en Registro. Destino: Paula.
 - **AC-02 · ícono de la franja sin conexión** · La parte 9 pide el ícono en la franja; la franja es `Aviso` (MB-24), que rehacen C3-01 y L4-01. Valor usado: la franja sin ícono, con `relleno_vencida` (AC-01). Destino: L4-01.
 - **AC-02 · escala de las pantallas de cuenta** · Las medidas del A3Z03 (nota de 377 y controles de 36) no se aplican solo al inicio de sesión: quedaría distinto de Registro y de los pasos centrados. Valor usado: la escala de hoy (P28) en todas; pieza nueva AC-ESC al final de `COLA.md`. Destino: AC-ESC.
+- **AC-10r · código en el cable de `SESION_NO_GUARDADA`** · R14 deja elegir `SESION_NO_GUARDADA` o `service.unavailable`; un código de cable nuevo cambia los tipos de `docs/tipos.ts`. Valor usado: `service.unavailable` en el cable con el texto de `SESION_NO_GUARDADA` (DECISIONES PC-NUEVOS). Solo lo usan el inicio de sesión y la verificación del registro; la renovación del token y el inicio con Google siguen como antes (la sesión vale en esta ejecución, P05). Destino: AC-10.
 
 ### Escritorio y capa (EC)
 

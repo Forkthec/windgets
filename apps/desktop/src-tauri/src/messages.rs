@@ -545,6 +545,9 @@ pub const NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO: &str =
 // ── Windi (WI) ──
 
 // ── Cuenta y acceso (AC) ──
+/// `SESION_NO_GUARDADA` (AC-10r, ruta R14): no se pudo escribir `session.bin` al iniciar sesión. Texto de
+/// `DECISIONES.md` PC-NUEVOS.
+pub const SESION_NO_GUARDADA: &str = "No pudimos guardar tu sesión. Vuelve a iniciar sesión.";
 
 // ── Escritorio y capa (EC) ──
 
@@ -808,6 +811,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ),
     // ── Windi (WI) ──
     // ── Cuenta y acceso (AC) ──
+    ("SESION_NO_GUARDADA", SESION_NO_GUARDADA),
     // ── Escritorio y capa (EC) ──
     // ── Instalador y web (IN, WE) ──
     // ── Errores y lecturas silenciosas (ER) ──

@@ -371,6 +371,30 @@ impl<A: AuthDeSupabase, R: Reloj> ServicioDeSesion<A, R> {
         guardada
     }
 
+    /// AC-10r (ruta R14): como `guardar_sesion`, pero si `session.bin` no se puede escribir responde
+    /// `SESION_NO_GUARDADA` (`service.unavailable` en el cable) en vez de dar la sesión por guardada.
+    fn guardar_sesion_o_fallar(
+        &self,
+        sesion: &SesionDeAuth,
+        alias: &str,
+    ) -> Result<SesionGuardada, AppError> {
+        let guardada = SesionGuardada {
+            access_token: sesion.access_token.clone(),
+            refresh_token: sesion.refresh_token.clone(),
+            expires_at: self.reloj.ahora_ms() + sesion.expires_in * 1_000,
+            user_id: sesion.user_id.clone(),
+            alias: alias.to_string(),
+        };
+        if !self.almacen.guardar(&guardada) {
+            return Err(error(
+                ErrorCode::ServiceUnavailable,
+                messages::SESION_NO_GUARDADA,
+                None,
+            ));
+        }
+        Ok(guardada)
+    }
+
     pub fn registro_pendiente(&self) -> Option<RegistroPendiente> {
         self.pendiente.lock().ok().and_then(|p| p.clone())
     }
@@ -474,7 +498,7 @@ impl<A: AuthDeSupabase, R: Reloj> ServicioDeSesion<A, R> {
                     }
                 })
             })?;
-        self.guardar_sesion(&sesion, &pendiente.alias);
+        self.guardar_sesion_o_fallar(&sesion, &pendiente.alias)?;
         self.fijar_pendiente(None);
         let mut mensaje = resultado(
             "auth_register_verify",
@@ -556,7 +580,7 @@ impl<A: AuthDeSupabase, R: Reloj> ServicioDeSesion<A, R> {
                     _ => inesperado(),
                 })
             })?;
-        self.guardar_sesion(&sesion, &sesion.alias);
+        self.guardar_sesion_o_fallar(&sesion, &sesion.alias)?;
         Ok(SessionInfo {
             user_id: Uuid(sesion.user_id),
             alias: sesion.alias,
@@ -588,14 +612,26 @@ impl<A: AuthDeSupabase, R: Reloj> ServicioDeSesion<A, R> {
 
     /// IPC-AUTH-13 `auth_get_sign_out_info`: cuántos cambios esperan en `pending_change`. Con alguno, la vista
     /// abre M-12 en lugar de M-11 (HE-16-HU03-CA03, ET04, ET05).
+    ///
+    /// CF-04r (ruta R05): si la base no se puede leer, responde `auth.sign_out_failed` con su mensaje (G1m) en vez de
+    /// `internal.unexpected` sin texto, para que la vista no abra M-11 sin saber si hay cambios pendientes.
     pub async fn informacion_de_cierre(
         &self,
         base: &BaseLocal,
-    ) -> Result<AuthSignOutInfo, sqlx::Error> {
-        let pending_count: i64 = sqlx::query_scalar("SELECT count(*) FROM pending_change")
-            .fetch_one(base.pool().await?)
-            .await?;
-        Ok(AuthSignOutInfo { pending_count })
+    ) -> Result<AuthSignOutInfo, AppError> {
+        let contar = async {
+            sqlx::query_scalar::<_, i64>("SELECT count(*) FROM pending_change")
+                .fetch_one(base.pool().await?)
+                .await
+        };
+        match contar.await {
+            Ok(pending_count) => Ok(AuthSignOutInfo { pending_count }),
+            Err(_) => Err(error(
+                ErrorCode::AuthSignOutFailed,
+                messages::NO_PUDIMOS_CERRAR_LA_SESION,
+                None,
+            )),
+        }
     }
 
     /// IPC-AUTH-14 `auth_sign_out` (HE-16-HU03-CA01, CA04; D-190; RNF-19): borra el token (`session.bin`), la
@@ -1534,6 +1570,43 @@ pub(crate) mod pruebas {
         assert_eq!((e.code, e.message.as_str(), e.field), (code, message, None));
         assert_eq!(servicio.auth().llamadas().len(), 1);
         assert_eq!(servicio.sesion_guardada(), None);
+    }
+
+    /// Un almacén en el que no se puede escribir `session.bin` (AC-10r, ruta R14).
+    struct AlmacenQueNoGuarda;
+
+    impl AlmacenDeSesion for AlmacenQueNoGuarda {
+        fn guardar(&self, _: &SesionGuardada) -> bool {
+            false
+        }
+        fn leer(&self) -> Option<SesionGuardada> {
+            None
+        }
+        fn borrar(&self) -> bool {
+            true
+        }
+    }
+
+    #[test]
+    fn ac_10r_sesion_no_guardada() {
+        // AC-10r (ruta R14): si no se puede guardar la sesión, `auth_sign_in` no la da por abierta y responde
+        // `SESION_NO_GUARDADA` (`service.unavailable`) con su mensaje.
+        let reloj = RelojDePrueba::default();
+        reloj.adelantar(1_794_663_000_000);
+        let servicio = ServicioDeSesion::nuevo(
+            AuthDePrueba::con_verificado(REGISTRADO),
+            reloj,
+            Box::new(AlmacenQueNoGuarda),
+        );
+        let e = esperar(servicio.iniciar_sesion(inicio(REGISTRADO, CLAVE))).unwrap_err();
+        assert_eq!(
+            (e.code, e.message.as_str()),
+            (
+                ErrorCode::ServiceUnavailable,
+                "No pudimos guardar tu sesión. Vuelve a iniciar sesión."
+            )
+        );
+        assert!(servicio.sesion_guardada().is_none());
     }
 
     #[test]
