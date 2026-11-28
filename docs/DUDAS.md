@@ -486,6 +486,9 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **AC-01 · pliegue de la nota** · El pliegue (esquina doblada) del Figma es dorado en claro y morado en oscuro, y ninguna variable de TEMAS_Y_TOKENS lo nombra. Valor usado: `linea`. Destino: Paula.
 - **AC-01 · fuente de las pantallas de cuenta** · C-3 pide la fuente del tema (Nunito en claro y oscuro), pero la fuente del tema es TK-04, que espera los archivos de las fuentes. Valor usado: Rubik (RD-06). Destino: TK-04.
 - **AC-01 · geometría de la tabla 3** · La parte 10 pide medir marca, selector, globo, nota y pliegue; las medidas de cada pantalla (login, registro, pasos centrados) son de AC-02 a AC-09, que las rehacen. AC-01 deja los `data-testid` y prueba los colores. Destino: AC-02 a AC-09.
+- **AC-02 · contador del correo en el inicio de sesión** · El Figma no trae contador en el inicio de sesión; A9 pide contador en todo campo con límite (PROPUESTA de AC-02). Valor usado: «n/64», como en Registro. Destino: Paula.
+- **AC-02 · ícono de la franja sin conexión** · La parte 9 pide el ícono en la franja; la franja es `Aviso` (MB-24), que rehacen C3-01 y L4-01. Valor usado: la franja sin ícono, con `relleno_vencida` (AC-01). Destino: L4-01.
+- **AC-02 · escala de las pantallas de cuenta** · Las medidas del A3Z03 (nota de 377 y controles de 36) no se aplican solo al inicio de sesión: quedaría distinto de Registro y de los pasos centrados. Valor usado: la escala de hoy (P28) en todas; pieza nueva AC-ESC al final de `COLA.md`. Destino: AC-ESC.
 
 ### Escritorio y capa (EC)
 

@@ -307,6 +307,12 @@ Se compara cada V con el comando que la pieza llama de verdad.
 
 Si aparece una V nueva, la pieza bloqueada se salta; no se inventa la respuesta. El valor neutro provisional va a `docs/DUDAS.md`.
 
+### Piezas nuevas de la fase 7 (sesión del 28-nov)
+
+| | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
+|---|---|---|---|---|---|---|---|---|
+| [ ] | AC-ESC | Escala A3Z03 de las pantallas de cuenta: nota de 377 (66-x) y 404 (84-x), controles de 36, títulos 26/23, subtítulo 12, etiqueta 11, error 10, marca, selector y Windi en sus posiciones de la tabla 3 de AC-01 (hoy siguen el Figma anterior de P28: nota de 552, títulos de 38, controles de 44-47) | L | `SPEC_Cuenta_y_Acceso.md` C-1, C-4, AC-01 tabla 3 y la parte 3 de AC-02 a AC-09 | `screens/cuenta/cuenta.css`, `MarcoDeCuenta.tsx` | AC-01 | — | Geometría ±2 de cada pantalla de cuenta (66-4, 66-162, 84-x, 88-2) a 1200×800 y 960×600; `rediseno-cuenta.spec.ts` ajustado |
+
 ## Cierre
 
 Piezas: 155 (S 58, M 79, L 18); carga 33,65 límites de 5 h. Fase 6: 5; fase 7: 146; fases 8 y 9: 4.

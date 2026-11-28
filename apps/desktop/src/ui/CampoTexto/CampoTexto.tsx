@@ -18,6 +18,11 @@ export interface CampoTextoProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   ayuda?: string;
   /** Marca « *» en la etiqueta y `aria-required` (docs/rediseno.md RD-11). */
   obligatorio?: boolean;
+  /**
+   * El `data-testid` del campo (la tabla «capa → `data-testid`» de cada spec); la etiqueta y el mensaje llevan el mismo
+   * con `-etiqueta` y `-error`.
+   */
+  testId?: string;
 }
 
 export function CampoTexto({
@@ -29,6 +34,7 @@ export function CampoTexto({
   maximo,
   ayuda,
   obligatorio = false,
+  testId,
   id,
   ...resto
 }: CampoTextoProps) {
@@ -48,12 +54,14 @@ export function CampoTexto({
     'aria-invalid': mensaje ? true : undefined,
     'aria-describedby': descritoPor || undefined,
     'aria-required': obligatorio ? true : undefined,
+    'data-testid': testId,
   };
   const etiquetaDelCampo = (
     // La « *» va en CSS (sin texto alternativo): el nombre accesible del campo sigue siendo la etiqueta del CA.
     <label
       className={obligatorio ? 'wg-campo__etiqueta wg-campo__etiqueta--obligatoria' : 'wg-campo__etiqueta'}
       htmlFor={idCampo}
+      data-testid={testId && `${testId}-etiqueta`}
     >
       {etiqueta}
     </label>
@@ -86,6 +94,7 @@ export function CampoTexto({
             <button
               type="button"
               className="wg-campo__ojo"
+              data-testid={testId && `${testId}-ojo`}
               aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               aria-pressed={visible}
               onClick={() => setVisible((v) => !v)}
@@ -110,7 +119,7 @@ export function CampoTexto({
       )}
       {mensaje && (
         // MB-11 (E19): el mensaje lleva el ícono de alerta de 16, para que el error no dependa solo del color.
-        <span id={idMensaje} className="wg-campo__mensaje">
+        <span id={idMensaje} className="wg-campo__mensaje" data-testid={testId && `${testId}-error`}>
           <IconoAlerta />
           {mensaje}
         </span>
