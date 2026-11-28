@@ -16,7 +16,7 @@ function Pantalla() {
         <MarcoDeCuenta
           nombre="Inicio de sesión"
           titulo="Inicia sesión"
-          windi={{ lineas: ['Soy Windi.', '¿Qué organizamos hoy?'], pose: 'login' }}
+          windi={{ lineas: ['Soy Windi.', '¿Qué organizamos hoy?'], pose: 'saludo' }}
         >
           <p>Contenido</p>
         </MarcoDeCuenta>
