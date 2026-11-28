@@ -18,3 +18,13 @@ describe('AN-06 · A-33 estado vacío sin animación', () => {
     for (const [, , cuerpo] of reglas) expect(cuerpo).not.toMatch(/\b(transition|animation)/);
   });
 });
+
+// MB-25 (L4-12; huella 217-10646): el texto del estado vacío es Medium 14 en `tinta`.
+describe('MB-25 · Texto del estado vacío', () => {
+  it('la hoja de estilos lo pinta en `tinta`, 14 px y peso 500', () => {
+    const regla = /\.wg-vacio \{([^}]*)\}/.exec(estilos)?.[1] ?? '';
+    expect(regla).toMatch(/color: var\(--wg-tinta\);/);
+    expect(regla).toMatch(/font-size: 14px;/);
+    expect(regla).toMatch(/font-weight: 500;/);
+  });
+});

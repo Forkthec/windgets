@@ -85,7 +85,9 @@ test('RD-100 · Debajo, a 8 px, centrado y con el estilo de la tinta', async ({ 
   const raiz = page.locator('body');
   const tinta = await color(raiz, '--wg-tinta');
   await expect(nombre).toHaveCSS('background-color', tinta);
-  await expect(nombre).toHaveCSS('color', await color(raiz, '--wg-marco'));
+  // MB-21 (L4-12): texto `fondo` (el marco en los temas sin él) y globo de 30 de alto.
+  await expect(nombre).toHaveCSS('color', await color(raiz, '--wg-fondo, var(--wg-marco)'));
+  expect(Math.abs(n.height - 30)).toBeLessThanOrEqual(1);
   await expect(nombre).toHaveCSS('font-size', '13px');
   await expect(nombre).toHaveCSS('font-weight', '500');
   await expect(nombre).toHaveCSS('border-radius', '6px');
@@ -208,7 +210,7 @@ test('RD-100 · En las pantallas de cuenta usa los colores de su modo', async ({
     await expect(nombre).toHaveText('Mostrar contraseña');
     const raiz = page.locator('.wg-cuenta-raiz[data-modo]');
     await expect(nombre).toHaveCSS('background-color', await color(raiz, '--wg-tinta'));
-    await expect(nombre).toHaveCSS('color', await color(raiz, '--wg-marco'));
+    await expect(nombre).toHaveCSS('color', await color(raiz, '--wg-fondo, var(--wg-marco)'));
     expect(await seVeEntero(nombre), modo).toBe(true);
     await page.mouse.move(0, 0);
     await expect(nombre).toHaveCount(0);

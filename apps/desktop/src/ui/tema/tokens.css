@@ -635,11 +635,15 @@ textarea.wg-campo__entrada {
   background: var(--wg-relleno-pendiente);
 }
 
+/* MB-25 (L4-12; huella 217-10646): el texto del estado vacío es Medium 14 en `tinta` (antes `texto`). Dónde va en cada
+   pantalla lo dice su spec. */
 .wg-vacio {
   display: grid;
   place-items: center;
   min-height: calc(var(--wg-unidad) * 40);
-  color: var(--wg-texto);
+  color: var(--wg-tinta);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .wg-miga {
@@ -967,11 +971,12 @@ button.wg-tarjeta__titulo:focus-visible {
   border-radius: 6px;
   outline: 1px solid transparent;
   background: var(--wg-tinta);
-  color: var(--wg-marco);
+  /* MB-21 (L4-12; F0 2003:267): texto `fondo` (antes `marco`, RD-100) y globo de 30 de alto (6 + 18 + 6). */
+  color: var(--wg-fondo, var(--wg-marco));
   font-family: var(--wg-fuente);
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 18px;
   text-align: center;
   pointer-events: none;
 }
