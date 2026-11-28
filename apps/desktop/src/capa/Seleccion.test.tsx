@@ -7,6 +7,7 @@ import { act, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Escuchar } from '@/ipc/eventos';
 import type { EventMapPointerReleased, Invoke, LayerInitialState, WidgetRect } from '@/types';
+import estilos from '@/ui/tema/tokens.css?raw';
 import { Capa } from './Capa';
 
 const WIDGETS: WidgetRect[] = [
@@ -93,5 +94,40 @@ describe('HE-06-HU01 · Selección de un widget interactivo', () => {
     reloj.addEventListener('click', seleccion);
     await reenviar(100, 100);
     expect(seleccion).not.toHaveBeenCalled();
+  });
+});
+
+// EC-13 (2233:8031): el anillo del widget seleccionado, solo en los interactivos.
+describe('EC-13 · Anillo del widget seleccionado', () => {
+  it('aparece 5 px por fuera del widget interactivo seleccionado y se quita al soltar fuera', async () => {
+    const { wallpaper, reenviar } = await pintar();
+    document.elementFromPoint = elementoEn(wallpaper);
+    expect(screen.queryByTestId('widget-seleccionado')).toBeNull();
+    await reenviar(400, 100);
+    const anillo = screen.getByTestId('widget-seleccionado');
+    // Tareas del día está en (380, 40) y mide 360 × 520 (sin monitores, escala 1).
+    expect([anillo.style.left, anillo.style.top, anillo.style.width, anillo.style.height]).toEqual([
+      '375px',
+      '35px',
+      '370px',
+      '530px',
+    ]);
+    // Fuera de cualquier widget interactivo, el anillo se quita.
+    await reenviar(1000, 900);
+    expect(screen.queryByTestId('widget-seleccionado')).toBeNull();
+  });
+
+  it('el anillo es de 2,5 `seleccion` con el radio del widget + 3 y no recibe el puntero', () => {
+    const regla = /\.wg-widget-anillo \{([^}]*)\}/.exec(estilos)?.[1] ?? '';
+    expect(regla).toMatch(/border: 2\.5px solid var\(--wg-seleccion, var\(--wg-accion\)\);/);
+    expect(regla).toMatch(/border-radius: calc\(var\(--wg-radio\) \+ 3px\);/);
+    expect(regla).toMatch(/pointer-events: none;/);
+  });
+
+  it('un widget que no es interactivo no lleva anillo', async () => {
+    const { wallpaper, reenviar } = await pintar();
+    document.elementFromPoint = elementoEn(wallpaper);
+    await reenviar(100, 100);
+    expect(screen.queryByTestId('widget-seleccionado')).toBeNull();
   });
 });

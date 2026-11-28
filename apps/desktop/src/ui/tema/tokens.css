@@ -1420,6 +1420,14 @@ button.wg-tarjeta__titulo:focus-visible {
   background: var(--wg-superficie);
   color: var(--wg-tinta);
 }
+/* EC-13 (2233:8031): el anillo del widget seleccionado, trazo 2,5 `seleccion` y radio del widget + 3 (D6). No
+   recibe el puntero. Sin `seleccion` (temas de tres colores), la acción. */
+.wg-widget-anillo {
+  box-sizing: border-box;
+  border: 2.5px solid var(--wg-seleccion, var(--wg-accion));
+  border-radius: calc(var(--wg-radio) + 3px);
+  pointer-events: none;
+}
 .wg-widget p {
   margin: 0;
 }

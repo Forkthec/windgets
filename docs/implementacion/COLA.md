@@ -234,7 +234,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | EC-10 | Texto: vacío y fallo de lectura | S | EC-10 (`:204`) | widget de texto | TK-01 | V-01 | Prueba por CA |
 | [ ] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
 | [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
-| [ ] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
+| [x] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
 | [ ] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
 | [ ] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
 | [ ] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |

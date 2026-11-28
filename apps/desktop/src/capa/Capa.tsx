@@ -70,11 +70,20 @@ export const INTERACTIVOS: readonly WidgetType[] = [
  * punto. Fuera de un widget interactivo no hace nada (CA02). EV-18 `pointer_forwarded`, al presionar, solo
  * empieza el drag-and-drop del widget Kanban (HE-06-HU06).
  */
-export function entregarSeleccion({ x, y }: EventMapPointerReleased, documento: Document = document) {
+export function entregarSeleccion(
+  { x, y }: EventMapPointerReleased,
+  documento: Document = document,
+): string | null {
   const elemento = documento.elementFromPoint(x, y);
-  if (!(elemento instanceof HTMLElement) || !elemento.closest('[data-interactivo="true"]')) return;
+  const widget = elemento instanceof HTMLElement ? elemento.closest('[data-interactivo="true"]') : null;
+  if (!(elemento instanceof HTMLElement) || !widget) return null;
   elemento.click();
+  // EC-13: el widget que recibió la selección, para dibujar su anillo.
+  return widget.getAttribute('data-widget-id');
 }
+
+/** EC-13 (2233:8031): el anillo queda 5 px por fuera del widget seleccionado. */
+const MARGEN_DEL_ANILLO = 5;
 
 /** El archivo del fondo del tema: la imagen propia, la del catálogo o la de la plantilla. */
 export function recursoDelFondo(contenido: ThemeContent): AssetResolveParams | null {
@@ -134,6 +143,9 @@ export function Capa({
   escucharRueda = escucharRuedaReenviada,
 }: CapaProps) {
   const [pintado, setPintado] = useState<Pintado | null>(null);
+  // EC-13: el widget interactivo seleccionado; se quita al seleccionar otro o al soltar fuera de un widget
+  // interactivo (PROPUESTA de EC-13, docs/DUDAS.md).
+  const [seleccionado, setSeleccionado] = useState<string | null>(null);
   // HE-05-HU04-ET05: varias lecturas pueden cruzarse (guardar la distribución avisa con EV-13 y otros eventos);
   // solo la última pinta, para que una lectura vieja no deje los widgets donde estaban.
   const lectura = useRef(0);
@@ -170,7 +182,7 @@ export function Capa({
     const dejarMonitores = escuchar('monitors_changed', () => void leer());
     // EV-30 (HE-02-HU14; P29): al cambiar el ajuste del fondo de un monitor, se pinta sin reiniciar.
     const dejarAjuste = escuchar('wallpaper_fit_changed', () => void leer());
-    const dejarSeleccion = escuchar('pointer_released', (carga) => entregarSeleccion(carga));
+    const dejarSeleccion = escuchar('pointer_released', (carga) => setSeleccionado(entregarSeleccion(carga)));
     // HE-06-HU01-CA09 (P29): la rueda sobre un widget desplaza su contenido.
     const dejarRueda = escucharRueda((rueda) => void desplazarConLaRueda(rueda));
     return () => {
@@ -258,6 +270,28 @@ export function Capa({
           {w.type === 'windi' && <WidgetWindi invocar={invocar} />}
         </section>
       ))}
+      {/* EC-13 (2233:8031): anillo `seleccion` de 2,5 por fuera del widget interactivo seleccionado. Va aparte del
+          widget, que recorta su contenido. Solo con un widget interactivo que siga en la capa (CA02). */}
+      {pintado.estado.widgets
+        .filter((w) => w.widget_id === seleccionado && INTERACTIVOS.includes(w.type))
+        .map((w) => {
+          const caja = aEscala(w, principal);
+          return (
+            <div
+              key={`anillo-${w.widget_id}`}
+              className="wg-widget-anillo"
+              data-testid="widget-seleccionado"
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: caja.left - MARGEN_DEL_ANILLO,
+                top: caja.top - MARGEN_DEL_ANILLO,
+                width: caja.width + 2 * MARGEN_DEL_ANILLO,
+                height: caja.height + 2 * MARGEN_DEL_ANILLO,
+              }}
+            />
+          );
+        })}
     </main>
   );
 }

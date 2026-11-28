@@ -493,6 +493,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **AC-10r · código en el cable de `SESION_NO_GUARDADA`** · R14 deja elegir `SESION_NO_GUARDADA` o `service.unavailable`; un código de cable nuevo cambia los tipos de `docs/tipos.ts`. Valor usado: `service.unavailable` en el cable con el texto de `SESION_NO_GUARDADA` (DECISIONES PC-NUEVOS). Solo lo usan el inicio de sesión y la verificación del registro; la renovación del token y el inicio con Google siguen como antes (la sesión vale en esta ejecución, P05). Destino: AC-10.
 
 ### Escritorio y capa (EC)
+- **EC-13 · cuándo se quita el anillo** · La spec da como PROPUESTA (sin fuente) que se quite al seleccionar otro, al hacer clic fuera o al terminar el arrastre. Valor usado: se quita al seleccionar otro widget o al soltar fuera de un widget interactivo; el arrastre del Kanban no lo cambia. Destino: HE-06-HU01.
 
 ### Instalador y web (IN, WE)
 
