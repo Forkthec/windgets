@@ -102,7 +102,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | L4-07 | Confirmacion y lista M-nn → botón | M | MB-23 (`:680`); RD-106 | `ui/Confirmacion` | L4-06 | — | Módulo |
 | [ ] | L4-08 | CatalogoColores y SelectorColores | M | MB-26 (`:739`) | selector de colores | TK-02 | V-02 | Módulo |
 | [ ] | L4-09 | Mapa de navegación | S | MB-09 (`:393`) | `ventana_principal/` | C3-03 | — | Módulo |
-| [ ] | L4-10 | Ventana, barra lateral, indicador, fondo, saludo | M | MB-01 (`:25`), MB-02 (`:79`), MB-04 (`:182`), MB-07 (`:345`), MB-08 (`:367`) | `ventana_principal/` | TK-03 | — | Geometría 1200×800 y 960×600 |
+| [x] | L4-10 | Ventana, barra lateral, indicador, fondo, saludo | M | MB-01 (`:25`), MB-02 (`:79`), MB-04 (`:182`), MB-07 (`:345`), MB-08 (`:367`) | `ventana_principal/` | TK-03 | — | Geometría 1200×800 y 960×600 |
 | [ ] | L4-11 | Casilla, Segmentado, Selector, NavegacionDeFecha | M | MB-12 (`:480`), MB-14 (`:510`), MB-15 (`:525`), MB-17 (`:560`) | `ui/` | TK-01 | — | Módulo |
 | [ ] | L4-12 | Menús, miga, nombre emergente, EstadoVacio | M | MB-18 (`:575`), MB-19 (`:590`), MB-20 (`:596`), MB-21 (`:611`), MB-25 (`:724`) | `ui/` | TK-01 | — | Módulo |
 | [ ] | L4-13 | Revisar «No se construye» y la tabla de geometría | S | `SPEC_Marco…:791`, `:803` | solo lectura; anota en `DECISIONES.md` | F6-02 | — | Confirma que no se construye nada fuera de CA/ET/RD/Figma |

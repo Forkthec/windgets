@@ -463,6 +463,8 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **L4-03 · familia de errores por campo** · MB-11 §8 propone los códigos `<CAMPO>_OBLIGATORIO`, `<CAMPO>_MUY_LARGO` y `<CAMPO>_INVALIDO` con textos PROPUESTA, pero cada formulario tiene ya los literales de su CA y el campo solo muestra el mensaje que recibe. Valor usado: ningún código ni texto nuevo en el componente; cada pieza de formulario (PL, PW, AC) los agrega en su bloque. Destino: esas piezas.
 - **L4-10 · pie de la barra con tres opciones de Personalización** · El Figma tiene una sola opción «Personalización» (y = 356) y pone Configuración en 464 y «Cerrar sesión» en 506. Mientras la aplicación tenga Wallpaper, Temas y Widgets (D-21, pendiente de la pieza de Personalización), la tercera termina en 468. Valor usado: el pie va al fondo de una navegación que llega al menos a y = 540 y, si no cabe, 8 px después del bloque (hoy Configuración en 476 y «Cerrar sesión» en 518, dentro de la ventana mínima). Destino: la pieza de Personalización que une las tres entradas.
 - **L4-10 · texto de `PREFERENCIA_MENU_NO_GUARDADA`** · MB-02 lo da como PROPUESTA (D10): «No pudimos guardar la preferencia del menú. Intenta de nuevo.», Advertencia de 6 s. Valor usado: ese texto. Destino: Paula.
+- **L4-10 · pendientes en singular en el indicador** · El Figma solo dibuja «· 2 pendientes». Valor usado: con 1, «· 1 pendiente» (el singular de D-160); con 0, sin «·». Destino: Paula.
+- **L4-10 · MB-07 y MB-08 sin cambio** · MB-07 (fondo y aviso del wallpaper) no pide cambios de código y MB-08 (saludo) vive en el Planificador y lo mide PL-01. L4-10 no los toca. Destino: PL-01.
 
 ### Planificador (PL)
 

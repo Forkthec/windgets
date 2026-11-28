@@ -106,3 +106,24 @@ test('MB-01 · la tarjeta tiene radio 8 y borde 1 `linea` sobre `superficie`; el
     await color(page, 'var(--wg-tinta)'),
   );
 });
+
+for (const tamano of TAMANOS) {
+  test(`MB-04 · indicador: ícono de 16 a 6 px del texto, en y = 20 y anclado a 24 px (${tamano.width}×${tamano.height})`, async ({
+    page,
+  }) => {
+    await entrar(page, tamano);
+    const texto = await caja(page, 'indicador-texto');
+    const icono = await caja(page, 'indicador-icono');
+    cerca(texto.x + texto.width, tamano.width - 24, 'borde derecho del texto');
+    cerca(texto.y, 20, 'y del texto');
+    cerca(texto.height, 16, 'alto del texto');
+    expect([icono.width, icono.height]).toEqual([16, 16]);
+    cerca(icono.y, 20, 'y del ícono');
+    cerca(texto.x - (icono.x + icono.width), 6, 'separación entre ícono y texto');
+    await expect(page.getByTestId('indicador-texto')).toHaveCSS('font-size', '12px');
+    await expect(page.getByTestId('indicador-texto')).toHaveCSS(
+      'color',
+      await color(page, 'var(--wg-texto)'),
+    );
+  });
+}

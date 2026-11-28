@@ -75,12 +75,12 @@ describe('HE-15-HU02 · Trabajar offline', () => {
     const { indicador, emitir } = await abrir(CON_SESION, estado('offline', 1));
     // ET06, ET11: cada cambio guardado actualiza la cantidad (EV-04).
     emitir('sync_status_changed', estado('offline', 3));
-    expect(within(indicador).getByText('3 cambios pendientes de sincronizar')).toBeTruthy();
+    expect(within(indicador).getByText('Sin conexión · 3 pendientes')).toBeTruthy();
   });
 
   it('HE-15-HU02-CA03 · Trabajar offline con un solo cambio', async () => {
     const { indicador } = await abrir(CON_SESION, estado('offline', 1));
-    expect(within(indicador).getByText('1 cambio pendiente de sincronizar')).toBeTruthy();
+    expect(within(indicador).getByText('Sin conexión · 1 pendiente')).toBeTruthy();
   });
 
   it('HE-15-HU02-CA04 · Abrir la aplicación offline', async () => {
@@ -100,7 +100,7 @@ describe('HE-15-HU03 · Sincronizar al volver la conexión', () => {
     const { indicador, emitir } = await abrir(CON_SESION, estado('offline', 2));
     // ET08: «Sincronizando…» y luego «Sincronizado».
     emitir('sync_status_changed', estado('syncing', 2));
-    expect(within(indicador).getByText('Sincronizando…')).toBeTruthy();
+    expect(within(indicador).getByText('Sincronizando… · 2 pendientes')).toBeTruthy();
     emitir('sync_status_changed', estado('synced'));
     expect(within(indicador).getByText('Sincronizado')).toBeTruthy();
     // ET09
@@ -169,25 +169,24 @@ describe('HE-16-HU01 · Indicador de sincronización en Configuración', () => {
   it('HE-16-HU01-CA02 · Indicador Sincronizando', async () => {
     const { indicador, emitir } = await enConfiguracion(estado('synced'));
     emitir('sync_status_changed', estado('syncing', 2));
-    expect(within(indicador).getByText('Sincronizando…')).toBeTruthy();
+    expect(within(indicador).getByText('Sincronizando… · 2 pendientes')).toBeTruthy();
   });
 
   it('HE-16-HU01-CA03 · Indicador Sin conexión con cambios pendientes', async () => {
     const { indicador } = await enConfiguracion(estado('offline', 4));
-    expect(within(indicador).getByText('Sin conexión')).toBeTruthy();
-    expect(within(indicador).getByText('4 cambios pendientes de sincronizar')).toBeTruthy();
+    // MB-04 (RD-120): los pendientes van en el mismo texto, como en el Figma.
+    expect(within(indicador).getByText('Sin conexión · 4 pendientes')).toBeTruthy();
   });
 
   it('HE-16-HU01-CA04 · Indicador Sin conexión con un solo cambio pendiente', async () => {
     const { indicador } = await enConfiguracion(estado('offline', 1));
-    expect(within(indicador).getByText('1 cambio pendiente de sincronizar')).toBeTruthy();
+    expect(within(indicador).getByText('Sin conexión · 1 pendiente')).toBeTruthy();
   });
 
   it('HE-16-HU01-CA05 · Indicador Error de sincronización', async () => {
     const { indicador } = await enConfiguracion(estado('error', 1));
-    expect(
-      within(indicador).getByText('Error de sincronización. Reintentaremos automáticamente.'),
-    ).toBeTruthy();
+    // C-19 (V-02) y MB-04: el literal del Figma reemplaza el de este CA.
+    expect(within(indicador).getByText('Error de sincronización · 1 pendiente')).toBeTruthy();
   });
 });
 
@@ -208,5 +207,29 @@ describe('AN-06 · A-36 fundido del indicador', () => {
       /\.wg-indicador-sincronizacion__estado \{\s*transition: opacity var\(--dur-corto\) var\(--ease-salida\);/,
     );
     expect(estilos).toMatch(/@starting-style \{\s*\.wg-indicador-sincronizacion__estado \{\s*opacity: 0;/);
+  });
+});
+
+// MB-04 (L4-10): un ícono de 16 por estado, a la izquierda del texto; el de «Sincronizando…» gira.
+describe('MB-04 · Ícono y texto del indicador', () => {
+  it.each([
+    ['synced', 0, 'Sincronizado'],
+    ['syncing', 2, 'Sincronizando… · 2 pendientes'],
+    ['syncing', 0, 'Sincronizando…'],
+    ['offline', 2, 'Sin conexión · 2 pendientes'],
+    ['error', 2, 'Error de sincronización · 2 pendientes'],
+  ] as const)('%s con %i pendientes: «%s» con su ícono antes', async (status, pendientes, texto) => {
+    const { indicador } = await abrir(CON_SESION, estado(status, pendientes));
+    const [icono, rotulo] = [...indicador.children];
+    expect(icono?.getAttribute('data-testid')).toBe('indicador-icono');
+    expect(icono?.querySelector('svg.wg-icono')?.getAttribute('aria-hidden')).toBe('true');
+    expect(rotulo?.getAttribute('data-testid')).toBe('indicador-texto');
+    expect(rotulo?.textContent).toBe(texto);
+    expect(icono?.querySelector('svg')?.classList.contains('wg-icono--girando')).toBe(status === 'syncing');
+  });
+
+  it('«Sincronizado» no muestra pendientes aunque el Núcleo los cuente', async () => {
+    const { indicador } = await abrir(CON_SESION, estado('synced', 3));
+    expect(within(indicador).getByTestId('indicador-texto').textContent).toBe('Sincronizado');
   });
 });

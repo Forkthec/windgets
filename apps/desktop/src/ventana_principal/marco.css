@@ -128,9 +128,8 @@ body[data-sesion] .wg-ventana-principal__principal {
   gap: 16px;
 }
 .wg-encabezado-pantalla .wg-indicador-sincronizacion {
-  align-items: flex-end;
+  justify-content: flex-end;
   text-align: right;
-  font-size: 12px;
 }
 
 /* La tarjeta de la pantalla: ocupa el alto que queda; si su contenido crece, el scroll va dentro (§3.1). */
@@ -417,7 +416,6 @@ body[data-sesion] .wg-ventana-principal--completa {
 }
 .wg-cabecera-completa .wg-indicador-sincronizacion {
   margin-left: auto;
-  align-items: flex-end;
   font-size: 15px;
 }
 /* `position: relative` aquí y en la tarjeta: los textos ocultos (`.wg-oculto`, absolutos) quedan dentro del área que se
