@@ -11,6 +11,7 @@ export function WidgetWindi({ invocar }: { invocar: Invoke }) {
       type="button"
       className="wg-widget-windi"
       aria-label="Abrir Windi"
+      data-testid="widget-windi"
       onClick={() => abrirPantalla(invocar, 'windi')}
     >
       <DibujoDeWindi tamano={64} />
