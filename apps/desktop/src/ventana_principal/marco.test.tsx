@@ -109,6 +109,21 @@ describe('Rediseño final · marco de la ventana principal con sesión', () => {
     expect(await screen.findByRole('button', { name: 'Ampliar menú' })).toBeTruthy();
   });
 
+  it('MB-02 · Si no se guarda la preferencia del menú, la barra cambia igual y sale la advertencia', async () => {
+    await abrirPantalla('widgets', 'Widgets', Widgets, [], (n) => {
+      n.responder('widget_list', () => ({ ok: true, value: [] }));
+      n.responder('app_set_menu_collapsed', () => ({
+        ok: false,
+        error: { code: 'internal.unexpected', message: '' },
+      }));
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar menú' }));
+    expect(screen.getByRole('button', { name: 'Ampliar menú' })).toBeTruthy();
+    expect((await screen.findByRole('status')).textContent).toContain(
+      'No pudimos guardar la preferencia del menú. Intenta de nuevo.',
+    );
+  });
+
   it('RD-65 · «Cerrar sesión» al pie del menú abre M-11', async () => {
     await abrir('claro');
     const menu = screen.getByRole('navigation', { name: 'Menú principal' });

@@ -57,6 +57,7 @@ function Opcion({
         <button
           type="button"
           className="wg-boton wg-menu__opcion"
+          data-testid={`barra-opcion-${pantalla}`}
           aria-current={pantalla === actual ? 'page' : undefined}
           aria-label={contraido ? texto : undefined}
           onClick={() => alElegir(pantalla)}
@@ -75,7 +76,13 @@ export function MenuPrincipal({ actual, alElegir, contraido = false, pie }: Menu
   return (
     <nav aria-label="Menú principal" className="wg-menu__navegacion">
       {bloques.map((bloque) => (
-        <div key={bloque} role="group" className="wg-menu__bloque" aria-label={TITULO_DEL_BLOQUE[bloque]}>
+        <div
+          key={bloque}
+          role="group"
+          className="wg-menu__bloque"
+          aria-label={TITULO_DEL_BLOQUE[bloque]}
+          data-testid={`barra-bloque-${bloque}`}
+        >
           {/* El nombre del bloque ya lo da `aria-label`; el título visible no es un encabezado de la pantalla. */}
           {!contraido && (
             <p className="wg-menu__titulo-bloque" aria-hidden="true">

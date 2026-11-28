@@ -528,6 +528,9 @@ pub const WINDI_FALTA_FECHA: &str =
 // Cada constante nueva lleva también su fila en el bloque del mismo nombre de `TEXTOS`.
 
 // ── Marco y componentes base (MB, C3, L4, AN) ──
+/// `PREFERENCIA_MENU_NO_GUARDADA` (MB-02, L4-10): no se guardó el estado contraído del menú. Texto PROPUESTA (D10).
+pub const NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU: &str =
+    "No pudimos guardar la preferencia del menú. Intenta de nuevo.";
 
 // ── Planificador (PL) ──
 
@@ -792,6 +795,10 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("WINDI_FUERA_DE_ALCANCE", WINDI_FUERA_DE_ALCANCE),
     // Fase 7 del rediseño (SEED-01): un bloque por área. Cada pieza escribe solo en el de su área (docs/implementacion/COLA.md §1, «Archivos compartidos»).
     // ── Marco y componentes base (MB, C3, L4, AN) ──
+    (
+        "NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU",
+        NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU,
+    ),
     // ── Planificador (PL) ──
     // ── Personalización y widgets (PW, MG) ──
     // ── Configuración (CF) ──
