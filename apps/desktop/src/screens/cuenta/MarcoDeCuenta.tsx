@@ -35,6 +35,7 @@ function EsquinaDoblada() {
   return (
     <svg
       className="wg-nota__esquina"
+      data-testid="cuenta-pliegue"
       width="38"
       height="38"
       viewBox="0 0 38 38"
@@ -52,6 +53,7 @@ function PuntaDelGlobo() {
   return (
     <svg
       className="wg-globo__punta"
+      data-testid="cuenta-globo-punta"
       width="27"
       height="20"
       viewBox="0 0 27 20"
@@ -69,8 +71,8 @@ export function MarcoDeCuenta({ nombre, titulo, subtitulo, windi, pasos, childre
   const cuerpo = windi ? `wg-cuenta__cuerpo--${pose}` : 'wg-cuenta__cuerpo--centrada';
   return (
     <main aria-label={nombre} className={windi ? 'wg-cuenta' : 'wg-cuenta wg-cuenta--centrada'}>
-      <header className="wg-cuenta__cabecera">
-        <span className="wg-cuenta__logo">
+      <header className="wg-cuenta__cabecera" data-testid="cuenta-cabecera">
+        <span className="wg-cuenta__logo" data-testid="cuenta-marca">
           <img className="wg-cuenta__simbolo" src={simbolo} alt="" />
           windgets
         </span>
@@ -78,8 +80,8 @@ export function MarcoDeCuenta({ nombre, titulo, subtitulo, windi, pasos, childre
       </header>
       <div className={`wg-cuenta__cuerpo ${cuerpo}`}>
         {windi && (
-          <aside className="wg-cuenta__windi" aria-label="Windi">
-            <div className="wg-globo">
+          <aside className="wg-cuenta__windi" aria-label="Windi" data-testid="cuenta-windi">
+            <div className="wg-globo" data-testid="cuenta-globo">
               <p className="wg-globo__texto">
                 {windi.lineas[0]}
                 <br />
@@ -89,16 +91,25 @@ export function MarcoDeCuenta({ nombre, titulo, subtitulo, windi, pasos, childre
             </div>
             <img
               className="wg-cuenta__ilustracion"
+              data-testid="cuenta-ilustracion"
               src={pose === 'registro' ? windiRegistro : windiSaludo}
               alt=""
             />
           </aside>
         )}
-        <section className="wg-nota" aria-label={titulo ?? nombre}>
+        <section className="wg-nota" aria-label={titulo ?? nombre} data-testid="cuenta-nota">
           <EsquinaDoblada />
           {pasos && <IndicadorDePasos pasos={pasos.lista} actual={pasos.actual} />}
-          {titulo && <h1 className="wg-nota__titulo">{titulo}</h1>}
-          {subtitulo && <p className="wg-nota__subtitulo">{subtitulo}</p>}
+          {titulo && (
+            <h1 className="wg-nota__titulo" data-testid="cuenta-titulo">
+              {titulo}
+            </h1>
+          )}
+          {subtitulo && (
+            <p className="wg-nota__subtitulo" data-testid="cuenta-subtitulo">
+              {subtitulo}
+            </p>
+          )}
           {children}
         </section>
       </div>

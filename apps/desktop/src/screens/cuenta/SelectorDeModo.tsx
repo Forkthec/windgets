@@ -83,7 +83,13 @@ export function SelectorDeModo({ conSesion }: SelectorDeModoProps = {}) {
     botones[destino]?.focus();
   };
   return (
-    <div className="wg-selector-modo" role="radiogroup" aria-label="Apariencia" onKeyDown={alTeclear}>
+    <div
+      className="wg-selector-modo"
+      role="radiogroup"
+      aria-label="Apariencia"
+      onKeyDown={alTeclear}
+      data-testid="cuenta-selector-apariencia"
+    >
       {OPCIONES.map(({ modo: opcion, texto, Icono }) => (
         <button
           key={opcion}

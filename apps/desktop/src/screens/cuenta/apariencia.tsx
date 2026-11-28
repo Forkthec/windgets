@@ -1,4 +1,18 @@
-import { createContext, forwardRef, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  forwardRef,
+  useCallback,
+  useContext,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { tokensDeLosColores } from '@/ui/tema/derivar';
+import { aplicarTokens } from '@/ui/tema/tokens';
+import { TEMAS_DE_WINDGETS } from '@/ui/tema/tokens_por_defecto';
 import './cuenta.css';
 
 // docs/rediseno.md RD-02 y RD-03: la apariencia de las pantallas de cuenta (sin sesión iniciada) es «Claro» u
@@ -58,14 +72,32 @@ export function useApariencia(): Apariencia {
   return useContext(ContextoDeApariencia);
 }
 
-/** Contenedor de las pantallas de cuenta: sus colores salen de `data-modo` (cuenta.css, RD-04). */
+/**
+ * La fuente de las pantallas de cuenta: Rubik (RD-06) hasta que TK-04 traiga la del tema (C-3 de AC-01, docs/DUDAS.md).
+ */
+const FUENTE_DE_CUENTA = "'Rubik', 'Segoe UI', sans-serif";
+
+/**
+ * Contenedor de las pantallas de cuenta. AC-01 (C-2): sus colores son los tokens de «Windgets claro» u «oscuro»
+ * según el modo, escritos en este contenedor; `cuenta.css` ya no tiene colores propios.
+ */
 export const RaizDeCuenta = forwardRef<HTMLDivElement, { children: ReactNode }>(function RaizDeCuenta(
   { children },
   ref,
 ) {
   const { modo } = useApariencia();
+  const raiz = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => raiz.current as HTMLDivElement);
+  useLayoutEffect(() => {
+    if (!raiz.current) return;
+    const tema = TEMAS_DE_WINDGETS[modo];
+    aplicarTokens(
+      tokensDeLosColores({ ...tema.colores, fuente: FUENTE_DE_CUENTA, tamano: '16px' }),
+      raiz.current,
+    );
+  }, [modo]);
   return (
-    <div ref={ref} className="wg-cuenta-raiz" data-modo={modo}>
+    <div ref={raiz} className="wg-cuenta-raiz" data-modo={modo} data-testid="cuenta-raiz">
       {children}
     </div>
   );

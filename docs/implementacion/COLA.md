@@ -205,7 +205,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | AC-01 | AC-01; ruta R12 | M | `:105`; `ERRORES_Y_PRUEBAS.md` R12 (`SignIn.tsx:50`, `Register.tsx:72`, `VerificarCorreo.tsx:61`, `Recovery.tsx:47`, `DiligenciarCodigo.tsx:69`, `NuevaContra…`) | `screens/sign_in/` y vecinas | L4-03, SEED-01 | V-06 | Prueba por CA; cada archivo de R12 muestra su error |
+| [x] | AC-01 | AC-01; ruta R12 | M | `:105`; `ERRORES_Y_PRUEBAS.md` R12 (`SignIn.tsx:50`, `Register.tsx:72`, `VerificarCorreo.tsx:61`, `Recovery.tsx:47`, `DiligenciarCodigo.tsx:69`, `NuevaContra…`) | `screens/sign_in/` y vecinas | L4-03, SEED-01 | V-06 | Prueba por CA; cada archivo de R12 muestra su error |
 | [ ] | AC-02 | AC-02 | M | `:200` | `screens/` de cuenta | AC-01 | V-06 | Prueba por CA |
 | [ ] | AC-03 | AC-03 | M | `:300` | idem | AC-02 | V-06 | Prueba por CA |
 | [ ] | AC-04 | AC-04 | M | `:383` | idem | AC-03 | V-06 | Prueba por CA |

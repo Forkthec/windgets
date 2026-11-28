@@ -482,6 +482,10 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 ### Windi (WI)
 
 ### Cuenta y acceso (AC)
+- **AC-01 · nota y globo: qué superficie** · La tabla C-2 pone la nota en `superficie` y el globo en `superficie_alta`, pero el Figma pinta la nota en crema (`superficie_alta` de «Windgets claro», #FFFBEA) y el globo en blanco (`superficie`). Valor usado: el del Figma (nota `superficie_alta`, globo `superficie`). Destino: Paula.
+- **AC-01 · pliegue de la nota** · El pliegue (esquina doblada) del Figma es dorado en claro y morado en oscuro, y ninguna variable de TEMAS_Y_TOKENS lo nombra. Valor usado: `linea`. Destino: Paula.
+- **AC-01 · fuente de las pantallas de cuenta** · C-3 pide la fuente del tema (Nunito en claro y oscuro), pero la fuente del tema es TK-04, que espera los archivos de las fuentes. Valor usado: Rubik (RD-06). Destino: TK-04.
+- **AC-01 · geometría de la tabla 3** · La parte 10 pide medir marca, selector, globo, nota y pliegue; las medidas de cada pantalla (login, registro, pasos centrados) son de AC-02 a AC-09, que las rehacen. AC-01 deja los `data-testid` y prueba los colores. Destino: AC-02 a AC-09.
 
 ### Escritorio y capa (EC)
 
