@@ -534,6 +534,10 @@ pub const WINDI_FALTA_FECHA: &str =
 // ── Personalización y widgets (PW, MG) ──
 
 // ── Configuración (CF) ──
+/// Falla de transporte al leer el inicio automático (`autostart_get`; CF-03, ruta R06). Texto PROPUESTA
+/// (docs/DUDAS.md, P47).
+pub const NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO: &str =
+    "No pudimos leer el inicio automático. Intenta de nuevo.";
 
 // ── Windi (WI) ──
 
@@ -791,6 +795,10 @@ pub const TEXTOS: &[(&str, &str)] = &[
     // ── Planificador (PL) ──
     // ── Personalización y widgets (PW, MG) ──
     // ── Configuración (CF) ──
+    (
+        "NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO",
+        NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO,
+    ),
     // ── Windi (WI) ──
     // ── Cuenta y acceso (AC) ──
     // ── Escritorio y capa (EC) ──

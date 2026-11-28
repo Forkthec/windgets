@@ -135,3 +135,21 @@ for (const [nombre, tema] of Object.entries(TEMAS)) {
     expect(await estilo(apagado, 'outline-color')).toBe(tema.tinta);
   });
 }
+
+test('CF-03 · En Configuración el interruptor es el de MB-13 y la fila lleva su descripción', async ({
+  page,
+}) => {
+  await entrar(page);
+  await page
+    .getByRole('navigation', { name: 'Menú principal' })
+    .getByRole('button', { name: 'Configuración' })
+    .click();
+  const interruptor = page.getByTestId('configuracion-inicio-interruptor');
+  await expect(interruptor).toBeVisible();
+  const caja = await interruptor.boundingBox();
+  expect([caja?.width, caja?.height]).toEqual([44, 24]);
+  await expect(
+    page.getByTestId('configuracion-inicio').getByText('Abrir Windgets al iniciar Windows'),
+  ).toBeVisible();
+  await expect(interruptor).toHaveAccessibleDescription('Abrir Windgets al iniciar Windows');
+});

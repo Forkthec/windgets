@@ -36,19 +36,16 @@ body[data-sesion] .wg-configuracion {
   border: 0;
   background: var(--wgm-divisor, var(--wg-linea));
 }
-/* 81:201 «Interruptor activo»: 58 × 30, control de 22 px. */
-body[data-sesion] .wg-configuracion__inicio .wg-interruptor {
-  --wg-recorrido-perilla: 28px; /* A-28: de 2,5 a 30,5 */
-  width: 58px;
-  height: 30px;
-  border-radius: 15px;
+/* CF-03: el interruptor es el de MB-13 (44 × 24, `tokens.css`); la fila no lo redefine. La descripción va bajo el
+ * nombre (MB-13 «Abrir Windgets al iniciar Windows»), Regular 14 `texto`
+ * como la de Densidad (F5). */
+.wg-configuracion__inicio .wg-interruptor__textos {
+  display: flex;
+  flex-direction: column;
 }
-body[data-sesion] .wg-configuracion__inicio .wg-interruptor::after {
-  top: 2.5px;
-  left: 2.5px;
-  width: 22px;
-  height: 22px;
-  border-radius: 11px;
+.wg-configuracion__inicio .wg-interruptor__descripcion {
+  color: var(--wg-texto);
+  font-size: 14px;
 }
 /* 81:205 «Cerrar sesión» empieza en y = 176 y 81:204 «Sesión» en 189 (sin centrar entre sí). El ancho de 164 px no
  * tiene regla: mide su texto (RD-33). */

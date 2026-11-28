@@ -144,11 +144,10 @@ describe('AN-03 · A-27 campo y A-28 interruptor', () => {
         /transform: translateX\(var\(--wg-recorrido-perilla\)\);/.test(r.cuerpo),
       ),
     ).toBe(true);
-    // El recorrido de cada tamaño: 20 px el de MB-13 (L4-04: una sola regla, el marco ya no tiene otro) y 28 px el
-    // de Configuración, hasta que CF-03 la pase a 44 × 24.
+    // Un solo recorrido, 20 px, el de MB-13: ni el marco (L4-04) ni Configuración (CF-03) tienen otro tamaño.
     expect(estilos).toMatch(/--wg-recorrido-perilla: 20px;/);
     expect(marco).not.toMatch(/--wg-recorrido-perilla/);
-    expect(configuracion).toMatch(/--wg-recorrido-perilla: 28px;/);
+    expect(configuracion).not.toMatch(/--wg-recorrido-perilla/);
   });
 
   it('A-28: con «reducir movimiento» la perilla salta', () => {
