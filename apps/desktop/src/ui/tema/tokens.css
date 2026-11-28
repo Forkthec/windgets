@@ -337,12 +337,16 @@ body {
   content: ' *' / '';
 }
 
+/* MB-13 (L4-04): una sola regla del interruptor, 44 × 24 con radio 8 y perilla de 16 × 16 con radio 5 en (4, 4)
+   (F0 2052:545). La perilla se ubica dentro del borde de 1,5: 4 − 1,5 = 2,5. Sin las variables del Figma (temas de
+   tres colores), el borde, el encendido y la perilla usan `borde`, `accion` y `sobre_accion`. */
 .wg-interruptor {
-  width: calc(var(--wg-unidad) * 11);
-  height: calc(var(--wg-unidad) * 6);
-  border: var(--wg-borde-ancho) solid var(--wg-borde);
-  border-radius: calc(var(--wg-unidad) * 2);
-  background: var(--wg-superficie-alta);
+  flex: none;
+  width: 44px;
+  height: 24px;
+  border: var(--wg-trazo-control) solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: var(--wg-radio-interruptor);
+  background: var(--wg-superficie);
   padding: 0;
   position: relative;
   cursor: pointer;
@@ -350,19 +354,25 @@ body {
 .wg-interruptor::after {
   content: '';
   position: absolute;
-  top: calc(var(--wg-unidad) / 2);
-  left: calc(var(--wg-unidad) / 2);
-  width: calc(var(--wg-unidad) * 4.5);
-  height: calc(var(--wg-unidad) * 4.5);
-  border-radius: calc(var(--wg-unidad) * 1.5);
-  background: var(--wg-borde);
+  top: 2.5px;
+  left: 2.5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--wg-borde-campo, var(--wg-borde));
+}
+.wg-interruptor:where(:hover:not(:disabled, [aria-checked='true'])) {
+  background: var(--wg-superficie-baja);
 }
 .wg-interruptor[aria-checked='true'] {
-  background: var(--wg-accion);
-  border-color: var(--wg-accion);
+  background: var(--wg-principal-legible, var(--wg-accion));
+  border-color: var(--wg-principal-legible, var(--wg-accion));
 }
 .wg-interruptor[aria-checked='true']::after {
-  background: var(--wg-sobre-accion);
+  background: var(--wg-perilla, var(--wg-sobre-accion));
+}
+.wg-interruptor:disabled {
+  cursor: not-allowed;
 }
 
 /* RT-02 y RD-72: la pantalla de fondo sigue visible, oscurecida por una sola capa del color del marco al 60 %, y no
@@ -1932,7 +1942,7 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
 /* A-28: la perilla del interruptor se desliza con `transform` (antes cambiaba `left`) en `--dur-corto` con
    `--ease-estandar`; cada tamaño de interruptor fija su recorrido. Con «reducir movimiento», salta. */
 .wg-interruptor {
-  --wg-recorrido-perilla: calc(var(--wg-unidad) * 5);
+  --wg-recorrido-perilla: 20px; /* MB-13: de 4 a 24 */
 }
 .wg-interruptor::after {
   transition: transform var(--dur-corto) var(--ease-estandar);

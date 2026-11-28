@@ -281,8 +281,8 @@ body[data-sesion] .wg-boton:where(:not(.wg-boton--icono)) {
   font-size: 14px;
   font-weight: 500;
 }
-/* MB-10 (L4-02): el deshabilitado y el anillo de foco del botón son los de `tokens.css` (E3, D6); aquí no se pisan. */
-body[data-sesion] .wg-interruptor:focus-visible,
+/* MB-10 (L4-02) y MB-13 (L4-04): el botón y el interruptor tienen su forma, su deshabilitado y su anillo de foco en
+   `tokens.css` (E3, D6); aquí no se pisan. */
 body[data-sesion] .wg-campo__entrada:focus-visible,
 .wg-menu__opcion:focus-visible,
 .wg-menu__ocultar:focus-visible,
@@ -290,29 +290,6 @@ body[data-sesion] .wg-campo__entrada:focus-visible,
 .wg-enlace-texto:focus-visible {
   outline: 2px solid var(--wgm-seleccion-texto);
   outline-offset: 2px;
-}
-body[data-sesion] .wg-interruptor {
-  --wg-recorrido-perilla: 22px; /* A-28: de 1,5 a 23,5 */
-  width: 48px;
-  height: 25px;
-  border: var(--wgm-borde-control) solid var(--wg-borde);
-  border-radius: 12px;
-  background: var(--wg-superficie-baja);
-}
-body[data-sesion] .wg-interruptor::after {
-  top: 1.5px;
-  left: 1.5px;
-  width: 19px;
-  height: 19px;
-  border-radius: 9px;
-  background: var(--wg-borde);
-}
-body[data-sesion] .wg-interruptor[aria-checked='true'] {
-  border-color: var(--wg-borde);
-  background: var(--wgm-interruptor);
-}
-body[data-sesion] .wg-interruptor[aria-checked='true']::after {
-  background: #ffffff;
 }
 /* Una acción que el Figma escribe como texto («Eliminar», 81:119). */
 .wg-enlace-texto {
