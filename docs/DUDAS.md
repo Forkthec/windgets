@@ -468,6 +468,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **L4-05 · rango del selector de fecha** · MB-16 (defecto 3) pide `FECHA_FUERA_DE_RANGO` solo si una HU o ET fija el rango; ninguna lo fija para el selector. Valor usado: sin rango ni código nuevo. Destino: la pantalla que lo defina.
 - **AN-04 · panel de Windi sin animar** · A-10 y A-11 son PROPUESTA y `ANIMACIONES.md` §8 (punto 5) pide confirmar con Paula antes de tocar `PanelDeWindi.tsx` (mantenerlo montado con `visibility` retrasada e `inert`). Valor usado: el panel sigue como estaba (atributo `hidden`, sin transición). Destino: Paula; luego AN-04 se cierra.
 - **AN-04 · A-09 (contenido tras cargar)** · No hay un punto común donde «llegan los datos» de todas las pantallas; las que cargan con esqueleto ya funden con A-32 (AN-06). Valor usado: sin fundido propio de A-09 fuera del esqueleto. Destino: cada pantalla que cargue sin esqueleto.
+- **TK-04 · origen de las fuentes nuevas** · TEMAS_Y_TOKENS §3 pide Quicksand y Space Grotesk, que no estaban en el repositorio. Valor usado: los mismos paquetes de las demás (`@fontsource/quicksand` y `@fontsource/space-grotesk` 5.3.0, licencia OFL, subconjunto latín), copiados a `assets/fonts` por `generar_activos.mjs`. Qué tema usa cada una lo aplica TK-02 (V-08); hasta entonces solo quedan disponibles. Destino: TK-02.
 
 ### Planificador (PL)
 

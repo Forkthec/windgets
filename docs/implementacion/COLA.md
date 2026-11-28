@@ -74,7 +74,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | TK-01v | Prueba de tokens en verde (cierra F6-01a) | S | `TEMAS_Y_TOKENS.md:420`, `:538` | prueba de F6-01a | TK-01, TK-02, TK-05 | V-07 (contrastes) | La prueba de F6-01a pasa: 4 temas = tabla, contrastes, regla de morado y cian |
 | [ ] | TK-02 | Temas Rosa y Enfoque (32 colores por tema) | L | `TEMAS_Y_TOKENS.md` §8.1.1; `tokens_por_defecto.ts:42-82` | `apps/desktop/src/ui/tema/` | TK-01 | V-07, V-08 (abierta: cómo existen Rosa y Enfoque en el catálogo) | Prueba de tokens (F6-01a) |
 | [x] | TK-03 | Radios, trazos, sombras y radio FLOAT de widgets | M | `TEMAS_Y_TOKENS.md` sección 4 | `tokens.css` | TK-01 | — | Prueba de tokens; geometría |
-| [ ] | TK-04 | Fuentes Quicksand y Space Grotesk; pesos Nunito 500/600/700 | S | `TEMAS_Y_TOKENS.md` §8 | `tokens.css`, fuentes | SEED-01 | — | Prueba de tokens |
+| [x] | TK-04 | Fuentes Quicksand y Space Grotesk; pesos Nunito 500/600/700 | S | `TEMAS_Y_TOKENS.md` §8 | `tokens.css`, fuentes | SEED-01 | — | Prueba de tokens |
 | [x] | TK-05 | Nombres y valores distintos (Q1, P3, P4: base 14, radio 9, trazo 1,5, foco 2 px `tinta`, avisos D1) | M | `TEMAS_Y_TOKENS.md` §8.2 y §8.3 | `tokens.css`, usos de `relleno_*` y `sobre_accion` | TK-01 | V-07 (Q1-Q3), V-04 (avisos) | Prueba de tokens; módulos tocados |
 | [x] | TK-06 | Tokens de movimiento `--dur-*`, `--ease-*` y bloque reduced-motion | M | `ANIMACIONES.md` §3, §4 regla 10 | `tokens.css` | SEED-01 | V-04 | Prueba del módulo |
 | [ ] | TK-06v | Prueba de animaciones en verde (cierra F6-04a) | S | `ANIMACIONES.md` §7 | prueba de F6-04a | TK-06, AN-03 | V-04 | La prueba de F6-04a pasa |

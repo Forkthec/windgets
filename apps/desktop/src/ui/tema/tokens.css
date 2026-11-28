@@ -13,6 +13,62 @@
   font-weight: 400;
   font-display: swap;
 }
+/* TK-04 (TEMAS_Y_TOKENS.md §3): Nunito en 500, 600 y 700 (la fuente de Windgets claro y oscuro), Quicksand (Rosa
+   pastel) y Space Grotesk (Enfoque rojo y negro) en 400, 500 y 700. Qué tema usa cada una lo dice TK-02 (V-08). */
+@font-face {
+  font-family: 'Nunito';
+  src: url('../../../assets/fonts/nunito-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('../../../assets/fonts/nunito-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('../../../assets/fonts/nunito-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Quicksand';
+  src: url('../../../assets/fonts/quicksand-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Quicksand';
+  src: url('../../../assets/fonts/quicksand-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Quicksand';
+  src: url('../../../assets/fonts/quicksand-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../../../assets/fonts/space-grotesk-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../../../assets/fonts/space-grotesk-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../../../assets/fonts/space-grotesk-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Inter';
   src: url('../../../assets/fonts/inter.woff2') format('woff2');
