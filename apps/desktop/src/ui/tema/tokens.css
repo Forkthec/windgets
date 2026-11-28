@@ -1463,11 +1463,28 @@ button.wg-tarjeta__titulo:focus-visible {
   height: 100%;
   padding: calc(var(--wg-unidad) * 3);
 }
+/* EC-03 (204:22964): ciudad Bold 13, hora Bold 41 y fecha Regular 13, en `tinta`, con 9,5 de relleno (A12: 13 y 41). */
 .wg-reloj {
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  font-size: calc(var(--wg-unidad) * 10);
+  padding: 9.5px;
+  color: var(--wg-tinta);
+}
+.wg-reloj p {
+  margin: 0;
+}
+.wg-reloj__ciudad {
+  font-size: 13px;
   font-weight: 700;
+}
+.wg-reloj__hora {
+  font-size: 41px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.wg-reloj__fecha {
+  font-size: 13px;
+  font-weight: 400;
 }
 /* Clima (HE-04-HU05): ciudad, temperatura destacada y condición. */
 .wg-widget-clima {

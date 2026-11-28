@@ -494,6 +494,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 
 ### Escritorio y capa (EC)
 - **EC-13 · cuándo se quita el anillo** · La spec da como PROPUESTA (sin fuente) que se quite al seleccionar otro, al hacer clic fuera o al terminar el arrastre. Valor usado: se quita al seleccionar otro widget o al soltar fuera de un widget interactivo; el arrastre del Kanban no lo cambia. Destino: HE-06-HU01.
+- **EC-03 · texto de `ZONA_HORARIA_NO_DISPONIBLE`** · PROPUESTA de la spec: «No pudimos leer la zona horaria de tu equipo.». Valor usado: ese texto, en lugar de la ciudad. Destino: Paula.
 
 ### Instalador y web (IN, WE)
 

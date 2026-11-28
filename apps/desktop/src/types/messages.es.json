@@ -97,6 +97,7 @@
   "NO_PUDIMOS_CERRAR_LA_SESION": "No pudimos cerrar la sesión. Cierra la aplicación y vuelve a intentarlo.",
   "NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU": "No pudimos guardar la preferencia del menú. Intenta de nuevo.",
   "NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO": "No pudimos leer el inicio automático. Intenta de nuevo.",
+  "NO_PUDIMOS_LEER_LA_ZONA_HORARIA": "No pudimos leer la zona horaria de tu equipo.",
   "NO_SE_GUARDARON_CAMBIOS": "No se guardaron cambios.",
   "NO_SE_PUDO_MOSTRAR_EL_WALLPAPER": "No pudimos mostrar tu wallpaper. Se aplicó el wallpaper por defecto.",
   "PALETA_NO_DISPONIBLE": "Esta paleta ya no está disponible. Elige otra.",

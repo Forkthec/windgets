@@ -553,6 +553,9 @@ pub const NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO: &str =
 pub const SESION_NO_GUARDADA: &str = "No pudimos guardar tu sesión. Vuelve a iniciar sesión.";
 
 // ── Escritorio y capa (EC) ──
+/// `ZONA_HORARIA_NO_DISPONIBLE` (EC-03): el Reloj no pudo leer la zona horaria del equipo para su ciudad. Texto
+/// PROPUESTA de `SPEC_Escritorio_y_capa.md` EC-03.
+pub const NO_PUDIMOS_LEER_LA_ZONA_HORARIA: &str = "No pudimos leer la zona horaria de tu equipo.";
 
 // ── Instalador y web (IN, WE) ──
 
@@ -817,6 +820,10 @@ pub const TEXTOS: &[(&str, &str)] = &[
     // ── Cuenta y acceso (AC) ──
     ("SESION_NO_GUARDADA", SESION_NO_GUARDADA),
     // ── Escritorio y capa (EC) ──
+    (
+        "NO_PUDIMOS_LEER_LA_ZONA_HORARIA",
+        NO_PUDIMOS_LEER_LA_ZONA_HORARIA,
+    ),
     // ── Instalador y web (IN, WE) ──
     // ── Errores y lecturas silenciosas (ER) ──
 ];

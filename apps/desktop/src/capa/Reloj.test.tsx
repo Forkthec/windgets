@@ -4,7 +4,7 @@ import { act, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Escuchar } from '@/ipc/eventos';
 import type { Invoke, TimeFormat } from '@/types';
-import { Reloj } from './Reloj';
+import { ciudadDeLaZona, Reloj } from './Reloj';
 
 const H23: TimeFormat = { hour_cycle: 'h23', two_digit_hour: true };
 const H12: TimeFormat = { hour_cycle: 'h12', two_digit_hour: false };
@@ -15,6 +15,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 /** Pinta el Reloj con el formato que devuelve el Núcleo (o un error) y devuelve cómo emitir EV-28. */
@@ -85,5 +86,37 @@ describe('HE-04-HU03 · Widget Reloj', () => {
     document.body.innerHTML = '';
     const sinFormato = await pintar(null);
     expect(sinFormato.hora()).toBe('08:05');
+  });
+});
+
+// EC-03: la ciudad de la zona horaria del sistema y la fecha «martes 24 de noviembre».
+describe('EC-03 · Ciudad y fecha del Reloj', () => {
+  it('la fecha va con el día, el número y el mes, sin coma', async () => {
+    vi.setSystemTime(new Date(2026, 10, 24, 10, 20, 0));
+    await pintar(H23);
+    expect(screen.getByTestId('reloj-fecha').textContent).toBe('martes 24 de noviembre');
+    expect(screen.getByTestId('reloj-hora').textContent).toBe('10:20');
+  });
+
+  it.each([
+    ['America/Bogota', 'Bogota'],
+    ['America/Mexico_City', 'Mexico City'],
+    ['America/Argentina/Buenos_Aires', 'Buenos Aires'],
+    ['UTC', null],
+    ['', null],
+    [undefined, null],
+  ])('con la zona %s la ciudad es %s', (zona, ciudad) => {
+    expect(ciudadDeLaZona(zona)).toBe(ciudad);
+  });
+
+  it('sin una zona Área/Ciudad sale el aviso con su código y siguen la hora y la fecha', async () => {
+    // El contenedor de pruebas está en UTC, que no es una zona Área/Ciudad.
+    if (ciudadDeLaZona(Intl.DateTimeFormat().resolvedOptions().timeZone)) return;
+    await pintar(H23);
+    const ciudad = screen.getByTestId('reloj-ciudad');
+    expect(ciudad.textContent).toBe('No pudimos leer la zona horaria de tu equipo.');
+    expect(ciudad.dataset.codigo).toBe('ZONA_HORARIA_NO_DISPONIBLE');
+    expect(screen.getByTestId('reloj-hora').textContent).toBe('15:05');
+    expect(screen.getByTestId('reloj-fecha').textContent).toBe('sábado 14 de noviembre');
   });
 });
