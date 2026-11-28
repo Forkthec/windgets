@@ -87,7 +87,8 @@ export function IndicadorSincronizacion() {
     };
   }, [escuchar, mostrarResultado]);
 
-  if (!estado) return null;
+  // Un estado que no es de `SyncState` no dibuja nada (antes tampoco tenía texto) en vez de romper la ventana.
+  if (!estado || !Object.hasOwn(ICONO, estado.status)) return null;
   // MB-04: «Sincronizado» no lleva pendientes; los demás estados, si los hay.
   const pendientes = estado.status === 'synced' ? null : textoDePendientes(estado.pending_count);
   const texto = pendientes ? `${TEXTO[estado.status]} · ${pendientes}` : TEXTO[estado.status];

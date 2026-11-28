@@ -228,6 +228,19 @@ describe('MB-04 · Ícono y texto del indicador', () => {
     expect(icono?.querySelector('svg')?.classList.contains('wg-icono--girando')).toBe(status === 'syncing');
   });
 
+  it('un estado desconocido no dibuja el indicador ni rompe la ventana', async () => {
+    const n = nucleo(CON_SESION, { status: 'otro' } as unknown as SyncStatus);
+    render(
+      <VentanaPrincipal
+        invocar={n.invocar}
+        escuchar={n.escuchar}
+        pantallas={{ planner_daily: PlanificadorDiario }}
+      />,
+    );
+    expect(await screen.findByRole('main', { name: 'Planificador diario' })).toBeTruthy();
+    expect(screen.queryByRole('status', { name: 'Indicador de sincronización' })).toBeNull();
+  });
+
   it('«Sincronizado» no muestra pendientes aunque el Núcleo los cuente', async () => {
     const { indicador } = await abrir(CON_SESION, estado('synced', 3));
     expect(within(indicador).getByTestId('indicador-texto').textContent).toBe('Sincronizado');
