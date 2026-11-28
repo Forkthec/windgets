@@ -353,6 +353,7 @@ export function VentanaPrincipal({
       <div
         ref={fondo}
         className={`wg-ventana-principal${menuContraido ? ' wg-ventana-principal--menu-contraido' : ''}`}
+        data-testid="marco-ventana"
       >
         {/* RD-65 (rediseno_final_prototipos.md §4.1): el logo con el botón de contraer o ampliar a su lado; contraído
             quedan solo los íconos (56 px). */}
@@ -376,10 +377,10 @@ export function VentanaPrincipal({
             pie={<CerrarSesionDelMenu contraido={menuContraido} />}
           />
         </div>
-        <div className="wg-ventana-principal__principal">
+        <div className="wg-ventana-principal__principal" data-testid="marco-principal">
           {/* RD-43: Personalización del wallpaper lleva su propio título y «Tema en edición». */}
           {pantalla !== 'personalization' && <EncabezadoDePantalla pantalla={pantalla} />}
-          <div className="wg-ventana-principal__pantalla">
+          <div className="wg-ventana-principal__pantalla" data-testid="marco-tarjeta">
             {Pantalla ? <Pantalla /> : <PantallaSinConstruir nombre={TITULO_DE_PANTALLA[pantalla]} />}
           </div>
         </div>
