@@ -14,6 +14,7 @@ export function Casilla({ etiqueta, marcada, alCambiar, deshabilitada = false }:
       <input
         id={id}
         type="checkbox"
+        className="wg-casilla"
         checked={marcada}
         disabled={deshabilitada}
         onChange={(e) => alCambiar(e.target.checked)}

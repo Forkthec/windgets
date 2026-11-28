@@ -1636,12 +1636,16 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
   font-size: 11px;
 }
 /* Interruptor de dos íconos (§3.6): la opción actual resaltada con el color de acción. */
+/* MB-14 (L4-11; F0 2005:397, huella 204-3109): 36 de alto, radio 9, borde 1,5 `borde`, fondo `superficie`; la
+   opción elegida en `seleccion` con `sobre_seleccion` y radio 7. Ancho por contenido. */
 .wg-segmentado {
   display: inline-flex;
+  box-sizing: border-box;
+  min-height: 36px;
   padding: 2px;
   border: 1.5px solid var(--wg-borde);
-  border-radius: 8px;
-  background: var(--wg-superficie-baja);
+  border-radius: var(--wg-radio-control);
+  background: var(--wg-superficie);
 }
 .wg-segmentado[aria-invalid='true'] {
   border-width: 2px;
@@ -1651,10 +1655,10 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
   display: grid;
   place-items: center;
   min-width: 32px;
-  height: 28px;
+  height: 29px; /* 36 − 2 × 1,5 de borde − 2 × 2 de relleno */
   padding: 0 8px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 7px;
   background: transparent;
   color: var(--wg-texto);
   font: inherit;
@@ -1681,6 +1685,47 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
 .wg-segmentado__opcion:focus-visible {
   outline: 2px solid var(--wg-tinta);
   outline-offset: 1px;
+}
+
+/* MB-12 (L4-11; F0 2152:28883): casilla propia de 18 × 18, radio 4, borde 1,5 `borde_campo` sobre `superficie`;
+   marcada, relleno y borde `seleccion` con la marca en `sobre_seleccion`. Foco de D6. Sin las variables del Figma
+   (temas de tres colores), `borde`, la acción y su texto. */
+.wg-casilla {
+  appearance: none;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 0;
+  border: var(--wg-trazo-control) solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: 4px;
+  background: var(--wg-superficie);
+  cursor: pointer;
+}
+.wg-casilla:checked {
+  border-color: var(--wg-seleccion, var(--wg-accion));
+  background: var(--wg-seleccion, var(--wg-accion));
+}
+/* La marca: un ángulo dibujado con dos bordes, girado. */
+.wg-casilla:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  inline-size: 4px;
+  block-size: 8px;
+  border: solid var(--wg-sobre-seleccion, var(--wg-sobre-accion));
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.wg-casilla:disabled {
+  border-color: var(--wg-linea);
+  cursor: not-allowed;
+}
+.wg-casilla:focus-visible {
+  outline: var(--wg-trazo-foco) solid var(--wg-trazo-foco-color);
+  outline-offset: var(--wg-separacion-foco);
 }
 
 /* Selector de fecha flotante (RD-75): el calendario se abre encima del formulario; colores del tema. */
