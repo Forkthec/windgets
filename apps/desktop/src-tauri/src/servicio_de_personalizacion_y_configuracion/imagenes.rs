@@ -39,6 +39,12 @@ fn formato_no_permitido() -> AppError {
     )
 }
 
+/// PW-07r (ruta R20): la imagen no se pudo escribir en la carpeta de datos (disco lleno, sin permisos) o su tamaño
+/// no cabe en la base. `IMAGEN_NO_GUARDADA` (`service.unavailable` en el cable) en vez del genérico.
+fn no_guardada() -> AppError {
+    rechazo(ErrorCode::ServiceUnavailable, messages::IMAGEN_NO_GUARDADA)
+}
+
 fn ilegible() -> AppError {
     rechazo(ErrorCode::ImageUnreadable, messages::IMAGEN_ILEGIBLE)
 }
@@ -162,9 +168,9 @@ impl ServicioDePersonalizacion {
         let relativa = format!("{user_id}/{id}.{}", inspeccion.extension);
         let destino = carpeta.join(&relativa);
         if let Some(padre) = destino.parent() {
-            std::fs::create_dir_all(padre).map_err(|_| inesperado())?;
+            std::fs::create_dir_all(padre).map_err(|_| no_guardada())?;
         }
-        std::fs::write(&destino, &bytes).map_err(|_| inesperado())?;
+        std::fs::write(&destino, &bytes).map_err(|_| no_guardada())?;
         if let Err(falla) = self
             .registrar_imagen(base, user_id, &id, &relativa, &inspeccion, &bytes, ahora_ms)
             .await
@@ -192,7 +198,7 @@ impl ServicioDePersonalizacion {
         let pool = base.pool().await.map_err(de_sqlx)?;
         let ahora = instante(ahora_ms).0;
         let hash = sha256_en_hex(bytes);
-        let tamano = i64::try_from(bytes.len()).map_err(|_| inesperado())?;
+        let tamano = i64::try_from(bytes.len()).map_err(|_| no_guardada())?;
         let (fields, mods) = campos(
             &[
                 ("storage_path", Value::from(relativa)),

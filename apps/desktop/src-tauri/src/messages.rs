@@ -528,18 +528,34 @@ pub const WINDI_FALTA_FECHA: &str =
 // Cada constante nueva lleva también su fila en el bloque del mismo nombre de `TEXTOS`.
 
 // ── Marco y componentes base (MB, C3, L4, AN) ──
+/// `PREFERENCIA_MENU_NO_GUARDADA` (MB-02, L4-10): no se guardó el estado contraído del menú. Texto PROPUESTA (D10).
+pub const NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU: &str =
+    "No pudimos guardar la preferencia del menú. Intenta de nuevo.";
 
 // ── Planificador (PL) ──
 
 // ── Personalización y widgets (PW, MG) ──
+/// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
+/// `DECISIONES.md` PC-NUEVOS.
+pub const IMAGEN_NO_GUARDADA: &str = "No pudimos guardar la imagen. Intenta de nuevo.";
 
 // ── Configuración (CF) ──
+/// Falla de transporte al leer el inicio automático (`autostart_get`; CF-03, ruta R06). Texto PROPUESTA
+/// (docs/DUDAS.md, P47).
+pub const NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO: &str =
+    "No pudimos leer el inicio automático. Intenta de nuevo.";
 
 // ── Windi (WI) ──
 
 // ── Cuenta y acceso (AC) ──
+/// `SESION_NO_GUARDADA` (AC-10r, ruta R14): no se pudo escribir `session.bin` al iniciar sesión. Texto de
+/// `DECISIONES.md` PC-NUEVOS.
+pub const SESION_NO_GUARDADA: &str = "No pudimos guardar tu sesión. Vuelve a iniciar sesión.";
 
 // ── Escritorio y capa (EC) ──
+/// `ZONA_HORARIA_NO_DISPONIBLE` (EC-03): el Reloj no pudo leer la zona horaria del equipo para su ciudad. Texto
+/// PROPUESTA de `SPEC_Escritorio_y_capa.md` EC-03.
+pub const NO_PUDIMOS_LEER_LA_ZONA_HORARIA: &str = "No pudimos leer la zona horaria de tu equipo.";
 
 // ── Instalador y web (IN, WE) ──
 
@@ -788,12 +804,26 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("WINDI_FUERA_DE_ALCANCE", WINDI_FUERA_DE_ALCANCE),
     // Fase 7 del rediseño (SEED-01): un bloque por área. Cada pieza escribe solo en el de su área (docs/implementacion/COLA.md §1, «Archivos compartidos»).
     // ── Marco y componentes base (MB, C3, L4, AN) ──
+    (
+        "NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU",
+        NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU,
+    ),
     // ── Planificador (PL) ──
     // ── Personalización y widgets (PW, MG) ──
+    ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     // ── Configuración (CF) ──
+    (
+        "NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO",
+        NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO,
+    ),
     // ── Windi (WI) ──
     // ── Cuenta y acceso (AC) ──
+    ("SESION_NO_GUARDADA", SESION_NO_GUARDADA),
     // ── Escritorio y capa (EC) ──
+    (
+        "NO_PUDIMOS_LEER_LA_ZONA_HORARIA",
+        NO_PUDIMOS_LEER_LA_ZONA_HORARIA,
+    ),
     // ── Instalador y web (IN, WE) ──
     // ── Errores y lecturas silenciosas (ER) ──
 ];

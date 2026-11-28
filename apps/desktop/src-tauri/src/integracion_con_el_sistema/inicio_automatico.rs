@@ -60,6 +60,12 @@ pub fn cambiar(
     enabled: bool,
     ejecutable: &Path,
 ) -> Result<ConMensaje<AutostartState>, AppError> {
+    // CF-03r (ruta R25): si el sistema no da la ruta del ejecutable, `Run` recibiría un comando vacío y el
+    // interruptor quedaría activado sin que la aplicación arranque. No se escribe nada y se responde
+    // `autostart.failed`; el estado sigue el de Windows.
+    if enabled && ejecutable.as_os_str().is_empty() {
+        return Err(fallo());
+    }
     if enabled {
         let _ = registro.escribir_run(&comando(ejecutable)) && registro.borrar_aprobado();
     } else {
@@ -67,12 +73,7 @@ pub fn cambiar(
     }
     let ahora = estado(registro);
     if ahora.enabled != enabled {
-        return Err(AppError {
-            code: ErrorCode::AutostartFailed,
-            message: messages::NO_PUDIMOS_CAMBIAR_EL_INICIO_AUTOMATICO.to_string(),
-            field: None,
-            params: None,
-        });
+        return Err(fallo());
     }
     Ok(ConMensaje {
         valor: ahora,
@@ -87,6 +88,16 @@ pub fn cambiar(
             params: None,
         },
     })
+}
+
+/// `autostart.failed` con su mensaje (HE-16-HU02-CA05, ET09).
+fn fallo() -> AppError {
+    AppError {
+        code: ErrorCode::AutostartFailed,
+        message: messages::NO_PUDIMOS_CAMBIAR_EL_INICIO_AUTOMATICO.to_string(),
+        field: None,
+        params: None,
+    }
 }
 
 /// Registro en memoria: las pruebas y los sistemas que no son Windows (la aplicación es solo para Windows).
@@ -234,5 +245,29 @@ mod pruebas {
             )
         );
         assert!(!estado(&registro).enabled);
+    }
+
+    #[test]
+    fn cf_03r_sin_ruta_del_ejecutable() {
+        // CF-03r (ruta R25): sin la ruta del ejecutable no se escribe `Run` (quedaría un comando vacío) y se responde
+        // `autostart.failed`; desactivar sí funciona.
+        let registro = con_inicio(false);
+        let e = cambiar(&registro, true, Path::new("")).unwrap_err();
+        assert_eq!(
+            (e.code, e.message.as_str()),
+            (
+                ErrorCode::AutostartFailed,
+                "No pudimos cambiar el inicio automático. Intenta de nuevo."
+            )
+        );
+        assert!(registro.valor_run().is_none());
+        assert!(!estado(&registro).enabled);
+        let encendido = con_inicio(true);
+        assert!(
+            !cambiar(&encendido, false, Path::new(""))
+                .unwrap()
+                .valor
+                .enabled
+        );
     }
 }

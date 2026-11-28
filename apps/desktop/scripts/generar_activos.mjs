@@ -147,6 +147,21 @@ for (const peso of [500, 700]) {
   copyFileSync(origen, destino);
 }
 
+// TK-04 (TEMAS_Y_TOKENS.md §3): pesos 500, 600 y 700 de Nunito (la fuente de Windgets claro y oscuro) y las fuentes
+// de Rosa pastel (Quicksand) y Enfoque rojo y negro (Space Grotesk) en 400, 500 y 700. No van al catálogo.
+for (const [paquete, pesos] of [
+  ['nunito', [500, 600, 700]],
+  ['quicksand', [400, 500, 700]],
+  ['space-grotesk', [400, 500, 700]],
+]) {
+  for (const peso of pesos) {
+    const origen = requerir.resolve(`@fontsource/${paquete}/files/${paquete}-latin-${peso}-normal.woff2`);
+    const destino = join(salida, `fonts/${paquete}-${peso}.woff2`);
+    crear(destino);
+    copyFileSync(origen, destino);
+  }
+}
+
 // Imágenes de catálogo 01 a 06 (DUDA en docs/DUDAS.md: pares de colores no definidos)
 const PARES = [
   ['#00D9E2', '#DC026C'],

@@ -276,10 +276,11 @@ export function VentanaPrincipal({
       vigente = false;
     };
   }, [invocar, sesion]);
+  // MB-02: la barra cambia aunque no se pueda guardar la preferencia; quien la llama avisa del fallo.
   const contraerMenu = useCallback(
-    (contraido: boolean) => {
+    async (contraido: boolean) => {
       setMenuContraido(contraido);
-      void invocar('app_set_menu_collapsed', { collapsed: contraido });
+      return (await invocar('app_set_menu_collapsed', { collapsed: contraido })).ok;
     },
     [invocar],
   );
@@ -352,31 +353,22 @@ export function VentanaPrincipal({
       <div
         ref={fondo}
         className={`wg-ventana-principal${menuContraido ? ' wg-ventana-principal--menu-contraido' : ''}`}
+        data-testid="marco-ventana"
       >
         {/* RD-65 (rediseno_final_prototipos.md §4.1): el logo con el botón de contraer o ampliar a su lado; contraído
             quedan solo los íconos (56 px). */}
-        <div className="wg-ventana-principal__menu wg-menu">
+        {/* MB-02 (L4-10; Figma 204:32251): el logo se ve también contraído; «windgets» solo expandido. */}
+        <div className="wg-ventana-principal__menu wg-menu" data-testid="marco-barra">
           <div className="wg-menu__cabeza">
-            {!menuContraido && (
-              <div className="wg-menu__marca">
-                <img className="wg-menu__simbolo" src={simbolo} alt="" />
-                windgets
-              </div>
-            )}
-            <NombreEmergente texto={menuContraido ? AMPLIAR_MENU : OCULTAR_MENU}>
-              <button
-                type="button"
-                className="wg-menu__ocultar"
-                aria-label={menuContraido ? AMPLIAR_MENU : OCULTAR_MENU}
-                aria-expanded={!menuContraido}
-                onClick={() => contraerMenu(!menuContraido)}
-              >
-                <IconoDelMenu
-                  trazo={menuContraido ? TRAZO_ABRIR : TRAZO_CONTRAER}
-                  className="wg-menu__icono"
-                />
-              </button>
-            </NombreEmergente>
+            <div className="wg-menu__marca">
+              <img className="wg-menu__simbolo" src={simbolo} alt="" data-testid="barra-logo" />
+              {!menuContraido && (
+                <span className="wg-menu__nombre" data-testid="barra-marca">
+                  windgets
+                </span>
+              )}
+            </div>
+            <BotonContraerMenu contraido={menuContraido} alCambiar={contraerMenu} />
           </div>
           <MenuPrincipal
             actual={pantalla}
@@ -385,10 +377,11 @@ export function VentanaPrincipal({
             pie={<CerrarSesionDelMenu contraido={menuContraido} />}
           />
         </div>
-        <div className="wg-ventana-principal__principal">
+        <div className="wg-ventana-principal__principal" data-testid="marco-principal">
           {/* RD-43: Personalización del wallpaper lleva su propio título y «Tema en edición». */}
           {pantalla !== 'personalization' && <EncabezadoDePantalla pantalla={pantalla} />}
-          <div className="wg-ventana-principal__pantalla">
+          {/* A-08 (AN-04): la clave cambia con la pantalla, así el contenido nuevo entra con su fundido. */}
+          <div key={pantalla} className="wg-ventana-principal__pantalla" data-testid="marco-tarjeta">
             {Pantalla ? <Pantalla /> : <PantallaSinConstruir nombre={TITULO_DE_PANTALLA[pantalla]} />}
           </div>
         </div>
@@ -456,6 +449,38 @@ export function VentanaPrincipal({
   );
 }
 
+/**
+ * MB-02: «Ocultar menú» y «Ampliar menú». Si no se puede guardar la preferencia (`PREFERENCIA_MENU_NO_GUARDADA`,
+ * PROPUESTA de D10), la barra cambia igual y sale el aviso de Advertencia.
+ */
+function BotonContraerMenu({
+  contraido,
+  alCambiar,
+}: {
+  contraido: boolean;
+  alCambiar: (contraido: boolean) => Promise<boolean>;
+}) {
+  const mostrar = useMensajeDeResultado();
+  return (
+    <NombreEmergente texto={contraido ? AMPLIAR_MENU : OCULTAR_MENU}>
+      <button
+        type="button"
+        data-testid="barra-contraer"
+        className="wg-menu__ocultar"
+        aria-label={contraido ? AMPLIAR_MENU : OCULTAR_MENU}
+        aria-expanded={!contraido}
+        onClick={() =>
+          void alCambiar(!contraido).then((guardado) => {
+            if (!guardado) mostrar(textos.NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU, 'advertencia');
+          })
+        }
+      >
+        <IconoDelMenu trazo={contraido ? TRAZO_ABRIR : TRAZO_CONTRAER} className="wg-menu__icono" />
+      </button>
+    </NombreEmergente>
+  );
+}
+
 /** RD-65 (P09): «Cerrar sesión» como ícono al pie del menú, con el flujo de HE-16-HU03. */
 function CerrarSesionDelMenu({ contraido }: { contraido: boolean }) {
   const mostrar = useMensajeDeResultado();
@@ -467,6 +492,7 @@ function CerrarSesionDelMenu({ contraido }: { contraido: boolean }) {
           <button
             type="button"
             className="wg-boton wg-menu__opcion wg-menu__cerrar-sesion"
+            data-testid="barra-cerrar-sesion"
             aria-label="Cerrar sesión"
             disabled={enCurso}
             onClick={abrir}

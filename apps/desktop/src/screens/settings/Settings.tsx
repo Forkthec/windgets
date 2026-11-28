@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useEnvioUnico } from '@/reglas/envio';
 import textos from '@/types/messages.es.json';
-import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
@@ -20,13 +19,21 @@ export function Settings() {
   const { invocar } = useNucleo();
   const mostrar = useMensajeDeResultado();
   const [inicio, setInicio] = useState<boolean | null>(null);
-  const [aviso, setAviso] = useState<string | null>(null);
 
-  // IPC-DESK-10: el estado real de Windows, al abrir la pantalla (CA03).
+  // IPC-DESK-10: el estado real de Windows, al abrir la pantalla (CA03). El Núcleo no declara errores, pero el
+  // transporte puede fallar (CF-03, ruta R06): sale el aviso de Error con su propio texto, la pantalla deja de esperar y
+  // no se muestra un estado inventado.
+  const [sinLectura, setSinLectura] = useState(false);
   const leerInicio = useCallback(async () => {
     const r = await invocar('autostart_get', {});
-    if (r.ok) setInicio(r.value.enabled);
-  }, [invocar]);
+    if (r.ok) {
+      setSinLectura(false);
+      setInicio(r.value.enabled);
+      return;
+    }
+    setSinLectura(true);
+    mostrar(textos.NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO, 'error');
+  }, [invocar, mostrar]);
   // Al volver a la ventana se lee de nuevo: la persona pudo cambiarlo en las aplicaciones de arranque de Windows.
   useEffect(() => {
     void leerInicio();
@@ -35,18 +42,18 @@ export function Settings() {
     return () => window.removeEventListener('focus', alVolver);
   }, [leerInicio]);
 
-  // IPC-DESK-11: guarda la preferencia en Windows (ET03). Con `autostart.failed` el interruptor vuelve al estado que
-  // tiene Windows y se ve el aviso (CA05, ET09).
+  // IPC-DESK-11: guarda la preferencia en Windows (ET03). Si falla, el interruptor vuelve al estado que tiene Windows y
+  // sale el aviso de Error de CA05 (ET09). CF-03: el texto es el de la acción (`autostart.failed`,
+  // `INICIO_AUTOMATICO_FALLIDO` en G1l) también si lo que falla es el transporte, nunca el genérico.
   const alternarInicio = useCallback(
     async (enabled: boolean) => {
       const r = await invocar('autostart_set', { enabled });
       if (r.ok) {
-        setAviso(null);
         setInicio(r.value.enabled);
         if (r.result_message) mostrar(r.result_message.message);
         return;
       }
-      setAviso(r.error.message || textos.NO_PUDIMOS_CAMBIAR_EL_INICIO_AUTOMATICO);
+      mostrar(textos.NO_PUDIMOS_CAMBIAR_EL_INICIO_AUTOMATICO, 'error');
       await leerInicio();
     },
     [invocar, leerInicio, mostrar],
@@ -54,14 +61,15 @@ export function Settings() {
   const cambiarInicio = useEnvioUnico(alternarInicio);
 
   return (
-    <main aria-label="Configuración" aria-busy={inicio === null} className="wg-configuracion">
-      {aviso && <Aviso texto={aviso} />}
+    <main aria-label="Configuración" aria-busy={inicio === null && !sinLectura} className="wg-configuracion">
       {/* ET01 (HE-16-HU02): el interruptor «Inicio automático». docs/rediseno.md RD-41 (Figma 81:200, 81:201): el
           nombre a la izquierda y el interruptor a la derecha. */}
-      <div className="wg-configuracion__fila wg-configuracion__inicio">
+      <div className="wg-configuracion__fila wg-configuracion__inicio" data-testid="configuracion-inicio">
         {inicio !== null && (
           <Interruptor
             etiqueta="Inicio automático"
+            descripcion="Abrir Windgets al iniciar Windows"
+            testId="configuracion-inicio-interruptor"
             activo={inicio}
             deshabilitado={cambiarInicio.enCurso}
             alCambiar={(activo) => void cambiarInicio.ejecutar(activo)}
@@ -75,7 +83,8 @@ export function Settings() {
           Sesión
         </h2>
         <CerrarSesion
-          alFallar={setAviso}
+          // CF-04: los fallos de cerrar sesión salen en el aviso de Error de la ventana (MB-06), no en la pantalla.
+          alFallar={(mensaje) => mostrar(mensaje, 'error')}
           disparador={(abrir, enCurso) => (
             <Boton disabled={enCurso} onClick={abrir}>
               Cerrar sesión

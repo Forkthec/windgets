@@ -357,3 +357,30 @@ fn ca_he_04_hu11_ca01_agregar() {
         ErrorCode::WidgetAlreadyAdded
     );
 }
+
+#[test]
+fn pw_07r_imagen_no_guardada() {
+    // PW-07r (ruta R20): si la carpeta de datos no deja escribir (aquí es un archivo, no una carpeta), la subida
+    // responde `IMAGEN_NO_GUARDADA` con su mensaje y no `internal.unexpected`.
+    let (base, servicio) = con_catalogo();
+    let dir = carpeta();
+    let ruta = archivo(&dir, "foto.jpg", &jpeg());
+    let ocupado = dir.join("files");
+    std::fs::write(&ocupado, b"no es una carpeta").unwrap();
+    let e = bloquear(servicio.importar_imagen(
+        &base,
+        USUARIO,
+        &ruta,
+        &ImportPurpose::StaticImage,
+        &ocupado,
+        AHORA_MS,
+    ))
+    .unwrap_err();
+    assert_eq!(
+        (e.code, e.message.as_str()),
+        (
+            ErrorCode::ServiceUnavailable,
+            "No pudimos guardar la imagen. Intenta de nuevo."
+        )
+    );
+}

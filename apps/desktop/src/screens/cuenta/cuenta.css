@@ -5,67 +5,28 @@
  * medidas son las del Figma (RD-05): no siguen R-07, R-08 ni R-14. Va en su propio archivo para que el rediseño de
  * otras pantallas no choque con este al fusionar.
  * ============================================================================================================ */
-.wg-cuenta-raiz[data-modo='claro'] {
-  --wg-marco: #f5f0ff;
-  --wg-superficie: #fffbea;
-  --wg-superficie-alta: #ffffff;
-  --wg-borde: #241c30;
-  --wg-tinta: #17131d;
-  --wg-texto: #554f5e;
-  --wg-accion: #00d9e2;
-  --wg-sobre-accion: #17131d;
-  --wg-estado-vencida: #b3261e;
-  --wg-estado-pendiente: #8f6a00;
-  --wg-relleno-pendiente: #ffeeb8;
-  --wgc-campo-borde: #766b81;
-  --wgc-boton: #ffffff;
-  --wgc-sombra: #241c30;
-  --wgc-enlace: #6604e6;
-  --wgc-globo: #ffffff;
-  --wgc-esquina: #e9d893;
-  --wgc-paso-fondo: #ede3ff;
-  --wgc-paso-texto: #6604e6;
-  --wgc-selector: #ffffff;
-  --wgc-selector-borde: #766b81;
-  --wgc-selector-texto: #352d41;
-  --wgc-seleccion: #6604e6;
-  --wgc-sobre-seleccion: #ffffff;
-  --wgc-deshabilitado: #e6e1ec;
-  --wgc-deshabilitado-borde: #9c93a6;
-  --wgc-deshabilitado-texto: #625b6d;
-  --wgc-logo: #121216;
-  --wgc-principal-borde: #18131c;
-}
-.wg-cuenta-raiz[data-modo='oscuro'] {
-  --wg-marco: #201b2b;
-  --wg-superficie: #302d38;
-  --wg-superficie-alta: #201c26;
-  --wg-borde: #afa1c0;
-  --wg-tinta: #f8f5ff;
-  --wg-texto: #cec7d6;
-  --wg-accion: #00d9e2;
-  --wg-sobre-accion: #17131d;
-  --wg-estado-vencida: #ff8a80;
-  --wg-estado-pendiente: #e0b640;
-  --wg-relleno-pendiente: #4a3b12;
-  --wgc-campo-borde: #948b9e;
-  --wgc-boton: #302d38;
-  --wgc-sombra: #100d15;
-  --wgc-enlace: #d3b2ff;
-  --wgc-globo: #292531;
-  --wgc-esquina: #71627f;
-  --wgc-paso-fondo: #433258;
-  --wgc-paso-texto: #d3b2ff;
-  --wgc-selector: #292531;
-  --wgc-selector-borde: #afa1c0;
-  --wgc-selector-texto: #f8f5ff;
-  --wgc-seleccion: #d3b2ff;
-  --wgc-sobre-seleccion: #201b2b;
-  --wgc-deshabilitado: #3a3642;
-  --wgc-deshabilitado-borde: #6b6375;
-  --wgc-deshabilitado-texto: #a79fb2;
-  --wgc-logo: #ffffff;
-  --wgc-principal-borde: #18131c;
+/* AC-01 (C-2): sin colores propios. `RaizDeCuenta` escribe en la raíz los tokens de «Windgets claro» u «oscuro» según
+ * el modo (los mismos de `tokens_por_defecto.ts`), y aquí solo se nombra qué token usa cada parte de las pantallas. */
+.wg-cuenta-raiz {
+  --wgc-campo-borde: var(--wg-borde-campo, var(--wg-borde));
+  --wgc-boton: var(--wg-superficie);
+  --wgc-sombra: var(--wg-sombra-color, var(--wg-borde));
+  --wgc-enlace: var(--wg-secundario, var(--wg-tinta));
+  --wgc-globo: var(--wg-superficie);
+  --wgc-esquina: var(--wg-linea); /* DUDA: AC-01, el pliegue de la nota no tiene variable (docs/DUDAS.md) */
+  --wgc-paso-fondo: var(--wg-superficie-baja);
+  --wgc-paso-texto: var(--wg-secundario, var(--wg-tinta));
+  --wgc-selector: var(--wg-superficie);
+  --wgc-selector-borde: var(--wg-borde-campo, var(--wg-borde));
+  --wgc-selector-texto: var(--wg-tinta);
+  --wgc-seleccion: var(--wg-secundario, var(--wg-accion));
+  --wgc-sobre-seleccion: var(--wg-sobre-seleccion, var(--wg-sobre-accion));
+  /* El deshabilitado de MB-10: `superficie` con texto y borde `borde`, sin opacidad. */
+  --wgc-deshabilitado: var(--wg-superficie);
+  --wgc-deshabilitado-borde: var(--wg-borde);
+  --wgc-deshabilitado-texto: var(--wg-borde);
+  --wgc-logo: var(--wg-tinta);
+  --wgc-principal-borde: var(--wg-borde);
 }
 .wg-cuenta-raiz {
   --wg-fuente: 'Rubik', 'Segoe UI', sans-serif;
@@ -224,7 +185,7 @@
   padding: 40px 46px 34px;
   border: 1.5px solid var(--wg-borde);
   border-radius: 5px;
-  background: var(--wg-superficie);
+  background: var(--wg-superficie-alta); /* AC-01: la crema de la nota del Figma es `superficie_alta` */
   box-shadow: 4px 5px 0 var(--wgc-sombra);
   color: var(--wg-tinta);
 }
@@ -319,13 +280,13 @@
   padding: 0 14px;
   border: 1.3px solid var(--wgc-campo-borde);
   border-radius: 9px;
-  background: var(--wg-superficie-alta);
+  background: var(--wg-superficie); /* AC-01 (C-2): relleno de campo `superficie` */
 }
 .wg-nota .wg-campo__entrada[aria-invalid='true'] {
-  border: 2px solid var(--wg-estado-vencida);
+  border: 2px solid var(--wg-error, var(--wg-estado-vencida));
 }
 .wg-nota .wg-campo__mensaje {
-  color: var(--wg-estado-vencida);
+  color: var(--wg-error, var(--wg-estado-vencida));
   font-size: 15px;
 }
 .wg-nota .wg-boton {
@@ -374,12 +335,12 @@
   outline-offset: 2px;
 }
 /* RD-18 (Figma «Recuperar contraseña · Sin conexión»): el aviso es un recuadro sin borde con un tinte del color de
- * error sobre la nota (en oscuro da #473941, el del Figma). */
+ * error sobre la nota; AC-01 (C-6): ahora es `relleno_vencida`. */
 .wg-nota .wg-aviso {
   padding: 10px 12px;
   border: 0;
   border-radius: 7px;
-  background: color-mix(in srgb, var(--wg-estado-vencida) 12%, var(--wg-superficie));
+  background: var(--wg-relleno-vencida); /* C-6: la franja en `relleno_vencida` */
   color: var(--wg-tinta);
   font-size: 15px;
 }

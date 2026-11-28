@@ -14,6 +14,8 @@ describe('RD-71 · Widget Windi', () => {
     }) as unknown as Invoke;
     render(<WidgetWindi invocar={invocar} />);
     const boton = screen.getByRole('button', { name: 'Abrir Windi' });
+    // EC-12: el widget lleva su data-testid.
+    expect(boton.dataset.testid).toBe('widget-windi');
     expect(boton.querySelectorAll('ellipse')).toHaveLength(2);
     fireEvent.click(boton);
     expect(pedidos).toEqual([['app_open_screen', { screen: 'windi' }]]);

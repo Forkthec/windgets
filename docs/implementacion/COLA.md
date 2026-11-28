@@ -74,7 +74,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | TK-01v | Prueba de tokens en verde (cierra F6-01a) | S | `TEMAS_Y_TOKENS.md:420`, `:538` | prueba de F6-01a | TK-01, TK-02, TK-05 | V-07 (contrastes) | La prueba de F6-01a pasa: 4 temas = tabla, contrastes, regla de morado y cian |
 | [ ] | TK-02 | Temas Rosa y Enfoque (32 colores por tema) | L | `TEMAS_Y_TOKENS.md` §8.1.1; `tokens_por_defecto.ts:42-82` | `apps/desktop/src/ui/tema/` | TK-01 | V-07, V-08 (abierta: cómo existen Rosa y Enfoque en el catálogo) | Prueba de tokens (F6-01a) |
 | [x] | TK-03 | Radios, trazos, sombras y radio FLOAT de widgets | M | `TEMAS_Y_TOKENS.md` sección 4 | `tokens.css` | TK-01 | — | Prueba de tokens; geometría |
-| [ ] | TK-04 | Fuentes Quicksand y Space Grotesk; pesos Nunito 500/600/700 | S | `TEMAS_Y_TOKENS.md` §8 | `tokens.css`, fuentes | SEED-01 | — | Prueba de tokens |
+| [x] | TK-04 | Fuentes Quicksand y Space Grotesk; pesos Nunito 500/600/700 | S | `TEMAS_Y_TOKENS.md` §8 | `tokens.css`, fuentes | SEED-01 | — | Prueba de tokens |
 | [x] | TK-05 | Nombres y valores distintos (Q1, P3, P4: base 14, radio 9, trazo 1,5, foco 2 px `tinta`, avisos D1) | M | `TEMAS_Y_TOKENS.md` §8.2 y §8.3 | `tokens.css`, usos de `relleno_*` y `sobre_accion` | TK-01 | V-07 (Q1-Q3), V-04 (avisos) | Prueba de tokens; módulos tocados |
 | [x] | TK-06 | Tokens de movimiento `--dur-*`, `--ease-*` y bloque reduced-motion | M | `ANIMACIONES.md` §3, §4 regla 10 | `tokens.css` | SEED-01 | V-04 | Prueba del módulo |
 | [ ] | TK-06v | Prueba de animaciones en verde (cierra F6-04a) | S | `ANIMACIONES.md` §7 | prueba de F6-04a | TK-06, AN-03 | V-04 | La prueba de F6-04a pasa |
@@ -94,18 +94,18 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [ ] | L4-01 | Área de avisos y los cuatro avisos (conflicto D7) | M (L si gana D7) | MB-06 (`:292`); `CONSISTENCIA.md:245-264` | `ui/Aviso`, `tokens.css` | C3-04, TK-05 | V-04 | Módulo; geometría |
-| [ ] | L4-02 | Botón | M | MB-10 (`:407`) | `ui/Boton/Boton.tsx` | TK-01 | — | Módulo; geometría |
-| [ ] | L4-03 | CampoTexto | M | MB-11 (`:448`) | `ui/CampoTexto` | TK-01 | — | Módulo; geometría |
-| [ ] | L4-04 | Interruptor | S | MB-13 (`:495`) | `ui/Interruptor` | TK-01 | — | Módulo; geometría |
-| [ ] | L4-05 | SelectorFecha (3 defectos) | M | MB-16 (`:540`) | `ui/SelectorFecha` | TK-01 | — | Una prueba por defecto |
+| [x] | L4-02 | Botón | M | MB-10 (`:407`) | `ui/Boton/Boton.tsx` | TK-01 | — | Módulo; geometría |
+| [x] | L4-03 | CampoTexto | M | MB-11 (`:448`) | `ui/CampoTexto` | TK-01 | — | Módulo; geometría |
+| [x] | L4-04 | Interruptor | S | MB-13 (`:495`) | `ui/Interruptor` | TK-01 | — | Módulo; geometría |
+| [x] | L4-05 | SelectorFecha (3 defectos) | M | MB-16 (`:540`) | `ui/SelectorFecha` | TK-01 | — | Una prueba por defecto |
 | [ ] | L4-06 | VentanaEmergente | M | MB-22 (`:633`) | `ui/VentanaEmergente` | C3-02 | V-04 | Pruebas que hoy asumen cierre síncrono (`ANIMACIONES.md` §7) |
 | [ ] | L4-07 | Confirmacion y lista M-nn → botón | M | MB-23 (`:680`); RD-106 | `ui/Confirmacion` | L4-06 | — | Módulo |
 | [ ] | L4-08 | CatalogoColores y SelectorColores | M | MB-26 (`:739`) | selector de colores | TK-02 | V-02 | Módulo |
 | [ ] | L4-09 | Mapa de navegación | S | MB-09 (`:393`) | `ventana_principal/` | C3-03 | — | Módulo |
-| [ ] | L4-10 | Ventana, barra lateral, indicador, fondo, saludo | M | MB-01 (`:25`), MB-02 (`:79`), MB-04 (`:182`), MB-07 (`:345`), MB-08 (`:367`) | `ventana_principal/` | TK-03 | — | Geometría 1200×800 y 960×600 |
-| [ ] | L4-11 | Casilla, Segmentado, Selector, NavegacionDeFecha | M | MB-12 (`:480`), MB-14 (`:510`), MB-15 (`:525`), MB-17 (`:560`) | `ui/` | TK-01 | — | Módulo |
-| [ ] | L4-12 | Menús, miga, nombre emergente, EstadoVacio | M | MB-18 (`:575`), MB-19 (`:590`), MB-20 (`:596`), MB-21 (`:611`), MB-25 (`:724`) | `ui/` | TK-01 | — | Módulo |
-| [ ] | L4-13 | Revisar «No se construye» y la tabla de geometría | S | `SPEC_Marco…:791`, `:803` | solo lectura; anota en `DECISIONES.md` | F6-02 | — | Confirma que no se construye nada fuera de CA/ET/RD/Figma |
+| [x] | L4-10 | Ventana, barra lateral, indicador, fondo, saludo | M | MB-01 (`:25`), MB-02 (`:79`), MB-04 (`:182`), MB-07 (`:345`), MB-08 (`:367`) | `ventana_principal/` | TK-03 | — | Geometría 1200×800 y 960×600 |
+| [x] | L4-11 | Casilla, Segmentado, Selector, NavegacionDeFecha | M | MB-12 (`:480`), MB-14 (`:510`), MB-15 (`:525`), MB-17 (`:560`) | `ui/` | TK-01 | — | Módulo |
+| [x] | L4-12 | Menús, miga, nombre emergente, EstadoVacio | M | MB-18 (`:575`), MB-19 (`:590`), MB-20 (`:596`), MB-21 (`:611`), MB-25 (`:724`) | `ui/` | TK-01 | — | Módulo |
+| [x] | L4-13 | Revisar «No se construye» y la tabla de geometría | S | `SPEC_Marco…:791`, `:803` | solo lectura; anota en `DECISIONES.md` | F6-02 | — | Confirma que no se construye nada fuera de CA/ET/RD/Figma |
 | [x] | AN-01 | Hook `useSalidaAnimada`, ventanas y menús | M | `ANIMACIONES.md` A-01..A-04, regla 13 | `ui/movimiento/useSalidaAnimada.ts` (nuevo) | TK-06 | V-04 | F6-04a; pruebas ajustadas de VentanaEmergente, MenuDeAcciones, Confirmacion |
 | [ ] | AN-02 | Avisos: entra, sale, pausa | M | A-05..A-07 | `ui/MensajeResultado` | AN-01, C3-04 | V-04 | F6-04a; MensajeResultado |
 | [x] | AN-03 | Hover, foco y pulsado de controles | M | A-05b, A-05c, A-23, A-25..A-29 | `tokens.css`, `marco.css`, `kanban.css` | TK-06 | — | F6-04a |
@@ -159,7 +159,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | PW-06 | Ventanas de confirmación M-02, M-04, M-05, M-06, M-07, M-15 | S | PW-06 (`:477`) | `Personalization.tsx` | PW-05, L4-07 | — | Prueba por CA |
 | [ ] | PW-06c | Clima y RD-106: «Salir sin guardar» solo si la ciudad elegida es distinta de la inicial | S | `SPEC_Personalizacion…:550-552`; `DECISIONES.md:72`, `:201` (D-RD106); commit `af1a38a` | formulario de Clima; `docs/rediseno.md:206`; `docs/DUDAS.md` | PW-06 | — | Misma ciudad inicial: no pide descarte; otra ciudad: sí. Se corrige `rediseno.md:206` y se anota en `docs/DUDAS.md` |
 | [ ] | PW-07 | Paso 2 Fondo: «Oscurecer» y «Desenfocar» (NUEVA) | M | PW-07 (`:556`) | `AjusteDelFondo.tsx`, `wallpaper.css` | PW-01, MG-06t | — | Prueba por CA; geometría |
-| [ ] | PW-07r | Imágenes del fondo: disco lleno y permisos; ruta R20 | S | `ERRORES_Y_PRUEBAS.md` R20 (`imagenes.rs:165`, `:167`, `:195`); `IMAGEN_NO_GUARDADA` | `imagenes.rs` | SEED-01 | — | `cargo test`: sin permisos o disco lleno da `IMAGEN_NO_GUARDADA` |
+| [x] | PW-07r | Imágenes del fondo: disco lleno y permisos; ruta R20 | S | `ERRORES_Y_PRUEBAS.md` R20 (`imagenes.rs:165`, `:167`, `:195`); `IMAGEN_NO_GUARDADA` | `imagenes.rs` | SEED-01 | — | `cargo test`: sin permisos o disco lleno da `IMAGEN_NO_GUARDADA` |
 | [ ] | PW-08 | Ajuste por monitor | S | PW-08 (`:657`) | `AjusteDelFondo.tsx` | PW-07 | — | Prueba por CA |
 | [ ] | PW-09 | Paso 3 Colores y tipografía | M | PW-09 (`:725`) | `Colores.tsx`, `Paletas.tsx`, `Tipografia.tsx` | PW-01, TK-02 | V-07 | Prueba por CA; contrastes |
 | [ ] | PW-10 | Paso 4 Widgets: lista, botones del título, error de carga; `widget_set_active` sin tema (DUDAS.md:377, P43 (3)) | L | PW-10 (`:811`) | `widgets/Widgets.tsx` | PW-01 | V-05 | Prueba por CA; geometría |
@@ -172,10 +172,10 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | CF-01 | Pantalla Configuración | M | `SPEC_Configuracion.md:59` (diff `:125-134`) | `screens/settings/` | L4-02 | — | Prueba por CA |
 | [ ] | CF-02 | Control de densidad: interfaz | M | `:142`; CA-D1..D6 (`:444-462`) | `Settings.tsx` | MG-03, MG-05 | — | Una prueba por CA-D1..D6 |
 | [ ] | PL-DENS | El Planificador lee la densidad | L | CF-02 (`:178-187`); `DECISIONES.md` PR-DENS | Planificador | CF-02, PL-03 | — | Vitest; geometría |
-| [ ] | CF-03 | Interruptor y textos de Settings; ruta R06 | S | `:204` (`Settings.tsx:26-29`, `:49`); `ERRORES_Y_PRUEBAS.md` R06 (`Settings.tsx:27`) | `Settings.tsx` | L4-04, SEED-01 | — | Con `autostart_get` rechazado sale `INICIO_AUTOMATICO_FALLIDO` |
-| [ ] | CF-03r | Inicio automático: ruta R25 (`current_exe`) | S | `ERRORES_Y_PRUEBAS.md` R25 (`puente_ipc.rs:2798`) | `puente_ipc.rs` | SEED-01 | — | `cargo test`: sin ruta del ejecutable no se activa y devuelve su código |
-| [ ] | CF-04r | Cerrar sesión: Rust (`auth_get_sign_out_info`); ruta R05 | S | `:265`; `puente_ipc.rs:2706-2717`; R05 | `puente_ipc.rs` | SEED-01 | — | `cargo test`: el fallo no llega como `InternalUnexpected` con mensaje vacío |
-| [ ] | CF-04 | Cerrar sesión: pantalla; ruta R05 | S | `:265` (`CerrarSesion.tsx:29-32`) | `CerrarSesion.tsx` | CF-04r | — | Si `auth_get_sign_out_info` falla, aviso con su código |
+| [x] | CF-03 | Interruptor y textos de Settings; ruta R06 | S | `:204` (`Settings.tsx:26-29`, `:49`); `ERRORES_Y_PRUEBAS.md` R06 (`Settings.tsx:27`) | `Settings.tsx` | L4-04, SEED-01 | — | Con `autostart_get` rechazado sale `INICIO_AUTOMATICO_FALLIDO` |
+| [x] | CF-03r | Inicio automático: ruta R25 (`current_exe`) | S | `ERRORES_Y_PRUEBAS.md` R25 (`puente_ipc.rs:2798`) | `puente_ipc.rs` | SEED-01 | — | `cargo test`: sin ruta del ejecutable no se activa y devuelve su código |
+| [x] | CF-04r | Cerrar sesión: Rust (`auth_get_sign_out_info`); ruta R05 | S | `:265`; `puente_ipc.rs:2706-2717`; R05 | `puente_ipc.rs` | SEED-01 | — | `cargo test`: el fallo no llega como `InternalUnexpected` con mensaje vacío |
+| [x] | CF-04 | Cerrar sesión: pantalla; ruta R05 | S | `:265` (`CerrarSesion.tsx:29-32`) | `CerrarSesion.tsx` | CF-04r | — | Si `auth_get_sign_out_info` falla, aviso con su código |
 | [ ] | CF-05 | Indicador de sincronización | S | `:305` (`IndicadorSincronizacion.tsx`; test `:185`) | `IndicadorSincronizacion.tsx` | L4-10 | V-02 | Prueba por CA |
 | [ ] | CF-06 | CF-06 | S | `:363` (sin diferencia propia) | `screens/settings/` | CF-01 | — | Prueba por CA |
 
@@ -205,13 +205,13 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | AC-01 | AC-01; ruta R12 | M | `:105`; `ERRORES_Y_PRUEBAS.md` R12 (`SignIn.tsx:50`, `Register.tsx:72`, `VerificarCorreo.tsx:61`, `Recovery.tsx:47`, `DiligenciarCodigo.tsx:69`, `NuevaContra…`) | `screens/sign_in/` y vecinas | L4-03, SEED-01 | V-06 | Prueba por CA; cada archivo de R12 muestra su error |
+| [x] | AC-01 | AC-01; ruta R12 | M | `:105`; `ERRORES_Y_PRUEBAS.md` R12 (`SignIn.tsx:50`, `Register.tsx:72`, `VerificarCorreo.tsx:61`, `Recovery.tsx:47`, `DiligenciarCodigo.tsx:69`, `NuevaContra…`) | `screens/sign_in/` y vecinas | L4-03, SEED-01 | V-06 | Prueba por CA; cada archivo de R12 muestra su error |
 | [ ] | AC-02 | AC-02 | M | `:200` | `screens/` de cuenta | AC-01 | V-06 | Prueba por CA |
 | [ ] | AC-03 | AC-03 | M | `:300` | idem | AC-02 | V-06 | Prueba por CA |
 | [ ] | AC-04 | AC-04 | M | `:383` | idem | AC-03 | V-06 | Prueba por CA |
 | [ ] | AC-05 | AC-05 a AC-08 (`data-testid` y píldora) | M | `:481`, `:573`, `:647`, `:707` | idem | AC-04 | — | Prueba por CA |
 | [ ] | AC-09 | AC-09 | S | `:783` | idem | AC-05 | — | Prueba por CA |
-| [ ] | AC-10r | Sesión no guardada; ruta R14 | S | `ERRORES_Y_PRUEBAS.md` R14 (`servicio_de_sesion.rs:370`); `SESION_NO_GUARDADA` | `servicio_de_sesion.rs` | SEED-01 | — | `cargo test`: si no se persiste el token, devuelve `SESION_NO_GUARDADA` |
+| [x] | AC-10r | Sesión no guardada; ruta R14 | S | `ERRORES_Y_PRUEBAS.md` R14 (`servicio_de_sesion.rs:370`); `SESION_NO_GUARDADA` | `servicio_de_sesion.rs` | SEED-01 | — | `cargo test`: si no se persiste el token, devuelve `SESION_NO_GUARDADA` |
 | [ ] | AC-10 | Manejador único de `session.expired` | M | `:845`; `VentanaPrincipal.tsx:174-180` | invocador IPC, `VentanaPrincipal.tsx` | AC-10r | — | Prueba por CA; petición real |
 
 ### 3.8 Escritorio, widgets e instalador
@@ -223,7 +223,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | EV-31 | Evento `pointer_moved` | L | `SPEC_Escritorio…:30-36`; `Capa.tsx:146`; `DECISIONES.md` PR-EV31 | Rust y TS (junto a EV-18 y EV-29) | SEED-01 | — | `cargo test`; Vitest. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
 | [ ] | EC-01 | Capa y escritorio: `Capa.tsx:146` y `data-testid`; ruta R07 | M | EC-01 (`:71`; diff `:101-103`; C-7 `:66`); `ERRORES_Y_PRUEBAS.md` R07 | `Capa.tsx`, `Capa.test.tsx` | EV-31, SEED-01 | — | `layer_get_initial_state` con `ok:false` da `ESCRITORIO_NO_CARGA`; geometría 100/125/150 % |
 | [ ] | EC-02 | Fondo oscurecido (variable `velo`) | S | EC-02 (`:109`; C12) | capa | TK-01 | — | Prueba por CA |
-| [ ] | EC-03 | Reloj y Reloj 12 horas: fecha y ciudad | M | EC-03 (`:113`) | widget de reloj | C3-06 | — | Prueba por CA |
+| [x] | EC-03 | Reloj y Reloj 12 horas: fecha y ciudad | M | EC-03 (`:113`) | widget de reloj | C3-06 | — | Prueba por CA |
 | [ ] | EC-04 | Calendario, Puntero encima y Semana desde domingo | M | EC-04 (`:126`) | widget de calendario | EV-31, MG-00 | — | Prueba por CA; geometría |
 | [ ] | EC-05 | Tareas del día, Sin tareas y Tarea vencida | M | EC-05 (`:139`) | widget de tareas | SEED-01 | V-01 | Prueba por CA |
 | [ ] | EC-06 | Kanban del escritorio y sus estados | S | EC-06 (`:152`, `:161-162`; `WidgetKanban.tsx:107`) | `WidgetKanban.tsx` | EC-05 | V-01, V-05 (`card_move`) | Prueba por CA |
@@ -233,8 +233,8 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | EC-09 | Imagen estática, Carrusel y Animación (En pausa, «2 de 10»); ruta R08 | M | EC-09 (`:191`); A-07; `ERRORES_Y_PRUEBAS.md` R08 (`WidgetAnimacion.tsx:25`, `WidgetCarrusel.tsx:25`, `WidgetImagen.tsx:30`) | widgets de imagen | AN-02, SEED-01 | — | Con `widget_list` rechazado sale `WIDGET_NO_CARGA` dentro del widget |
 | [ ] | EC-10 | Texto: vacío y fallo de lectura | S | EC-10 (`:204`) | widget de texto | TK-01 | V-01 | Prueba por CA |
 | [ ] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
-| [ ] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
-| [ ] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
+| [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
+| [x] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
 | [ ] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
 | [ ] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
 | [ ] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
@@ -306,6 +306,12 @@ Se compara cada V con el comando que la pieza llama de verdad.
 | V-07 | Contrastes, Q1-Q3, textos sin Figma | TK-01v, TK-02, TK-05, PW-09 |
 
 Si aparece una V nueva, la pieza bloqueada se salta; no se inventa la respuesta. El valor neutro provisional va a `docs/DUDAS.md`.
+
+### Piezas nuevas de la fase 7 (sesión del 28-nov)
+
+| | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
+|---|---|---|---|---|---|---|---|---|
+| [ ] | AC-ESC | Escala A3Z03 de las pantallas de cuenta: nota de 377 (66-x) y 404 (84-x), controles de 36, títulos 26/23, subtítulo 12, etiqueta 11, error 10, marca, selector y Windi en sus posiciones de la tabla 3 de AC-01, y la fuente Nunito de C-3 (ya disponible con TK-04; cambiarla mueve la composición actual 3 a 5 px) (hoy siguen el Figma anterior de P28: nota de 552, títulos de 38, controles de 44-47) | L | `SPEC_Cuenta_y_Acceso.md` C-1, C-4, AC-01 tabla 3 y la parte 3 de AC-02 a AC-09 | `screens/cuenta/cuenta.css`, `MarcoDeCuenta.tsx` | AC-01 | — | Geometría ±2 de cada pantalla de cuenta (66-4, 66-162, 84-x, 88-2) a 1200×800 y 960×600; `rediseno-cuenta.spec.ts` ajustado |
 
 ## Cierre
 

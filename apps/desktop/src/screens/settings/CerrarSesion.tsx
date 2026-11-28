@@ -26,10 +26,16 @@ export function CerrarSesion({ disparador, alFallar }: CerrarSesionProps) {
   const [confirmar, setConfirmar] = useState<Confirmar>(null);
 
   // IPC-AUTH-13: si hay cambios pendientes, la vista muestra el aviso de CA03 (M-12).
+  // CF-04 (ruta R05): si no se puede saber si hay cambios pendientes, no se abre M-11 a ciegas (podría ocultarlos):
+  // sale el aviso de Error de G1m y la sesión sigue.
   const pedirCierre = useCallback(async () => {
     const r = await invocar('auth_get_sign_out_info', {});
-    setConfirmar(r.ok && r.value.pending_count > 0 ? 'M-12' : 'M-11');
-  }, [invocar]);
+    if (!r.ok) {
+      alFallar(r.error.message || textos.NO_PUDIMOS_CERRAR_LA_SESION);
+      return;
+    }
+    setConfirmar(r.value.pending_count > 0 ? 'M-12' : 'M-11');
+  }, [alFallar, invocar]);
   const abrir = useEnvioUnico(pedirCierre);
 
   // IPC-AUTH-14: el Núcleo cierra la sesión y oculta el wallpaper; la ventana abre Inicio de sesión y muestra

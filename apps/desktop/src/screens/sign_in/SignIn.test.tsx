@@ -246,3 +246,42 @@ describe('Rediseño · Error sin texto', () => {
     expect(screen.getByRole('alert').textContent).toBe('Ocurrió un error inesperado. Intenta de nuevo.');
   });
 });
+
+describe('AC-02 · Inicio de sesión del rediseño', () => {
+  it('el correo lleva el ejemplo «nombre@ejemplo.com» y el contador de 64', async () => {
+    await inicio();
+    const correo = screen.getByTestId('login-correo');
+    expect(correo.getAttribute('placeholder')).toBe('nombre@ejemplo.com');
+    expect(screen.getByText('0/64')).toBeTruthy();
+  });
+
+  it('las partes del formulario llevan su data-testid', async () => {
+    await inicio();
+    for (const id of [
+      'login-correo',
+      'login-correo-etiqueta',
+      'login-contrasena',
+      'login-contrasena-etiqueta',
+      'login-contrasena-ojo',
+      'login-olvide',
+      'login-entrar',
+      'login-google',
+      'login-registro',
+    ])
+      expect(screen.getByTestId(id), id).toBeTruthy();
+  });
+
+  it('los errores de campo salen a la vez bajo cada campo, con su data-testid', async () => {
+    await inicio();
+    await iniciar();
+    expect(screen.getByTestId('login-correo-error').textContent).toBe('Este campo es obligatorio.');
+    expect(screen.getByTestId('login-contrasena-error').textContent).toBe('Este campo es obligatorio.');
+  });
+
+  it('sin conexión, la franja lleva su data-testid', async () => {
+    await inicio(false);
+    expect(screen.getByTestId('login-franja').textContent).toBe(
+      'No hay conexión a internet. Conéctate para iniciar sesión.',
+    );
+  });
+});

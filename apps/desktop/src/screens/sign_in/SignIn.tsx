@@ -3,6 +3,7 @@ import { useEnvioUnico } from '@/reglas/envio';
 import { estaVacio, useMensajesDeCampo } from '@/reglas/formulario';
 import type { AppError } from '@/types';
 import { Aviso } from '@/ui/Aviso/Aviso';
+import { CORREO_MAX } from '@/reglas/limites';
 import { Boton } from '@/ui/Boton/Boton';
 import { CampoTexto } from '@/ui/CampoTexto/CampoTexto';
 import { useNavegacion, useNucleo } from '@/ventana_principal/VentanaPrincipal';
@@ -73,14 +74,18 @@ export function SignIn() {
         }}
       >
         {/* ET09: sin conexión, el aviso va en la parte superior de la pantalla. */}
-        {!enLinea && <Aviso texto={TEXTOS.SIN_CONEXION_INICIO} />}
-        {aviso && enLinea && <Aviso texto={aviso} />}
+        {!enLinea && <Aviso texto={TEXTOS.SIN_CONEXION_INICIO} testId="login-franja" />}
+        {aviso && enLinea && <Aviso texto={aviso} testId="login-franja" />}
         {enLinea && google.aviso}
         <CampoTexto
           id={campos.ids.email}
           etiqueta="Correo electrónico"
           type="email"
           obligatorio
+          testId="login-correo"
+          // D17 (V-06): el ejemplo de formato del Figma. A9: contador en todo campo con límite (PROPUESTA de AC-02).
+          placeholder="nombre@ejemplo.com"
+          maximo={CORREO_MAX}
           valor={valores.email}
           alCambiar={cambiar('email')}
           mensaje={campos.mensajes.email}
@@ -90,27 +95,32 @@ export function SignIn() {
           etiqueta="Contraseña"
           type="password"
           obligatorio
+          testId="login-contrasena"
           valor={valores.password}
           alCambiar={cambiar('password')}
           mensaje={campos.mensajes.password}
         />
         {/* CA11: abre Recuperar contraseña (HE-01-HU06, P12) con el correo diligenciado. */}
-        <p className="wg-cuenta__derecha">
+        <p className="wg-cuenta__derecha" data-testid="login-olvide">
           <Hipervinculo alSeleccionar={() => abrirCuenta('recovery', valores.email.trim())}>
             ¿Olvidaste tu contraseña?
           </Hipervinculo>
         </p>
         {/* ET10: sin conexión, los botones se ven deshabilitados hasta que vuelva la conexión. */}
-        <Boton principal type="submit" disabled={!enLinea || enCurso}>
+        <Boton principal type="submit" disabled={!enLinea || enCurso} data-testid="login-entrar">
           Iniciar sesión
         </Boton>
         {/* docs/rediseno.md RD-13: el divisor «o» del Figma. */}
         <Divisor />
         {/* HE-01-HU05-ET10: sin conexión, deshabilitado y sin abrir la ventana de Google. */}
-        <Boton disabled={!enLinea || google.enCurso} onClick={() => void google.continuar()}>
+        <Boton
+          disabled={!enLinea || google.enCurso}
+          onClick={() => void google.continuar()}
+          data-testid="login-google"
+        >
           Continuar con Google
         </Boton>
-        <p className="wg-cuenta__centro">
+        <p className="wg-cuenta__centro" data-testid="login-registro">
           ¿No tienes cuenta?{' '}
           <Hipervinculo alSeleccionar={() => abrirCuenta('register')}>Regístrate</Hipervinculo>
         </p>

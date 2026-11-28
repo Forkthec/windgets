@@ -17,10 +17,16 @@ export interface EncabezadoDePantallaProps {
 }
 
 export function EncabezadoDePantalla({ pantalla, acciones }: EncabezadoDePantallaProps) {
-  const titulo = <h1 className="wg-encabezado-pantalla__titulo">{TITULO_DE_PANTALLA[pantalla]}</h1>;
+  const titulo = (
+    <h1 className="wg-encabezado-pantalla__titulo" data-testid="encabezado-titulo">
+      {TITULO_DE_PANTALLA[pantalla]}
+    </h1>
+  );
   return (
-    <header className="wg-encabezado-pantalla">
-      <p className="wg-encabezado-pantalla__seccion">{MIGA_DE_PANTALLA[pantalla]}</p>
+    <header className="wg-encabezado-pantalla" data-testid="marco-encabezado">
+      <p className="wg-encabezado-pantalla__seccion" data-testid="encabezado-miga">
+        {MIGA_DE_PANTALLA[pantalla]}
+      </p>
       {acciones ? (
         <div className="wg-encabezado-pantalla__fila">
           {titulo}

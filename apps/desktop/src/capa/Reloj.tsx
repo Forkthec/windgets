@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Escuchar } from '@/ipc/eventos';
 import type { Invoke, TimeFormat } from '@/types';
+import textos from '@/types/messages.es.json';
 
 // Widget Reloj de la capa (P-WAL-02, HE-04-HU03): la hora del sistema, que se actualiza cuando cambia el minuto
 // (ET01), con el formato de hora corta de Windows (ET02; IPC-DESK-14 `system_time_format_get`). Cuando la persona
@@ -24,6 +25,31 @@ export function horaDelReloj(fecha: Date, formato: TimeFormat = FORMATO_POR_DEFE
     .replace(/[\u00A0\u202F]/g, ' ');
 }
 
+/** EC-03: «martes 24 de noviembre», en español y sin coma (lote 9, D-15). */
+export function fechaDelReloj(fecha: Date): string {
+  return new Intl.DateTimeFormat('es-CO', { weekday: 'long', day: 'numeric', month: 'long' })
+    .format(fecha)
+    .replace(',', '');
+}
+
+/**
+ * EC-03 (S2): la ciudad sale de la zona horaria del sistema, el último tramo de `Área/Ciudad` con los guiones bajos
+ * como espacios («America/Mexico_City» → «Mexico City»). Sin una zona de esa forma (por ejemplo `UTC`), `null`.
+ */
+export function ciudadDeLaZona(zona: string | undefined): string | null {
+  if (!zona || !/^[A-Za-z]+\/.+/.test(zona)) return null;
+  const tramo = zona.split('/').pop() ?? '';
+  return tramo ? tramo.replace(/_/g, ' ') : null;
+}
+
+function zonaDelSistema(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    return undefined;
+  }
+}
+
 export interface RelojProps {
   invocar: Invoke;
   escuchar: Escuchar;
@@ -32,13 +58,18 @@ export interface RelojProps {
 export function Reloj({ invocar, escuchar }: RelojProps) {
   const [ahora, setAhora] = useState(() => new Date());
   const [formato, setFormato] = useState<TimeFormat>(FORMATO_POR_DEFECTO);
+  // EC-03: la ciudad de la zona; se vuelve a leer con EV-28 (cambio regional).
+  const [ciudad, setCiudad] = useState(() => ciudadDeLaZona(zonaDelSistema()));
 
   useEffect(() => {
     let vigente = true;
     void invocar('system_time_format_get', {}).then((r) => {
       if (vigente) setFormato(r.ok ? r.value : FORMATO_POR_DEFECTO);
     });
-    const dejarFormato = escuchar('time_format_changed', (nuevo) => setFormato(nuevo));
+    const dejarFormato = escuchar('time_format_changed', (nuevo) => {
+      setFormato(nuevo);
+      setCiudad(ciudadDeLaZona(zonaDelSistema()));
+    });
     return () => {
       vigente = false;
       dejarFormato();
@@ -58,9 +89,23 @@ export function Reloj({ invocar, escuchar }: RelojProps) {
       if (intervalo) clearInterval(intervalo);
     };
   }, []);
+  // EC-03: ciudad (Bold 13), hora (Bold 41) y fecha (Regular 13). Sin zona legible, en lugar de la ciudad va su
+  // aviso (`ZONA_HORARIA_NO_DISPONIBLE`, PROPUESTA) y la hora y la fecha siguen.
   return (
-    <time className="wg-reloj" dateTime={ahora.toISOString()}>
-      {horaDelReloj(ahora, formato)}
-    </time>
+    <div className="wg-reloj" data-testid="widget-reloj">
+      <p
+        className="wg-reloj__ciudad"
+        data-testid="reloj-ciudad"
+        data-codigo={ciudad ? undefined : 'ZONA_HORARIA_NO_DISPONIBLE'}
+      >
+        {ciudad ?? textos.NO_PUDIMOS_LEER_LA_ZONA_HORARIA}
+      </p>
+      <time className="wg-reloj__hora" data-testid="reloj-hora" dateTime={ahora.toISOString()}>
+        {horaDelReloj(ahora, formato)}
+      </time>
+      <p className="wg-reloj__fecha" data-testid="reloj-fecha">
+        {fechaDelReloj(ahora)}
+      </p>
+    </div>
   );
 }

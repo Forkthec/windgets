@@ -68,11 +68,14 @@ test('RD-62 · Con sesión no hay selector Claro/Oscuro y la opción actual usa 
   expect(fondo).not.toBe('rgb(0, 217, 226)');
 });
 
-test('RD-65, RD-68 · Menú de 212 px en dos bloques, opciones de 32 px y sin scroll', async ({ page }) => {
+test('RD-65, RD-68, MB-02 · Menú de 176 px en dos bloques, opciones de 34 px y sin scroll', async ({
+  page,
+}) => {
   await entrar(page);
   const lateral = page.locator('.wg-menu');
-  cerca((await caja(lateral)).width, 212);
-  cerca((await caja(menu(page).getByRole('button', { name: 'Tablero Kanban' }))).height, 32);
+  // MB-02 (L4-10): 176 y 34 del Figma (antes 212 y 32, RD-65 y RD-68).
+  cerca((await caja(lateral)).width, 176);
+  cerca((await caja(menu(page).getByRole('button', { name: 'Tablero Kanban' }))).height, 34);
   // El menú completo cabe: Configuración y «Cerrar sesión» se ven sin scroll (ni vertical ni horizontal).
   await expect(menu(page).getByRole('button', { name: 'Configuración' })).toBeInViewport();
   await expect(menu(page).getByRole('button', { name: 'Cerrar sesión' })).toBeInViewport();
@@ -95,7 +98,7 @@ test('RD-65 · Contraído, el menú mide 56 px con solo los íconos y se recuerd
   await expect(menu(page).getByRole('button', { name: 'Tablero Kanban' })).toHaveText('');
   await expect(page.getByRole('button', { name: 'Ampliar menú' })).toBeVisible();
   await page.getByRole('button', { name: 'Ampliar menú' }).click();
-  cerca((await caja(page.locator('.wg-menu'))).width, 212);
+  cerca((await caja(page.locator('.wg-menu'))).width, 176);
 });
 
 test('RD-66 · Miga de pan de 13 px, título de 26 px y márgenes de 24 px', async ({ page }) => {
@@ -106,7 +109,7 @@ test('RD-66 · Miga de pan de 13 px, título de 26 px y márgenes de 24 px', asy
   expect(await estilo(miga, 'font-size')).toBe('13px');
   const titulo = page.getByRole('heading', { level: 1 });
   expect(await estilo(titulo, 'font-size')).toBe('26px');
-  cerca((await caja(titulo)).x, 212 + 24);
+  cerca((await caja(titulo)).x, 176 + 24);
   const tarjeta = await caja(page.locator('.wg-ventana-principal__pantalla'));
   cerca(tarjeta.x + tarjeta.width, REFERENCIA.width - 24);
   await abrir(page, 'Configuración');

@@ -33,6 +33,19 @@ export function SelectorFecha({
 }: SelectorFechaProps) {
   const [abierto, setAbierto] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
+  const boton = useRef<HTMLButtonElement>(null);
+  // MB-16, defecto 2: al cerrar con Esc o al elegir, el foco vuelve al botón del campo. Se hace en un efecto, después
+  // de los del calendario (que, al elegir, enfocan el día elegido).
+  const devolverFoco = useRef(false);
+  const cerrar = () => {
+    devolverFoco.current = true;
+    setAbierto(false);
+  };
+  useEffect(() => {
+    if (abierto || !devolverFoco.current) return;
+    devolverFoco.current = false;
+    boton.current?.focus();
+  });
   // AN-01 (ANIMACIONES.md A-03, A-04): el calendario flotante abre y cierra como el menú ⋮.
   const flotanteRef = useRef<HTMLDivElement>(null);
   const { montado, estado } = useSalidaAnimada(abierto, flotanteRef);
@@ -44,7 +57,7 @@ export function SelectorFecha({
     const tecla = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
-        setAbierto(false);
+        cerrar();
       }
     };
     document.addEventListener('mousedown', fuera);
@@ -56,15 +69,17 @@ export function SelectorFecha({
   }, [abierto]);
 
   const calendario = (
+    // MB-16, defecto 1: con `required`, pulsar otra vez el día elegido no borra la fecha.
     <DayPicker
       mode="single"
+      required
       locale={es}
       selected={valor}
       defaultMonth={valor}
       disabled={deshabilitados}
       onSelect={(fecha) => {
         alCambiar(fecha);
-        setAbierto(false);
+        if (flotante) cerrar();
       }}
     />
   );
@@ -79,6 +94,7 @@ export function SelectorFecha({
     <div ref={caja} className="wg-selector-fecha" role="group" aria-label={etiqueta}>
       <NombreEmergente texto="Elegir en el calendario">
         <button
+          ref={boton}
           type="button"
           className="wg-icono-boton wg-selector-fecha__abrir"
           aria-label={`Abrir ${etiqueta.toLowerCase()}`}

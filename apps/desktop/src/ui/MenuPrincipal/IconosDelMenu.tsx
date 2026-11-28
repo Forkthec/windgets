@@ -1,7 +1,7 @@
 import type { ScreenId } from '@/types';
 
 // Íconos del menú principal (docs/rediseno.md RD-30, RD-31): los trazos exportados del Figma «Windgets (Copy)»,
-// 18 × 18 con trazo de 1,44 px, en el color del texto (`currentColor`) para que sigan el modo.
+// 18 × 18 con trazo de 1,35 px (MB-02, F0b; antes 1,44), en el color del texto (`currentColor`) para que sigan el modo.
 
 /** El trazo de cada opción del menú, con el nodo del Figma de donde sale. */
 export const TRAZO_DEL_MENU: Record<ScreenId, string> = {
@@ -40,7 +40,7 @@ export const TRAZO_CERRAR_SESION = 'M7.2 2.7H2.7V15.3H7.2M11.7 5.4L15.3 9L11.7 1
 export function IconoDelMenu({ trazo, className = 'wg-menu__icono' }: { trazo: string; className?: string }) {
   return (
     <svg className={className} width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d={trazo} stroke="currentColor" strokeWidth="1.44" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={trazo} stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

@@ -55,6 +55,8 @@ async function abrir(inicial: keyof typeof PALETAS, aplicar = true): Promise<Nuc
           : [{ id: 'rubik', name: 'Rubik', thumbnail_url: '', is_cached: true }],
     }));
     n.responder('widget_list', () => ({ ok: true, value: [] }));
+    // CF-04: sin esta respuesta, «Cerrar sesión» muestra el aviso de Error en vez de abrir M-11.
+    n.responder('auth_get_sign_out_info', () => ({ ok: true, value: { pending_count: 0 } }));
     n.responder('sync_get_status', () => ({
       ok: true,
       value: { status: 'synced', pending_count: 0, last_sync_at: null },
@@ -107,6 +109,21 @@ describe('Rediseño final · marco de la ventana principal con sesión', () => {
       n.responder('widget_list', () => ({ ok: true, value: [] }));
     });
     expect(await screen.findByRole('button', { name: 'Ampliar menú' })).toBeTruthy();
+  });
+
+  it('MB-02 · Si no se guarda la preferencia del menú, la barra cambia igual y sale la advertencia', async () => {
+    await abrirPantalla('widgets', 'Widgets', Widgets, [], (n) => {
+      n.responder('widget_list', () => ({ ok: true, value: [] }));
+      n.responder('app_set_menu_collapsed', () => ({
+        ok: false,
+        error: { code: 'internal.unexpected', message: '' },
+      }));
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar menú' }));
+    expect(screen.getByRole('button', { name: 'Ampliar menú' })).toBeTruthy();
+    expect((await screen.findByRole('status')).textContent).toContain(
+      'No pudimos guardar la preferencia del menú. Intenta de nuevo.',
+    );
   });
 
   it('RD-65 · «Cerrar sesión» al pie del menú abre M-11', async () => {

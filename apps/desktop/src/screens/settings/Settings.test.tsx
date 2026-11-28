@@ -13,6 +13,8 @@ const CON_CAMBIOS =
 /** Abre Menú principal > Configuración con los cambios pendientes indicados. */
 async function abrirConfiguracion(pendientes: number): Promise<NucleoDelPlanificador> {
   const { nucleo, invocar, escuchar } = crearNucleo();
+  // Como el Núcleo real: `autostart_get` siempre responde (sin él sale el aviso de R06, CF-03).
+  nucleo.responder('autostart_get', () => ({ ok: true, value: { enabled: false } }));
   nucleo.responder('auth_get_sign_out_info', () => ({
     ok: true,
     value: { pending_count: pendientes },
@@ -182,11 +184,70 @@ describe('HE-16-HU02 · Alternar el inicio automático en la pantalla Configurac
   it('HE-16-HU02-CA05 · Error al cambiar el inicio automático', async () => {
     const { interruptor } = await abrirConInicio({ enabled: false }, false);
     fireEvent.click(interruptor);
-    expect((await screen.findByRole('alert')).textContent).toBe(
+    expect((await screen.findByRole('alert')).textContent).toContain(
       'No pudimos cambiar el inicio automático. Intenta de nuevo.',
     );
     // ET09: el interruptor conserva el estado que tiene Windows.
     expect(interruptor.getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('CF-03 · la fila lleva la descripción «Abrir Windgets al iniciar Windows» y el interruptor la anuncia', async () => {
+    const { interruptor } = await abrirConInicio({ enabled: true });
+    const descripcion = screen.getByText('Abrir Windgets al iniciar Windows');
+    expect(interruptor.getAttribute('aria-describedby')).toBe(descripcion.id);
+    expect(interruptor.dataset.testid).toBe('configuracion-inicio-interruptor');
+    expect(interruptor.closest('[data-testid="configuracion-inicio"]')).toBeTruthy();
+  });
+
+  it('CF-03 · R06: si falla la lectura, sale el aviso de Error con su texto y la pantalla no queda esperando', async () => {
+    const { nucleo, invocar, escuchar } = crearNucleo();
+    nucleo.responder('autostart_get', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: 'Ocurrió un error inesperado. Intenta de nuevo.' },
+    }));
+    render(<VentanaPrincipal invocar={invocar} escuchar={escuchar} pantallas={{ settings: Settings }} />);
+    const menu = await screen.findByRole('navigation', { name: 'Menú principal' });
+    fireEvent.click(within(menu).getByRole('button', { name: 'Configuración' }));
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'No pudimos leer el inicio automático. Intenta de nuevo.',
+    );
+    expect(screen.getByRole('main', { name: 'Configuración' }).getAttribute('aria-busy')).toBe('false');
+    // No se muestra un estado inventado.
+    expect(screen.queryByRole('switch', { name: 'Inicio automático' })).toBeNull();
+  });
+
+  it('CF-03 · si falla el transporte al cambiarlo, el aviso es el de la acción y no el genérico', async () => {
+    const { nucleo, interruptor } = await abrirConInicio({ enabled: false });
+    nucleo.responder('autostart_set', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: 'Ocurrió un error inesperado. Intenta de nuevo.' },
+    }));
+    fireEvent.click(interruptor);
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'No pudimos cambiar el inicio automático. Intenta de nuevo.',
+    );
+    expect(interruptor.getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('CF-04 · R05: si no se puede leer si hay cambios pendientes, sale el aviso de Error y no se abre M-11', async () => {
+    const nucleo = await abrirConfiguracion(0);
+    nucleo.responder('auth_get_sign_out_info', () => ({
+      ok: false,
+      error: {
+        code: 'auth.sign_out_failed',
+        message: 'No pudimos cerrar la sesión. Cierra la aplicación y vuelve a intentarlo.',
+      },
+    }));
+    fireEvent.click(
+      within(screen.getByRole('main', { name: 'Configuración' })).getByRole('button', {
+        name: 'Cerrar sesión',
+      }),
+    );
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'No pudimos cerrar la sesión. Cierra la aplicación y vuelve a intentarlo.',
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(llamadasA(nucleo, 'auth_sign_out')).toHaveLength(0);
   });
 
   it('HE-16-HU03-CA07 · No se pudo cerrar la sesión', async () => {
