@@ -74,7 +74,10 @@ async fn migrar(pool: &SqlitePool) -> Result<(), sqlx::Error> {
         sqlx::Error::Protocol("Falta la migracion local 11 en el esquema".to_owned())
     })?;
     let mut tx = pool.begin().await?;
-    sqlx::raw_sql(migracion).execute(&mut *tx).await?;
+    // La versión 11 solo contiene ALTER TABLE y el PRAGMA final.
+    for sentencia in migracion.trim().split_terminator(';') {
+        sqlx::query(sentencia).execute(&mut *tx).await?;
+    }
     tx.commit().await
 }
 
