@@ -466,6 +466,8 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **L4-10 · pendientes en singular en el indicador** · El Figma solo dibuja «· 2 pendientes». Valor usado: con 1, «· 1 pendiente» (el singular de D-160); con 0, sin «·». Destino: Paula.
 - **L4-10 · MB-07 y MB-08 sin cambio** · MB-07 (fondo y aviso del wallpaper) no pide cambios de código y MB-08 (saludo) vive en el Planificador y lo mide PL-01. L4-10 no los toca. Destino: PL-01.
 - **L4-05 · rango del selector de fecha** · MB-16 (defecto 3) pide `FECHA_FUERA_DE_RANGO` solo si una HU o ET fija el rango; ninguna lo fija para el selector. Valor usado: sin rango ni código nuevo. Destino: la pantalla que lo defina.
+- **AN-04 · panel de Windi sin animar** · A-10 y A-11 son PROPUESTA y `ANIMACIONES.md` §8 (punto 5) pide confirmar con Paula antes de tocar `PanelDeWindi.tsx` (mantenerlo montado con `visibility` retrasada e `inert`). Valor usado: el panel sigue como estaba (atributo `hidden`, sin transición). Destino: Paula; luego AN-04 se cierra.
+- **AN-04 · A-09 (contenido tras cargar)** · No hay un punto común donde «llegan los datos» de todas las pantallas; las que cargan con esqueleto ya funden con A-32 (AN-06). Valor usado: sin fundido propio de A-09 fuera del esqueleto. Destino: cada pantalla que cargue sin esqueleto.
 
 ### Planificador (PL)
 

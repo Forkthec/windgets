@@ -380,7 +380,8 @@ export function VentanaPrincipal({
         <div className="wg-ventana-principal__principal" data-testid="marco-principal">
           {/* RD-43: Personalización del wallpaper lleva su propio título y «Tema en edición». */}
           {pantalla !== 'personalization' && <EncabezadoDePantalla pantalla={pantalla} />}
-          <div className="wg-ventana-principal__pantalla" data-testid="marco-tarjeta">
+          {/* A-08 (AN-04): la clave cambia con la pantalla, así el contenido nuevo entra con su fundido. */}
+          <div key={pantalla} className="wg-ventana-principal__pantalla" data-testid="marco-tarjeta">
             {Pantalla ? <Pantalla /> : <PantallaSinConstruir nombre={TITULO_DE_PANTALLA[pantalla]} />}
           </div>
         </div>

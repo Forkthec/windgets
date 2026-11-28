@@ -279,3 +279,45 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const)
     });
     expect(nombres).toEqual(reducedMotion === 'reduce' ? ['none', 'none'] : ['wg-girar', 'wg-parpadeo']);
   });
+
+// AN-04 · A-08 (la pantalla nueva entra solo con opacidad) y A-12 (la barra amplía y contrae sin transición, Figma
+// F0:304). A-10 y A-11 (panel de Windi) esperan la respuesta de Paula (ANIMACIONES.md §8, punto 5).
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`AN-04 · A-08 la pantalla nueva entra con fundido de opacidad y sin movimiento (${reducedMotion})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await entrar(page);
+    const antes = await page.getByTestId('marco-tarjeta').elementHandle();
+    await abrirDelMenu(page, 'Tablero Kanban');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tablero Kanban');
+    const tarjeta = page.getByTestId('marco-tarjeta');
+    // La anterior se desmonta de inmediato: la tarjeta es un elemento nuevo.
+    expect(await antes?.evaluate((e) => e.isConnected)).toBe(false);
+    await expect(tarjeta).toHaveCSS('transition-property', 'opacity');
+    await expect(tarjeta).toHaveCSS('transition-duration', reducedMotion === 'reduce' ? '0.1s' : '0.15s');
+    await expect(tarjeta).toHaveCSS('transform', 'none');
+    await expect(tarjeta).toHaveCSS('opacity', '1');
+  });
+}
+
+test('AN-04 · A-12 la barra amplía y contrae en un solo fotograma', async ({ page }) => {
+  await entrar(page);
+  const barra = page.getByTestId('marco-barra');
+  await expect(barra).toHaveCSS('transition-duration', '0s');
+  await expect(page.getByTestId('marco-ventana')).toHaveCSS('transition-duration', '0s');
+  // El ancho cambia en el mismo fotograma del clic.
+  const ancho = await page.evaluate(
+    () =>
+      new Promise<number>((listo) => {
+        (document.querySelector('[data-testid="barra-contraer"]') as HTMLElement).click();
+        requestAnimationFrame(() =>
+          listo(
+            (document.querySelector('[data-testid="marco-barra"]') as HTMLElement).getBoundingClientRect()
+              .width,
+          ),
+        );
+      }),
+  );
+  expect(ancho).toBe(56);
+});

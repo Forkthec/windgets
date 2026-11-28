@@ -145,6 +145,14 @@ body[data-sesion] .wg-ventana-principal__pantalla {
   background: var(--wg-superficie);
   color: var(--wg-tinta);
   font-size: 14px;
+  /* A-08 (AN-04): la pantalla nueva entra solo con opacidad, sin movimiento; la anterior se desmonta de inmediato. Con
+     «reducir movimiento», `--dur-corto` vale 100 ms. A-12: la rejilla del menú cambia sin transición (Figma F0:304). */
+  transition: opacity var(--dur-corto) var(--ease-salida);
+}
+@starting-style {
+  body[data-sesion] .wg-ventana-principal__pantalla {
+    opacity: 0;
+  }
 }
 
 /* ---------- Barra lateral (MB-02, L4-10; Figma 204:32251, huellas 204-32252 y 204-32300) ----------
