@@ -1,12 +1,14 @@
 //! Pruebas del Núcleo de MG-06 (docs/implementacion/COLA.md; SPEC_Personalizacion_y_widgets.md PW-13, S13): el
 //! borrador del tema acepta la forma y la sombra de los widgets, Oscurecer y Desenfocar; un valor fuera de su lista
 //! responde su código, y el tema los guarda. También la ruta R19 (ERRORES_Y_PRUEBAS.md): sin borrador o con un tipo
-//! de widget que no se configura, un código propio y no el genérico.
+//! de widget que no se configura, un código propio y no el genérico. Y MG-07r: aplicar el tema copia esas cuatro
+//! columnas a `applied_theme`.
 
 use super::pruebas_de_widgets::con_widgets_por_defecto;
-use super::pruebas_del_tema_en_edicion::{MI_TEMA, con_temas};
+use super::pruebas_del_tema_en_edicion::{MI_TEMA, OTRO_TEMA, con_temas};
 use super::*;
 use crate::servicio_del_planificador::pruebas::{USUARIO, bloquear};
+use crate::tipos::ApplyMode;
 
 const AHORA_MS: i64 = 1_793_600_000_000;
 
@@ -226,6 +228,114 @@ fn mg_06_guardar_escribe_las_columnas_del_tema_y_las_encola() {
     assert_eq!(vista.content.background_dim, 30);
     assert_eq!(vista.content.background_blur_px, 2);
     assert!(!vista.dirty);
+}
+
+/// Forma, sombra, Oscurecer y Desenfocar de una fila de `theme` o de `applied_theme`.
+fn columnas_de_apariencia(base: &BaseLocal, tabla: &str, id: &str) -> (String, i64, i64, i64) {
+    bloquear(async {
+        sqlx::query_as(&format!(
+            "SELECT widget_shape, widget_shadow, background_dim, background_blur_px FROM {tabla} WHERE id = ?"
+        ))
+        .bind(id)
+        .fetch_one(base.pool().await.unwrap())
+        .await
+        .unwrap()
+    })
+}
+
+fn de_fabrica() -> (String, i64, i64, i64) {
+    ("suaves".to_string(), 0, 0, 0)
+}
+
+fn elegida() -> (String, i64, i64, i64) {
+    ("redondas".to_string(), 1, 45, 4)
+}
+
+fn parche_elegido() -> ThemeDraftPatch {
+    ThemeDraftPatch {
+        widget_shape: Some("redondas".into()),
+        widget_shadow: Some(true),
+        background_dim: Some(45),
+        background_blur_px: Some(4),
+        ..parche()
+    }
+}
+
+#[test]
+fn mg_07r_aplicar_un_tema_copia_forma_sombra_oscurecer_y_desenfocar() {
+    // PW-13 parte 10: `theme_apply` lleva a `applied_theme` las cuatro columnas guardadas en el tema. Un tema que
+    // solo difiere en ellas tiene cambios sin aplicar, y la copia se encola para sincronizar.
+    let (base, servicio) = con_temas();
+    actualizar(&base, &servicio, parche_elegido()).unwrap();
+    bloquear(servicio.guardar_borrador(&base, USUARIO, AHORA_MS)).unwrap();
+    // Guardar no toca la copia aplicada.
+    assert_eq!(
+        columnas_de_apariencia(&base, "applied_theme", USUARIO),
+        de_fabrica()
+    );
+    let temas = bloquear(servicio.temas(&base, USUARIO)).unwrap();
+    assert!(
+        temas
+            .iter()
+            .any(|t| t.id.0 == MI_TEMA && t.has_unapplied_changes)
+    );
+
+    bloquear(servicio.aplicar_tema(&base, USUARIO, MI_TEMA, false, AHORA_MS)).unwrap();
+
+    assert_eq!(
+        columnas_de_apariencia(&base, "applied_theme", USUARIO),
+        elegida()
+    );
+    let escritorio = bloquear(servicio.tema_aplicado(&base, USUARIO)).unwrap();
+    assert_eq!(escritorio.content.widget_shape, WidgetShape::Redondas);
+    assert!(escritorio.content.widget_shadow);
+    assert_eq!(escritorio.content.background_dim, 45);
+    assert_eq!(escritorio.content.background_blur_px, 4);
+    let temas = bloquear(servicio.temas(&base, USUARIO)).unwrap();
+    assert!(temas.iter().all(|t| !t.has_unapplied_changes));
+    let campos: String = bloquear(async {
+        sqlx::query_scalar(
+            "SELECT fields FROM pending_change WHERE entity_kind = 'applied_theme' AND entity_id = ?",
+        )
+        .bind(USUARIO)
+        .fetch_one(base.pool().await.unwrap())
+        .await
+        .unwrap()
+    });
+    let campos: serde_json::Value = serde_json::from_str(&campos).unwrap();
+    assert_eq!(campos["widget_shape"]["value"], "redondas");
+    assert_eq!(campos["widget_shadow"]["value"], true);
+    assert_eq!(campos["background_dim"]["value"], 45);
+    assert_eq!(campos["background_blur_px"]["value"], 4);
+
+    // Con la copia al día, aplicar otra vez responde «Este tema ya está aplicado.».
+    let e = bloquear(servicio.aplicar_tema(&base, USUARIO, MI_TEMA, false, AHORA_MS))
+        .err()
+        .unwrap();
+    assert_eq!(e.code, ErrorCode::ThemeAlreadyApplied);
+
+    // Aplicar otro tema reemplaza las cuatro columnas por las suyas.
+    bloquear(servicio.aplicar_tema(&base, USUARIO, OTRO_TEMA, false, AHORA_MS)).unwrap();
+    assert_eq!(
+        columnas_de_apariencia(&base, "applied_theme", USUARIO),
+        de_fabrica()
+    );
+}
+
+#[test]
+fn mg_07r_aplicar_sin_guardar_lleva_la_vista_previa_y_deja_el_tema_como_estaba() {
+    let (base, servicio) = con_temas();
+    actualizar(&base, &servicio, parche_elegido()).unwrap();
+    bloquear(servicio.aplicar_borrador(&base, USUARIO, &ApplyMode::ApplyWithoutSaving, AHORA_MS))
+        .unwrap();
+    assert_eq!(
+        columnas_de_apariencia(&base, "applied_theme", USUARIO),
+        elegida()
+    );
+    assert_eq!(
+        columnas_de_apariencia(&base, "theme", MI_TEMA),
+        de_fabrica()
+    );
 }
 
 #[test]
