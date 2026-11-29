@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 16:40 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el domingo 29-nov-2026, 17:42 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64 y P65. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -8,14 +8,12 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `47ea80b` (P64: MG-06t, MG-07r y MG-07). Los PR #87 y #88 se fusionaron con squash el 29-nov por
-  indicación de la persona.
-- P65: rama de trabajo `paso-65-arrastre` con AN-05 (PR #89 en borrador, base `main`, ya con `main` traído por merge).
-  Su CI quedó en verde y AN-05 está marcada. Fusionar #89 requiere indicación
-  explícita de la persona.
+- `main` en `db243ce` (P65: AN-05). Los PR #87, #88 y #89 se fusionaron con squash el 29-nov por indicación de la
+  persona.
 - La corrección de la tarjeta recortada al arrastrar en el Kanban está en el PR #90 en borrador (`paso-66-recorte-kanban`,
-  base `paso-65-arrastre`; ocupa P66 y RD-135), hecha por otra sesión. Va después de #89; al fusionar #89, pasa la base
-  de #90 a `main`. Su copia de trabajo es `D:\Documentos\GPI\windgets-paso-66` (worktree).
+  base `main`, ya con `main` traído por merge; ocupa P66 y RD-135), hecha por otra sesión. Fusionarlo requiere
+  indicación explícita de la persona. Su copia de trabajo es `D:\Documentos\GPI\windgets-paso-66` (worktree); haz
+  `git pull` allí antes de seguir.
 - `COLA.md`: 49 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
@@ -25,6 +23,8 @@ cualquier apunte**.
 | #85 | MG-03, MG-05, CF-02 | `preference_get` y `preference_set` con `app_density` (`PreferenceUpdate`, cada campo sin pisar el otro); fila «Densidad» en Configuración | RD-132 |
 | #86 | CF-01 | Configuración con la tarjeta «Preferencias de la cuenta» (842 × 326) y sus tres filas | RD-133 |
 | #87 | MG-06 | Forma, sombra, Oscurecer y Desenfocar en `ThemeContent` y en `theme_draft_update`, con sus códigos; R19 | — |
+| #88 | MG-06t, MG-07r, MG-07 | Pruebas del contrato del borrador del tema y de aplicarlo | — |
+| #89 | AN-05 | Arrastre y asentamiento de widgets y tarjetas; línea de inserción en el Kanban | RD-134 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -35,7 +35,7 @@ cualquier apunte**.
 
 1. Lee completos [`docs/AGENTS.md`](../AGENTS.md) y [`RELEVO.md`](RELEVO.md); sigue el arranque de `RELEVO.md` §7.
 2. Hora en Colombia: `Get-Date` (PowerShell).
-3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si el PR #89 sigue
+3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si el PR #90 sigue
    abierto, pregunta antes de fusionarlo.
 4. Si la CI de `main` está en rojo, arreglarla es la siguiente pieza.
 
