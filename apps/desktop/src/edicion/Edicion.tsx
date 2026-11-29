@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent as EventoDePuntero } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent as EventoDePuntero,
+} from 'react';
 import { aEscala, monitorPrincipal, NOMBRE_DEL_WIDGET, recursoDelFondo } from '@/capa/Capa';
 import { urlDeArchivo } from '@/ipc/archivos';
 import { invocar as invocarNucleo } from '@/ipc/cliente';
@@ -8,6 +15,7 @@ import textos from '@/types/messages.es.json';
 import { Boton } from '@/ui/Boton/Boton';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import { textoDelError } from '@/ipc/textoDelError';
+import { asentar } from '@/ui/movimiento/asentar';
 
 // C-03 Pantalla de edición de la distribución (HE-05): a pantalla completa sobre el escritorio, sin menú principal
 // (HE-05-HU01-ET01). Pinta el wallpaper y los widgets activos en su posición y tamaño reales (ET02), cada uno con
@@ -55,6 +63,22 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
     [escuchar, invocar],
   );
   const arrastre = useRef<Arrastre | null>(null);
+  // A-13 (AN-05): el widget que se arrastra sigue al puntero o al Núcleo sin transición.
+  const [arrastrado, setArrastrado] = useState<string | null>(null);
+  // A-14, A-15: si el Núcleo lo deja en otro sitio u otro tamaño después de soltarlo, se asienta desde donde estaba.
+  const raiz = useRef<HTMLElement>(null);
+  const porAsentar = useRef<{ desde: WidgetRect; hasta: WidgetRect } | null>(null);
+  useLayoutEffect(() => {
+    const pendiente = porAsentar.current;
+    porAsentar.current = null;
+    if (!pendiente || !estado) return;
+    const el = Array.from(raiz.current?.querySelectorAll<HTMLElement>('[data-widget-id]') ?? []).find(
+      (e) => e.dataset.widgetId === pendiente.hasta.widget_id,
+    );
+    const { monitor } = estado;
+    if (el)
+      asentar(el, aEscala(pendiente.desde, monitor, monitor), aEscala(pendiente.hasta, monitor, monitor));
+  }, [estado, widgets]);
 
   useEffect(() => {
     let vigente = true;
@@ -105,6 +129,7 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
     e.stopPropagation();
     e.currentTarget.setPointerCapture?.(e.pointerId);
     arrastre.current = { widgetId: w.widget_id, modo, inicioX: e.clientX, inicioY: e.clientY, rect: w };
+    setArrastrado(w.widget_id);
   };
 
   // Una sola petición al Núcleo a la vez: mientras espera, solo se guarda el último movimiento del puntero. Sin
@@ -136,6 +161,9 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
         }
         // Con un movimiento más nuevo esperando, el widget sigue al puntero; si no, queda donde lo dejó el Núcleo.
         if (!siguiente.current) {
+          // Ya suelto, pasa de donde se pintó (lo pedido) a donde lo dejó el Núcleo con un asentamiento (AN-05).
+          if (arrastre.current?.widgetId !== a.widgetId)
+            porAsentar.current = { desde: pedido, hasta: r.value.rect };
           setWidgets((ws) => ws.map((w) => (w.widget_id === a.widgetId ? r.value.rect : w)));
         }
         setChoques(
@@ -177,6 +205,7 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
   // edición sigue abierta (ET06).
   const guardar = async () => {
     arrastre.current = null;
+    setArrastrado(null);
     await cola.current;
     const r = await invocar('layout_edit_save', {});
     if (!r.ok) setRechazo(textoDelError(r.error));
@@ -185,6 +214,7 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
   // Al soltar, el widget queda donde lo dejó el Núcleo: su última posición libre (HE-05-HU02-ET03).
   const soltar = () => {
     arrastre.current = null;
+    setArrastrado(null);
     setChoques([]);
   };
 
@@ -192,6 +222,7 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
   const { monitor } = estado;
   return (
     <main
+      ref={raiz}
       aria-label="Pantalla de edición"
       className="wg-edicion"
       style={{
@@ -233,7 +264,13 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
           key={w.widget_id}
           aria-label={NOMBRE_DEL_WIDGET[w.type]}
           data-widget-id={w.widget_id}
-          className={`wg-edicion__widget${choques.includes(w.widget_id) ? ' wg-edicion__widget--choque' : ''}`}
+          className={[
+            'wg-edicion__widget',
+            choques.includes(w.widget_id) && 'wg-edicion__widget--choque',
+            arrastrado === w.widget_id && 'wg-edicion__widget--arrastrando',
+          ]
+            .filter(Boolean)
+            .join(' ')}
           style={{ position: 'absolute', ...aEscala(w, monitor, monitor) }}
           onPointerDown={empezar(w, 'mover')}
         >

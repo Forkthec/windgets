@@ -290,6 +290,78 @@ describe('HE-05-HU03 · Redimensionar un widget', () => {
   });
 });
 
+describe('AN-05 · Arrastre y asentamiento (ANIMACIONES.md A-13 a A-15)', () => {
+  /** Núcleo que responde los movimientos solo cuando la prueba lo libera. */
+  function lento(respuesta: { rect: WidgetRect; collided: boolean }) {
+    const n = nucleo([RELOJ]);
+    let liberar: () => void = () => undefined;
+    const invocar = ((comando: string, params: never) => {
+      if (comando !== 'layout_edit_move' && comando !== 'layout_edit_resize')
+        return n.invocar(comando as never, params);
+      return new Promise((listo) => {
+        liberar = () => listo({ ok: true, value: respuesta });
+      });
+    }) as unknown as Invoke;
+    const responder = () =>
+      act(async () => {
+        liberar();
+      });
+    return { invocar, responder };
+  }
+
+  async function abrirCon(invocar: Invoke) {
+    render(<Edicion invocar={invocar} />);
+    await screen.findByRole('main', { name: 'Pantalla de edición' });
+  }
+
+  const con = (clase: string) => widget('Reloj').classList.contains(clase);
+
+  it('A-13: el widget que se arrastra lleva la clase sin transición y la pierde al soltarlo', async () => {
+    await abrir(nucleo([RELOJ, TAREAS]));
+    expect(con('wg-edicion__widget--arrastrando')).toBe(false);
+    await arrastrar(widget('Reloj'), 0, 500);
+    expect(con('wg-edicion__widget--arrastrando')).toBe(true);
+    expect(widget('Tareas del día').classList.contains('wg-edicion__widget--arrastrando')).toBe(false);
+    await soltar(widget('Reloj'));
+    expect(con('wg-edicion__widget--arrastrando')).toBe(false);
+  });
+
+  it('A-14: si el Núcleo lo deja en otro sitio después de soltarlo, se asienta allí', async () => {
+    const n = lento({ rect: RELOJ, collided: true });
+    await abrirCon(n.invocar);
+    await arrastrar(widget('Reloj'), 400, 0);
+    await soltar(widget('Reloj'));
+    expect(widget('Reloj').style.left).toBe('440px');
+    await n.responder();
+    // El tamaño y la posición reales son ya los finales; el recorrido es solo `transform`.
+    expect(widget('Reloj').style.left).toBe('40px');
+    expect(con('wg-asentando')).toBe(true);
+    await waitFor(() => expect(con('wg-asentando')).toBe(false));
+    expect(widget('Reloj').style.transform).toBe('');
+  });
+
+  it('A-14: lo que el Núcleo responde mientras se arrastra no se anima', async () => {
+    const n = lento({ rect: RELOJ, collided: true });
+    await abrirCon(n.invocar);
+    await arrastrar(widget('Reloj'), 400, 0);
+    await n.responder();
+    expect(widget('Reloj').style.left).toBe('40px');
+    expect(con('wg-asentando')).toBe(false);
+    await soltar(widget('Reloj'));
+    expect(con('wg-asentando')).toBe(false);
+  });
+
+  it('A-15: al redimensionar, el tamaño que deja el Núcleo se asienta', async () => {
+    const n = lento({ rect: { ...RELOJ, width: 340 }, collided: true });
+    await abrirCon(n.invocar);
+    await arrastrar(esquina('reloj'), 200, 0);
+    await soltar(esquina('reloj'));
+    await n.responder();
+    expect(widget('Reloj').style.width).toBe('340px');
+    expect(con('wg-asentando')).toBe(true);
+  });
+});
+
 describe('HE-05-HU04 · Guardar la distribución (pantalla de edición)', () => {
   it('HE-05-HU04-CA01 · «Guardar» pide guardar la distribución', async () => {
     const n = nucleo([RELOJ], { mover: ({ x, y }) => ({ rect: { ...RELOJ, x, y }, collided: false }) });

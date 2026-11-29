@@ -99,7 +99,10 @@ describe('AN-03 · reglas 1 y 2: hover y pulsado', () => {
   it('A-25: el contorno de la tarjeta del Kanban aparece con fundido en `--dur-corto`', () => {
     const base = de('.wg-kanban__tarjeta')[0]?.cuerpo ?? '';
     expect(base).toMatch(/outline: 1px solid transparent;/);
-    expect(base).toMatch(/transition: outline-color var\(--dur-corto\) var\(--ease-salida\);/);
+    // AN-05 (A-17) suma la sombra a la lista.
+    expect(base).toMatch(
+      /transition:\s*outline-color var\(--dur-corto\) var\(--ease-salida\),\s*box-shadow var\(--dur-corto\) var\(--ease-salida\);/,
+    );
     expect(de('.wg-kanban__tarjeta:hover')[0]?.cuerpo).toMatch(/outline-color: var\(--wg-linea\);/);
   });
 });
