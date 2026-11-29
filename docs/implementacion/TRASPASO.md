@@ -1,7 +1,7 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 17:42 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64 y P65. La anterior (P60 a P63) anotó las 16:45 del mismo día.
+Actualizado el domingo 29-nov-2026, 18:17 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64, P65 y P67. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
 cualquier apunte**.
@@ -10,7 +10,7 @@ cualquier apunte**.
 
 - `main` en `ee942db` (P66: la tarjeta arrastrada se ve entera, RD-135). Los PR #87 a #90 se fusionaron con squash el 29-nov;
   la persona dio permiso para fusionar con la CI en verde y seguir con la cola.
-- `COLA.md`: 49 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- `COLA.md`: 50 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -78,7 +78,7 @@ Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abi
 
 | Pieza | Talla | Nota |
 |---|---|---|
-| PL-01 | M | Base del Planificador diario; primera libre en el orden de la cola después de AN-05 |
+| PL-01ar, PL-01br, PL-01c | S/M | Lo que abre PL-01: arrastre (Rust), `date` en `planner_get_today` (Rust) y «Próximas a vencer» |
 | PW-12r | L | `WidgetPatch` en Rust (columnas de `theme_widget` de la 0013) |
 | AC-ESC, WI-04 | — | Libres según P59; revalida |
 
