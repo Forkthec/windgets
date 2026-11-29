@@ -1,171 +1,101 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Escrito el sábado 28-nov-2026, 05:50 (hora de Colombia, UTC-5), al cerrar la sesión de JDiegoG12 con Claude Code.
+Escrito el domingo 29-nov-2026, 16:45 (hora de Colombia, UTC-5), al cerrar la sesión de Claude Code que hizo P60 a P63.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
-estado exacto de hoy y con lo aprendido en la sesión. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana
-eso: **git gana sobre cualquier apunte**.
+estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
+cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en el commit «P58: traspaso» (este archivo), justo después de `6afd937` (P57, AN-03). **No quedan PR
-  abiertos, ni cambios sin commit, ni stash.** La CI de `main` está en verde.
-- No queda ninguna rama de trabajo a medias: empieza la tuya desde `main` actualizado.
-- La última fila de `RELEVO.md` §11 es la de AN-03.
-- Piezas cerradas en esta sesión, una por PR (todos fusionados con squash):
+- `main` en `88bd639` (P62). Rama de trabajo `paso-63-borrador-tema` (MG-06), con push y PR en borrador; su CI está en
+  verde. Fusionarla requiere indicación explícita de la persona.
+- `COLA.md`: 45 piezas cerradas, 111 abiertas. La última fila de `RELEVO.md` §11 es la de MG-06.
+- Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
 |---|---|---|---|
-| #72 | TK-01 | 11 variables de color nuevas | — |
-| #73 | TK-03 | Radios, trazos, sombras y anillo de foco (bloque TK-03 de `tokens.css`) | — |
-| #74 | TK-05 | Nombres y valores del Figma en los tokens | RD-107 |
-| #75 | C3-05 | `OjosDeWindi` y `DibujoDeWindi` | RD-108 |
-| #76 | C3-06 | Íconos de estado (Sincronizado, Sin conexión, Sincronizando, Alerta) | RD-109 |
-| #77 | TK-06 | Tokens `--dur-*`, `--ease-*`, `--mov-*` y bloque único de «reducir movimiento» | — |
-| #78 | AN-06 | Esqueleto de carga (`ui/Esqueleto`), fundido del indicador de sincronización | RD-110 |
-| #79 | AN-07 | Hover del día del Calendario, mensajes y ojos de Windi | RD-111 |
-| #80 | AN-01 | `ui/movimiento/useSalidaAnimada.ts`: entrada y salida de ventanas y menús | RD-112 |
-| #81 | AN-03 | Hover, foco y pulsado de todos los controles; perilla del interruptor | RD-113 |
+| #84 | MG-00, MG-02, EC-02, EC-14, AC-10 | Migración 0013 y SQLite 11; densidad sincronizada; velo con la variable `velo`; aviso del wallpaper en la ventana principal; manejador único de `session.expired` y EV-01 `token_expired` | RD-130, RD-131 |
+| #85 | MG-03, MG-05, CF-02 | `preference_get` y `preference_set` con `app_density` (`PreferenceUpdate`, cada campo sin pisar el otro); fila «Densidad» en Configuración | RD-132 |
+| #86 | CF-01 | Configuración con la tarjeta «Preferencias de la cuenta» (842 × 326) y sus tres filas | RD-133 |
+| rama `paso-63-borrador-tema` | MG-06 | Forma, sombra, Oscurecer y Desenfocar en `ThemeContent` y en `theme_draft_update`, con sus códigos; R19 | — |
 
-## 2. Arranque (haz esto primero)
+- **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
+  EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Si aparecen, **no** se suben encima.
 
-1. Lee completos [`docs/AGENTS.md`](../AGENTS.md) (la entrada única del repo) y [`RELEVO.md`](RELEVO.md). Sigue el
-   arranque de `RELEVO.md` §7 (10 pasos) y el ciclo de §8.
-2. Hora en Colombia: `Get-Date` (PowerShell) o `TZ=America/Bogota date` (Git Bash). **Usa siempre esa hora** en las
-   filas del relevo; en esta sesión una fila quedó con el día anterior por no mirarla.
-3. Concilia git y CI:
-   ```bash
-   git fetch -q origin && git status --short --branch && git stash list
-   git log --oneline --decorate -10
-   gh pr list --state open --json number,title,headRefName,isDraft
-   ```
-   Si alguien más trabajó después de este traspaso, su fila en `RELEVO.md` §11 y su PR mandan.
+## 2. Arranque
+
+1. Lee completos [`docs/AGENTS.md`](../AGENTS.md) y [`RELEVO.md`](RELEVO.md); sigue el arranque de `RELEVO.md` §7.
+2. Hora en Colombia: `Get-Date` (PowerShell).
+3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si el PR de MG-06 sigue
+   abierto, pregunta antes de fusionarlo.
 4. Si la CI de `main` está en rojo, arreglarla es la siguiente pieza.
 
-## 3. Cómo verificar en esta máquina (no hay Node 22 ni Rust locales)
+## 3. Cómo verificar en esta máquina (Windows, `C:\Users\spart\Documentos\windgets`)
 
-El repo pide Node 22; la máquina tiene Node 24 y no tiene `node_modules` ni Rust. **Todo se verifica en Docker** con
-la imagen `windgets-ci` (ya construida; si falta: `docker build -f herramientas/verificacion/Dockerfile -t windgets-ci
-herramientas/verificacion`). Es la skill `/verificar` (`.claude/skills/verificar/SKILL.md`). Desde la raíz, en Git Bash:
+- **Node 24** (el repo pide 22; funciona). No hay `pnpm` en el PATH: `npx --yes pnpm@9.15.9 install --frozen-lockfile
+  --config.engine-strict=false`. Python es `py`, no `python`.
+- **Vitest:** desde `apps/desktop`, `node node_modules/vitest/vitest.mjs run` (desde la raíz, tres archivos no cargan).
+- **TypeScript:** `node node_modules/typescript/bin/tsc -b apps/desktop --pretty false`.
+- **Lint:** `node node_modules/eslint/bin/eslint.js --max-warnings 0 <rutas>` y `node node_modules/prettier/bin/prettier.cjs
+  --check apps/desktop` (Prettier ignora `docs/`, `*.md`, `src/types/` y `src-tauri/`).
+- **Playwright:** Chromium ya instalado (`node node_modules/@playwright/test/cli.js install chromium`). Levanta Vite a
+  mano desde `apps/desktop` (`node node_modules/vite/bin/vite.js --port 1420 --strictPort`, en segundo plano) y corre
+  `node node_modules/@playwright/test/cli.js test --reporter=line`. Apaga Vite al terminar.
+- **SQLite:** `py -I docs/pruebas/prueba_sqlite.py docs/local/sqlite_esquema.sql` (137 comprobaciones).
+- **Rust no compila aquí:** el Control de aplicaciones de Windows bloquea los build scripts de `target/` (os error 4551).
+  `cargo fmt` sí funciona. Todo lo de Rust se verifica en la CI (unos 7 minutos por vuelta): escribe con cuidado y
+  empuja una vez.
+- **Tipos y textos generados:** `cargo test` escribe `apps/desktop/src/types/index.ts` y `messages.es.json`, y el paso
+  `tipos` de la CI exige que no cambien. Sin cargo local, se editan a mano igual que los generaría ts-rs: orden
+  alfabético de tipos; los `///` de Rust salen como JSDoc, así que en tipos nuevos usa `//`; `messages.es.json`
+  ordenado por clave. Actualiza también `docs/tipos.ts` (la CI compara los dos). `scripts/verificar_tipos.mjs` no corre
+  en Windows (rutas con barras invertidas): confía en la CI.
+- **Docker:** el motor no arranca; `/verificar` no sirve aquí.
+- **Figma:** esta cuenta no tiene acceso al archivo `A3Z03L20swFyo8qdP9jETF` (`create_session` rechazado). Trabaja con las
+  huellas JSON de `apps/desktop/e2e/figma/` y las specs; `TRAZABILIDAD.md` queda en «Pendiente» hasta que alguien
+  compare con el Figma.
 
-```bash
-mkdir -p .trabajo
-MSYS_NO_PATHCONV=1 docker run --rm -e PASOS="lint build tipos vitest e2e" \
-  -v "$(cygpath -w "$PWD"):/src:ro" -v "$(cygpath -w "$PWD/herramientas/verificacion"):/scripts:ro" \
-  -v windgets-cache:/cache -v windgets-cargo:/opt/cargo/registry \
-  windgets-ci bash /scripts/verificar.sh > .trabajo/ultima.log 2>&1
-grep "^=== " .trabajo/ultima.log | paste - -        # verde solo si todas las «=== fin (N)» tienen N = 0
-grep -n "Tests \| passed\| failed\| FAIL " .trabajo/ultima.log
-```
+## 4. Qué sigue
 
-- Corre siempre el paso `build` además de `tipos`: `tsc -b` revisa también las pruebas.
-- Si tocas Rust o SQL, agrega `fmt clippy test` (y `sql` si tocas `supabase/`). El paso `windows` falla en el
-  contenedor por falta de `lib.exe`: eso es del entorno, no del código. S10-SP necesita Rust en Windows de verdad.
-- **Prettier** (el lint falla si un archivo no está formateado). `.trabajo/` está en `.gitignore`; si no tienes
-  `.trabajo/fmt.sh`, créalo con esto y córrelo con `bash .trabajo/fmt.sh <archivos>`:
-  ```bash
-  #!/usr/bin/env bash
-  cd "$(dirname "$0")/.."
-  MSYS_NO_PATHCONV=1 docker run --rm -v "$(cygpath -w "$PWD"):/src" windgets-ci bash -c \
-    'cd /src && npx --yes prettier@$(node -p "require(\"./package.json\").devDependencies.prettier.replace(/[^0-9.]/g,\"\")") --write "$@" 2>&1 | grep -v "npm notice"' _ "$@"
-  ```
+Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abierta). Hoy:
 
-## 4. Flujo de cada pieza (el que se usó en las 10 de arriba)
-
-La usuaria autorizó: **«abre el PR de cada bloque de piezas y fusiónalo tú cuando todos sus checks estén en verde»**.
-
-1. Rama `paso-NN-<tema>` desde `main` actualizado (el siguiente número es **59**).
-2. Reserva: fila en `RELEVO.md` §11 con la hora y «<ID> en curso»; commit `infra: tomar <ID>` y push
-   (`git push -u origin <rama>`). Hazlo **antes** de escribir código (en AN-01 se olvidó).
-3. Lee la spec de la pieza (`COLA.md` da sección y líneas) e implementa solo lo que dice un CA, una ET, un contrato,
-   un modelo o un RD (`CLAUDE.md` regla 1). Lo NO DEFINIDO va a `docs/DUDAS.md` con el valor neutro usado.
-4. Pruebas: una por CA (o por fila del catálogo), ejecutadas y en verde. Verifica con Docker (§3).
-5. Si el cambio se ve en pantalla y contradice una HU, anótalo como **RD-nn** en `docs/rediseno.md` (el último es
-   **RD-113**) y, si cambia una HU, una línea en «Pendiente para la edición final».
-6. Commit `rediseno: <verbo y objeto> (<ID>)` (o `HE-nn-HUnn:`, `RT-nn:`, `infra:`), sin `[IA-ASISTIDO]`, terminado en
-   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
-7. Marca `[x]` en `COLA.md`, reemplaza tu fila «en curso» de §11 por la real; commit
-   `infra: dejar el traspaso de <nombre> (<ID>)` y push.
-8. PR en borrador con la plantilla `.github/pull_request_template.md`, título `PNN: <tema> (<ID>) [IA-ASISTIDO]`, cuerpo
-   terminado en `🤖 Generated with [Claude Code](https://claude.com/claude-code)`:
-   ```bash
-   gh pr create --draft --base main --title "P59: … (<ID>) [IA-ASISTIDO]" --body-file <archivo>
-   gh pr checks <n> --watch --interval 30
-   gh pr ready <n> && gh pr merge <n> --squash
-   git checkout main && git pull && git checkout -b paso-60-<tema>
-   ```
-   Si un check falla, lee el log (`gh run view <id> --log-failed`), corrige en la misma rama y vuelve a esperar.
-
-## 5. Qué sigue: piezas libres hoy
-
-Calculado sobre `COLA.md` al cerrar: «Depende de» todo en `[x]` y sin V-xx abierta. Las V-01 a V-07 están respondidas
-(`RELEVO.md` §12, decisiones del 27-nov); **solo V-08 sigue abierta** (Rosa y Enfoque: no toques TK-02 ni inventes sus
-colores). Vuelve a comprobarlo, que otro agente puede haber avanzado.
-
-**Orden recomendado** (primero lo que desbloquea más):
-
-| Pieza | Talla | Por qué ahora |
+| Pieza | Talla | Nota |
 |---|---|---|
-| L4-02 Botón | M | Desbloquea PL-01, PL-02 y CF-01 |
-| L4-03 CampoTexto | M | Desbloquea AC-01 a AC-09 |
-| L4-04 Interruptor | S | Desbloquea CF-03. Ojo: la perilla ya se mueve con `transform` y `--wg-recorrido-perilla` (AN-03) |
-| L4-10 Ventana, barra lateral, indicador, fondo, saludo | M | Desbloquea CF-05 |
-| AN-05 Arrastre y asentamiento | M | Desbloquea PW-14. V-05 está respondida |
-| AN-04 Pantallas, panel de Windi, barra lateral | M | V-06 está respondida (D15, D17) |
-| L4-05, L4-11, L4-12 | M | Componentes base |
-| L4-13 | S | Solo lectura; anota en `DECISIONES.md` |
-| MG-00 Migración 0013 | L | Desbloquea MG-02..MG-07, EC-04, CF-02. Necesita `sql` en `/verificar`; **nunca** edites 0001-0012 |
-
-También libres: TK-04 (necesita los archivos de las fuentes Quicksand y Space Grotesk; no los inventes), PW-07r,
-CF-03r, CF-04r, AC-10r, EV-31, EC-02, EC-03, EC-05, EC-10 a EC-14, WI-04, IN-00, WE-01a, HU-01, ER-04, F8-01.
+| MG-06t | S | Vitest de `ThemeDraftView` y el cliente IPC con los campos nuevos (los tipos ya están) |
+| MG-07r | M | `theme_apply` ya copia las cuatro columnas (usa la misma lista que el guardado): falta su `cargo test` |
+| MG-07 | S | Después de MG-07r |
+| PW-12r | L | `WidgetPatch` en Rust (columnas de `theme_widget` de la 0013) |
+| AC-ESC, PL-01, WI-04, AN-05 | — | Libres según P59; revalida |
 
 **No se pueden hacer todavía:**
-- C3-01 la cierra quien tiene sus cambios locales (no es de esta máquina). Detrás esperan C3-02, C3-03 y C3-04, y de
-  ellas L4-01, L4-06, L4-07, L4-09, AN-02, WI-01 y EC-09.
-- TK-06v: sus dependencias están hechas, pero la prueba global (`apps/desktop/src/ui/tema/movimiento.test.ts`) aún
-  tiene en `PENDIENTES` la línea de AN-02 (`.wg-resultado` entra con `@keyframes`). Cierra cuando AN-02 la quite.
-- TK-02, TK-01v, L4-08, PW-01 y todo lo que cuelga de PW-01: esperan V-08.
-- S10-SP: necesita Rust en Windows.
+- C3-01: depende de cambios locales de otro compañero en `MensajeResultado` y `VentanaEmergente`. Detrás esperan C3-02
+  a C3-04, L4-01, L4-06, L4-07, L4-09, AN-02, WI-01, EC-09, y el «Reintentar» de CF-02 y CF-05.
+- TK-02 y lo que cuelga de ella (TK-01v, L4-08, PW-01): esperan V-08 (Rosa y Enfoque).
+- PL-DENS: espera PL-03, que espera PL-02 (V-05 en `column_reorder`).
+- AN-04 (A-10, A-11): espera confirmación de Paula; no edites `PanelDeWindi` para esas animaciones.
+- S10-SP: necesita Rust en Windows de verdad (no en esta máquina).
 
-## 6. Lo que aprendí y te ahorra tiempo
+## 5. Lo que aprendí
 
-**Movimiento (lee `ANIMACIONES.md` §3, §4 y §7 antes de tocar CSS de un control):**
-- Toda `transition` y `animation` sale de los tokens de TK-06 (`--dur-instante` 100, `--dur-corto` 150, `--dur-medio`
-  200, `--dur-giro`, `--dur-parpadeo`, `--ease-salida`, `--ease-estandar`, `--ease-lineal`, `--ease-parpadeo`). Un valor
-  escrito a mano hace fallar `movimiento.test.ts` (punto 3). Si de verdad falta un token, agrega la línea a su
-  `PENDIENTES` con la pieza que la quitará.
-- **Una sola `transition` por elemento** (regla 9). Los controles están en el bloque AN-03 de `tokens.css` (sección
-  «Marco y componentes base»): si un control nuevo necesita transición, agrégalo a esa lista; no le pongas otra
-  `transition` suelta. AN-05 debe sumar su propiedad a la de `.wg-kanban__tarjeta` en `kanban.css`; WI-04, la opacidad
-  de «Enviar» a la de `.wg-boton`.
-- **El bloque único de «reducir movimiento»** está arriba en `tokens.css` (TK-06). Cada regla que agregues ahí lleva
-  `:root` delante; si no, pierde por orden contra la regla que anima, que va después (fallo encontrado en AN-03). La
-  prueba en vivo «Regla 10 · los lazos…» de `e2e/ANIMACIONES.spec.ts` lo vigila.
-- Entradas: o `@starting-style` (A-24, A-32, A-36, mensaje del campo) o la clase `--abierta` con
-  `useSalidaAnimada`/`useEntradaAnimada` (A-01, A-03). Nada de `@keyframes` salvo lazos infinitos (regla 8).
-- Salidas: `useSalidaAnimada(abierto, ref)` retiene el montaje (menú ⋮, calendario flotante). La ventana emergente sale
-  con `salirConCopia`: una copia inerte con `data-saliendo`, sin `id` ni `role`, que se quita sola. **AN-02 puede usar
-  el mismo hook para el aviso.** Código que busque `[role="dialog"]` no la ve (por eso se le quitan los roles).
+- **Contratos con campos opcionales:** para guardar un campo sin pisar otro (`preference_set`) o para responder un
+  código de lista y no un error de formato (`theme_draft_update`), el parámetro lleva campos `Option` sin tipo cerrado y
+  el Núcleo valida.
+- **Agregar un campo a `ThemeContent` o a `ThemeDraftPatch`** rompe los literales de las pruebas: unos 21 de Vitest (los
+  arregla `tsc`) y unos 6 de Rust (solo los ve la CI). Busca `ThemeDraftPatch {` sin `-> ` delante y sin `..`.
+- **Guardar columnas de la 0013:** `guardado::columnas` antes enlazaba todo como texto; ahora `guardado::enlazar` enlaza
+  números y booleanos (0/1). Úsalo en cualquier escritura nueva de `theme` o `applied_theme`.
+- **El Núcleo simulado** (`src/ipc/simulado.ts`) lo usan Playwright y la app fuera de Tauri. Si una pantalla lee una
+  orden que el simulado no tiene, cae en el genérico y puede tapar botones en otras pruebas (pasó en CF-02 con
+  `preference_get`). Agrega la orden al simulado y a `crearNucleo` (`screens/kanban/pruebas.tsx`).
+- **Tarjeta del marco por pantalla:** `marco-tarjeta` lleva `data-pantalla`. Una pantalla con tarjeta de medida propia la
+  ajusta desde su CSS (ejemplo: `configuracion.css`).
+- **Sesión vencida:** toda orden de la ventana principal pasa por el invocador envuelto de `VentanaPrincipal`. Una
+  generación por sesión descarta las respuestas viejas; no llames a `auth_sign_out` al vencer (el Núcleo ya borró el
+  token).
 
-**Pruebas:**
-- En Playwright, **nunca leas un color o una opacidad en un solo instante** después de hover, foco, abrir o cambiar de
-  tema: la CI lo pilla a mitad de la transición. Usa `await expect(l).toHaveCSS(...)` o la ayuda `estilo()` de
-  `rediseno-botones`, `rediseno-marco` y `rediseno-widgets`, que ya espera las transiciones del elemento.
-- En Vitest, las pruebas que esperan que algo desaparezca al cerrar usan `waitFor` (la copia o el menú siguen montados
-  hasta el seguro de 50 ms). Lo que sale queda fuera del árbol accesible: `queryByRole` ya da `null` en el acto.
-- Las nuevas filas de geometría van en `apps/desktop/e2e/geometria/pantallas.ts` y se miden con `compararPantalla`.
-- `tokens_cuatro_temas.test.ts`, `movimiento.test.ts` y `e2e/ANIMACIONES.spec.ts` tienen listas `PENDIENTES`: cada
-  pieza quita sus líneas al cerrar.
+## 6. Dudas abiertas de esta sesión (en `docs/DUDAS.md`)
 
-**Herramientas:**
-- Escribe archivos con contenido largo (pruebas, cuerpos de PR) con la herramienta de escritura, no con heredocs de
-  Bash: un heredoc con comillas o barras invertidas se rompió dos veces. En scripts de Python dentro de Bash, `\b` sin
-  `r"..."` se vuelve un carácter de retroceso invisible.
-- Figma: solo lectura, con la skill `figma-design-to-code` cargada antes de `get_design_context`. Archivo
-  `A3Z03L20swFyo8qdP9jETF`. En esta sesión se gastaron unas 10 llamadas; las piezas de animación no las necesitaron
-  (las medidas estaban en `ANIMACIONES.md`).
-
-## 7. Dudas abiertas de esta sesión (en `docs/DUDAS.md`, para Paula)
-
-AN-06 (retraso del esqueleto como montaje; giro de carga sin uso), AN-07 (hover de los días con estado; A-37 sin el
-estado «Sin conexión»), AN-01 (salida de la ventana por copia; `transform-origin` del menú), AN-03 (hover de las
-variantes con fondo propio; listas de transición que suman AN-05 y WI-04), más las de TK-05, C3-05 y C3-06.
+EC-02 (`capa-velo`), EC-14 (píldora), AC-10 (dónde va la píldora; renovación del token), CF-02 (lectura fallida,
+«Reintentar», pedido vacío), CF-01 (posición de los textos, «Preferencias de la cuenta» visible, `data-testid` del
+encabezado, Rosa y Enfoque) y MG-06 (textos de R19, `layout_preset`, forma sin tipo cerrado, copia al aplicar). Para
+Paula: los textos de R19 y de AC-10, y si «Preferencias de la cuenta» se ve como título.
