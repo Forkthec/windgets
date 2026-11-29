@@ -1,83 +1,82 @@
-/* Rediseño de Configuración (docs/rediseno.md RD-41; Figma 81:199 «Contenido» de 81:180 «Configuración · Claro» y
- * 81:226 del oscuro). Medidas en px del Figma, relativas a la tarjeta. */
-/* Las filas terminan a 53 px del borde derecho de la tarjeta (81:201 y 81:205 llegan a x = 936 de 990). */
-body[data-sesion] .wg-configuracion {
-  align-items: stretch;
-  gap: 0;
-  padding-right: 21px;
+/* CF-01 · Pantalla Configuración (docs/implementacion/SPEC_Configuracion.md CF-01; docs/rediseno.md RD-133; Figma
+ * 204:3109 «Configuración» y 204:3159 «Cómoda», huellas del mismo nombre). Reemplaza las medidas de RD-41.
+ * Coordenadas de la huella (marco 1093 × 560, barra de 176): la tarjeta «Preferencias de la cuenta» en (200, 104) mide
+ * 842 × 326 con radio 8 y borde 1 `linea` sobre `superficie`; es la tarjeta del marco (MB-01), aquí sin relleno, con
+ * su alto fijo (el mismo en Compacta y en Cómoda) y el ancho `min(842, zona − 48)`. */
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='settings'] {
+  flex: none;
+  box-sizing: border-box;
+  width: min(842px, 100%);
+  height: 326px;
+  margin-bottom: 0;
+  padding: 0;
+  overflow: visible;
 }
-/* 81:200 «Inicio automático» (24 px peso 500) centrado con 81:201 en y ≈ 66; 81:204 «Sesión» (23 px) con 81:205 en
- * y ≈ 198. */
+body[data-sesion] .wg-configuracion {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wg-configuracion__tarjeta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+/* Cada control queda a 20 px del borde derecho de la tarjeta: el selector en y = 22 (126 − 104), el interruptor en
+ * y = 133 (237 − 104) y «Cerrar sesión» en y = 211 (315 − 104). Los nombres van centrados con su control. DUDA: CF-01
+ * la huella no trae la x ni la y de los textos; se usa 20 px a la izquierda, como a la derecha. */
 .wg-configuracion__fila {
+  position: absolute;
+  right: 20px;
+  left: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 69px;
+  gap: 16px;
 }
+.wg-configuracion__densidad {
+  top: 22px;
+  height: 36px;
+}
+.wg-configuracion__inicio {
+  top: 133px;
+  height: 24px;
+}
+.wg-configuracion__sesion {
+  top: 211px;
+  height: 36px;
+}
+/* C-3: nombre de fila Medium 17 `tinta`; descripción Regular 14 `texto`. */
+.wg-configuracion__textos,
+.wg-configuracion__inicio .wg-interruptor__textos {
+  display: flex;
+  flex-direction: column;
+}
+.wg-configuracion__nombre,
+.wg-configuracion__inicio label {
+  margin: 0;
+  color: var(--wg-tinta);
+  font-size: 17px;
+  font-weight: 500;
+}
+.wg-configuracion__descripcion,
+.wg-configuracion__inicio .wg-interruptor__descripcion {
+  color: var(--wg-texto);
+  font-size: 14px;
+}
+/* CF-03: el interruptor es el de MB-13 (44 × 24, `tokens.css`) a la derecha de sus textos. */
 .wg-configuracion__inicio > .wg-fila {
   flex: 1;
   flex-direction: row-reverse;
   justify-content: space-between;
 }
-.wg-configuracion__inicio label {
-  font-size: 24px;
-  font-weight: 500;
-}
-.wg-configuracion__nombre {
-  margin: 0;
-  font-size: 23px;
-  font-weight: 500;
-}
-/* 81:203 «Divisor»: 1 px en y = 135, a lo ancho. */
-.wg-configuracion__divisor {
-  width: calc(100% + 17px); /* 81:203 mide 922 px, hasta x = 954 */
-  height: 1px;
-  margin: 34px 0 31px;
-  border: 0;
-  background: var(--wgm-divisor, var(--wg-linea));
-}
-/* CF-03: el interruptor es el de MB-13 (44 × 24, `tokens.css`); la fila no lo redefine. La descripción va bajo el
- * nombre (MB-13 «Abrir Windgets al iniciar Windows»), Regular 14 `texto`
- * como la de Densidad (F5). */
-.wg-configuracion__inicio .wg-interruptor__textos {
-  display: flex;
-  flex-direction: column;
-}
-.wg-configuracion__inicio .wg-interruptor__descripcion {
-  color: var(--wg-texto);
-  font-size: 14px;
-}
-/* 81:205 «Cerrar sesión» empieza en y = 176 y 81:204 «Sesión» en 189 (sin centrar entre sí). El ancho de 164 px no
- * tiene regla: mide su texto (RD-33). */
-.wg-configuracion__fila:not(.wg-configuracion__inicio) {
-  align-items: flex-start;
-  padding-top: 9px;
-}
-.wg-configuracion__fila:not(.wg-configuracion__inicio) .wg-configuracion__nombre {
-  margin-top: 12px;
-}
-/* CF-02 (RD-132; F5): la fila «Densidad». Nombre Medium 17 `tinta`, descripción Regular 14 `texto`; el selector
- * segmentado (MB-14) mide 184 × 36 y va a la derecha. La disposición de la tarjeta la cierra CF-01. */
-.wg-configuracion__fila.wg-configuracion__densidad {
-  align-items: center;
-  padding-top: 0;
-}
-.wg-configuracion__textos {
-  display: flex;
-  flex-direction: column;
-}
-.wg-configuracion__nombre-fila {
-  color: var(--wg-tinta);
-  font-size: 17px;
-  font-weight: 500;
-}
-.wg-configuracion__descripcion {
-  color: var(--wg-texto);
-  font-size: 14px;
+/* CF-02: el selector segmentado de MB-14 mide 184 × 36 (opciones de 96 y 85 en la huella: miden su texto). */
+.wg-configuracion__densidad .wg-campo {
+  flex: none;
 }
 .wg-configuracion__densidad .wg-segmentado {
   width: 184px;
 }
 .wg-configuracion__densidad .wg-segmentado__opcion {
-  flex: 1;
+  flex: 1 1 auto;
 }

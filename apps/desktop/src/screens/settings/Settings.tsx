@@ -101,62 +101,79 @@ export function Settings() {
   const cambiarDensidad = useEnvioUnico(guardarDensidad);
 
   return (
-    <main aria-label="Configuración" aria-busy={inicio === null && !sinLectura} className="wg-configuracion">
-      {/* CF-02 (RD-132): la fila «Densidad» con su descripción y el selector segmentado de MB-14 a la derecha. */}
-      <div
-        className="wg-configuracion__fila wg-configuracion__densidad"
-        data-testid="configuracion-fila-densidad"
+    // CF-01 (RD-133; Figma 204:3109 y 204:3159): la tarjeta «Preferencias de la cuenta» de 842 × 326 con tres filas,
+    // cada control anclado a 20 px del borde derecho. La miga y el título son los del marco (MB-03).
+    <main
+      aria-label="Configuración"
+      aria-busy={inicio === null && !sinLectura}
+      className="wg-configuracion"
+      data-testid="configuracion-pantalla"
+    >
+      <section
+        aria-label="Preferencias de la cuenta"
+        className="wg-configuracion__tarjeta"
+        data-testid="configuracion-tarjeta"
       >
-        <span className="wg-configuracion__textos">
-          <span className="wg-configuracion__nombre-fila" aria-hidden="true">
-            Densidad
+        {/* CF-02 (RD-132): «Densidad» con su descripción y el selector segmentado de MB-14. */}
+        <div
+          className="wg-configuracion__fila wg-configuracion__densidad"
+          data-testid="configuracion-fila-densidad"
+        >
+          <span className="wg-configuracion__textos">
+            <span className="wg-configuracion__nombre" aria-hidden="true">
+              Densidad
+            </span>
+            <span className="wg-configuracion__descripcion">
+              Cambia el espacio entre filas, no el tamaño de letra.
+            </span>
           </span>
-          <span className="wg-configuracion__descripcion">
-            Cambia el espacio entre filas, no el tamaño de letra.
-          </span>
-        </span>
-        {densidad !== null && (
-          <Segmentado
-            etiqueta="Densidad"
-            etiquetaOculta
-            testId="configuracion-densidad"
-            opciones={OPCIONES_DE_DENSIDAD}
-            valor={densidad}
-            deshabilitado={cambiarDensidad.enCurso}
-            alCambiar={(valor) => void cambiarDensidad.ejecutar(valor)}
-          />
-        )}
-      </div>
-      <hr className="wg-configuracion__divisor" />
-      {/* ET01 (HE-16-HU02): el interruptor «Inicio automático». docs/rediseno.md RD-41 (Figma 81:200, 81:201): el
-          nombre a la izquierda y el interruptor a la derecha. */}
-      <div className="wg-configuracion__fila wg-configuracion__inicio" data-testid="configuracion-inicio">
-        {inicio !== null && (
-          <Interruptor
-            etiqueta="Inicio automático"
-            descripcion="Abrir Windgets al iniciar Windows"
-            testId="configuracion-inicio-interruptor"
-            activo={inicio}
-            deshabilitado={cambiarInicio.enCurso}
-            alCambiar={(activo) => void cambiarInicio.ejecutar(activo)}
-          />
-        )}
-      </div>
-      <hr className="wg-configuracion__divisor" />
-      {/* RD-41 (81:204, 81:205): la sección «Sesión» con «Cerrar sesión» a la derecha. */}
-      <section className="wg-configuracion__fila" aria-labelledby="wg-configuracion-sesion">
-        <h2 id="wg-configuracion-sesion" className="wg-configuracion__nombre">
-          Sesión
-        </h2>
-        <CerrarSesion
-          // CF-04: los fallos de cerrar sesión salen en el aviso de Error de la ventana (MB-06), no en la pantalla.
-          alFallar={(mensaje) => mostrar(mensaje, 'error')}
-          disparador={(abrir, enCurso) => (
-            <Boton disabled={enCurso} onClick={abrir}>
-              Cerrar sesión
-            </Boton>
+          {densidad !== null && (
+            <Segmentado
+              etiqueta="Densidad"
+              etiquetaOculta
+              testId="configuracion-densidad"
+              opciones={OPCIONES_DE_DENSIDAD}
+              valor={densidad}
+              deshabilitado={cambiarDensidad.enCurso}
+              alCambiar={(valor) => void cambiarDensidad.ejecutar(valor)}
+            />
           )}
-        />
+        </div>
+        {/* ET01 (HE-16-HU02) y CF-03: «Inicio automático» con su descripción y el interruptor de MB-13. */}
+        <div
+          className="wg-configuracion__fila wg-configuracion__inicio"
+          data-testid="configuracion-fila-inicio"
+        >
+          {inicio !== null && (
+            <Interruptor
+              etiqueta="Inicio automático"
+              descripcion="Abrir Windgets al iniciar Windows"
+              testId="configuracion-inicio-interruptor"
+              activo={inicio}
+              deshabilitado={cambiarInicio.enCurso}
+              alCambiar={(activo) => void cambiarInicio.ejecutar(activo)}
+            />
+          )}
+        </div>
+        {/* HE-16-HU03 y CF-04: «Sesión» con «Cerrar sesión» (MB-10 Secundario). */}
+        <section
+          className="wg-configuracion__fila wg-configuracion__sesion"
+          aria-labelledby="wg-configuracion-sesion"
+          data-testid="configuracion-fila-sesion"
+        >
+          <h2 id="wg-configuracion-sesion" className="wg-configuracion__nombre">
+            Sesión
+          </h2>
+          <CerrarSesion
+            // CF-04: los fallos de cerrar sesión salen en el aviso de Error de la ventana (MB-06), no en la pantalla.
+            alFallar={(mensaje) => mostrar(mensaje, 'error')}
+            disparador={(abrir, enCurso) => (
+              <Boton disabled={enCurso} onClick={abrir} data-testid="configuracion-cerrar-sesion">
+                Cerrar sesión
+              </Boton>
+            )}
+          />
+        </section>
       </section>
     </main>
   );
