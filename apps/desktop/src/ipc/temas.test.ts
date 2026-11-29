@@ -4,6 +4,8 @@ import { invoke, isTauri } from '@tauri-apps/api/core';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import type {
   AppError,
+  AppliedThemeView,
+  ThemeApplyParams,
   ThemeContent,
   ThemeDraftPatch,
   ThemeDraftView,
@@ -104,5 +106,45 @@ describe('MG-06t · ThemeDraftView y theme_draft_update (PW-13)', () => {
     await expect(invocar('theme_draft_update', { patch })).resolves.toEqual({ ok: false, error: fallo });
     expect(fallo.message).not.toBe('');
     expect(fallo.message).not.toBe(textos.ERROR_INESPERADO);
+  });
+});
+
+describe('MG-07 · theme_apply y la copia aplicada (PW-13)', () => {
+  it('la copia aplicada tiene el mismo contenido que el tema, con la apariencia de los widgets', () => {
+    expectTypeOf<AppliedThemeView['content']>().toEqualTypeOf<ThemeContent>();
+    expectTypeOf<ThemeApplyParams>().toEqualTypeOf<{ theme_id: string; discard_draft?: boolean }>();
+  });
+
+  it('el Núcleo simulado entrega la copia aplicada con los valores por defecto de la 0013', async () => {
+    await expect(invocar('theme_get_applied', {})).resolves.toMatchObject({
+      ok: true,
+      value: { content: APARIENCIA_INICIAL },
+    });
+  });
+
+  it('en Tauri aplica por el id del tema y lee de la copia aplicada la apariencia nueva', async () => {
+    const base = await borradorSimulado();
+    const aplicado: AppliedThemeView = {
+      theme_id: base.theme_id,
+      name: base.name,
+      content: { ...base.content, ...APARIENCIA_ELEGIDA },
+      has_unapplied_changes: false,
+      has_unsaved_changes: false,
+    };
+    vi.mocked(isTauri).mockReturnValue(true);
+    vi.mocked(invoke)
+      .mockResolvedValueOnce({ ok: true, value: { theme_id: base.theme_id } })
+      .mockResolvedValueOnce({ ok: true, value: aplicado });
+    const params: ThemeApplyParams = { theme_id: base.theme_id, discard_draft: true };
+
+    await expect(invocar('theme_apply', params)).resolves.toEqual({
+      ok: true,
+      value: { theme_id: base.theme_id },
+    });
+    await expect(invocar('theme_get_applied', {})).resolves.toEqual({ ok: true, value: aplicado });
+    expect(vi.mocked(invoke).mock.calls).toEqual([
+      ['theme_apply', { params }],
+      ['theme_get_applied', { params: {} }],
+    ]);
   });
 });
