@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useEnvioUnico } from '@/reglas/envio';
+import type { PreferenceAppDensity } from '@/types';
 import textos from '@/types/messages.es.json';
 import { Boton } from '@/ui/Boton/Boton';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
+import { Segmentado, type OpcionSegmentada } from '@/ui/Segmentado/Segmentado';
 import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { CerrarSesion } from './CerrarSesion';
@@ -14,9 +16,15 @@ import './configuracion.css';
 // - HE-16-HU03 (cerrar sesión): el botón «Cerrar sesión» abre M-11 o, con cambios sin sincronizar, M-12 (ET01, ET02,
 //   ET05).
 // - HE-16-HU01 (indicador de sincronización): es el de la ventana principal, junto al menú (D-203).
+// - CF-02 (densidad, RD-132): «Compacta» o «Cómoda», de la cuenta y sincronizada (IPC-DESK-12/13, EV-26).
+
+const OPCIONES_DE_DENSIDAD: ReadonlyArray<OpcionSegmentada<PreferenceAppDensity>> = [
+  { valor: 'compact', texto: 'Compacta', testId: 'configuracion-densidad-compacta' },
+  { valor: 'comfortable', texto: 'Cómoda', testId: 'configuracion-densidad-comoda' },
+];
 
 export function Settings() {
-  const { invocar } = useNucleo();
+  const { invocar, escuchar } = useNucleo();
   const mostrar = useMensajeDeResultado();
   const [inicio, setInicio] = useState<boolean | null>(null);
 
@@ -60,8 +68,66 @@ export function Settings() {
   );
   const cambiarInicio = useEnvioUnico(alternarInicio);
 
+  // CF-02 (CA-D1, CA-D3): la densidad guardada de la cuenta; EV-26 la trae si cambia en otro lado.
+  const [densidad, setDensidad] = useState<PreferenceAppDensity | null>(null);
+  useEffect(() => {
+    let vigente = true;
+    void invocar('preference_get', {}).then((r) => {
+      if (!vigente) return;
+      if (r.ok) setDensidad(r.value.app_density);
+      // DUDA: CF-02 la lectura fallida no está definida: no se inventa una densidad y sale el aviso de G1h.
+      else if (r.error.code !== 'session.expired') mostrar(textos.SERVICIO_NO_DISPONIBLE, 'error');
+    });
+    const dejar = escuchar('preference_changed', (carga) => setDensidad(carga.app_density));
+    return () => {
+      vigente = false;
+      dejar();
+    };
+  }, [escuchar, invocar, mostrar]);
+  // CA-D2, CA-D4 y CA-D5: guarda solo la densidad. Mientras guarda, el selector se deshabilita (E3); si falla, vuelve a
+  // la opción anterior y sale el aviso de Error de G1h.
+  const guardarDensidad = useCallback(
+    async (nueva: PreferenceAppDensity) => {
+      const anterior = densidad;
+      if (anterior === null || nueva === anterior) return;
+      setDensidad(nueva);
+      const r = await invocar('preference_set', { app_density: nueva });
+      if (r.ok) return;
+      setDensidad(anterior);
+      if (r.error.code !== 'session.expired') mostrar(textos.SERVICIO_NO_DISPONIBLE, 'error');
+    },
+    [densidad, invocar, mostrar],
+  );
+  const cambiarDensidad = useEnvioUnico(guardarDensidad);
+
   return (
     <main aria-label="Configuración" aria-busy={inicio === null && !sinLectura} className="wg-configuracion">
+      {/* CF-02 (RD-132): la fila «Densidad» con su descripción y el selector segmentado de MB-14 a la derecha. */}
+      <div
+        className="wg-configuracion__fila wg-configuracion__densidad"
+        data-testid="configuracion-fila-densidad"
+      >
+        <span className="wg-configuracion__textos">
+          <span className="wg-configuracion__nombre-fila" aria-hidden="true">
+            Densidad
+          </span>
+          <span className="wg-configuracion__descripcion">
+            Cambia el espacio entre filas, no el tamaño de letra.
+          </span>
+        </span>
+        {densidad !== null && (
+          <Segmentado
+            etiqueta="Densidad"
+            etiquetaOculta
+            testId="configuracion-densidad"
+            opciones={OPCIONES_DE_DENSIDAD}
+            valor={densidad}
+            deshabilitado={cambiarDensidad.enCurso}
+            alCambiar={(valor) => void cambiarDensidad.ejecutar(valor)}
+          />
+        )}
+      </div>
+      <hr className="wg-configuracion__divisor" />
       {/* ET01 (HE-16-HU02): el interruptor «Inicio automático». docs/rediseno.md RD-41 (Figma 81:200, 81:201): el
           nombre a la izquierda y el interruptor a la derecha. */}
       <div className="wg-configuracion__fila wg-configuracion__inicio" data-testid="configuracion-inicio">

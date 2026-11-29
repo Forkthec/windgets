@@ -8,6 +8,8 @@ export interface OpcionSegmentada<T extends string> {
   valor: T;
   texto: string;
   deshabilitada?: boolean;
+  /** El `data-testid` de la opción (la tabla «capa → `data-testid`» de cada spec). */
+  testId?: string;
 }
 
 export interface SegmentadoProps<T extends string> {
@@ -19,6 +21,10 @@ export interface SegmentadoProps<T extends string> {
   deshabilitado?: boolean;
   /** Va en la opción que recibe el foco, para llevar el cursor a ella con un error (RT-04-ET06). */
   id?: string;
+  /** El `data-testid` del grupo. */
+  testId?: string;
+  /** La etiqueta solo para lectores de pantalla, cuando la fila ya muestra el nombre (CF-02). */
+  etiquetaOculta?: boolean;
 }
 
 export function Segmentado<T extends string>({
@@ -29,6 +35,8 @@ export function Segmentado<T extends string>({
   mensaje,
   deshabilitado = false,
   id,
+  testId,
+  etiquetaOculta = false,
 }: SegmentadoProps<T>) {
   const idGrupo = useId();
   const habilitadas = deshabilitado ? [] : opciones.filter((o) => !o.deshabilitada);
@@ -44,13 +52,14 @@ export function Segmentado<T extends string>({
   };
   return (
     <div className="wg-campo">
-      <span className="wg-campo__etiqueta" id={idGrupo}>
+      <span className={etiquetaOculta ? 'wg-oculto' : 'wg-campo__etiqueta'} id={idGrupo}>
         {etiqueta}
       </span>
       <div
         className="wg-segmentado"
         role="radiogroup"
         aria-labelledby={idGrupo}
+        data-testid={testId}
         aria-invalid={mensaje ? true : undefined}
         aria-describedby={mensaje ? `${idGrupo}-mensaje` : undefined}
         onKeyDown={(e) => {
@@ -69,6 +78,7 @@ export function Segmentado<T extends string>({
             aria-checked={o.valor === valor}
             aria-pressed={o.valor === valor}
             tabIndex={o.valor === conFoco?.valor ? 0 : -1}
+            data-testid={o.testId}
             onClick={() => alCambiar(o.valor)}
           >
             {o.texto}
