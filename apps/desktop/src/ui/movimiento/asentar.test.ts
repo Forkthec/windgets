@@ -59,6 +59,17 @@ describe('A-18 · asentar', () => {
     expect(el.getAttribute('style')).toBeNull();
   });
 
+  it('avisa cuando el elemento queda en su sitio, se haya movido o no', () => {
+    vi.useFakeTimers();
+    const alAcabar = vi.fn();
+    asentar(document.createElement('div'), caja(5, 5), caja(5, 5), alAcabar);
+    expect(alAcabar).toHaveBeenCalledTimes(1);
+    asentar(document.createElement('div'), caja(60, 0), caja(0, 0), alAcabar);
+    expect(alAcabar).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(250);
+    expect(alAcabar).toHaveBeenCalledTimes(2);
+  });
+
   it('el fin de la sombra no corta el asentamiento; el del `transform` sí lo termina', () => {
     vi.useFakeTimers();
     const el = document.createElement('div');

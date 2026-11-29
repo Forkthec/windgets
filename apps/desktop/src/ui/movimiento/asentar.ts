@@ -44,11 +44,15 @@ export function transformDelAsentamiento(desde: Caja, hasta: Caja): string {
 /**
  * Asienta `el` desde la caja `desde` hasta la caja `hasta`, que es donde ya está. Al terminar quita la clase y deja
  * `transform: none`. Devuelve cómo cortar el asentamiento (por ejemplo, si el elemento se vuelve a arrastrar). Con
- * las dos cajas iguales no hace nada.
+ * las dos cajas iguales no mueve nada. `alAcabar` se llama cuando el elemento queda en su sitio, también si no se
+ * movió o si el asentamiento se cortó.
  */
-export function asentar(el: HTMLElement, desde: Caja, hasta: Caja): () => void {
+export function asentar(el: HTMLElement, desde: Caja, hasta: Caja, alAcabar?: () => void): () => void {
   const transform = transformDelAsentamiento(desde, hasta);
-  if (!transform) return () => {};
+  if (!transform) {
+    alAcabar?.();
+    return () => {};
+  }
   // Un asentamiento anterior del mismo elemento no puede cortar el nuevo con su seguro.
   enCurso.get(el)?.();
   // El punto de partida se calcula sin transición; con él leído, quitar el `transform` es lo que se anima.
@@ -70,6 +74,7 @@ export function asentar(el: HTMLElement, desde: Caja, hasta: Caja): () => void {
     el.classList.remove(CLASE_DE_ASENTAMIENTO);
     el.style.transformOrigin = '';
     enCurso.delete(el);
+    alAcabar?.();
   };
   el.addEventListener('transitionend', alTerminar);
   const seguro = setTimeout(terminar, duracionDeLaTransicion(el) + SEGURO_DE_SALIDA);
