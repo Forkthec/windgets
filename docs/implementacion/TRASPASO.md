@@ -8,12 +8,8 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `db243ce` (P65: AN-05). Los PR #87, #88 y #89 se fusionaron con squash el 29-nov por indicación de la
-  persona.
-- La corrección de la tarjeta recortada al arrastrar en el Kanban está en el PR #90 en borrador (`paso-66-recorte-kanban`,
-  base `main`, ya con `main` traído por merge; ocupa P66 y RD-135), hecha por otra sesión. Fusionarlo requiere
-  indicación explícita de la persona. Su copia de trabajo es `D:\Documentos\GPI\windgets-paso-66` (worktree); haz
-  `git pull` allí antes de seguir.
+- `main` en `ee942db` (P66: la tarjeta arrastrada se ve entera, RD-135). Los PR #87 a #90 se fusionaron con squash el 29-nov;
+  la persona dio permiso para fusionar con la CI en verde y seguir con la cola.
 - `COLA.md`: 49 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
@@ -25,6 +21,7 @@ cualquier apunte**.
 | #87 | MG-06 | Forma, sombra, Oscurecer y Desenfocar en `ThemeContent` y en `theme_draft_update`, con sus códigos; R19 | — |
 | #88 | MG-06t, MG-07r, MG-07 | Pruebas del contrato del borrador del tema y de aplicarlo | — |
 | #89 | AN-05 | Arrastre y asentamiento de widgets y tarjetas; línea de inserción en el Kanban | RD-134 |
+| #90 | — (defecto de AN-05) | La tarjeta que se arrastra en el Kanban se ve entera | RD-135 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -35,7 +32,7 @@ cualquier apunte**.
 
 1. Lee completos [`docs/AGENTS.md`](../AGENTS.md) y [`RELEVO.md`](RELEVO.md); sigue el arranque de `RELEVO.md` §7.
 2. Hora en Colombia: `Get-Date` (PowerShell).
-3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si el PR #90 sigue
+3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si hay un PR de la cola
    abierto, pregunta antes de fusionarlo.
 4. Si la CI de `main` está en rojo, arreglarla es la siguiente pieza.
 
