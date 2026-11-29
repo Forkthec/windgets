@@ -15,7 +15,7 @@ cualquier apunte**.
   explícita de la persona.
 - La corrección de la tarjeta recortada al arrastrar en el Kanban está en el PR #90 en borrador (`paso-66-recorte-kanban`,
   base `paso-65-arrastre`; ocupa P66 y RD-135), hecha por otra sesión. Va después de #89; al fusionar #89, pasa la base
-  de #90 a `main`. Esa sesión usó la carpeta `D:\Documentos\GPI\windgets`: antes de cambiar de rama allí, mira `git status`.
+  de #90 a `main`. Su copia de trabajo es `D:\Documentos\GPI\windgets-paso-66` (worktree).
 - `COLA.md`: 49 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
