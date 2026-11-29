@@ -256,10 +256,14 @@ export function VentanaPrincipal({
   useEffect(() => {
     fondo.current?.toggleAttribute('inert', emergentes > 0);
   }, [emergentes, sesion]);
-  const bloquear = useCallback(
-    (abierta: boolean) => setEmergentes((n) => Math.max(0, n + (abierta ? 1 : -1))),
-    [],
-  );
+  // RD-103: al cerrar la última ventana el fondo deja de ser inerte en el acto, no en el dibujo siguiente: la ventana
+  // devuelve el foco a quien la abrió en ese mismo momento, y el navegador no enfoca nada dentro de un `inert`.
+  const abiertas = useRef(0);
+  const bloquear = useCallback((abierta: boolean) => {
+    abiertas.current = Math.max(0, abiertas.current + (abierta ? 1 : -1));
+    if (abiertas.current === 0) fondo.current?.removeAttribute('inert');
+    setEmergentes(abiertas.current);
+  }, []);
 
   // RD-70 (D-07): Windi vive en un panel lateral, no en una pantalla; `'windi'` (menú antiguo, EV-23 desde el widget
   // Windi o la última pantalla guardada) abre el panel sobre la pantalla actual.
