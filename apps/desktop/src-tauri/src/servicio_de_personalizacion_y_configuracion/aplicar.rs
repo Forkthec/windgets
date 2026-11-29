@@ -4,7 +4,7 @@
 
 use serde_json::Value;
 
-use super::guardado::{columnas, datos_descargados, validar_colores};
+use super::guardado::{columnas, datos_descargados, enlazar, validar_colores};
 use super::*;
 use crate::repositorios_y_archivos_locales::encolar_cambio;
 use crate::servicio_de_sesion::{ConMensaje, instante};
@@ -213,7 +213,7 @@ impl ServicioDePersonalizacion {
             .bind(&ahora)
             .bind(mods.to_string());
         for (_, valor) in &valores {
-            consulta = consulta.bind(valor.as_str().map(str::to_string));
+            consulta = enlazar(consulta, valor);
         }
         consulta.execute(&mut *tx).await.map_err(de_sqlx)?;
         encolar_cambio(&mut tx, "applied_theme", user_id, "upsert", &fields, &ahora)

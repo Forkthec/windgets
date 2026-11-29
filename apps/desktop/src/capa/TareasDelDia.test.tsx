@@ -26,6 +26,10 @@ const ESTADO: LayerInitialState = {
     colors: { primary: '#96B2B2', secondary: '#829890', text: '#14201C' },
     palette_id: null,
     font: { id: 'nunito', size: 'medium' },
+    widget_shape: 'suaves',
+    widget_shadow: false,
+    background_dim: 0,
+    background_blur_px: 0,
   },
   widgets: [
     { widget_id: 'tareas', type: 'daily_tasks', x: 380, y: 40, width: 360, height: 520, is_active: true },

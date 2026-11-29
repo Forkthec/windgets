@@ -123,6 +123,19 @@ pub struct ThemeDraftPatch {
     #[ts(optional)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub font_size: Option<FontSize>,
+    // MG-06 (S13): llegan sin tipo cerrado para responder su código si el valor no está en la lista.
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub widget_shape: Option<String>,
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub widget_shadow: Option<bool>,
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub background_dim: Option<i64>,
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub background_blur_px: Option<i64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

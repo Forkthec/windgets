@@ -13,6 +13,10 @@ const POR_DEFECTO: ThemeContent = {
   colors: { primary: '#123456', secondary: '#654321', text: '#FFFFFF' },
   palette_id: null,
   font: { id: 'nunito', size: 'medium' },
+  widget_shape: 'suaves',
+  widget_shadow: false,
+  background_dim: 0,
+  background_blur_px: 0,
 };
 
 const DEL_CATALOGO: ThemeContent = {

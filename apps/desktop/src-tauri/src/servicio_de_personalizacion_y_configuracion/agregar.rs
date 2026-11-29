@@ -543,8 +543,15 @@ impl ServicioDePersonalizacion {
             ("text", Configuracion::Texto(texto)) => {
                 vec![("text_content", Value::from(Self::validar_texto(texto)?))]
             }
-            // Solo Clima y Texto tienen «Configurar» (ET01, `can_configure`).
-            _ => return Err(inesperado()),
+            // Solo Clima y Texto tienen «Configurar» (ET01, `can_configure`). R19 (MG-06): otro tipo responde su código
+            // y no el genérico. DUDA: MG-06 el texto no está definido; se usa el de G1h.
+            _ => {
+                return Err(error(
+                    ErrorCode::WidgetNotConfigurable,
+                    messages::SERVICIO_NO_DISPONIBLE,
+                    None,
+                ));
+            }
         };
         let ahora = instante(ahora_ms).0;
         let (fields, mods) = campos(&valores, &ahora);

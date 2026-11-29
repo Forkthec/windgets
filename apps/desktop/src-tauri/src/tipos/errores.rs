@@ -216,6 +216,16 @@ pub enum ErrorCode {
     // ── Marco y componentes base (MB, C3, L4, AN) ──
     // ── Planificador (PL) ──
     // ── Personalización y widgets (PW, MG) ──
+    #[serde(rename = "widget_shape.invalid")]
+    WidgetShapeInvalid,
+    #[serde(rename = "background_dim.invalid")]
+    BackgroundDimInvalid,
+    #[serde(rename = "background_blur.invalid")]
+    BackgroundBlurInvalid,
+    #[serde(rename = "draft.not_open")]
+    DraftNotOpen,
+    #[serde(rename = "widget.not_configurable")]
+    WidgetNotConfigurable,
     // ── Configuración (CF) ──
     // ── Windi (WI) ──
     // ── Cuenta y acceso (AC) ──

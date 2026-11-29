@@ -41,6 +41,10 @@ const contenido = (colors: ThemeContent['colors']): ThemeContent => ({
   colors,
   palette_id: null,
   font: { id: 'rubik', size: 'medium' },
+  widget_shape: 'suaves',
+  widget_shadow: false,
+  background_dim: 0,
+  background_blur_px: 0,
 });
 
 afterEach(cleanup);

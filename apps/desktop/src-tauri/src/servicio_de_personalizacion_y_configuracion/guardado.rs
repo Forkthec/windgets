@@ -65,7 +65,31 @@ pub(super) fn columnas(contenido: &ThemeContent) -> Vec<(&'static str, Value)> {
             "font_size",
             Value::from(tamano_a_texto(&contenido.font.size)),
         ),
+        // MG-06 (S13): forma y sombra de los widgets, Oscurecer y Desenfocar.
+        (
+            "widget_shape",
+            Value::from(forma_a_texto(&contenido.widget_shape)),
+        ),
+        ("widget_shadow", Value::from(contenido.widget_shadow)),
+        ("background_dim", Value::from(contenido.background_dim)),
+        (
+            "background_blur_px",
+            Value::from(contenido.background_blur_px),
+        ),
     ]
+}
+
+/// Enlaza un valor de [`columnas`] con su tipo: texto o nulo, número, y booleano como 0 o 1 (las columnas de la
+/// 0013 en SQLite). Antes de MG-06 todas eran texto.
+pub(super) fn enlazar<'q>(
+    consulta: sqlx::query::Query<'q, sqlx::Sqlite, sqlx::sqlite::SqliteArguments<'q>>,
+    valor: &Value,
+) -> sqlx::query::Query<'q, sqlx::Sqlite, sqlx::sqlite::SqliteArguments<'q>> {
+    match valor {
+        Value::Bool(b) => consulta.bind(i64::from(*b)),
+        Value::Number(n) => consulta.bind(n.as_i64()),
+        _ => consulta.bind(valor.as_str().map(str::to_string)),
+    }
 }
 
 impl ServicioDePersonalizacion {
@@ -187,7 +211,7 @@ impl ServicioDePersonalizacion {
                 .bind(mods.to_string())
                 .bind(&borrador.name);
             for (_, valor) in &valores {
-                consulta = consulta.bind(valor.as_str().map(str::to_string));
+                consulta = enlazar(consulta, valor);
             }
             consulta.execute(&mut *tx).await.map_err(de_sqlx)?;
         } else {
@@ -201,7 +225,7 @@ impl ServicioDePersonalizacion {
             );
             let mut consulta = sqlx::query(&sql);
             for (_, valor) in &valores {
-                consulta = consulta.bind(valor.as_str().map(str::to_string));
+                consulta = enlazar(consulta, valor);
             }
             consulta
                 .bind(mods.to_string())

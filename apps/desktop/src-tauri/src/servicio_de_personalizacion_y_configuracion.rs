@@ -22,7 +22,7 @@ use crate::tipos::{
     ThemeColors, ThemeContent, ThemeContentFont, ThemeDraftPatch, ThemeDraftPatchBackground,
     ThemeDraftPatchColors, ThemeDraftPatchColorsPrimary, ThemeDraftPatchColorsSecondary,
     ThemeDraftPatchColorsText, ThemeDraftResetParamsPart, ThemeDraftStatus, ThemeDraftView,
-    ThemeSummary, Uuid,
+    ThemeSummary, Uuid, WidgetShape,
 };
 
 /// Identificador del tema inicial cuando la base local aún no lo trae (primer inicio sin la primera descarga).
@@ -88,10 +88,89 @@ fn origen_de_texto(valor: &str) -> BackgroundSource {
     }
 }
 
+/// MG-06: la forma guardada; `suaves` si no es ninguna de las tres (la columna lo impide con su `CHECK`).
+pub(crate) fn forma_de_texto(valor: &str) -> WidgetShape {
+    match valor {
+        "rectas" => WidgetShape::Rectas,
+        "redondas" => WidgetShape::Redondas,
+        _ => WidgetShape::Suaves,
+    }
+}
+
+pub(crate) fn forma_a_texto(forma: &WidgetShape) -> &'static str {
+    match forma {
+        WidgetShape::Rectas => "rectas",
+        WidgetShape::Suaves => "suaves",
+        WidgetShape::Redondas => "redondas",
+    }
+}
+
+/// MG-06 (PW-13 parte 8): los valores que admiten Oscurecer y Desenfocar.
+const OSCURECIMIENTOS: [i64; 5] = [0, 15, 30, 45, 60];
+const DESENFOQUES: [i64; 3] = [0, 2, 4];
+
+/// MG-06: los campos nuevos del parche, ya comprobados. Un valor fuera de su lista responde su código y su mensaje
+/// en el campo, y el borrador no cambia (S13).
+struct AparienciaPedida {
+    forma: Option<WidgetShape>,
+    sombra: Option<bool>,
+    oscurecer: Option<i64>,
+    desenfocar: Option<i64>,
+}
+
+fn apariencia_pedida(cambio: &ThemeDraftPatch) -> Result<AparienciaPedida, AppError> {
+    let forma = match cambio.widget_shape.as_deref() {
+        None => None,
+        Some(v @ ("rectas" | "suaves" | "redondas")) => Some(forma_de_texto(v)),
+        Some(_) => {
+            return Err(error(
+                ErrorCode::WidgetShapeInvalid,
+                messages::FORMA_FUERA_DE_LA_LISTA,
+                Some("widget_shape"),
+            ));
+        }
+    };
+    if let Some(v) = cambio.background_dim
+        && !OSCURECIMIENTOS.contains(&v)
+    {
+        return Err(error(
+            ErrorCode::BackgroundDimInvalid,
+            messages::OSCURECIMIENTO_FUERA_DE_LA_LISTA,
+            Some("background_dim"),
+        ));
+    }
+    if let Some(v) = cambio.background_blur_px
+        && !DESENFOQUES.contains(&v)
+    {
+        return Err(error(
+            ErrorCode::BackgroundBlurInvalid,
+            messages::DESENFOQUE_FUERA_DE_LA_LISTA,
+            Some("background_blur_px"),
+        ));
+    }
+    Ok(AparienciaPedida {
+        forma,
+        sombra: cambio.widget_shadow,
+        oscurecer: cambio.background_dim,
+        desenfocar: cambio.background_blur_px,
+    })
+}
+
+/// R19 (MG-06): el borrador desapareció entre abrirlo y usarlo (por ejemplo, se descartó a la vez). Antes caía en el
+/// genérico. DUDA: MG-06 el texto no está definido; se usa el de G1h.
+fn sin_borrador() -> AppError {
+    error(
+        ErrorCode::DraftNotOpen,
+        messages::SERVICIO_NO_DISPONIBLE,
+        None,
+    )
+}
+
 fn contenido_de_fila(fila: &SqliteRow) -> Result<ThemeContent, sqlx::Error> {
     let origen: String = fila.try_get("background_source")?;
     let tamano: String = fila.try_get("font_size")?;
     let propia: Option<String> = fila.try_get("background_uploaded_image_id")?;
+    let forma: String = fila.try_get("widget_shape")?;
     Ok(ThemeContent {
         template_id: fila.try_get("template_id")?,
         background: ThemeBackground {
@@ -109,6 +188,10 @@ fn contenido_de_fila(fila: &SqliteRow) -> Result<ThemeContent, sqlx::Error> {
             id: fila.try_get("font_id")?,
             size: texto_de_fuente(&tamano),
         },
+        widget_shape: forma_de_texto(&forma),
+        widget_shadow: fila.try_get("widget_shadow")?,
+        background_dim: fila.try_get("background_dim")?,
+        background_blur_px: fila.try_get("background_blur_px")?,
     })
 }
 
@@ -163,7 +246,7 @@ fn es_la_misma_copia(copia: &ThemeContent, contenido: &ThemeContent) -> bool {
 }
 
 const COLUMNAS_DEL_TEMA: &str = "template_id, background_source, background_catalog_image_id, \
-     background_uploaded_image_id, color_primary, color_secondary, color_text, font_id, font_size";
+     background_uploaded_image_id, color_primary, color_secondary, color_text, font_id, font_size,      widget_shape, widget_shadow, background_dim, background_blur_px";
 
 impl ServicioDePersonalizacion {
     pub fn nuevo() -> Self {
@@ -289,6 +372,11 @@ impl ServicioDePersonalizacion {
                 id: fuente,
                 size: FontSize::Medium,
             },
+            // MG-06: los valores por defecto de la 0013.
+            widget_shape: WidgetShape::Suaves,
+            widget_shadow: false,
+            background_dim: 0,
+            background_blur_px: 0,
         })
     }
 
@@ -534,6 +622,7 @@ impl ServicioDePersonalizacion {
             Some(None) => Some(None),
             None => None,
         };
+        let apariencia = apariencia_pedida(cambio)?;
         self.con_borrador(|b| {
             b.as_mut().map(|borrador| {
                 if let Some(plantilla) = &cambio.template_id {
@@ -572,10 +661,23 @@ impl ServicioDePersonalizacion {
                     // HE-02-HU07: un color cambiado a mano deja la paleta en «Personalizada».
                     borrador.contenido.palette_id = None;
                 }
+                // MG-06 (S13): forma, sombra, Oscurecer y Desenfocar; cada uno solo si llega.
+                if let Some(forma) = apariencia.forma {
+                    borrador.contenido.widget_shape = forma;
+                }
+                if let Some(sombra) = apariencia.sombra {
+                    borrador.contenido.widget_shadow = sombra;
+                }
+                if let Some(nivel) = apariencia.oscurecer {
+                    borrador.contenido.background_dim = nivel;
+                }
+                if let Some(px) = apariencia.desenfocar {
+                    borrador.contenido.background_blur_px = px;
+                }
                 borrador.vista()
             })
         })
-        .ok_or_else(inesperado)
+        .ok_or_else(sin_borrador)
     }
 
     /// El fondo que pide el parche, ya comprobado: la imagen del catálogo o la propia debe existir
@@ -720,7 +822,7 @@ impl ServicioDePersonalizacion {
                 borrador.vista()
             })
         })
-        .ok_or_else(inesperado)
+        .ok_or_else(sin_borrador)
     }
 
     /// La fuente debe estar en el catálogo de tipografías (`font.not_found`, sin texto; HE-02-HU06-ET03).
@@ -947,6 +1049,8 @@ fn widget_no_existe() -> AppError {
 mod pruebas_de_agregar_clima;
 #[cfg(test)]
 mod pruebas_de_agregar_imagen;
+#[cfg(test)]
+mod pruebas_de_apariencia;
 #[cfg(test)]
 mod pruebas_de_aplicar;
 #[cfg(test)]
