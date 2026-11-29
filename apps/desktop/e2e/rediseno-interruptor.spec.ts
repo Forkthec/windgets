@@ -149,7 +149,7 @@ test('CF-03 · En Configuración el interruptor es el de MB-13 y la fila lleva s
   const caja = await interruptor.boundingBox();
   expect([caja?.width, caja?.height]).toEqual([44, 24]);
   await expect(
-    page.getByTestId('configuracion-inicio').getByText('Abrir Windgets al iniciar Windows'),
+    page.getByTestId('configuracion-fila-inicio').getByText('Abrir Windgets al iniciar Windows'),
   ).toBeVisible();
   await expect(interruptor).toHaveAccessibleDescription('Abrir Windgets al iniciar Windows');
 });

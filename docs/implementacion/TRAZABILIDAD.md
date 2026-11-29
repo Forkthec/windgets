@@ -400,8 +400,8 @@ Total: 436 marcos (familias) × 4 temas = 1744 celdas: 1607 en «Pendiente» y 1
 
 | Marco (nodo) | Nombre | Archivo F | Pieza(s) de spec | HU/CA | Prueba automática (archivo desde la raíz del repo y test, o «falta») | Geometría (Playwright sí/no) | Claro | Oscuro | Rosa | Enfoque | Notas/desvío |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 204:3109 / 233:24723 / 204:23428 / 204:23478 | Configuración | F5 | CF-01 | CF-01 · HE-16 | apps/desktop/src/screens/settings/Settings.test.tsx | sí | Pendiente | Pendiente | Pendiente | Pendiente | — |
-| 204:3159 / 233:24743 / 204:23528 / 204:23578 | Configuración · Cómoda | F5 | CF-01 | CF-01 · HE-16 | apps/desktop/src/screens/settings/Settings.test.tsx | sí | Pendiente | Pendiente | Pendiente | Pendiente | — |
+| 204:3109 / 233:24723 / 204:23428 / 204:23478 | Configuración | F5 | CF-01 | CF-01 · HE-16 | apps/desktop/src/screens/settings/Settings.test.tsx, apps/desktop/src/screens/settings/Densidad.test.tsx, apps/desktop/e2e/configuracion.spec.ts | sí | Pendiente | Pendiente | Pendiente | Pendiente | — |
+| 204:3159 / 233:24743 / 204:23528 / 204:23578 | Configuración · Cómoda | F5 | CF-01 | CF-01 · HE-16 | apps/desktop/src/screens/settings/Settings.test.tsx, apps/desktop/src/screens/settings/Densidad.test.tsx, apps/desktop/e2e/configuracion.spec.ts | sí | Pendiente | Pendiente | Pendiente | Pendiente | — |
 | 204:25989 / 233:24763 / 204:26089 / 204:26189 | Overlay · M-11 | F5 | CF-04, AC-09 | CF-04 · HE-16; AC-09 · HE-16 | apps/desktop/src/screens/settings/Settings.test.tsx | sí | Pendiente | Pendiente | Pendiente | Pendiente | — |
 | 204:26002 / 233:24776 / 204:26102 / 204:26202 | Overlay · M-12 | F5 | CF-04, AC-09 | CF-04 · HE-16; AC-09 · HE-16 | apps/desktop/src/screens/settings/Settings.test.tsx | sí | Pendiente | Pendiente | Pendiente | Pendiente | — |
 | 204:26015 / 233:24789 / 204:26115 / 204:26215 | Overlay · Windi | F5 | CF-06 | CF-06 · HE-16 | apps/desktop/src/screens/windi/Windi.test.tsx «RD-36 · Windi con su ilustración y la propuesta con «PROPUESTA»» | sí | Pendiente | Pendiente | Pendiente | Pendiente | — |

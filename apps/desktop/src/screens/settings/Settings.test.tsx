@@ -196,7 +196,7 @@ describe('HE-16-HU02 · Alternar el inicio automático en la pantalla Configurac
     const descripcion = screen.getByText('Abrir Windgets al iniciar Windows');
     expect(interruptor.getAttribute('aria-describedby')).toBe(descripcion.id);
     expect(interruptor.dataset.testid).toBe('configuracion-inicio-interruptor');
-    expect(interruptor.closest('[data-testid="configuracion-inicio"]')).toBeTruthy();
+    expect(interruptor.closest('[data-testid="configuracion-fila-inicio"]')).toBeTruthy();
   });
 
   it('CF-03 · R06: si falla la lectura, sale el aviso de Error con su texto y la pantalla no queda esperando', async () => {
@@ -267,12 +267,43 @@ describe('HE-16-HU02 · Alternar el inicio automático en la pantalla Configurac
     expect(screen.queryByText('Sesión cerrada.')).toBeNull();
   });
 
-  it('RD-41 · «Inicio automático» y la sección «Sesión» con «Cerrar sesión»', async () => {
+  it('CF-01 (a) · la tarjeta «Preferencias de la cuenta» lleva las tres filas con sus textos, sin divisores', async () => {
     await abrirConfiguracion(0);
     const configuracion = screen.getByRole('main', { name: 'Configuración' });
-    const sesion = within(configuracion).getByRole('region', { name: 'Sesión' });
+    expect(configuracion.dataset.testid).toBe('configuracion-pantalla');
+    const tarjeta = within(configuracion).getByRole('region', { name: 'Preferencias de la cuenta' });
+    expect(tarjeta.dataset.testid).toBe('configuracion-tarjeta');
+    const filas = Array.from(tarjeta.querySelectorAll('[data-testid^="configuracion-fila-"]')).map(
+      (f) => (f as HTMLElement).dataset.testid,
+    );
+    expect(filas).toEqual([
+      'configuracion-fila-densidad',
+      'configuracion-fila-inicio',
+      'configuracion-fila-sesion',
+    ]);
+    for (const texto of [
+      'Densidad',
+      'Cambia el espacio entre filas, no el tamaño de letra.',
+      'Compacta',
+      'Cómoda',
+      'Inicio automático',
+      'Abrir Windgets al iniciar Windows',
+      'Sesión',
+      'Cerrar sesión',
+    ])
+      expect(tarjeta.textContent).toContain(texto);
+    const sesion = within(tarjeta).getByRole('region', { name: 'Sesión' });
     expect(within(sesion).getByRole('heading', { level: 2, name: 'Sesión' })).toBeTruthy();
-    expect(within(sesion).getByRole('button', { name: 'Cerrar sesión' })).toBeTruthy();
-    expect(configuracion.querySelector('hr.wg-configuracion__divisor')).toBeTruthy();
+    expect(within(sesion).getByRole('button', { name: 'Cerrar sesión' }).dataset.testid).toBe(
+      'configuracion-cerrar-sesion',
+    );
+    expect(configuracion.querySelector('hr')).toBeNull();
+    // La tarjeta del marco lleva el nombre de la pantalla, para su alto fijo de 326 (`configuracion.css`).
+    expect(screen.getByTestId('marco-tarjeta').dataset.pantalla).toBe('settings');
+  });
+
+  it('CF-01 (g) · sin esqueleto: las dos lecturas son locales', async () => {
+    await abrirConfiguracion(0);
+    expect(document.querySelector('.wg-esqueleto')).toBeNull();
   });
 });
