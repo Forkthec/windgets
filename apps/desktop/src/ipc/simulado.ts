@@ -5,6 +5,7 @@ import type {
   Column,
   CommandMap,
   CommandName,
+  Preference,
   Result,
   ThemeDraftView,
   WidgetItem,
@@ -51,6 +52,7 @@ const tarjetasSimuladas: Card[] = [];
 // responde `windi.unavailable` (CA08).
 const conversacionSimulada: WindiMessage[] = [];
 let inicioAutomaticoSimulado = false;
+const preferenciasSimuladas: Preference = { board_card_view: 'compact', app_density: 'compact' };
 
 function tableroSimulado(): BoardColumn[] {
   return COLUMNAS_SIMULADAS.map((column) => {
@@ -347,6 +349,13 @@ const respuestas: Respuestas = {
   // HE-17-HU03: fuera de Tauri no hay programa que cerrar.
   app_exit: () => ({ ok: true, value: null }),
   autostart_get: () => ({ ok: true, value: { enabled: inicioAutomaticoSimulado } }),
+  // IPC-DESK-12/13 (MG-03, MG-05): guarda solo los campos que llegan; sin elegir, las dos compactas.
+  preference_get: () => ({ ok: true, value: { ...preferenciasSimuladas } }),
+  preference_set: (cambios) => {
+    if (cambios.board_card_view) preferenciasSimuladas.board_card_view = cambios.board_card_view;
+    if (cambios.app_density) preferenciasSimuladas.app_density = cambios.app_density;
+    return { ok: true, value: null };
+  },
   autostart_set: ({ enabled }) => {
     inicioAutomaticoSimulado = enabled;
     return {
