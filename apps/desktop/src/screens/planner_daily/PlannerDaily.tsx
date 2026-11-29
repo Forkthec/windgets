@@ -8,6 +8,7 @@ import { useNucleo, useParametrosDeNavegacion } from '@/ventana_principal/Ventan
 import { fechaLarga } from '../tarjeta/fechas';
 import { NOMBRE_DE_PRIORIDAD, NOMBRE_DE_TIPO } from '../tarjeta/nombres';
 import './planificador.css';
+import { ProximasAVencer } from './ProximasAVencer';
 import { Saludo } from './Saludo';
 import { useVentanasDeTarjeta } from '../tarjeta/useVentanasDeTarjeta';
 
@@ -239,50 +240,56 @@ export function PlannerDaily() {
         </div>
       )}
       {!esqueleto && dia && (
-        <>
-          {/* ET01: la fecha de hoy y la lista de tarjetas. RD-40: la fecha larga, bajo el saludo (PL-01, MB-08).
+        <div className="wg-planificador__columnas">
+          <div className="wg-planificador__principal">
+            {/* ET01: la fecha de hoy y la lista de tarjetas. RD-40: la fecha larga, bajo el saludo (PL-01, MB-08).
               ET11, ET12 (D-214): «Nueva tarjeta» abre el Formulario de tarjeta con la fecha límite de hoy, que el
               usuario puede cambiar; se crea con las reglas de HE-07-HU01 y muestra «Tarjeta creada.». También
               acompaña al estado vacío (ET06; HE-12-HU03-ET06). */}
-          <div className="wg-fila wg-planificador__cabecera">
-            <Saludo fecha={fechaLarga(dia.date)} />
-            <Boton principal onClick={() => tarjetas.abrirNueva(dia.date)}>
-              Nueva tarjeta
-            </Boton>
+            <div className="wg-fila wg-planificador__cabecera">
+              <Saludo fecha={fechaLarga(dia.date)} />
+              <Boton principal onClick={() => tarjetas.abrirNueva(dia.date)}>
+                Nueva tarjeta
+              </Boton>
+            </div>
+            {dia.items.length === 0 ? (
+              // ET06
+              <EstadoVacio texto="No tienes tarjetas para hoy." />
+            ) : (
+              <>
+                {/* HE-12-HU03-ET06: sin tarjetas no hay resumen. */}
+                <Resumen summary={dia.summary} />
+                {/* ET02, ET03: por hora y después las sin hora, como las ordena el Núcleo. */}
+                <ul
+                  className="wg-columna__tarjetas wg-planificador"
+                  aria-label="Tarjetas de hoy"
+                  data-testid="planificador-lista"
+                >
+                  {dia.items.map((item) => (
+                    <Elemento
+                      key={item.card.id}
+                      item={
+                        elegidas.has(item.card.id)
+                          ? {
+                              ...item,
+                              card: { ...item.card, is_completed: elegidas.get(item.card.id) === true },
+                            }
+                          : item
+                      }
+                      etiquetas={etiquetas}
+                      alAbrir={tarjetas.abrirDetalle}
+                      alCompletar={completar}
+                    />
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
-          {dia.items.length === 0 ? (
-            // ET06
-            <EstadoVacio texto="No tienes tarjetas para hoy." />
-          ) : (
-            <>
-              {/* HE-12-HU03-ET06: sin tarjetas no hay resumen. */}
-              <Resumen summary={dia.summary} />
-              {/* ET02, ET03: por hora y después las sin hora, como las ordena el Núcleo. */}
-              <ul
-                className="wg-columna__tarjetas wg-planificador"
-                aria-label="Tarjetas de hoy"
-                data-testid="planificador-lista"
-              >
-                {dia.items.map((item) => (
-                  <Elemento
-                    key={item.card.id}
-                    item={
-                      elegidas.has(item.card.id)
-                        ? {
-                            ...item,
-                            card: { ...item.card, is_completed: elegidas.get(item.card.id) === true },
-                          }
-                        : item
-                    }
-                    etiquetas={etiquetas}
-                    alAbrir={tarjetas.abrirDetalle}
-                    alCompletar={completar}
-                  />
-                ))}
-              </ul>
-            </>
-          )}
-        </>
+          {/* PL-01c (S12): la columna derecha; el mini calendario es de PL-01b. */}
+          <div className="wg-planificador__derecha">
+            <ProximasAVencer dia={dia} alAbrir={tarjetas.abrirDetalle} />
+          </div>
+        </div>
       )}
       {tarjetas.ventanas}
     </main>

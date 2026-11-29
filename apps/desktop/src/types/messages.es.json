@@ -108,6 +108,8 @@
   "PALETA_NO_DISPONIBLE": "Esta paleta ya no está disponible. Elige otra.",
   "PERFIL_NO_DISPONIBLE": "No pudimos cargar tu perfil. Mostramos el saludo sin tu nombre.",
   "PERSONALIZACION_REMOTA_CON_CAMBIOS": "Se aplicó una personalización más reciente desde otro computador. Tus cambios sin guardar se conservan.",
+  "PROXIMAS_NO_CARGAN": "No pudimos cargar las próximas tarjetas. Intenta de nuevo más tarde.",
+  "PROXIMAS_VACIAS": "No tienes tarjetas próximas a vencer.",
   "RANGO_MUY_LARGO": "El rango máximo es de un año.",
   "REENVIO_EN_SEGUNDOS": "Puedes pedir un nuevo código en <segundos restantes> s.",
   "SALIR_SIN_GUARDAR": "Tienes cambios sin guardar. ¿Deseas salir sin guardarlos?",

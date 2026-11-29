@@ -94,6 +94,49 @@ for (const tamano of TAMANOS)
 
 const fila1 = (page: Page) => page.getByTestId('planificador-lista').getByRole('listitem').first();
 
+test('PL-01c · «Próximas a vencer» en (751, 104), 317 × 154, con filas de 30 (1200×800)', async ({
+  page,
+}) => {
+  await entrar(page, TAMANOS[0], ['Exposición', 'Revisar', 'Entrega final', 'Cuarta']);
+  const panel = await caja(page, 'planificador-proximas');
+  cerca(panel.x, 751, 'x del panel');
+  cerca(panel.y, 104, 'y del panel');
+  cerca(panel.width, 317, 'ancho del panel');
+  cerca(panel.height, 154, 'alto del panel');
+  const seccion = page.getByTestId('planificador-proximas');
+  const titulo = await seccion.getByRole('heading').boundingBox();
+  cerca(titulo?.x ?? 0, 763, 'x del título');
+  cerca(titulo?.y ?? 0, 116, 'y del título');
+  const filas = seccion.getByRole('button');
+  await expect(filas).toHaveCount(3);
+  for (const [i, fila] of (await filas.all()).entries()) {
+    const nombre = await fila.locator('.wg-proximas__nombre').boundingBox();
+    cerca(nombre?.x ?? 0, 766, `x de la fila ${i + 1}`);
+    cerca(nombre?.y ?? 0, 153 + 30 * i, `y de la fila ${i + 1}`);
+    const icono = await fila.locator('.wg-icono').boundingBox();
+    cerca(icono?.x ?? 0, 1042, `x del ícono ${i + 1}`);
+    cerca(icono?.width ?? 0, 14, `ancho del ícono ${i + 1}`);
+  }
+  // Enter abre el Detalle y al cerrarlo el foco vuelve a la fila.
+  await filas.first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Detalle de tarjeta' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(filas.first()).toBeFocused();
+  expect(await sinDesplazamiento(page)).toBe(true);
+});
+
+test('PL-01c · a 960×600 el panel pasa debajo de la lista, sin desplazar la página', async ({ page }) => {
+  await entrar(page, TAMANOS[1], ['Exposición', 'Revisar']);
+  const lista = await caja(page, 'planificador-lista');
+  const panel = await caja(page, 'planificador-proximas');
+  cerca(panel.x, 201, 'x del panel');
+  expect(panel.y).toBeGreaterThanOrEqual(lista.y + lista.height);
+  expect(panel.y + panel.height).toBeLessThanOrEqual(600);
+  expect(await sinDesplazamiento(page)).toBe(true);
+});
+
 test('PL-01 · con muchas tarjetas solo se desplaza la lista (960×600)', async ({ page }) => {
   await entrar(
     page,

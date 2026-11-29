@@ -541,6 +541,11 @@ pub const BLOQUE_INVALIDO: &str = "Elige una hora entre las 00:00 y las 23:00.";
 /// `ARRASTRE_SIN_HORA` (PL-01ar, S6): la usa la vista al soltar junto a filas sin hora. Texto PROPUESTA.
 pub const ARRASTRE_SIN_HORA: &str =
     "Suelta la tarjeta junto a otra que tenga hora para cambiar su hora.";
+/// `PROXIMAS_NO_CARGAN` (PL-01c, S12): no se pudo leer «Próximas a vencer». Texto PROPUESTA.
+pub const PROXIMAS_NO_CARGAN: &str =
+    "No pudimos cargar las próximas tarjetas. Intenta de nuevo más tarde.";
+/// «Próximas a vencer» sin tarjetas (PL-01c, S12). Texto PROPUESTA.
+pub const PROXIMAS_VACIAS: &str = "No tienes tarjetas próximas a vencer.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -826,6 +831,8 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("PERFIL_NO_DISPONIBLE", PERFIL_NO_DISPONIBLE),
     ("BLOQUE_INVALIDO", BLOQUE_INVALIDO),
     ("ARRASTRE_SIN_HORA", ARRASTRE_SIN_HORA),
+    ("PROXIMAS_NO_CARGAN", PROXIMAS_NO_CARGAN),
+    ("PROXIMAS_VACIAS", PROXIMAS_VACIAS),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),
