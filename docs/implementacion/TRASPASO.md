@@ -1,6 +1,7 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Escrito el domingo 29-nov-2026, 16:45 (hora de Colombia, UTC-5), al cerrar la sesión de Claude Code que hizo P60 a P63.
+Actualizado el domingo 29-nov-2026, 16:20 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
 cualquier apunte**.
@@ -9,7 +10,11 @@ cualquier apunte**.
 
 - `main` en `88bd639` (P62). Rama de trabajo `paso-63-borrador-tema` (MG-06), con push y PR en borrador; su CI está en
   verde. Fusionarla requiere indicación explícita de la persona.
-- `COLA.md`: 45 piezas cerradas, 111 abiertas. La última fila de `RELEVO.md` §11 es la de MG-06.
+- P64: rama `paso-64-tema-ts`, apilada sobre la de MG-06, con MG-06t, MG-07r y MG-07 (PR #88 en borrador, base
+  `paso-63-borrador-tema`). **Sus tres `[x]` de `COLA.md` están sin marcar**: márcalos cuando su CI quede en verde.
+- Orden de fusión: primero #87, después #88. Si #87 se fusiona con squash, cambia la base de #88 a `main` y trae `main`
+  a la rama con un merge (no hace falta push con fuerza).
+- `COLA.md`: 45 piezas marcadas. La última fila de `RELEVO.md` §11 es la de P64.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -20,7 +25,9 @@ cualquier apunte**.
 | rama `paso-63-borrador-tema` | MG-06 | Forma, sombra, Oscurecer y Desenfocar en `ThemeContent` y en `theme_draft_update`, con sus códigos; R19 | — |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
-  EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Si aparecen, **no** se suben encima.
+  EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
+  `D:\Documentos\GPI\windgets`, en la rama local `paso-60-migracion-0013` (`a61d55b` a `3a2ead3`; su rama remota ya no
+  existe). **No** se suben encima; siguen ahí sin tocar.
 
 ## 2. Arranque
 
@@ -55,17 +62,27 @@ cualquier apunte**.
   huellas JSON de `apps/desktop/e2e/figma/` y las specs; `TRAZABILIDAD.md` queda en «Pendiente» hasta que alguien
   compare con el Figma.
 
+### La otra máquina (`D:\Documentos\GPI\windgets`)
+
+- Node 22 y `pnpm` 9.15.9 en el PATH; Python es `python`. No hay `cargo` en Windows.
+- Rust sí se verifica en local con Docker (`docker desktop start`). La imagen `windgets-rust` (Rust 1.91.1 con las
+  dependencias de Tauri) y los volúmenes `windgets-rust-target` y `windgets-cargo-home` ya existen:
+  `docker run --rm -v "<repo>:/src" -v windgets-rust-target:/target -v windgets-cargo-home:/usr/local/cargo/registry
+  -e CARGO_TARGET_DIR=/target -w /src windgets-rust cargo test --locked --manifest-path
+  apps/desktop/src-tauri/Cargo.toml` (igual con `fmt --check` y `clippy`). Antes, `pnpm --filter desktop build`.
+- `cargo test` deja `apps/desktop/src-tauri/bindings/` sin seguimiento: bórralo antes del commit.
+- En PowerShell 5.1, un guion con comillas dobles para `bash -c` se rompe: escríbelo en un archivo y móntalo.
+
 ## 4. Qué sigue
 
 Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abierta). Hoy:
 
 | Pieza | Talla | Nota |
 |---|---|---|
-| MG-06t | S | Vitest de `ThemeDraftView` y el cliente IPC con los campos nuevos (los tipos ya están) |
-| MG-07r | M | `theme_apply` ya copia las cuatro columnas (usa la misma lista que el guardado): falta su `cargo test` |
-| MG-07 | S | Después de MG-07r |
+| AN-05 | M | Arrastre y asentamiento; primera libre en el orden de la cola (V-05 respondida, `RELEVO.md` §12) |
+| PL-01 | M | Base del Planificador diario |
 | PW-12r | L | `WidgetPatch` en Rust (columnas de `theme_widget` de la 0013) |
-| AC-ESC, PL-01, WI-04, AN-05 | — | Libres según P59; revalida |
+| AC-ESC, WI-04 | — | Libres según P59; revalida |
 
 **No se pueden hacer todavía:**
 - C3-01: depende de cambios locales de otro compañero en `MensajeResultado` y `VentanaEmergente`. Detrás esperan C3-02
