@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Label, PlannerItem, PlannerSummary, PlannerToday, ScreenParams } from '@/types';
 import { Boton } from '@/ui/Boton/Boton';
+import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { useNucleo, useParametrosDeNavegacion } from '@/ventana_principal/VentanaPrincipal';
 import { fechaLarga } from '../tarjeta/fechas';
 import { NOMBRE_DE_PRIORIDAD, NOMBRE_DE_TIPO } from '../tarjeta/nombres';
 import './planificador.css';
+import { Saludo } from './Saludo';
 import { useVentanasDeTarjeta } from '../tarjeta/useVentanasDeTarjeta';
 
 // P-PLA-01 Planificador diario, la pantalla principal (Menú principal > Planificador > Planificador diario;
@@ -32,48 +34,59 @@ function horaVisible(hora: number): string {
  */
 interface ElementoProps {
   item: PlannerItem;
-  /** Los nombres de las etiquetas del usuario, por id (RD-39). */
-  etiquetas: ReadonlyMap<string, string>;
+  /** Las etiquetas del usuario, por id: su nombre (RD-39) y su color (PL-01). */
+  etiquetas: ReadonlyMap<string, Label>;
   alAbrir: (id: string) => void;
   alCompletar: (id: string, completada: boolean) => void;
 }
 
 /**
- * docs/rediseno.md RD-39 (Figma 81:32, 81:33): debajo del título, el tipo y los nombres de las etiquetas
- * («Tarea · Proyecto»).
+ * docs/rediseno.md RD-39 (Figma 81:32, 81:33): el tipo y los nombres de las etiquetas («Tarea · Proyecto»).
  */
-export function detalleDeLaFila(item: PlannerItem, etiquetas: ReadonlyMap<string, string>): string {
-  const nombres = item.card.label_ids.flatMap((id) => etiquetas.get(id) ?? []);
+export function detalleDeLaFila(item: PlannerItem, etiquetas: ReadonlyMap<string, Label>): string {
+  const nombres = item.card.label_ids.flatMap((id) => etiquetas.get(id)?.name ?? []);
   return [NOMBRE_DE_TIPO[item.card.type], ...nombres].join(' · ');
 }
 
-// Figma 81:28 a 81:34 «Planificador diario · Claro»: casilla, hora, título con su detalle y prioridad; RD-39 conserva
-// la «i» al final.
+// PL-01 (huella 204-622): fila de 44 con la barra de la etiqueta a la izquierda, la casilla, y el título sobre la hora
+// y el detalle; la prioridad (RD-39) y la «i» al final.
 function Elemento({ item, etiquetas, alAbrir, alCompletar }: ElementoProps) {
   const { card, hour } = item;
+  // La barra lleva el color de la primera etiqueta; el nombre va escrito en el detalle.
+  const etiqueta = card.label_ids.flatMap((id) => etiquetas.get(id) ?? [])[0];
   return (
     // ET07 y HE-12-HU02-ET05: una tarjeta en Hecho va tachada y con la casilla marcada.
     // HE-12-HU02-ET01 (P26): un clic en el borde vacío de la tarjeta, fuera de la casilla y de la «i», también la
     // alterna. La casilla sigue siendo el control del teclado.
     <li
       className={`wg-tarjeta wg-fila wg-planificador__fila${card.is_completed ? ' wg-tachada' : ''}`}
+      data-testid={`planificador-fila-${card.id}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) alCompletar(card.id, !card.is_completed);
       }}
     >
+      {etiqueta && (
+        <span
+          className="wg-planificador__etiqueta"
+          style={{ background: etiqueta.color_hex }}
+          aria-hidden="true"
+        />
+      )}
       <label className="wg-fila wg-planificador__casilla">
         {/* HE-12-HU02-ET01; ET10: la casilla conserva como nombre accesible el título de la tarjeta. */}
         <input
           type="checkbox"
-          className="wg-planificador__marca"
+          className="wg-casilla wg-planificador__marca"
           checked={card.is_completed}
           aria-label={card.title}
           onChange={(e) => alCompletar(card.id, e.target.checked)}
         />
-        <span className="wg-planificador__hora">{hour !== null ? horaVisible(hour) : 'Sin hora'}</span>
         <span className="wg-planificador__texto">
           <span className="wg-tarjeta__titulo">{card.title}</span>
-          <span className="wg-planificador__detalle">{detalleDeLaFila(item, etiquetas)}</span>
+          <span className="wg-planificador__datos">
+            <span className="wg-planificador__hora">{hour !== null ? horaVisible(hour) : 'Sin hora'}</span>
+            <span className="wg-planificador__detalle">{detalleDeLaFila(item, etiquetas)}</span>
+          </span>
         </span>
         <span className="wg-planificador__prioridad">
           {card.priority ? NOMBRE_DE_PRIORIDAD[card.priority] : ''}
@@ -99,11 +112,16 @@ function Elemento({ item, etiquetas, alAbrir, alCompletar }: ElementoProps) {
 function Resumen({ summary }: { summary: PlannerSummary }) {
   const { total, completed, remaining, percent } = summary;
   return (
-    <section aria-label="Resumen de avance" className="wg-planificador__resumen">
+    <section
+      aria-label="Resumen de avance"
+      className="wg-planificador__resumen"
+      data-testid="planificador-resumen"
+    >
       <span className="wg-planificador__completadas">{`Completadas: ${completed} de ${total}`}</span>
       {remaining > 0 && <span className="wg-oculto">{`Te quedan ${remaining}`}</span>}
       <div
         className="wg-planificador__barra"
+        data-testid="planificador-barra"
         role="progressbar"
         aria-label="Avance del día"
         aria-valuemin={0}
@@ -114,7 +132,9 @@ function Resumen({ summary }: { summary: PlannerSummary }) {
         <div className="wg-planificador__avance" style={{ width: `${percent}%` }} />
       </div>
       {/* DUDA: HE-12-HU03 es de tipo resultado, pero CA04 pide verlo al consultar: va en el resumen. */}
-      {remaining === 0 && <span>¡Completaste todas tus tarjetas de hoy!</span>}
+      {remaining === 0 && (
+        <span className="wg-planificador__logro">¡Completaste todas tus tarjetas de hoy!</span>
+      )}
     </section>
   );
 }
@@ -124,8 +144,8 @@ export function PlannerDaily() {
   const mostrarResultado = useMensajeDeResultado();
   const mostrarError = useMostrarError();
   const [dia, setDia] = useState<PlannerToday | null>(null);
-  // RD-39: los nombres de las etiquetas para el detalle de cada fila.
-  const [etiquetas, setEtiquetas] = useState<ReadonlyMap<string, string>>(new Map());
+  // RD-39 y PL-01: las etiquetas, para el detalle y la barra de color de cada fila.
+  const [etiquetas, setEtiquetas] = useState<ReadonlyMap<string, Label>>(new Map());
   // §3.1: el valor elegido de cada casilla mientras espera su envío, y sus temporizadores.
   const [elegidas, setElegidas] = useState<ReadonlyMap<string, boolean>>(new Map());
   const temporizadores = useRef(new Map<string, ReturnType<typeof setTimeout>>());
@@ -134,7 +154,7 @@ export function PlannerDaily() {
 
   const leer = useCallback(async () => {
     const [r, e] = await Promise.all([invocar('planner_get_today', {}), invocar('label_list', {})]);
-    if (e.ok) setEtiquetas(new Map(e.value.map((l: Label) => [l.id, l.name])));
+    if (e.ok) setEtiquetas(new Map(e.value.map((l: Label) => [l.id, l])));
     if (r.ok) setDia(r.value);
   }, [invocar]);
 
@@ -203,16 +223,29 @@ export function PlannerDaily() {
     return () => pendientes.forEach((t) => clearTimeout(t));
   }, []);
 
+  // A-32 (PL-01): el esqueleto sale si la carga pasa de 200 ms y, visible, dura al menos 300.
+  const esqueleto = useEsqueleto(dia === null);
+
   return (
-    <main aria-label="Planificador diario" aria-busy={dia === null}>
-      {dia && (
+    <main
+      aria-label="Planificador diario"
+      aria-busy={dia === null}
+      className="wg-planificador-diario"
+      data-testid="planificador"
+    >
+      {esqueleto && (
+        <div className="wg-planificador__esqueleto" data-testid="planificador-esqueleto">
+          <Esqueleto />
+        </div>
+      )}
+      {!esqueleto && dia && (
         <>
-          {/* ET01: la fecha de hoy y la lista de tarjetas. RD-40: la fecha larga del Figma (81:22).
+          {/* ET01: la fecha de hoy y la lista de tarjetas. RD-40: la fecha larga, bajo el saludo (PL-01, MB-08).
               ET11, ET12 (D-214): «Nueva tarjeta» abre el Formulario de tarjeta con la fecha límite de hoy, que el
               usuario puede cambiar; se crea con las reglas de HE-07-HU01 y muestra «Tarjeta creada.». También
-              acompaña al estado vacío (ET06; HE-12-HU03-ET06). Va a la derecha de la fecha (81:23). */}
+              acompaña al estado vacío (ET06; HE-12-HU03-ET06). */}
           <div className="wg-fila wg-planificador__cabecera">
-            <h2 className="wg-planificador__fecha">{fechaLarga(dia.date)}</h2>
+            <Saludo fecha={fechaLarga(dia.date)} />
             <Boton principal onClick={() => tarjetas.abrirNueva(dia.date)}>
               Nueva tarjeta
             </Boton>
@@ -225,7 +258,11 @@ export function PlannerDaily() {
               {/* HE-12-HU03-ET06: sin tarjetas no hay resumen. */}
               <Resumen summary={dia.summary} />
               {/* ET02, ET03: por hora y después las sin hora, como las ordena el Núcleo. */}
-              <ul className="wg-columna__tarjetas wg-planificador" aria-label="Tarjetas de hoy">
+              <ul
+                className="wg-columna__tarjetas wg-planificador"
+                aria-label="Tarjetas de hoy"
+                data-testid="planificador-lista"
+              >
                 {dia.items.map((item) => (
                   <Elemento
                     key={item.card.id}

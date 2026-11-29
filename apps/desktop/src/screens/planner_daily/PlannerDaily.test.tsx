@@ -15,6 +15,7 @@ import {
   screen,
   tarjeta,
 } from '../kanban/pruebas';
+import { PERMANENCIA_DEL_ESQUELETO, RETRASO_DEL_ESQUELETO } from '@/ui/Esqueleto/Esqueleto';
 import { ESPERA_DE_CASILLAS_MS, PlannerDaily } from './PlannerDaily';
 
 beforeEach(fijarHoy);
@@ -22,8 +23,16 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-function abrir(tarjetas: Parameters<typeof abrirPantalla>[3] = []) {
-  return abrirPantalla('planner_daily', 'Planificador diario', PlannerDaily, tarjetas);
+/**
+ * El contenido ya pintado. En una máquina cargada la lectura puede pasar de 200 ms y salir antes el esqueleto, que
+ * se queda 300 ms (A-32).
+ */
+const contenido = () => screen.findByTestId('planificador-saludo', {}, { timeout: 3000 });
+
+async function abrir(tarjetas: Parameters<typeof abrirPantalla>[3] = []) {
+  const nucleo = await abrirPantalla('planner_daily', 'Planificador diario', PlannerDaily, tarjetas);
+  await contenido();
+  return nucleo;
 }
 
 /**
@@ -140,6 +149,88 @@ describe('HE-12-HU01 · Planificador diario', () => {
     expect(nucleo.tarjetas.find((t) => t.title === 'Comprar pan')?.column_id).toBe(POR_HACER.id);
     expect(screen.getByRole('status').textContent).toContain('Tarjeta creada.');
     expect(lista()).toEqual(['Comprar pan']);
+  });
+});
+
+describe('PL-01 · Base del Planificador diario', () => {
+  const saludo = () => screen.getByTestId('saludo-titulo').textContent;
+  const AVISO = 'No pudimos cargar tu perfil. Mostramos el saludo sin tu nombre.';
+
+  it('MB-08 · saluda con el alias de la sesión y debajo va la fecha larga', async () => {
+    await abrir();
+    expect(saludo()).toBe('Hola, Prueba');
+    expect(screen.getByTestId('saludo-fecha').textContent).toBe('Sábado, 14 de noviembre');
+  });
+
+  it('MB-08 · sin alias dice «Hola» y lo avisa una sola vez', async () => {
+    const nucleo = await abrirPantalla('planner_daily', 'Planificador diario', PlannerDaily, [], (n) => {
+      let primera = true;
+      n.responder('auth_get_session', () => {
+        // La primera lectura es la de la ventana, que necesita la sesión para abrir la pantalla.
+        if (primera) {
+          primera = false;
+          return { ok: true, value: { state: 'signed_in', alias: 'Prueba', token: 'valid' } };
+        }
+        return { ok: false, error: { code: 'internal.unexpected', message: '' } };
+      });
+    });
+    await contenido();
+    expect(saludo()).toBe('Hola');
+    expect(screen.getByText(AVISO)).toBeTruthy();
+    expect(screen.getAllByText(AVISO)).toHaveLength(1);
+    expect(llamadasA(nucleo, 'auth_get_session').length).toBeGreaterThan(1);
+  });
+
+  it('la fila lleva la barra con el color de su primera etiqueta; sin etiquetas, no', async () => {
+    const nucleo = await abrir([
+      tarjeta({ title: 'Pagar la luz', due_date: HOY, label_ids: ['e1'] }),
+      tarjeta({ title: 'Estudiar redes', due_date: HOY }),
+    ]);
+    const fila = (titulo: string) => screen.getByRole('checkbox', { name: titulo }).closest('li');
+    const barra = fila('Pagar la luz')?.querySelector<HTMLElement>('.wg-planificador__etiqueta');
+    const color = nucleo.etiquetas.find((e) => e.id === 'e1')?.color_hex as string;
+    const sonda = document.createElement('span');
+    sonda.style.background = color;
+    expect(barra?.style.background).toBe(sonda.style.background);
+    expect(barra?.getAttribute('aria-hidden')).toBe('true');
+    expect(fila('Estudiar redes')?.querySelector('.wg-planificador__etiqueta')).toBeNull();
+  });
+
+  it('A-32 · una carga lenta muestra el esqueleto de 5 barras y no el saludo ni el resumen', async () => {
+    let responder: () => void = () => undefined;
+    await abrirPantalla('planner_daily', 'Planificador diario', PlannerDaily, [], (n) => {
+      n.responder(
+        'planner_get_today',
+        () =>
+          new Promise((listo) => {
+            responder = () =>
+              listo({
+                ok: true,
+                value: {
+                  date: HOY,
+                  items: [],
+                  summary: { total: 0, completed: 0, remaining: 0, percent: 0 },
+                },
+              });
+          }) as never,
+      );
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, RETRASO_DEL_ESQUELETO + 50));
+    });
+    const esqueleto = screen.getByTestId('planificador-esqueleto');
+    expect(esqueleto.querySelectorAll('.wg-esqueleto__barra')).toHaveLength(5);
+    expect(screen.queryByTestId('planificador-saludo')).toBeNull();
+    expect(screen.getByRole('main', { name: 'Planificador diario' }).getAttribute('aria-busy')).toBe('true');
+    // El fin de la carga se pinta al cerrar su ct; solo entonces empieza la cuenta de los 300 ms.
+    await act(async () => {
+      responder();
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, PERMANENCIA_DEL_ESQUELETO + 50));
+    });
+    expect(screen.queryByTestId('planificador-esqueleto')).toBeNull();
+    expect(screen.getByTestId('planificador-saludo')).toBeTruthy();
   });
 });
 

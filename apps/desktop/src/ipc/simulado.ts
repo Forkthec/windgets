@@ -48,6 +48,8 @@ const COLUMNAS_SIMULADAS: Column[] = [
   is_default: true,
 }));
 const tarjetasSimuladas: Card[] = [];
+// PL-01 (MB-08): el alias de quien inició sesión en el simulado; el saludo del Planificador diario lo lee.
+let aliasSimulado: string | null = null;
 // HE-14-HU01: la conversación con Windi del Núcleo simulado. Sin Supabase no hay windi-chat: todo mensaje
 // responde `windi.unavailable` (CA08).
 const conversacionSimulada: WindiMessage[] = [];
@@ -314,7 +316,12 @@ const respuestas: Respuestas = {
   // HE-04-HU03: fuera de Windows no hay formato regional que leer; 24 horas (ET02).
   system_time_format_get: () => ({ ok: true, value: { hour_cycle: 'h23', two_digit_hour: true } }),
   sync_get_status: () => ({ ok: true, value: { status: 'synced', pending_count: 0, last_sync_at: null } }),
-  auth_get_session: () => ({ ok: true, value: { state: 'signed_out', token: 'valid' } }),
+  auth_get_session: () => ({
+    ok: true,
+    value: aliasSimulado
+      ? { state: 'signed_in', user_id: 'simulado', alias: aliasSimulado, token: 'valid' }
+      : { state: 'signed_out', token: 'valid' },
+  }),
   // HE-16-HU03: el simulado no guarda cambios pendientes; cerrar sesión responde el mensaje de CA01.
   auth_get_sign_out_info: () => ({ ok: true, value: { pending_count: 0 } }),
   // HE-16-HU02: el simulado guarda el inicio automático en memoria (fuera de Tauri no hay registro de Windows).
@@ -371,11 +378,14 @@ const respuestas: Respuestas = {
       },
     };
   },
-  auth_sign_out: () => ({
-    ok: true,
-    value: null,
-    result_message: { code: 'auth_sign_out', message: textos.SESION_CERRADA },
-  }),
+  auth_sign_out: () => {
+    aliasSimulado = null;
+    return {
+      ok: true,
+      value: null,
+      result_message: { code: 'auth_sign_out', message: textos.SESION_CERRADA },
+    };
+  },
   auth_register_start: ({ email }) => {
     if (email.trim().toLowerCase() === CUENTA_SIMULADA.email) {
       return error({ code: 'email.already_registered', message: textos.CORREO_YA_REGISTRADO });
@@ -391,15 +401,18 @@ const respuestas: Respuestas = {
     };
   },
   // Cualquier código se acepta: el simulado no envía correos.
-  auth_register_verify: () => ({
-    ok: true,
-    value: { alias: 'Prueba' },
-    result_message: {
-      code: 'auth_register_verify',
-      message: textos.BIENVENIDA.replace('<alias>', 'Prueba'),
-      params: { alias: 'Prueba' },
-    },
-  }),
+  auth_register_verify: () => {
+    aliasSimulado = 'Prueba';
+    return {
+      ok: true,
+      value: { alias: 'Prueba' },
+      result_message: {
+        code: 'auth_register_verify',
+        message: textos.BIENVENIDA.replace('<alias>', 'Prueba'),
+        params: { alias: 'Prueba' },
+      },
+    };
+  },
   auth_register_resend: () => ({
     ok: true,
     value: { resend_available_at: new Date(Date.now() + ESPERA_DE_REENVIO_MS).toISOString() },
@@ -413,9 +426,10 @@ const respuestas: Respuestas = {
     if (correo === 'bloqueada@example.com') {
       return error({ code: 'auth.user_banned', message: textos.CUENTA_BLOQUEADA });
     }
-    return correo === CUENTA_SIMULADA.email && password === CONTRASENA_SIMULADA
-      ? { ok: true, value: { user_id: 'simulado', alias: CUENTA_SIMULADA.alias } }
-      : error({ code: 'auth.invalid_credentials', message: textos.CREDENCIALES_INCORRECTAS });
+    if (correo !== CUENTA_SIMULADA.email || password !== CONTRASENA_SIMULADA)
+      return error({ code: 'auth.invalid_credentials', message: textos.CREDENCIALES_INCORRECTAS });
+    aliasSimulado = CUENTA_SIMULADA.alias;
+    return { ok: true, value: { user_id: 'simulado', alias: CUENTA_SIMULADA.alias } };
   },
   // HE-01-HU05: fuera de Tauri no hay navegador ni regreso windgets://; la espera no recibe resultado.
   auth_google_start: () => ({
