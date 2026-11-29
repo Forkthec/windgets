@@ -79,7 +79,10 @@ export type ErrorCode =
   // agente de IA
   | 'message.too_long' | 'windi.unavailable' | 'proposal.discarded' | 'windi.card_not_found' | 'windi.column_not_found' | 'windi.label_not_found'
   | 'windi.same_value' | 'windi.already_in_column' | 'windi.apply_failed'
-  | 'windi.label_color_required' | 'windi.color_not_found';
+  | 'windi.label_color_required' | 'windi.color_not_found'
+  // MG-06 (PW-13 parte 8; R19)
+  | 'widget_shape.invalid' | 'background_dim.invalid' | 'background_blur.invalid' | 'draft.not_open'
+  | 'widget.not_configurable';
 
 /** Parámetros con los que el Núcleo sustituye los marcadores del mensaje (contratos.md, 1.4). */
 export type ErrorParams = Record<string, string | number>;
@@ -186,7 +189,13 @@ export interface ThemeContent {
   /** Nulo = «Personalizada». */
   palette_id: string | null;
   font: { id: string; size: FontSize };
+  /** MG-06 (S13, 0013): esquinas de los widgets, sombra, Oscurecer (%) y Desenfocar (px). */
+  widget_shape: WidgetShape;
+  widget_shadow: boolean;
+  background_dim: number;
+  background_blur_px: number;
 }
+export type WidgetShape = 'rectas' | 'suaves' | 'redondas';
 
 export interface ThemeSummary {
   id: Uuid;
@@ -487,6 +496,12 @@ export interface ThemeDraftPatch {
   palette_id?: string | null;
   font_id?: string;
   font_size?: FontSize;
+  /** MG-06: sin tipo cerrado; fuera de la lista responde `widget_shape.invalid`, `background_dim.invalid` o
+   * `background_blur.invalid` (PW-13 parte 8). */
+  widget_shape?: string;
+  widget_shadow?: boolean;
+  background_dim?: number;
+  background_blur_px?: number;
 }
 export interface ThemeDraftUpdateParams { patch: ThemeDraftPatch }
 export interface ThemeDraftResetParams { part: 'colors' | 'typography' }

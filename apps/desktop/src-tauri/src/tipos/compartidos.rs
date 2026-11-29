@@ -135,6 +135,24 @@ pub struct ThemeContent {
     pub colors: ThemeColors,
     pub palette_id: Option<String>,
     pub font: ThemeContentFont,
+    // MG-06 (S13, migración 0013): forma y sombra de los widgets, Oscurecer (0, 15, 30, 45, 60 %) y Desenfocar
+    // (0, 2, 4 px) del fondo.
+    pub widget_shape: WidgetShape,
+    pub widget_shadow: bool,
+    pub background_dim: i64,
+    pub background_blur_px: i64,
+}
+
+// MG-06 (PW-13): las esquinas de los widgets del tema (radio 0, 9 y 22).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub enum WidgetShape {
+    #[serde(rename = "rectas")]
+    Rectas,
+    #[serde(rename = "suaves")]
+    Suaves,
+    #[serde(rename = "redondas")]
+    Redondas,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

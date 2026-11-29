@@ -438,7 +438,7 @@ export type EntityChange = { ids: Array<Uuid>, op: ChangeOp, origin: OriginKind,
 
 export type Err = { ok: false, error: AppError, };
 
-export type ErrorCode = "net.offline" | "service.unavailable" | "internal.unexpected" | "session.expired" | "alias.required" | "alias.too_long" | "email.required" | "email.invalid" | "email.too_long" | "email.already_registered" | "password.required" | "password.invalid" | "password.same_as_current" | "password_confirmation.required" | "password_confirmation.mismatch" | "code.required" | "code.incorrect" | "code.expired" | "code.resend_too_soon" | "auth.rate_limited" | "auth.invalid_credentials" | "auth.sign_out_failed" | "auth.user_banned" | "title.required" | "title.too_long" | "due_date.required" | "due_date.invalid" | "due_date.in_past" | "description.too_long" | "labels.too_many" | "labels.not_found" | "card.not_found" | "limit.out_of_range" | "column.not_found" | "time_block.past" | "time_block.after_due_date" | "name.required" | "name.too_long" | "name.duplicate" | "color.required" | "color.invalid" | "label.limit_reached" | "label.not_found" | "column.limit_reached" | "column.order_invalid" | "column.default_not_deletable" | "range.start_required" | "range.end_required" | "range.invalid_date" | "range.start_after_end" | "range.too_long" | "draft.unsaved_changes" | "draft.unsaved_changes_on_apply" | "draft.no_changes" | "theme.limit_reached" | "theme.already_applied" | "theme.applied_not_deletable" | "theme.content_duplicate" | "theme.not_found" | "palette.not_found" | "background.already_default" | "template.not_found" | "font.not_found" | "image.not_found" | "image.format_not_allowed" | "image.too_large" | "image.unreadable" | "asset.unavailable" | "widget.not_found" | "monitor.not_found" | "monitor.not_configurable" | "widget.already_added" | "widget.default_not_deletable" | "layout.widget_missing" | "city.not_found" | "city.duplicate" | "city.too_long" | "text.too_long" | "carousel.too_few" | "carousel.too_many" | "interval.out_of_range" | "interval.required" | "url.not_allowed" | "autostart.failed" | "browser.open_failed" | "media.no_session" | "media.action_unsupported" | "message.too_long" | "windi.unavailable" | "proposal.discarded" | "windi.card_not_found" | "windi.column_not_found" | "windi.label_not_found" | "windi.same_value" | "windi.already_in_column" | "windi.apply_failed" | "windi.label_color_required" | "windi.color_not_found";
+export type ErrorCode = "net.offline" | "service.unavailable" | "internal.unexpected" | "session.expired" | "alias.required" | "alias.too_long" | "email.required" | "email.invalid" | "email.too_long" | "email.already_registered" | "password.required" | "password.invalid" | "password.same_as_current" | "password_confirmation.required" | "password_confirmation.mismatch" | "code.required" | "code.incorrect" | "code.expired" | "code.resend_too_soon" | "auth.rate_limited" | "auth.invalid_credentials" | "auth.sign_out_failed" | "auth.user_banned" | "title.required" | "title.too_long" | "due_date.required" | "due_date.invalid" | "due_date.in_past" | "description.too_long" | "labels.too_many" | "labels.not_found" | "card.not_found" | "limit.out_of_range" | "column.not_found" | "time_block.past" | "time_block.after_due_date" | "name.required" | "name.too_long" | "name.duplicate" | "color.required" | "color.invalid" | "label.limit_reached" | "label.not_found" | "column.limit_reached" | "column.order_invalid" | "column.default_not_deletable" | "range.start_required" | "range.end_required" | "range.invalid_date" | "range.start_after_end" | "range.too_long" | "draft.unsaved_changes" | "draft.unsaved_changes_on_apply" | "draft.no_changes" | "theme.limit_reached" | "theme.already_applied" | "theme.applied_not_deletable" | "theme.content_duplicate" | "theme.not_found" | "palette.not_found" | "background.already_default" | "template.not_found" | "font.not_found" | "image.not_found" | "image.format_not_allowed" | "image.too_large" | "image.unreadable" | "asset.unavailable" | "widget.not_found" | "monitor.not_found" | "monitor.not_configurable" | "widget.already_added" | "widget.default_not_deletable" | "layout.widget_missing" | "city.not_found" | "city.duplicate" | "city.too_long" | "text.too_long" | "carousel.too_few" | "carousel.too_many" | "interval.out_of_range" | "interval.required" | "url.not_allowed" | "autostart.failed" | "browser.open_failed" | "media.no_session" | "media.action_unsupported" | "message.too_long" | "windi.unavailable" | "proposal.discarded" | "windi.card_not_found" | "windi.column_not_found" | "windi.label_not_found" | "windi.same_value" | "windi.already_in_column" | "windi.apply_failed" | "windi.label_color_required" | "windi.color_not_found" | "widget_shape.invalid" | "background_dim.invalid" | "background_blur.invalid" | "draft.not_open" | "widget.not_configurable";
 
 export type ErrorParams = { [key in string]: ErrorParamsValue };
 
@@ -783,7 +783,7 @@ export type ThemeBackground = { source: BackgroundSource, catalog_image_id: stri
 
 export type ThemeColors = { primary: Hex, secondary: Hex, text: Hex, };
 
-export type ThemeContent = { template_id: string, background: ThemeBackground, colors: ThemeColors, palette_id: string | null, font: ThemeContentFont, };
+export type ThemeContent = { template_id: string, background: ThemeBackground, colors: ThemeColors, palette_id: string | null, font: ThemeContentFont, widget_shape: WidgetShape, widget_shadow: boolean, background_dim: number, background_blur_px: number, };
 
 export type ThemeContentFont = { id: string, size: FontSize, };
 
@@ -793,7 +793,7 @@ export type ThemeDraftApplyParams = { mode: ApplyMode, };
 
 export type ThemeDraftOpenParams = { theme_id?: Uuid, };
 
-export type ThemeDraftPatch = { template_id?: string, background?: ThemeDraftPatchBackground, colors?: ThemeDraftPatchColors, palette_id?: string | null, font_id?: string, font_size?: FontSize, };
+export type ThemeDraftPatch = { template_id?: string, background?: ThemeDraftPatchBackground, colors?: ThemeDraftPatchColors, palette_id?: string | null, font_id?: string, font_size?: FontSize, widget_shape?: string, widget_shadow?: boolean, background_dim?: number, background_blur_px?: number, };
 
 export type ThemeDraftPatchBackground = { source: BackgroundSource, catalog_image_id?: string, uploaded_image_id?: Uuid, };
 
@@ -925,6 +925,8 @@ export type WidgetItem = { widget_id: Uuid, type: WidgetType, display_name: stri
 export type WidgetRect = { widget_id: Uuid, type: WidgetType, x: number, y: number, width: number, height: number, is_active: boolean, };
 
 export type WidgetSetActiveParams = { widget_id: Uuid, active: boolean, };
+
+export type WidgetShape = "rectas" | "suaves" | "redondas";
 
 export type WidgetType = "clock" | "calendar" | "daily_tasks" | "kanban" | "weather" | "news" | "music_player" | "animation" | "image_carousel" | "static_image" | "text" | "windi";
 

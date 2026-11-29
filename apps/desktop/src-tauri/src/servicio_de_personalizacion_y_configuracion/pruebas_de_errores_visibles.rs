@@ -116,6 +116,10 @@ fn rd_87_elegir_una_paleta_desactivada_lo_dice_y_no_cambia_la_vista_previa() {
         palette_id: Some(Some("oceano".into())),
         font_id: None,
         font_size: None,
+        widget_shape: None,
+        widget_shadow: None,
+        background_dim: None,
+        background_blur_px: None,
     };
     let e =
         bloquear(servicio.actualizar_borrador(&base, USUARIO, &parche)).expect_err("debe fallar");

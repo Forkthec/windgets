@@ -38,6 +38,10 @@ fn con_minimal() -> (BaseLocal, ServicioDePersonalizacion) {
             palette_id: None,
             font_id: Some("nunito".into()),
             font_size: Some(FontSize::Large),
+            widget_shape: None,
+            widget_shadow: None,
+            background_dim: None,
+            background_blur_px: None,
         },
     ))
     .unwrap();

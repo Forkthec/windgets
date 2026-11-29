@@ -23,6 +23,10 @@ pub(super) fn colores(
         palette_id: None,
         font_id: None,
         font_size: None,
+        widget_shape: None,
+        widget_shadow: None,
+        background_dim: None,
+        background_blur_px: None,
     }
 }
 

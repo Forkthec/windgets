@@ -473,6 +473,10 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 ### Planificador (PL)
 
 ### Personalización y widgets (PW, MG)
+- **MG-06 · texto de `draft.not_open` y `widget.not_configurable` (R19)** · ERRORES_Y_PRUEBAS pide un código `draft.*` estable sin fijar cuál ni su texto. Valor usado: `draft.not_open` (el borrador desapareció entre abrirlo y usarlo) y `widget.not_configurable` (configurar un widget que no es Clima ni Texto), los dos con el texto de G1h. Destino: Paula.
+- **MG-06 · `layout_preset`** · La tabla de S13 lo incluye, pero no hay columna y las posiciones de «Reloj a la derecha» y «Kanban centrado» no están medidas. Valor usado: fuera de MG-06; lo construye PW-13 con sus medidas. Destino: PW-13.
+- **MG-06 · forma sin tipo cerrado en el parche** · Para responder `widget_shape.invalid` y no un error de formato, `widget_shape` llega como texto y Oscurecer y Desenfocar como número. Valor usado: así; `ThemeContent` sí usa la lista cerrada `WidgetShape`. Destino: ninguno.
+- **MG-06 · aplicar copia las columnas nuevas** · `theme_apply` usa la misma lista de columnas que el guardado, así que la copia aplicada ya lleva forma, sombra, Oscurecer y Desenfocar. Valor usado: así; MG-07r agrega su prueba. Destino: MG-07r.
 
 ### Configuración (CF)
 - **CF-03 · texto del fallo al leer el inicio automático** · `autostart_get` no declara errores (IPC-DESK-10), pero el transporte puede fallar (R06) y la spec pide un texto propio PROPUESTA. Valor usado: «No pudimos leer el inicio automático. Intenta de nuevo.» (`NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO`, aviso de Error). Destino: Paula.

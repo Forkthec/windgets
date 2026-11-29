@@ -538,6 +538,12 @@ pub const NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU: &str =
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
 /// `DECISIONES.md` PC-NUEVOS.
 pub const IMAGEN_NO_GUARDADA: &str = "No pudimos guardar la imagen. Intenta de nuevo.";
+/// `widget_shape.invalid` (MG-06, PW-13 parte 8): forma fuera de `rectas`, `suaves`, `redondas`. Texto PROPUESTA.
+pub const FORMA_FUERA_DE_LA_LISTA: &str = "Elige una forma de la lista.";
+/// `background_dim.invalid` (MG-06, PW-13 parte 8): Oscurecer fuera de 0, 15, 30, 45 y 60. Texto PROPUESTA.
+pub const OSCURECIMIENTO_FUERA_DE_LA_LISTA: &str = "Elige un nivel de oscurecimiento de la lista.";
+/// `background_blur.invalid` (MG-06, PW-13 parte 8): Desenfocar fuera de 0, 2 y 4. Texto PROPUESTA.
+pub const DESENFOQUE_FUERA_DE_LA_LISTA: &str = "Elige un nivel de desenfoque de la lista.";
 
 // ── Configuración (CF) ──
 /// Falla de transporte al leer el inicio automático (`autostart_get`; CF-03, ruta R06). Texto PROPUESTA
@@ -811,6 +817,12 @@ pub const TEXTOS: &[(&str, &str)] = &[
     // ── Planificador (PL) ──
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
+    ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),
+    (
+        "OSCURECIMIENTO_FUERA_DE_LA_LISTA",
+        OSCURECIMIENTO_FUERA_DE_LA_LISTA,
+    ),
+    ("DESENFOQUE_FUERA_DE_LA_LISTA", DESENFOQUE_FUERA_DE_LA_LISTA),
     // ── Configuración (CF) ──
     (
         "NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO",
