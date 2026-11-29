@@ -134,6 +134,29 @@
     box-shadow var(--dur-corto) var(--ease-salida),
     outline-color var(--dur-instante) var(--ease-salida);
 }
+/* RD-135: la copia de la tarjeta que se pinta fuera de las listas, para que ninguna la recorte. La que se arrastra
+ * llena la caja de `DragOverlay`, que la mueve con `transform` sin transición (A-13). Ninguna copia recibe el puntero:
+ * la rueda sigue desplazando la lista que queda debajo. */
+.wg-kanban__arrastre,
+.wg-kanban .wg-kanban__copia--soltada {
+  pointer-events: none;
+}
+.wg-kanban:has(.wg-kanban__copia--arrastrada) .wg-tablero,
+.wg-kanban:has(.wg-kanban__copia--arrastrada) .wg-tablero * {
+  cursor: grabbing;
+}
+.wg-kanban .wg-kanban__copia--arrastrada {
+  height: 100%;
+}
+/* A-17: al levantarla, la sombra entra con fundido. */
+@starting-style {
+  .wg-kanban .wg-kanban__copia--arrastrada {
+    box-shadow: none;
+  }
+}
+.wg-kanban .wg-kanban__copia--soltada {
+  z-index: 3;
+}
 /* A-19: la línea de inserción (3 de alto, `detalle`; Figma 217:13829). Se mueve solo con `transform`. */
 .wg-kanban__insercion {
   position: absolute;

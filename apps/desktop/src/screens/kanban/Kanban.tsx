@@ -1,5 +1,6 @@
 import {
   DndContext,
+  DragOverlay,
   pointerWithin,
   PointerSensor,
   useDraggable,
@@ -11,6 +12,8 @@ import {
   type DragOverEvent,
 } from '@dnd-kit/core';
 import {
+  type CSSProperties,
+  type RefObject,
   createContext,
   useCallback,
   useContext,
@@ -67,12 +70,23 @@ interface AccionesDelTablero {
   alNuevaTarjeta: () => void;
   /** A-18: lo recién soltado, que sigue pintado donde se soltó hasta que el Núcleo responde. */
   retenida: Retenida | null;
+  /** RD-135: la tarjeta soltada que todavía se pinta con su copia, fuera de las listas. */
+  enElAire: string | null;
 }
 
-/** A-18 (AN-05): la tarjeta o columna soltada (su `data-asentar`) y el `transform` con el que se soltó. */
+/**
+ * A-18 (AN-05): la tarjeta o columna soltada (su `data-asentar`) y el `transform` con el que se soltó, que solo pinta
+ * la columna: la tarjeta se queda donde se soltó con su copia (RD-135).
+ */
 interface Retenida {
   clave: string;
   transform: string;
+}
+
+/** RD-135: una tarjeta soltada y la caja donde estaba pintada al soltarla. */
+interface EnElAire {
+  id: string;
+  caja: DOMRect;
 }
 
 /** El último soltado: el tablero que había entonces y lo que se retiene mientras no cambie. */
@@ -84,6 +98,13 @@ interface Soltado {
 
 const asentables = (tablero: HTMLElement | null) =>
   Array.from(tablero?.querySelectorAll<HTMLElement>('[data-asentar]') ?? []);
+
+/** ¿La tarjeta cabe entera en lo que su lista deja ver? */
+function aLaVistaEnSuLista(tarjeta: HTMLElement) {
+  const lista = tarjeta.parentElement?.getBoundingClientRect();
+  const caja = tarjeta.getBoundingClientRect();
+  return !!lista && caja.top >= lista.top - 0.5 && caja.bottom <= lista.bottom + 0.5;
+}
 
 /** HE-09-HU07-ET04: los primeros 200 caracteres de la descripción. */
 const DESCRIPCION_VISIBLE = 200;
@@ -136,6 +157,12 @@ function bloqueHorario(tarjeta: Card): string | null {
   return `${fecha} · ${hora}`;
 }
 
+/** Las clases de una tarjeta, con la de su estado (RD-74). */
+function claseDeTarjeta(tarjeta: Card) {
+  const estado = estadoDeTarjeta(tarjeta);
+  return `wg-tarjeta wg-kanban__tarjeta${estado ? ` wg-kanban__tarjeta--${estado}` : ''}`;
+}
+
 /**
  * Una tarjeta del tablero (HE-09-HU01-ET05; docs/rediseno.md RD-74, que reemplaza RD-48; rediseno_final_prototipos.md
  * §6.2). Compacta: una barra de color por etiqueta (hasta 3, D-11; sin etiquetas, sin barra), el título en dos
@@ -144,28 +171,14 @@ function bloqueHorario(tarjeta: Card): string | null {
  * abre el Detalle de tarjeta (HE-07-HU03, P37); el «⋮» y el arrastre no lo abren.
  */
 function Tarjeta({ tarjeta }: { tarjeta: Card }) {
-  const {
-    columnas,
-    alAbrir,
-    alEditarTarjeta,
-    alEliminarTarjeta,
-    alMover,
-    vista,
-    etiquetas,
-    recienArrastrada,
-    retenida,
-  } = useTablero();
-  const expandida = vista === 'expanded';
-  const suyas = tarjeta.label_ids.flatMap((id) => etiquetas.find((e) => e.id === id) ?? []);
+  const { alAbrir, recienArrastrada, retenida, enElAire } = useTablero();
   const arrastre = useDraggable({ id: tarjeta.id });
   const lugar: LugarDeSoltar = { columna: tarjeta.column_id, tarjeta: tarjeta.id };
   const soltar = useDroppable({ id: `tarjeta:${tarjeta.id}`, data: lugar });
-  const { transform } = arrastre;
-  const estado = estadoDeTarjeta(tarjeta);
-  const bloque = expandida ? bloqueHorario(tarjeta) : null;
   const clave = `tarjeta:${tarjeta.id}`;
-  const sostenida = retenida?.clave === clave ? retenida.transform : undefined;
-  const desplazada = transform ? `translate(${transform.x}px, ${transform.y}px)` : sostenida;
+  const sostenida = retenida?.clave === clave;
+  // RD-135: mientras su copia está en el aire, la tarjeta de la lista guarda su sitio sin pintarse.
+  const conCopia = arrastre.isDragging || enElAire === tarjeta.id;
   return (
     <li
       ref={(nodo) => {
@@ -173,10 +186,11 @@ function Tarjeta({ tarjeta }: { tarjeta: Card }) {
         soltar.setNodeRef(nodo);
       }}
       data-asentar={clave}
-      className={`wg-tarjeta wg-kanban__tarjeta${estado ? ` wg-kanban__tarjeta--${estado}` : ''}${
-        arrastre.isDragging || sostenida ? ' wg-tarjeta--arrastrada' : ''
-      }${soltar.isOver && !arrastre.isDragging ? ' wg-tarjeta--destino' : ''}`}
-      style={desplazada ? { transform: desplazada } : undefined}
+      className={`${claseDeTarjeta(tarjeta)}${arrastre.isDragging || sostenida ? ' wg-tarjeta--arrastrada' : ''}${
+        soltar.isOver && !arrastre.isDragging ? ' wg-tarjeta--destino' : ''
+      }`}
+      // Con `style` y no con una clase: cambiar `className` le quitaría `wg-asentando`.
+      style={conCopia ? { opacity: 0 } : undefined}
       {...arrastre.listeners}
       onClick={(e) => {
         // El «⋮», su menú y el título (que ya abre) no cuentan; un arrastre que termina tampoco.
@@ -184,6 +198,50 @@ function Tarjeta({ tarjeta }: { tarjeta: Card }) {
         alAbrir(tarjeta.id);
       }}
     >
+      <ContenidoDeTarjeta tarjeta={tarjeta} />
+    </li>
+  );
+}
+
+/**
+ * RD-135: la copia de una tarjeta que se pinta fuera de las listas, para que ninguna la recorte: bajo el puntero
+ * mientras se arrastra y, ya soltada, hasta que se asienta (A-18). Es solo pintura: el lector de pantalla no la lee.
+ */
+function CopiaDeTarjeta({
+  tarjeta,
+  clase,
+  nodo,
+  estilo,
+  asentable,
+}: {
+  tarjeta: Card;
+  clase: string;
+  nodo: RefObject<HTMLDivElement>;
+  estilo?: CSSProperties;
+  asentable?: string;
+}) {
+  return (
+    <div
+      ref={nodo}
+      className={`${claseDeTarjeta(tarjeta)} ${clase}`}
+      style={estilo}
+      data-asentar={asentable}
+      aria-hidden="true"
+    >
+      <ContenidoDeTarjeta tarjeta={tarjeta} />
+    </div>
+  );
+}
+
+/** Lo que muestra una tarjeta, en su lista y en su copia. */
+function ContenidoDeTarjeta({ tarjeta }: { tarjeta: Card }) {
+  const { columnas, alAbrir, alEditarTarjeta, alEliminarTarjeta, alMover, vista, etiquetas } = useTablero();
+  const expandida = vista === 'expanded';
+  const suyas = tarjeta.label_ids.flatMap((id) => etiquetas.find((e) => e.id === id) ?? []);
+  const estado = estadoDeTarjeta(tarjeta);
+  const bloque = expandida ? bloqueHorario(tarjeta) : null;
+  return (
+    <>
       {suyas.length > 0 && (
         <span className="wg-kanban__barras" aria-hidden="true">
           {suyas.slice(0, BARRAS_MAX).map((e) => (
@@ -246,9 +304,10 @@ function Tarjeta({ tarjeta }: { tarjeta: Card }) {
           { etiqueta: 'Eliminar', alElegir: () => alEliminarTarjeta(tarjeta.id) },
         ]}
       />
-    </li>
+    </>
   );
 }
+
 /** Una columna con su nombre, su color y su cantidad de tarjetas (HE-09-HU01-ET01); se suelta al final. */
 function Columna({
   columna,
@@ -464,20 +523,48 @@ export function Kanban() {
   const medidas = useRef<Map<string, Caja> | null>(null);
   const vez = useRef(0);
   const retenida = soltado && soltado.tablero === columnas ? soltado.retenida : null;
+  // RD-135: cada lista desplaza sus tarjetas y recorta lo que sale de ella. La tarjeta que se arrastra, y la ya
+  // soltada que aún no está en su sitio, se pintan con una copia fuera de las listas.
+  const [arrastrada, setArrastrada] = useState<string | null>(null);
+  const [enElAire, setEnElAire] = useState<EnElAire | null>(null);
+  const copiaArrastrada = useRef<HTMLDivElement>(null);
+  const copiaSoltada = useRef<HTMLDivElement>(null);
+  const tarjetaDelTablero = (id: string | undefined) =>
+    columnas?.flatMap((c) => c.cards).find((t) => t.id === id);
+  const tarjetaArrastrada = tarjetaDelTablero(arrastrada ?? undefined);
+  const tarjetaEnElAire = tarjetaDelTablero(enElAire?.id);
   useLayoutEffect(() => {
     const desde = medidas.current;
     if (!desde || retenida) return;
     medidas.current = null;
+    const copia = copiaSoltada.current;
+    const turno = vez.current;
+    let seAsientaLaCopia = false;
     for (const el of asentables(tableroRef.current)) {
       const caja = desde.get(el.dataset.asentar ?? '');
       if (!caja) continue;
-      const { left, top } = el.getBoundingClientRect();
-      asentar(el, caja, { left, top });
+      const { left, top, width, height } = el.getBoundingClientRect();
+      // Si su sitio quedó fuera de lo que la lista deja ver, se asienta la tarjeta, dentro de la lista.
+      if (copia && copia.dataset.asentar === el.dataset.asentar && aLaVistaEnSuLista(el)) {
+        seAsientaLaCopia = true;
+        Object.assign(copia.style, {
+          left: `${left}px`,
+          top: `${top}px`,
+          width: `${width}px`,
+          height: `${height}px`,
+        });
+        asentar(copia, caja, { left, top }, () => {
+          if (vez.current === turno) setEnElAire(null);
+        });
+      } else asentar(el, caja, { left, top });
     }
+    if (!seAsientaLaCopia) setEnElAire(null);
   }, [columnas, soltado, retenida]);
 
   /** Mide las tarjetas, o las columnas, antes de que dnd-kit quite el desplazamiento. */
   const medir = (id: string) => {
+    // RD-135: la tarjeta que se arrastra está donde se pinta su copia.
+    const copia = copiaArrastrada.current?.getBoundingClientRect();
     const tipo = id.startsWith(ENCABEZADO) ? 'columna:' : 'tarjeta:';
     medidas.current = new Map(
       asentables(tableroRef.current)
@@ -487,6 +574,8 @@ export function Kanban() {
           return [el.dataset.asentar ?? '', { left, top }];
         }),
     );
+    if (copia) medidas.current.set(`tarjeta:${id}`, { left: copia.left, top: copia.top });
+    setEnElAire(copia ? { id, caja: copia } : null);
   };
 
   const soltar = (evento: DragEndEvent) => {
@@ -535,6 +624,7 @@ export function Kanban() {
       recienArrastrada,
       alNuevaTarjeta: () => abrirNueva(),
       retenida,
+      enElAire: enElAire?.id ?? null,
     }),
     [
       abrirDetalle,
@@ -542,6 +632,7 @@ export function Kanban() {
       abrirEliminacion,
       abrirNueva,
       columnas,
+      enElAire,
       etiquetas,
       mover,
       recienArrastrada,
@@ -589,14 +680,17 @@ export function Kanban() {
           <DndContext
             sensors={sensores}
             collisionDetection={pointerWithin}
-            onDragStart={() => {
+            onDragStart={({ active }) => {
               arrastrando.current = true;
+              const id = String(active.id);
+              setArrastrada(id.startsWith(ENCABEZADO) ? null : id);
             }}
             onDragMove={marcarInsercion}
             onDragOver={marcarInsercion}
             onDragEnd={(evento) => {
               setInsercion(null);
               soltar(evento);
+              setArrastrada(null);
               setTimeout(() => {
                 arrastrando.current = false;
               }, 0);
@@ -607,6 +701,7 @@ export function Kanban() {
               // Cancelado con Escape: también vuelve a su sitio con el asentamiento.
               medir(String(active.id));
               setSoltado({ vez: ++vez.current, tablero: columnas, retenida: null });
+              setArrastrada(null);
             }}
           >
             {/* D-10: las columnas se estrechan hasta su ancho mínimo; recién ahí el tablero hace scroll horizontal. */}
@@ -651,6 +746,33 @@ export function Kanban() {
                 />
               )}
             </div>
+            {/* RD-135: fuera del tablero. Sin la animación de dnd-kit al soltar: asienta `asentar` (A-18). */}
+            {tarjetaArrastrada && (
+              <DragOverlay className="wg-kanban__arrastre" dropAnimation={null}>
+                <CopiaDeTarjeta
+                  tarjeta={tarjetaArrastrada}
+                  clase="wg-tarjeta--arrastrada wg-kanban__copia--arrastrada"
+                  nodo={copiaArrastrada}
+                />
+              </DragOverlay>
+            )}
+            {enElAire && tarjetaEnElAire && (
+              <CopiaDeTarjeta
+                // Cada soltado estrena su copia: la anterior ya movió la suya por fuera de React.
+                key={soltado?.vez}
+                tarjeta={tarjetaEnElAire}
+                clase={`wg-kanban__copia--soltada${retenida ? ' wg-tarjeta--arrastrada' : ''}`}
+                nodo={copiaSoltada}
+                asentable={`tarjeta:${enElAire.id}`}
+                estilo={{
+                  position: 'fixed',
+                  left: enElAire.caja.left,
+                  top: enElAire.caja.top,
+                  width: enElAire.caja.width,
+                  height: enElAire.caja.height,
+                }}
+              />
+            )}
           </DndContext>
         </ContextoDelTablero.Provider>
       )}
