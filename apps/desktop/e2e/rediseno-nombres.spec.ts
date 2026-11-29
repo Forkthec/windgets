@@ -141,7 +141,11 @@ test('RD-100 · Se ve sobre la ventana emergente y un solo Esc la sigue cerrando
   expect(await seVeEntero(nombre)).toBe(true);
   await page.keyboard.press('Escape');
   await expect(ventana).toHaveCount(0);
-  await expect(nombre).toHaveCount(0);
+  // El de «Cerrar» se va con su ventana. El foco vuelve a quien la abrió (RD-103) y, como se cerró con el teclado,
+  // ese botón muestra su propio nombre.
+  await expect(nombre.filter({ hasText: 'Cerrar' })).toHaveCount(0);
+  await expect(boton(page, 'Nueva columna')).toBeFocused();
+  await expect(nombre).toHaveText('Nueva columna');
 });
 
 test('RD-100 · Con el teclado aparece; el clic del puntero no lo deja puesto', async ({ page }) => {

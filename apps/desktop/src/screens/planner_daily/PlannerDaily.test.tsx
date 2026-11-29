@@ -234,6 +234,69 @@ describe('PL-01 · Base del Planificador diario', () => {
   });
 });
 
+describe('PL-01c · Próximas a vencer (S12, RD-98)', () => {
+  const panel = () => screen.getByTestId('planificador-proximas');
+  const nombres = () =>
+    within(panel())
+      .queryAllByRole('button')
+      .map((b) => b.textContent);
+
+  it('lista hasta 3 pendientes, la más cercana primero, también las de otros días', async () => {
+    const nucleo = await abrir([
+      tarjeta({ title: 'Entrega final', due_date: '2026-11-30' }),
+      tarjeta({ title: 'Exposición', due_date: '2026-11-15' }),
+      tarjeta({ title: 'Hecha', due_date: HOY, column_id: HECHO.id, is_completed: true }),
+      tarjeta({ title: 'Revisar', due_date: '2026-11-20' }),
+      tarjeta({ title: 'Lejana', due_date: '2026-12-30' }),
+    ]);
+    expect(within(panel()).getByRole('heading', { name: 'Próximas a vencer' })).toBeTruthy();
+    expect(nombres()).toEqual(['Exposición', 'Revisar', 'Entrega final']);
+    expect(llamadasA(nucleo, 'card_list_upcoming')[0]).toEqual({ limit: 3 });
+  });
+
+  it('una fila abre el Detalle de tarjeta sin salir del Planificador ni cambiar su casilla', async () => {
+    const nucleo = await abrir([tarjeta({ title: 'Exposición', due_date: '2026-11-15' })]);
+    await act(async () => {
+      fireEvent.click(within(panel()).getByRole('button', { name: 'Exposición' }));
+    });
+    expect(screen.getByRole('dialog', { name: 'Detalle de tarjeta' })).toBeTruthy();
+    expect(screen.getByRole('main', { name: 'Planificador diario' })).toBeTruthy();
+    expect(llamadasA(nucleo, 'card_set_completed')).toEqual([]);
+  });
+
+  it('sin pendientes lo dice', async () => {
+    await abrir();
+    expect(within(panel()).getByText('No tienes tarjetas próximas a vencer.')).toBeTruthy();
+    expect(nombres()).toEqual([]);
+  });
+
+  it('si la lectura falla, lo avisa en el panel y «Reintentar» vuelve a leer', async () => {
+    let falla = true;
+    await abrirPantalla('planner_daily', 'Planificador diario', PlannerDaily, [], (n) => {
+      n.responder('card_list_upcoming', () =>
+        falla
+          ? { ok: false, error: { code: 'internal.unexpected', message: '' } }
+          : { ok: true, value: [tarjeta({ title: 'Exposición', due_date: '2026-11-15' })] },
+      );
+    });
+    await contenido();
+    expect(within(panel()).getByRole('alert').textContent).toBe(
+      'No pudimos cargar las próximas tarjetas. Intenta de nuevo más tarde.',
+    );
+    falla = false;
+    await act(async () => {
+      fireEvent.click(within(panel()).getByRole('button', { name: 'Reintentar' }));
+    });
+    expect(nombres()).toEqual(['Exposición']);
+  });
+
+  it('se vuelve a leer al completar una tarjeta del día', async () => {
+    await abrir([tarjeta({ title: 'Pagar la luz', due_date: HOY })]);
+    expect(nombres()).toEqual(['Pagar la luz']);
+    await alternar('Pagar la luz');
+    expect(nombres()).toEqual([]);
+  });
+});
 /** Alterna la casilla de completada de una tarjeta. */
 /** Espera a que la casilla envíe su valor (§3.1: 300 ms después del último clic). */
 async function esperarEnvio() {
@@ -310,7 +373,10 @@ describe('HE-12-HU02 · Casilla de completada en el planificador diario', () => 
     const nucleo = await abrir([pagar]);
     // ET01: cualquier parte de la tarjeta, salvo la «i», alterna la casilla; el título ya no abre el detalle.
     await act(async () => {
-      fireEvent.click(screen.getByText('Pagar la luz'));
+      // El título también está en «Próximas a vencer» (PL-01c): se toma el de la fila del día.
+      fireEvent.click(
+        within(screen.getByRole('list', { name: 'Tarjetas de hoy' })).getByText('Pagar la luz'),
+      );
     });
     await esperarEnvio();
     expect(llamadasA(nucleo, 'card_set_completed')).toEqual([{ card_id: pagar.id, completed: true }]);

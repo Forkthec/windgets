@@ -247,6 +247,17 @@ export function crearNucleo(tarjetas: Card[] = []): {
         },
       }),
     ],
+    // RD-98: las pendientes de hoy en adelante, la más cercana primero (IPC-CARD-16).
+    [
+      'card_list_upcoming',
+      (params) => ({
+        ok: true,
+        value: nucleo.tarjetas
+          .filter((t) => !t.is_completed && t.due_date >= HOY)
+          .sort((a, b) => a.due_date.localeCompare(b.due_date))
+          .slice(0, (params as { limit: number }).limit),
+      }),
+    ],
     // HE-10-HU01: los días del mes con hasta 3 títulos por día (IPC-CARD-12).
     [
       'calendar_get_month',

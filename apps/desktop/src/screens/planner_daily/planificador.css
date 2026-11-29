@@ -7,15 +7,47 @@ body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily']
   border: 0;
   background: transparent;
 }
-/* La columna de la lista mide 529 desde x = 201; la derecha (317) es de PL-01b y PL-01c. */
+/* La columna de la lista mide 529 desde x = 201 y la derecha, 317 desde x = 751. Si no caben las dos (por ejemplo a
+ * 960 de ancho), la derecha pasa debajo de la lista (SPEC_Planificador PL-01, ventana real). */
 .wg-planificador-diario {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: min(530px, 100%);
+  width: min(868px, 100%);
   height: 100%;
   min-height: 0;
   padding-left: 1px;
+  container-type: inline-size;
+}
+.wg-planificador__columnas {
+  display: flex;
+  flex: 1;
+  gap: 21px;
+  min-height: 0;
+}
+.wg-planificador__principal {
+  display: flex;
+  flex: 0 1 529px;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.wg-planificador__derecha {
+  flex: 0 0 317px;
+}
+@container (width < 867px) {
+  .wg-planificador__columnas {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wg-planificador__principal {
+    flex: 1 1 0;
+    width: min(529px, 100%);
+  }
+  .wg-planificador__derecha {
+    flex: none;
+    width: min(317px, 100%);
+  }
 }
 
 /* MB-08: «Hola, <alias>» en (201, 104), Bold 19 `tinta`; la fecha en (201, 131), Regular 13 `texto`. «Nueva tarjeta»
@@ -170,4 +202,77 @@ body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily']
 /* A-32: las cinco barras en (208, 200). */
 .wg-planificador__esqueleto {
   padding: 96px 0 0 7px;
+}
+
+/* PL-01c · «Próximas a vencer» (huella 204-622): 317 × 154 en (751, 104), radio 8; el título en (763, 116) y tres
+ * filas de 30 con el texto en x = 766 (y = 153, 183 y 213) y el ícono de pendiente de 14 a 12 del borde derecho. */
+.wg-proximas {
+  box-sizing: border-box;
+  height: 154px;
+  padding: 12px 0 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--wg-superficie-alta, var(--wg-superficie));
+}
+.wg-proximas__titulo {
+  margin: 0 12px 9px;
+  color: var(--wg-tinta);
+  font-size: calc(var(--wg-tamano-fuente) * 16 / 14);
+  font-weight: 500;
+  line-height: 22px;
+}
+.wg-proximas__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-proximas__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  padding: 0 12px 0 15px;
+  border: 0;
+  background: none;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: calc(var(--wg-tamano-fuente) * 13 / 14);
+  text-align: left;
+  cursor: pointer;
+  outline: var(--wg-trazo-foco) solid transparent;
+  outline-offset: calc(-1 * var(--wg-trazo-foco));
+  transition:
+    background-color var(--dur-corto) var(--ease-salida),
+    outline-color var(--dur-instante) var(--ease-salida);
+}
+.wg-proximas__fila:hover {
+  background: var(--wg-superficie-baja);
+}
+.wg-proximas__fila:focus-visible {
+  outline-color: var(--wg-trazo-foco-color);
+}
+.wg-proximas__nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-proximas__fila .wg-icono {
+  flex: none;
+  font-size: 14px;
+}
+.wg-proximas__aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 12px;
+  color: var(--wg-texto);
+  font-size: calc(var(--wg-tamano-fuente) * 13 / 14);
+}
+.wg-proximas__aviso > p {
+  margin: 0;
 }
