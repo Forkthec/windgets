@@ -56,3 +56,28 @@ body[data-sesion] .wg-configuracion {
 .wg-configuracion__fila:not(.wg-configuracion__inicio) .wg-configuracion__nombre {
   margin-top: 12px;
 }
+/* CF-02 (RD-132; F5): la fila «Densidad». Nombre Medium 17 `tinta`, descripción Regular 14 `texto`; el selector
+ * segmentado (MB-14) mide 184 × 36 y va a la derecha. La disposición de la tarjeta la cierra CF-01. */
+.wg-configuracion__fila.wg-configuracion__densidad {
+  align-items: center;
+  padding-top: 0;
+}
+.wg-configuracion__textos {
+  display: flex;
+  flex-direction: column;
+}
+.wg-configuracion__nombre-fila {
+  color: var(--wg-tinta);
+  font-size: 17px;
+  font-weight: 500;
+}
+.wg-configuracion__descripcion {
+  color: var(--wg-texto);
+  font-size: 14px;
+}
+.wg-configuracion__densidad .wg-segmentado {
+  width: 184px;
+}
+.wg-configuracion__densidad .wg-segmentado__opcion {
+  flex: 1;
+}

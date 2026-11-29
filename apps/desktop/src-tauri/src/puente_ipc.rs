@@ -1587,7 +1587,7 @@ pub fn system_open_url(params: crate::tipos::SystemOpenUrlParams) -> IpcResult<(
     }
 }
 
-/// IPC-DESK-12 `preference_get` (HE-09-HU07): la vista de las tarjetas del tablero.
+/// IPC-DESK-12 `preference_get` (HE-09-HU07; CF-02, MG-03): la vista de las tarjetas del tablero y la densidad.
 #[tauri::command]
 pub async fn preference_get(
     nucleo: State<'_, Nucleo>,
@@ -1600,38 +1600,50 @@ pub async fn preference_get(
     }))
 }
 
-/// IPC-DESK-13 `preference_set` (HE-09-HU07-CA03): guarda la vista y avisa con EV-26 `preference_changed`.
+/// EV-26 `preference_changed` con las preferencias que quedaron guardadas (MG-03).
+fn evento_de_preferencias(
+    p: &crate::tipos::Preference,
+    origin: OriginKind,
+) -> crate::tipos::EventMapPreferenceChanged {
+    crate::tipos::EventMapPreferenceChanged {
+        board_card_view: match p.board_card_view {
+            crate::tipos::PreferenceBoardCardView::Compact => {
+                crate::tipos::EventMapPreferenceChangedBoardCardView::Compact
+            }
+            crate::tipos::PreferenceBoardCardView::Expanded => {
+                crate::tipos::EventMapPreferenceChangedBoardCardView::Expanded
+            }
+        },
+        app_density: p.app_density.clone(),
+        origin,
+    }
+}
+
+/// IPC-DESK-13 `preference_set` (HE-09-HU07-CA03; CF-02, MG-03): guarda solo los campos que llegan (CA-D4) y avisa
+/// con EV-26 `preference_changed`.
 #[tauri::command]
 pub async fn preference_set(
     app: AppHandle,
     nucleo: State<'_, Nucleo>,
-    params: crate::tipos::Preference,
+    params: crate::tipos::PreferenceUpdate,
 ) -> Result<IpcResult<()>, ()> {
     let r = match usuario(&nucleo) {
         Ok(user_id) => {
             nucleo
                 .planificador
-                .guardar_vista(&user_id, &params.board_card_view)
+                .guardar_preferencias(&user_id, &params)
                 .await
         }
         Err(e) => Err(e),
     };
-    if r.is_ok() {
-        let _ = app.emit(
-            "preference_changed",
-            crate::tipos::EventMapPreferenceChanged {
-                board_card_view: match params.board_card_view {
-                    crate::tipos::PreferenceBoardCardView::Compact => {
-                        crate::tipos::EventMapPreferenceChangedBoardCardView::Compact
-                    }
-                    crate::tipos::PreferenceBoardCardView::Expanded => {
-                        crate::tipos::EventMapPreferenceChangedBoardCardView::Expanded
-                    }
-                },
-                origin: OriginKind::Local,
-            },
-        );
-    }
+    let r = r.map(|guardadas| {
+        if params.board_card_view.is_some() || params.app_density.is_some() {
+            let _ = app.emit(
+                "preference_changed",
+                evento_de_preferencias(&guardadas, OriginKind::Local),
+            );
+        }
+    });
     Ok(leido(r))
 }
 

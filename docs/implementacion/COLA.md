@@ -80,8 +80,8 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | TK-06v | Prueba de animaciones en verde (cierra F6-04a) | S | `ANIMACIONES.md` §7 | prueba de F6-04a | TK-06, AN-03 | V-04 | La prueba de F6-04a pasa |
 | [x] | MG-00 | **Crear** la migración 0013 (nueva; nunca editar 0001-0012 aplicadas) | L | `SPEC_Personalizacion…:1117-1131` (columnas de `WidgetPatch`) y `:1232-1239` (S13 y `app_density`); `SPEC_Configuracion.md:178-187`; `DECISIONES.md` PR-0013, PR-DENS | `supabase/migrations/0013_*.sql`; `_sync_fields` de `theme`, `applied_theme` y `theme_widget` (redefinida en la 0013 desde `0003_funciones.sql:266-285`); `docs/local/sqlite_esquema.sql` y `apps/desktop/src-tauri/sqlite_esquema.sql` | SEED-01 | — | Prueba SQL de la CI: columnas, valores por defecto de la tabla de `:1117-1131`, `_sync_fields` incluye las columnas nuevas; ningún archivo 0001-0012 cambia. Anota en `docs/DUDAS.md` lo NO DEFINIDO |
 | [x] | MG-02 | `_sync_fields('user_preference')` con `app_density` | M | `SPEC_Configuracion.md` CF-02 (`0003_funciones.sql:266`) | SQL de la 0013 (no se edita la 0003) | MG-00 | — | Prueba SQL |
-| [ ] | MG-03 | IPC-DESK-12/13 `app_density`: Rust | M | `SPEC_Configuracion.md` CF-02 (`contratos.md:291-292`) | `puente_ipc.rs`, `contratos.md` | MG-00 | — | `cargo test` |
-| [ ] | MG-05 | `preferencias.rs`: densidad sin pisar `board_card_view` | M | CF-02 (`preferencias.rs:42-65`) | `preferencias.rs` | MG-00 | — | `cargo test` con ambos campos |
+| [x] | MG-03 | IPC-DESK-12/13 `app_density`: Rust | M | `SPEC_Configuracion.md` CF-02 (`contratos.md:291-292`) | `puente_ipc.rs`, `contratos.md` | MG-00 | — | `cargo test` |
+| [x] | MG-05 | `preferencias.rs`: densidad sin pisar `board_card_view` | M | CF-02 (`preferencias.rs:42-65`) | `preferencias.rs` | MG-00 | — | `cargo test` con ambos campos |
 | [ ] | MG-06 | `theme_draft_update` acepta los campos nuevos (S13); ruta R19 | M | PW-13 (`SPEC_Personalizacion…:1149`, `:1232-1239`); `ERRORES_Y_PRUEBAS.md` R19 (`servicio_de_personalizacion_y_configuracion.rs:723`, `agregar.rs:545-548`) | orden Rust, `docs/contratos.md:228` | MG-00 | — | `cargo test`: un caso por código de la parte 8; `theme_get_draft` sin borrador devuelve su código y no el genérico |
 | [ ] | MG-06t | `ThemeDraftView` y contrato en TypeScript | S | PW-13 (`:1232-1239`) | tipos generados, cliente IPC | MG-06 | — | Vitest |
 | [ ] | MG-07r | `theme_apply` copia forma, sombra, Oscurecer y Desenfocar: Rust | M | PW-13 (`:1234-1239`) | Rust | MG-06 | — | `cargo test` |
@@ -170,7 +170,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | PW-14 | Organizar widgets (S14) | M | PW-14 (`:1257`) | `edicion/` | AN-05 | — | Prueba por CA; geometría |
 | [ ] | PW-15 | Windi superpuesto | S | PW-15 (`:1345`) | `screens/` | PW-14, WI-01 | — | Prueba por CA |
 | [ ] | CF-01 | Pantalla Configuración | M | `SPEC_Configuracion.md:59` (diff `:125-134`) | `screens/settings/` | L4-02 | — | Prueba por CA |
-| [ ] | CF-02 | Control de densidad: interfaz | M | `:142`; CA-D1..D6 (`:444-462`) | `Settings.tsx` | MG-03, MG-05 | — | Una prueba por CA-D1..D6 |
+| [x] | CF-02 | Control de densidad: interfaz | M | `:142`; CA-D1..D6 (`:444-462`) | `Settings.tsx` | MG-03, MG-05 | — | Una prueba por CA-D1..D6 |
 | [ ] | PL-DENS | El Planificador lee la densidad | L | CF-02 (`:178-187`); `DECISIONES.md` PR-DENS | Planificador | CF-02, PL-03 | — | Vitest; geometría |
 | [x] | CF-03 | Interruptor y textos de Settings; ruta R06 | S | `:204` (`Settings.tsx:26-29`, `:49`); `ERRORES_Y_PRUEBAS.md` R06 (`Settings.tsx:27`) | `Settings.tsx` | L4-04, SEED-01 | — | Con `autostart_get` rechazado sale `INICIO_AUTOMATICO_FALLIDO` |
 | [x] | CF-03r | Inicio automático: ruta R25 (`current_exe`) | S | `ERRORES_Y_PRUEBAS.md` R25 (`puente_ipc.rs:2798`) | `puente_ipc.rs` | SEED-01 | — | `cargo test`: sin ruta del ejecutable no se activa y devuelve su código |

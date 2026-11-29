@@ -606,7 +606,9 @@ export interface AppRequestExitResult { requires_confirmation: boolean }
 export interface AppExitParams { discard_changes: boolean }
 export interface SystemOpenUrlParams { url: string }
 export interface AutostartState { enabled: boolean }
-export interface Preference { board_card_view: 'compact' | 'expanded' }
+export interface Preference { board_card_view: 'compact' | 'expanded'; app_density: 'compact' | 'comfortable' }
+// CF-02 (MG-03): solo se guardan los campos que llegan; el que falta no cambia.
+export interface PreferenceUpdate { board_card_view?: 'compact' | 'expanded'; app_density?: 'compact' | 'comfortable' }
 export interface Connectivity { online: boolean }
 
 export type PlaybackStatus = 'playing' | 'paused' | 'stopped';
@@ -784,7 +786,7 @@ export interface CommandMap {
   autostart_get: { params: NoParams; result: AutostartState };
   autostart_set: { params: AutostartState; result: AutostartState };
   preference_get: { params: NoParams; result: Preference };
-  preference_set: { params: Preference; result: Void };
+  preference_set: { params: PreferenceUpdate; result: Void };
   connectivity_get: { params: NoParams; result: Connectivity };
   /** IPC-DESK-14: formato de hora corta de Windows; 24 horas si no se puede leer (HE-04-HU03-ET02). */
   system_time_format_get: { params: NoParams; result: TimeFormat };
@@ -856,7 +858,7 @@ export interface EventMap {
   navigate_requested: { screen: ScreenId; params?: ScreenParams };
   exit_requested: { requires_confirmation: boolean };
   catalog_updated: { kinds: CatalogKind[] };
-  preference_changed: { board_card_view: 'compact' | 'expanded'; origin: OriginKind };
+  preference_changed: { board_card_view: 'compact' | 'expanded'; app_density: 'compact' | 'comfortable'; origin: OriginKind };
   /** EV-28: el formato de hora corta de Windows cambió (HE-04-HU03-CA04). */
   time_format_changed: TimeFormat;
 }

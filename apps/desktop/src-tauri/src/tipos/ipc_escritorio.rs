@@ -136,6 +136,30 @@ pub enum PreferenceBoardCardView {
 #[ts(export, export_to = "index.ts")]
 pub struct Preference {
     pub board_card_view: PreferenceBoardCardView,
+    // CF-02 (MG-03): la densidad de la aplicación; `compact` si nunca se eligió.
+    pub app_density: PreferenceAppDensity,
+}
+
+// CF-02 (MG-03): la densidad de la aplicación, de la cuenta y sincronizada (`user_preference.app_density`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub enum PreferenceAppDensity {
+    #[serde(rename = "compact")]
+    Compact,
+    #[serde(rename = "comfortable")]
+    Comfortable,
+}
+
+// IPC-DESK-13 (MG-03, MG-05): solo se guardan los campos que llegan; el que falta no cambia (CA-D4).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub struct PreferenceUpdate {
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub board_card_view: Option<PreferenceBoardCardView>,
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub app_density: Option<PreferenceAppDensity>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

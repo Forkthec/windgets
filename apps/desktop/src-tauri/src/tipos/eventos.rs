@@ -238,6 +238,8 @@ pub enum EventMapPreferenceChangedBoardCardView {
 #[ts(export, export_to = "index.ts")]
 pub struct EventMapPreferenceChanged {
     pub board_card_view: EventMapPreferenceChangedBoardCardView,
+    // CF-02 (MG-03): la densidad guardada, junto con la vista.
+    pub app_density: crate::tipos::PreferenceAppDensity,
     pub origin: OriginKind,
 }
 

@@ -153,6 +153,8 @@ export function crearNucleo(tarjetas: Card[] = []): {
       () => ({ ok: true, value: { state: 'signed_in', alias: 'Prueba', token: 'valid' } }),
     ],
     ['label_list', () => ({ ok: true, value: [...nucleo.etiquetas] })],
+    // IPC-DESK-12: como el Núcleo real, sin elegir las dos preferencias son las compactas (CF-02 CA-D1).
+    ['preference_get', () => ({ ok: true, value: { board_card_view: 'compact', app_density: 'compact' } })],
     // HE-06-HU08: IPC-DESK-03; el Núcleo muestra la ventana y emite EV-23 (las pruebas lo emiten aparte).
     ['app_open_screen', () => ({ ok: true, value: null })],
     // HE-13-HU02: una cuenta con tarjetas, desde antes del rango, y la gráfica de «Últimos 30 días».
