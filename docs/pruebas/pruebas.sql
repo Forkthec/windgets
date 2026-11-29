@@ -52,6 +52,9 @@ BEGIN
   RAISE EXCEPTION 'FALLO: % (no falló)', p_msg;
 END $$;
 
+SELECT t.ok(public._sync_fields('user_preference') = ARRAY['board_card_view','app_density'],
+            'MG-02: densidad y vista del tablero sincronizables');
+
 SELECT t.ok(public._sync_fields('theme') @> ARRAY['widget_shape','widget_shadow','background_dim','background_blur_px']
         AND public._sync_fields('applied_theme') @> ARRAY['widget_shape','widget_shadow','background_dim','background_blur_px']
         AND public._sync_fields('theme_widget') @> ARRAY['appearance_mode','appearance_palette_id','appearance_color_primary',

@@ -28,7 +28,7 @@ ALTER TABLE public.user_preference
 CREATE OR REPLACE FUNCTION public._sync_fields(p_kind text) RETURNS text[]
 LANGUAGE sql IMMUTABLE SET search_path = public, pg_temp AS $$
   SELECT CASE p_kind
-    WHEN 'user_preference' THEN ARRAY['board_card_view']
+    WHEN 'user_preference' THEN ARRAY['board_card_view','app_density']
     WHEN 'kanban_column'   THEN ARRAY['name','color_id','role','position']
     WHEN 'card'            THEN ARRAY['type','title','description','priority','due_date','column_id','position',
                                       'previous_column_id','completed_on','scheduled_date','scheduled_hour']
