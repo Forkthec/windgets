@@ -371,6 +371,8 @@ export interface PlannerItem { card: Card; hour: Hour | null }
 export interface PlannerSummary { total: number; completed: number; remaining: number; percent: number }
 export interface PlannerToday { date: DateIso; items: PlannerItem[]; summary: PlannerSummary }
 export interface CardListUpcomingParams { limit: number }
+/** PL-01br (S11): sin `date`, hoy. */
+export interface PlannerGetTodayParams { date?: DateIso }
 
 export interface AgendaDayParams { date: DateIso }
 export interface AgendaBlock { hour: Hour; cards: Card[]; is_past: boolean }
@@ -720,7 +722,7 @@ export interface CommandMap {
   card_list_board: { params: NoParams; result: CardListBoardResult };
   card_move: { params: CardMoveParams; result: Card };
   card_set_completed: { params: CardSetCompletedParams; result: Card };
-  planner_get_today: { params: NoParams; result: PlannerToday };
+  planner_get_today: { params: PlannerGetTodayParams; result: PlannerToday };
   card_list_upcoming: { params: CardListUpcomingParams; result: Card[] };
   agenda_get_day: { params: AgendaDayParams; result: AgendaDay };
   card_assign_time_block: { params: CardAssignTimeBlockParams; result: Card };
