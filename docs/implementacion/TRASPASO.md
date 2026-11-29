@@ -12,6 +12,9 @@ cualquier apunte**.
 - P64: rama de trabajo `paso-64-tema-ts` con MG-06t, MG-07r y MG-07 (PR #88 en borrador, base `main`, ya con `main`
   traído por merge). Su CI quedó en verde y las tres piezas están marcadas. Fusionar #88 requiere indicación explícita
   de la persona.
+- P65: rama `paso-65-arrastre`, apilada sobre la de P64, con AN-05 (PR #89 en borrador, base `paso-64-tema-ts`).
+  **Su `[x]` de `COLA.md` está sin marcar**: márcalo cuando su CI quede en verde. Fusionar en orden: #88 y después #89
+  (tras un squash de #88, GitHub pasa #89 a `main`; trae `main` a la rama con un merge).
 - `COLA.md`: 48 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
@@ -77,8 +80,7 @@ Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abi
 
 | Pieza | Talla | Nota |
 |---|---|---|
-| AN-05 | M | Arrastre y asentamiento; primera libre en el orden de la cola (V-05 respondida, `RELEVO.md` §12) |
-| PL-01 | M | Base del Planificador diario |
+| PL-01 | M | Base del Planificador diario; primera libre en el orden de la cola después de AN-05 |
 | PW-12r | L | `WidgetPatch` en Rust (columnas de `theme_widget` de la 0013) |
 | AC-ESC, WI-04 | — | Libres según P59; revalida |
 
