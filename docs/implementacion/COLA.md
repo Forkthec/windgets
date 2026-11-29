@@ -83,9 +83,9 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | MG-03 | IPC-DESK-12/13 `app_density`: Rust | M | `SPEC_Configuracion.md` CF-02 (`contratos.md:291-292`) | `puente_ipc.rs`, `contratos.md` | MG-00 | — | `cargo test` |
 | [x] | MG-05 | `preferencias.rs`: densidad sin pisar `board_card_view` | M | CF-02 (`preferencias.rs:42-65`) | `preferencias.rs` | MG-00 | — | `cargo test` con ambos campos |
 | [x] | MG-06 | `theme_draft_update` acepta los campos nuevos (S13); ruta R19 | M | PW-13 (`SPEC_Personalizacion…:1149`, `:1232-1239`); `ERRORES_Y_PRUEBAS.md` R19 (`servicio_de_personalizacion_y_configuracion.rs:723`, `agregar.rs:545-548`) | orden Rust, `docs/contratos.md:228` | MG-00 | — | `cargo test`: un caso por código de la parte 8; `theme_get_draft` sin borrador devuelve su código y no el genérico |
-| [ ] | MG-06t | `ThemeDraftView` y contrato en TypeScript | S | PW-13 (`:1232-1239`) | tipos generados, cliente IPC | MG-06 | — | Vitest |
-| [ ] | MG-07r | `theme_apply` copia forma, sombra, Oscurecer y Desenfocar: Rust | M | PW-13 (`:1234-1239`) | Rust | MG-06 | — | `cargo test` |
-| [ ] | MG-07 | `theme_apply`: TypeScript | S | PW-13 | cliente IPC | MG-07r | — | Vitest |
+| [x] | MG-06t | `ThemeDraftView` y contrato en TypeScript | S | PW-13 (`:1232-1239`) | tipos generados, cliente IPC | MG-06 | — | Vitest |
+| [x] | MG-07r | `theme_apply` copia forma, sombra, Oscurecer y Desenfocar: Rust | M | PW-13 (`:1234-1239`) | Rust | MG-06 | — | `cargo test` |
+| [x] | MG-07 | `theme_apply`: TypeScript | S | PW-13 | cliente IPC | MG-07r | — | Vitest |
 
 ### 3.3 L4 por áreas (Marco y componentes base, más animaciones)
 

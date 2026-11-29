@@ -10,9 +10,9 @@ cualquier apunte**.
 
 - `main` en `474a0aa` (P63, MG-06): el PR #87 se fusionó con squash el 29-nov por indicación de la persona.
 - P64: rama de trabajo `paso-64-tema-ts` con MG-06t, MG-07r y MG-07 (PR #88 en borrador, base `main`, ya con `main`
-  traído por merge). **Sus tres `[x]` de `COLA.md` están sin marcar**: márcalos cuando su CI quede en verde. Fusionar
-  #88 requiere indicación explícita de la persona.
-- `COLA.md`: 45 piezas marcadas. La última fila de `RELEVO.md` §11 es la de P64.
+  traído por merge). Su CI quedó en verde y las tres piezas están marcadas. Fusionar #88 requiere indicación explícita
+  de la persona.
+- `COLA.md`: 48 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
