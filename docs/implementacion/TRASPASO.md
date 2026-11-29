@@ -1,20 +1,16 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 17:42 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64 y P65. La anterior (P60 a P63) anotó las 16:45 del mismo día.
+Actualizado el domingo 29-nov-2026, 18:17 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64, P65 y P67. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
 cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `db243ce` (P65: AN-05). Los PR #87, #88 y #89 se fusionaron con squash el 29-nov por indicación de la
-  persona.
-- La corrección de la tarjeta recortada al arrastrar en el Kanban está en el PR #90 en borrador (`paso-66-recorte-kanban`,
-  base `main`, ya con `main` traído por merge; ocupa P66 y RD-135), hecha por otra sesión. Fusionarlo requiere
-  indicación explícita de la persona. Su copia de trabajo es `D:\Documentos\GPI\windgets-paso-66` (worktree); haz
-  `git pull` allí antes de seguir.
-- `COLA.md`: 49 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- `main` en `ee942db` (P66: la tarjeta arrastrada se ve entera, RD-135). Los PR #87 a #90 se fusionaron con squash el 29-nov;
+  la persona dio permiso para fusionar con la CI en verde y seguir con la cola.
+- `COLA.md`: 50 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -25,6 +21,7 @@ cualquier apunte**.
 | #87 | MG-06 | Forma, sombra, Oscurecer y Desenfocar en `ThemeContent` y en `theme_draft_update`, con sus códigos; R19 | — |
 | #88 | MG-06t, MG-07r, MG-07 | Pruebas del contrato del borrador del tema y de aplicarlo | — |
 | #89 | AN-05 | Arrastre y asentamiento de widgets y tarjetas; línea de inserción en el Kanban | RD-134 |
+| #90 | — (defecto de AN-05) | La tarjeta que se arrastra en el Kanban se ve entera | RD-135 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -35,7 +32,7 @@ cualquier apunte**.
 
 1. Lee completos [`docs/AGENTS.md`](../AGENTS.md) y [`RELEVO.md`](RELEVO.md); sigue el arranque de `RELEVO.md` §7.
 2. Hora en Colombia: `Get-Date` (PowerShell).
-3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si el PR #90 sigue
+3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si hay un PR de la cola
    abierto, pregunta antes de fusionarlo.
 4. Si la CI de `main` está en rojo, arreglarla es la siguiente pieza.
 
@@ -81,7 +78,7 @@ Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abi
 
 | Pieza | Talla | Nota |
 |---|---|---|
-| PL-01 | M | Base del Planificador diario; primera libre en el orden de la cola después de AN-05 |
+| PL-01ar, PL-01br, PL-01c | S/M | Lo que abre PL-01: arrastre (Rust), `date` en `planner_get_today` (Rust) y «Próximas a vencer» |
 | PW-12r | L | `WidgetPatch` en Rust (columnas de `theme_widget` de la 0013) |
 | AC-ESC, WI-04 | — | Libres según P59; revalida |
 

@@ -533,6 +533,9 @@ pub const NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU: &str =
     "No pudimos guardar la preferencia del menú. Intenta de nuevo.";
 
 // ── Planificador (PL) ──
+/// `PERFIL_NO_DISPONIBLE` (PL-01, MB-08): no se pudo leer el alias para el saludo. Texto PROPUESTA.
+pub const PERFIL_NO_DISPONIBLE: &str =
+    "No pudimos cargar tu perfil. Mostramos el saludo sin tu nombre.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -815,6 +818,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
         NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU,
     ),
     // ── Planificador (PL) ──
+    ("PERFIL_NO_DISPONIBLE", PERFIL_NO_DISPONIBLE),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),

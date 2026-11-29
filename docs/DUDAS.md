@@ -476,6 +476,13 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **TK-04 · origen de las fuentes nuevas** · TEMAS_Y_TOKENS §3 pide Quicksand y Space Grotesk, que no estaban en el repositorio. Valor usado: los mismos paquetes de las demás (`@fontsource/quicksand` y `@fontsource/space-grotesk` 5.3.0, licencia OFL, subconjunto latín), copiados a `assets/fonts` por `generar_activos.mjs`. Qué tema usa cada una lo aplica TK-02 (V-08); hasta entonces solo quedan disponibles. Destino: TK-02.
 
 ### Planificador (PL)
+- **PL-01 · fila: relleno y contenido** · La spec dice relleno `superficie_alta`, la huella 204-622 `superficie` con borde `linea`; y el Figma escribe «hora · etiquetas», sin el tipo, la prioridad ni la «i». Valor usado: relleno y borde de la huella; el tipo, la prioridad (RD-39) y la «i» (HE-12-HU01-ET10) se conservan, en dos líneas dentro de los 44. Destino: Paula.
+- **PL-01 · «Nueva tarjeta»** · El Figma la pone como botón de 36 en el encabezado (1033, 48), que espera la ranura de acciones (C3-02). Valor usado: sigue el botón con texto, a la derecha del saludo. Destino: C3-02.
+- **PL-01 · línea de inserción** · La cola la lista en PL-01, pero solo se ve al arrastrar y el arrastre de la lista es PL-01a (S6). Valor usado: no se construye en PL-01. Destino: PL-01a.
+- **PL-01 · saludo sin alias y «una vez por sesión»** · Valor usado: «Hola» y el aviso `PERFIL_NO_DISPONIBLE` una vez por apertura de la ventana; con `session.expired` no sale (ya avisa AC-10). Destino: Paula, que además aprueba el texto PROPUESTA.
+- **PL-01 · vacío con «Completadas: 0 de 0»** · La spec lo pide y HE-12-HU03-ET06 dice que sin tarjetas no hay resumen. Valor usado: sin resumen, como estaba. Destino: Paula.
+- **PL-01 · barra de etiqueta con varias etiquetas** · La huella dibuja una barra por fila. Valor usado: el color de la primera etiqueta; sin etiquetas, sin barra. Destino: ninguno.
+- **PL-01 · fallo al leer el día** · Con la lectura fallida el esqueleto queda en pantalla: `PLANIFICADOR_NO_CARGA` y «Reintentar» no son de PL-01 (antes quedaba en blanco). Destino: la pieza de esa ruta.
 
 ### Personalización y widgets (PW, MG)
 - **MG-06 · texto de `draft.not_open` y `widget.not_configurable` (R19)** · ERRORES_Y_PRUEBAS pide un código `draft.*` estable sin fijar cuál ni su texto. Valor usado: `draft.not_open` (el borrador desapareció entre abrirlo y usarlo) y `widget.not_configurable` (configurar un widget que no es Clima ni Texto), los dos con el texto de G1h. Destino: Paula.
