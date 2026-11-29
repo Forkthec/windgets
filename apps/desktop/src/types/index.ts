@@ -326,7 +326,7 @@ export type CommandMapPlannerGetToday = { params: NoParams, result: PlannerToday
 
 export type CommandMapPreferenceGet = { params: NoParams, result: Preference, };
 
-export type CommandMapPreferenceSet = { params: Preference, result: null, };
+export type CommandMapPreferenceSet = { params: PreferenceUpdate, result: null, };
 
 export type CommandMapReportGetCompleted = { params: ReportFilterParams, result: CompletedReport, };
 
@@ -478,7 +478,7 @@ export type EventMapPointerForwardedButton = "primary";
 
 export type EventMapPointerReleased = { x: number, y: number, monitor_id: string, button: EventMapPointerForwardedButton, };
 
-export type EventMapPreferenceChanged = { board_card_view: EventMapPreferenceChangedBoardCardView, origin: OriginKind, };
+export type EventMapPreferenceChanged = { board_card_view: EventMapPreferenceChangedBoardCardView, app_density: PreferenceAppDensity, origin: OriginKind, };
 
 export type EventMapPreferenceChangedBoardCardView = "compact" | "expanded";
 
@@ -669,9 +669,13 @@ export type PlannerToday = { date: DateIso, items: Array<PlannerItem>, summary: 
 
 export type PlaybackStatus = "playing" | "paused" | "stopped";
 
-export type Preference = { board_card_view: PreferenceBoardCardView, };
+export type Preference = { board_card_view: PreferenceBoardCardView, app_density: PreferenceAppDensity, };
+
+export type PreferenceAppDensity = "compact" | "comfortable";
 
 export type PreferenceBoardCardView = "compact" | "expanded";
+
+export type PreferenceUpdate = { board_card_view?: PreferenceBoardCardView, app_density?: PreferenceAppDensity, };
 
 export type Priority = "high" | "medium" | "low";
 

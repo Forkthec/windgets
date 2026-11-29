@@ -712,3 +712,103 @@ fn ca_he_09_hu07_ca03() {
         1
     );
 }
+
+// CF-02 · Densidad (MG-05): la densidad y la vista se guardan cada una sin pisar la otra (CA-D1, CA-D2, CA-D4).
+
+fn actualizar(
+    vista: Option<crate::tipos::PreferenceBoardCardView>,
+    densidad: Option<crate::tipos::PreferenceAppDensity>,
+) -> crate::tipos::PreferenceUpdate {
+    crate::tipos::PreferenceUpdate {
+        board_card_view: vista,
+        app_density: densidad,
+    }
+}
+
+#[test]
+fn mg_05_densidad_por_defecto_compacta() {
+    // CA-D1 · Sin elegir, la densidad es la compacta.
+    use crate::tipos::PreferenceAppDensity as Densidad;
+    let servicio = con_semilla();
+    assert_eq!(
+        bloquear(servicio.preferencias(USUARIO))
+            .unwrap()
+            .app_density,
+        Densidad::Compact
+    );
+}
+
+#[test]
+fn mg_05_guardar_la_densidad_no_pisa_la_vista() {
+    // CA-D2 y CA-D4 · «Cómoda» se guarda y se conserva; la vista expandida sigue igual.
+    use crate::tipos::{PreferenceAppDensity as Densidad, PreferenceBoardCardView as Vista};
+    let servicio = con_semilla();
+    bloquear(servicio.guardar_vista(USUARIO, &Vista::Expanded)).unwrap();
+    let guardadas = bloquear(
+        servicio.guardar_preferencias(USUARIO, &actualizar(None, Some(Densidad::Comfortable))),
+    )
+    .unwrap();
+    assert_eq!(guardadas.app_density, Densidad::Comfortable);
+    assert_eq!(guardadas.board_card_view, Vista::Expanded);
+    let leidas = bloquear(servicio.preferencias(USUARIO)).unwrap();
+    assert_eq!(leidas, guardadas);
+}
+
+#[test]
+fn mg_05_guardar_la_vista_no_pisa_la_densidad() {
+    // CA-D4 · A la inversa.
+    use crate::tipos::{PreferenceAppDensity as Densidad, PreferenceBoardCardView as Vista};
+    let servicio = con_semilla();
+    bloquear(
+        servicio.guardar_preferencias(USUARIO, &actualizar(None, Some(Densidad::Comfortable))),
+    )
+    .unwrap();
+    bloquear(servicio.guardar_vista(USUARIO, &Vista::Expanded)).unwrap();
+    bloquear(servicio.guardar_vista(USUARIO, &Vista::Compact)).unwrap();
+    let leidas = bloquear(servicio.preferencias(USUARIO)).unwrap();
+    assert_eq!(leidas.app_density, Densidad::Comfortable);
+    assert_eq!(leidas.board_card_view, Vista::Compact);
+}
+
+#[test]
+fn mg_05_la_densidad_se_encola_con_la_vista_para_sincronizar() {
+    // CA-D3 · Se encola para sincronizar; el cambio pendiente junta los dos campos, cada uno con su valor.
+    use crate::tipos::{PreferenceAppDensity as Densidad, PreferenceBoardCardView as Vista};
+    let servicio = con_semilla();
+    bloquear(servicio.guardar_vista(USUARIO, &Vista::Expanded)).unwrap();
+    bloquear(
+        servicio.guardar_preferencias(USUARIO, &actualizar(None, Some(Densidad::Comfortable))),
+    )
+    .unwrap();
+    assert_eq!(
+        contar(
+            &servicio,
+            "SELECT COUNT(*) FROM pending_change WHERE entity_kind = 'user_preference' \
+             AND json_extract(fields, '$.app_density.value') = 'comfortable' \
+             AND json_extract(fields, '$.board_card_view.value') = 'expanded'"
+        ),
+        1
+    );
+    assert_eq!(
+        contar(
+            &servicio,
+            "SELECT COUNT(*) FROM user_preference WHERE app_density = 'comfortable' \
+             AND board_card_view = 'expanded' AND json_extract(field_mods, '$.app_density') IS NOT NULL"
+        ),
+        1
+    );
+}
+
+#[test]
+fn mg_05_sin_campos_no_escribe_nada() {
+    let servicio = con_semilla();
+    let leidas = bloquear(servicio.guardar_preferencias(USUARIO, &actualizar(None, None))).unwrap();
+    assert_eq!(leidas, bloquear(servicio.preferencias(USUARIO)).unwrap());
+    assert_eq!(
+        contar(
+            &servicio,
+            "SELECT COUNT(*) FROM pending_change WHERE entity_kind = 'user_preference'"
+        ),
+        0
+    );
+}

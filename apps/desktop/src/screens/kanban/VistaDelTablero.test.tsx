@@ -32,7 +32,10 @@ const TARJETA = {
 
 async function abrir(vista: PreferenceBoardCardView = 'compact') {
   const nucleo = await abrirPantalla('kanban', 'Tablero Kanban', Kanban, [TARJETA], (n) => {
-    n.responder('preference_get', () => ({ ok: true, value: { board_card_view: vista } }));
+    n.responder('preference_get', () => ({
+      ok: true,
+      value: { board_card_view: vista, app_density: 'compact' },
+    }));
     n.responder('preference_set', () => ({ ok: true, value: null }));
     n.etiquetas.splice(0, n.etiquetas.length, {
       id: 'e1',

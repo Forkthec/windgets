@@ -676,7 +676,7 @@ pub struct CommandMapPreferenceGet {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export, export_to = "index.ts")]
 pub struct CommandMapPreferenceSet {
-    pub params: Preference,
+    pub params: PreferenceUpdate,
     pub result: (),
 }
 
