@@ -111,6 +111,37 @@ fn asignar(
 }
 
 #[test]
+fn pl_01ar_r17_una_fecha_que_no_existe_responde_su_codigo() {
+    // ERRORES_Y_PRUEBAS.md R17: antes caía en el genérico. La tarjeta sigue sin bloque.
+    let servicio = con_semilla();
+    let id = tarjeta_en(&servicio, POR_HACER, "Estudiar redes", "2026-11-20", 1024.0);
+    for dia in ["2026-13-40", "", "14/11/2026", "999-01-01"] {
+        let e = asignar(&servicio, &id, dia, 16).err().unwrap();
+        assert_eq!(e.code, ErrorCode::DueDateInvalid, "{dia}");
+        assert_eq!(e.message, "Diligencia una fecha válida.");
+        assert_eq!(e.field.as_deref(), Some("date"));
+    }
+    assert_eq!(
+        sin_horario(&agenda(&servicio, "2026-11-14")),
+        ["Estudiar redes"]
+    );
+}
+
+#[test]
+fn pl_01ar_r17_una_hora_que_no_existe_responde_su_codigo() {
+    let servicio = con_semilla();
+    let id = tarjeta_en(&servicio, POR_HACER, "Estudiar redes", "2026-11-20", 1024.0);
+    for hora in [24, 255] {
+        let e = asignar(&servicio, &id, "2026-11-14", hora).err().unwrap();
+        assert_eq!(e.code, ErrorCode::TimeBlockInvalid, "{hora}");
+        assert_eq!(e.message, "Elige una hora entre las 00:00 y las 23:00.");
+        assert_eq!(e.field.as_deref(), Some("hour"));
+    }
+    // La última hora del día sí existe.
+    asignar(&servicio, &id, "2026-11-14", 23).unwrap();
+}
+
+#[test]
 fn ca_he_11_hu02_ca01() {
     // HE-11-HU02-CA01 · Desde Tarjetas sin horario al bloque de las 16 de hoy: queda en el bloque, sale del
     // panel y responde «Tarjeta asignada al bloque 16:00 – 17:00.» (ET09). (El CA usa las 10:00 a las 08:30; el

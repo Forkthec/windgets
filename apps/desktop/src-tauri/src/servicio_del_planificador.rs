@@ -1309,10 +1309,21 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
             .tarjeta_en(&mut *tx, user_id, &id)
             .await?
             .ok_or_else(tarjeta_no_existe)?;
-        let dia = fecha(&params.date.0).ok_or_else(inesperado)?;
+        // R17 (PL-01ar): una fecha o una hora que no existen responden su código; la vista no las envía.
+        let dia = fecha(&params.date.0).ok_or_else(|| {
+            error(
+                ErrorCode::DueDateInvalid,
+                messages::FECHA_INVALIDA,
+                Some("date"),
+            )
+        })?;
         let hora = params.hour.0;
         if hora > 23 {
-            return Err(inesperado());
+            return Err(error(
+                ErrorCode::TimeBlockInvalid,
+                messages::BLOQUE_INVALIDO,
+                Some("hour"),
+            ));
         }
         if let Some(motivo) = self.validar_bloque(dia, hora, &actual.due_date.0) {
             return Err(motivo);
