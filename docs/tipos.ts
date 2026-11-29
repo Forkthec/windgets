@@ -48,7 +48,7 @@ export type ErrorCode =
   | 'due_date.required' | 'due_date.invalid' | 'due_date.in_past'
   | 'description.too_long' | 'labels.too_many' | 'labels.not_found'
   | 'card.not_found' | 'limit.out_of_range' | 'column.not_found'
-  | 'time_block.past' | 'time_block.after_due_date'
+  | 'time_block.past' | 'time_block.after_due_date' | 'time_block.invalid'
   // etiquetas y columnas
   | 'name.required' | 'name.too_long' | 'name.duplicate'
   | 'color.required' | 'color.invalid'

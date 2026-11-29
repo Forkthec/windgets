@@ -81,6 +81,9 @@ pub enum ErrorCode {
     TimeBlockPast,
     #[serde(rename = "time_block.after_due_date")]
     TimeBlockAfterDueDate,
+    // R17 (PL-01ar): hora de un bloque fuera de 00:00 a 23:00; la vista no la envía.
+    #[serde(rename = "time_block.invalid")]
+    TimeBlockInvalid,
     #[serde(rename = "name.required")]
     NameRequired,
     #[serde(rename = "name.too_long")]
