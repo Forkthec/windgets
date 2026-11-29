@@ -17,6 +17,7 @@
 /* D-10: las columnas usan todo el alto, con scroll interno; se estrechan hasta 200 px y recién ahí el tablero (no la
  * página) hace scroll horizontal. */
 .wg-kanban .wg-tablero {
+  position: relative; /* A-19: referencia de la línea de inserción */
   display: flex;
   flex: 1;
   gap: 12px;
@@ -111,13 +112,45 @@
 .wg-kanban .wg-tarjeta.wg-kanban__tarjeta--proxima {
   border-left-color: var(--wg-estado-pendiente);
 }
-/* A-25 (AN-03): el contorno del hover aparece con fundido de color; el arrastre (AN-05) suma su propiedad aquí. */
+/* A-25 (AN-03): el contorno del hover aparece con fundido de color. A-17 (AN-05): la sombra al levantar, también;
+   el contorno del destino aparece en `--dur-instante`. Sin `transform`: la tarjeta sigue al puntero (A-13). */
 .wg-kanban__tarjeta {
   outline: 1px solid transparent;
-  transition: outline-color var(--dur-corto) var(--ease-salida);
+  transition:
+    outline-color var(--dur-corto) var(--ease-salida),
+    box-shadow var(--dur-corto) var(--ease-salida);
 }
 .wg-kanban__tarjeta:hover {
   outline-color: var(--wg-linea);
+}
+.wg-kanban__tarjeta.wg-tarjeta--destino {
+  outline: var(--wg-trazo-seleccion) solid var(--wg-accion);
+  transition-duration: var(--dur-instante), var(--dur-corto);
+}
+/* A-18: la tarjeta soltada y las que le abren sitio se asientan (`ui/movimiento/asentar.ts`). */
+.wg-kanban__tarjeta.wg-asentando {
+  transition:
+    transform var(--dur-medio) var(--ease-salida),
+    box-shadow var(--dur-corto) var(--ease-salida),
+    outline-color var(--dur-instante) var(--ease-salida);
+}
+/* A-19: la línea de inserción (3 de alto, `detalle`; Figma 217:13829). Se mueve solo con `transform`. */
+.wg-kanban__insercion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  height: 3px;
+  background: var(--wg-detalle, var(--wg-accion));
+  pointer-events: none;
+  transition:
+    opacity var(--dur-medio) var(--ease-salida),
+    transform var(--dur-medio) var(--ease-salida);
+}
+@starting-style {
+  .wg-kanban__insercion {
+    opacity: 0;
+  }
 }
 /* D-11: una barra por etiqueta, hasta 3. */
 .wg-kanban__barras {

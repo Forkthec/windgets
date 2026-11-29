@@ -7,8 +7,19 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
+  type DragMoveEvent,
+  type DragOverEvent,
 } from '@dnd-kit/core';
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import type {
   BoardColumn,
   Card,
@@ -32,6 +43,8 @@ import { NOMBRE_DE_PRIORIDAD, NOMBRE_DE_TIPO } from '../tarjeta/nombres';
 import './kanban.css';
 import { useVentanasDeTarjeta } from '../tarjeta/useVentanasDeTarjeta';
 import { ENCABEZADO, type LugarDeSoltar, movimientoDelArrastre, ordenDelArrastre } from './arrastre';
+import { type Linea, lineaDeInsercion } from './insercion';
+import { asentar, type Caja } from '@/ui/movimiento/asentar';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 
 // P-KAN-01 Tablero Kanban (Menú principal > Planificador > Tablero Kanban; HE-09-HU01). Las columnas y las
@@ -52,7 +65,25 @@ interface AccionesDelTablero {
   recienArrastrada: () => boolean;
   /** D-08: «+» del encabezado de Por hacer. */
   alNuevaTarjeta: () => void;
+  /** A-18: lo recién soltado, que sigue pintado donde se soltó hasta que el Núcleo responde. */
+  retenida: Retenida | null;
 }
+
+/** A-18 (AN-05): la tarjeta o columna soltada (su `data-asentar`) y el `transform` con el que se soltó. */
+interface Retenida {
+  clave: string;
+  transform: string;
+}
+
+/** El último soltado: el tablero que había entonces y lo que se retiene mientras no cambie. */
+interface Soltado {
+  vez: number;
+  tablero: BoardColumn[] | null;
+  retenida: Retenida | null;
+}
+
+const asentables = (tablero: HTMLElement | null) =>
+  Array.from(tablero?.querySelectorAll<HTMLElement>('[data-asentar]') ?? []);
 
 /** HE-09-HU07-ET04: los primeros 200 caracteres de la descripción. */
 const DESCRIPCION_VISIBLE = 200;
@@ -122,6 +153,7 @@ function Tarjeta({ tarjeta }: { tarjeta: Card }) {
     vista,
     etiquetas,
     recienArrastrada,
+    retenida,
   } = useTablero();
   const expandida = vista === 'expanded';
   const suyas = tarjeta.label_ids.flatMap((id) => etiquetas.find((e) => e.id === id) ?? []);
@@ -131,16 +163,20 @@ function Tarjeta({ tarjeta }: { tarjeta: Card }) {
   const { transform } = arrastre;
   const estado = estadoDeTarjeta(tarjeta);
   const bloque = expandida ? bloqueHorario(tarjeta) : null;
+  const clave = `tarjeta:${tarjeta.id}`;
+  const sostenida = retenida?.clave === clave ? retenida.transform : undefined;
+  const desplazada = transform ? `translate(${transform.x}px, ${transform.y}px)` : sostenida;
   return (
     <li
       ref={(nodo) => {
         arrastre.setNodeRef(nodo);
         soltar.setNodeRef(nodo);
       }}
+      data-asentar={clave}
       className={`wg-tarjeta wg-kanban__tarjeta${estado ? ` wg-kanban__tarjeta--${estado}` : ''}${
-        arrastre.isDragging ? ' wg-tarjeta--arrastrada' : ''
+        arrastre.isDragging || sostenida ? ' wg-tarjeta--arrastrada' : ''
       }${soltar.isOver && !arrastre.isDragging ? ' wg-tarjeta--destino' : ''}`}
-      style={transform ? { transform: `translate(${transform.x}px, ${transform.y}px)` } : undefined}
+      style={desplazada ? { transform: desplazada } : undefined}
       {...arrastre.listeners}
       onClick={(e) => {
         // El «⋮», su menú y el título (que ya abre) no cuentan; un arrastre que termina tampoco.
@@ -224,18 +260,24 @@ function Columna({
   alEliminar: (columna: Column) => void;
 }) {
   const { column, cards } = columna;
-  const { alNuevaTarjeta } = useTablero();
+  const { alNuevaTarjeta, retenida } = useTablero();
   const lugar: LugarDeSoltar = { columna: column.id };
   const soltar = useDroppable({ id: `columna:${column.id}`, data: lugar });
   // HE-09-HU05-ET01: el encabezado se arrastra para cambiar el orden de las columnas.
   const arrastre = useDraggable({ id: `${ENCABEZADO}${column.id}` });
   const { transform } = arrastre;
+  const clave = `columna:${column.id}`;
+  const sostenida = retenida?.clave === clave ? retenida.transform : undefined;
+  const desplazada = transform ? `translate(${transform.x}px, ${transform.y}px)` : sostenida;
   return (
     <section
       ref={soltar.setNodeRef}
-      className={`wg-columna${soltar.isOver ? ' wg-columna--destino' : ''}`}
+      data-asentar={clave}
+      className={`wg-columna${arrastre.isDragging || sostenida ? ' wg-columna--arrastrada' : ''}${
+        soltar.isOver ? ' wg-columna--destino' : ''
+      }`}
       aria-label={column.name}
-      style={transform ? { transform: `translate(${transform.x}px, ${transform.y}px)` } : undefined}
+      style={desplazada ? { transform: desplazada } : undefined}
     >
       <h2 ref={arrastre.setNodeRef} className="wg-fila wg-columna__encabezado" {...arrastre.listeners}>
         {/* El color acompaña al nombre: el significado no depende solo del color (interfaz.md). */}
@@ -396,7 +438,8 @@ export function Kanban() {
     },
     [invocar, leer, mostrarError],
   );
-  const soltada = useCallback(
+  /** Lo que pide al Núcleo un arrastre soltado, o nada si no cambia el tablero. */
+  const pedidoDelArrastre = useCallback(
     ({ active, over }: DragEndEvent) => {
       const id = String(active.id);
       const lugar = over?.data.current as LugarDeSoltar | undefined;
@@ -406,14 +449,68 @@ export function Kanban() {
           id.slice(ENCABEZADO.length),
           lugar,
         );
-        if (orden) void reordenar(orden);
-        return;
+        return orden ? reordenar(orden) : null;
       }
       const movimiento = movimientoDelArrastre(id, lugar);
-      if (movimiento) void mover(movimiento);
+      return movimiento ? mover(movimiento) : null;
     },
     [columnas, mover, reordenar],
   );
+
+  // A-18 y A-19 (AN-05): al soltar se miden las cajas pintadas; lo soltado se queda donde está mientras el Núcleo
+  // responde y, con el tablero nuevo (o el de antes, si no cambió), cada caja se asienta desde donde estaba.
+  const tableroRef = useRef<HTMLDivElement>(null);
+  const [soltado, setSoltado] = useState<Soltado | null>(null);
+  const medidas = useRef<Map<string, Caja> | null>(null);
+  const vez = useRef(0);
+  const retenida = soltado && soltado.tablero === columnas ? soltado.retenida : null;
+  useLayoutEffect(() => {
+    const desde = medidas.current;
+    if (!desde || retenida) return;
+    medidas.current = null;
+    for (const el of asentables(tableroRef.current)) {
+      const caja = desde.get(el.dataset.asentar ?? '');
+      if (!caja) continue;
+      const { left, top } = el.getBoundingClientRect();
+      asentar(el, caja, { left, top });
+    }
+  }, [columnas, soltado, retenida]);
+
+  /** Mide las tarjetas, o las columnas, antes de que dnd-kit quite el desplazamiento. */
+  const medir = (id: string) => {
+    const tipo = id.startsWith(ENCABEZADO) ? 'columna:' : 'tarjeta:';
+    medidas.current = new Map(
+      asentables(tableroRef.current)
+        .filter((el) => el.dataset.asentar?.startsWith(tipo))
+        .map((el) => {
+          const { left, top } = el.getBoundingClientRect();
+          return [el.dataset.asentar ?? '', { left, top }];
+        }),
+    );
+  };
+
+  const soltar = (evento: DragEndEvent) => {
+    const id = String(evento.active.id);
+    medir(id);
+    const turno = ++vez.current;
+    const pedido = pedidoDelArrastre(evento);
+    const clave = id.startsWith(ENCABEZADO) ? `columna:${id.slice(ENCABEZADO.length)}` : `tarjeta:${id}`;
+    const transform = `translate(${evento.delta.x}px, ${evento.delta.y}px)`;
+    setSoltado({ vez: turno, tablero: columnas, retenida: pedido ? { clave, transform } : null });
+    void pedido?.finally(() => setSoltado((s) => (s && s.vez === turno ? { ...s, retenida: null } : s)));
+  };
+
+  const [insercion, setInsercion] = useState<Linea | null>(null);
+  const marcarInsercion = ({ active, over }: DragMoveEvent | DragOverEvent) => {
+    const nueva = lineaDeInsercion(
+      tableroRef.current,
+      String(active.id),
+      over?.data.current as LugarDeSoltar | undefined,
+    );
+    setInsercion((antes) =>
+      antes?.x === nueva?.x && antes?.y === nueva?.y && antes?.ancho === nueva?.ancho ? antes : nueva,
+    );
+  };
   const { abrirDetalle, abrirEdicion, abrirEliminacion } = tarjetas;
   // HE-06-HU08-CA03: desde el widget Kanban, el Detalle de tarjeta de la tarjeta seleccionada.
   useParametrosDeNavegacion(
@@ -437,6 +534,7 @@ export function Kanban() {
       etiquetas,
       recienArrastrada,
       alNuevaTarjeta: () => abrirNueva(),
+      retenida,
     }),
     [
       abrirDetalle,
@@ -447,6 +545,7 @@ export function Kanban() {
       etiquetas,
       mover,
       recienArrastrada,
+      retenida,
       vista,
     ],
   );
@@ -493,18 +592,25 @@ export function Kanban() {
             onDragStart={() => {
               arrastrando.current = true;
             }}
+            onDragMove={marcarInsercion}
+            onDragOver={marcarInsercion}
             onDragEnd={(evento) => {
-              soltada(evento);
+              setInsercion(null);
+              soltar(evento);
               setTimeout(() => {
                 arrastrando.current = false;
               }, 0);
             }}
-            onDragCancel={() => {
+            onDragCancel={({ active }) => {
               arrastrando.current = false;
+              setInsercion(null);
+              // Cancelado con Escape: también vuelve a su sitio con el asentamiento.
+              medir(String(active.id));
+              setSoltado({ vez: ++vez.current, tablero: columnas, retenida: null });
             }}
           >
             {/* D-10: las columnas se estrechan hasta su ancho mínimo; recién ahí el tablero hace scroll horizontal. */}
-            <div className="wg-tablero">
+            <div className="wg-tablero" ref={tableroRef}>
               {columnas.map((c) => (
                 <Columna
                   key={c.column.id}
@@ -531,6 +637,18 @@ export function Kanban() {
                 <span id="wg-motivo-nueva-columna" className="wg-oculto">
                   {textos.MAXIMO_DE_COLUMNAS}
                 </span>
+              )}
+              {/* A-19: dónde quedaría la tarjeta. Es un solo elemento que se mueve con `transform`. */}
+              {insercion && (
+                <span
+                  className="wg-kanban__insercion"
+                  data-testid="kanban-linea-insercion"
+                  aria-hidden="true"
+                  style={{
+                    width: insercion.ancho,
+                    transform: `translate(${insercion.x}px, ${insercion.y}px)`,
+                  }}
+                />
               )}
             </div>
           </DndContext>

@@ -223,6 +223,20 @@
   :root .wg-interruptor::after {
     transition: none;
   }
+  /* AN-05 (regla 10 c): los asentamientos al soltar y la línea de inserción saltan; la sombra y los contornos
+     conservan su fundido. */
+  :root .wg-edicion__widget.wg-asentando:not(.wg-edicion__widget--arrastrando) {
+    transition: border-color var(--dur-corto) var(--ease-salida);
+  }
+  :root .wg-kanban__tarjeta.wg-asentando,
+  :root .wg-columna.wg-asentando {
+    transition:
+      box-shadow var(--dur-corto) var(--ease-salida),
+      outline-color var(--dur-instante) var(--ease-salida);
+  }
+  :root .wg-kanban__insercion {
+    transition: opacity var(--dur-corto) var(--ease-salida);
+  }
 }
 
 body {
@@ -952,9 +966,31 @@ button.wg-tarjeta__titulo:focus-visible {
   box-shadow: var(--wg-sombra);
   cursor: grabbing;
 }
+/* A-17 (AN-05): la sombra al levantar y el color del contorno del destino aparecen con fundido. El contorno existe
+   siempre, transparente. Sin `transform`: lo que se arrastra sigue al puntero sin retraso (A-13). Con `:where`, la
+   base no le gana a la regla de ninguna pantalla (la tarjeta del Kanban tiene la suya), cargue en el orden que cargue. */
+:where(.wg-tarjeta, .wg-columna) {
+  outline: var(--wg-trazo-seleccion) solid transparent;
+  transition:
+    box-shadow var(--dur-corto) var(--ease-salida),
+    outline-color var(--dur-instante) var(--ease-salida);
+}
 .wg-tarjeta--destino,
 .wg-columna--destino {
-  outline: var(--wg-trazo-seleccion) solid var(--wg-accion);
+  outline-color: var(--wg-accion);
+}
+/* La columna que se arrastra por su encabezado también se levanta. */
+.wg-columna--arrastrada {
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--wg-sombra);
+}
+/* A-18: la columna soltada se asienta en su sitio (`ui/movimiento/asentar.ts`). */
+.wg-columna.wg-asentando {
+  transition:
+    transform var(--dur-medio) var(--ease-salida),
+    box-shadow var(--dur-corto) var(--ease-salida),
+    outline-color var(--dur-instante) var(--ease-salida);
 }
 
 /* Nombre emergente de los botones (docs/rediseno.md RD-100; `ui/NombreEmergente`): relleno `tinta`, texto `marco`,
@@ -1204,10 +1240,21 @@ button.wg-tarjeta__titulo:focus-visible {
   border-radius: var(--wg-radio);
   cursor: move;
   touch-action: none;
+  transition: border-color var(--dur-corto) var(--ease-salida); /* A-16 (AN-05) */
 }
 .wg-edicion__widget--choque {
   border-color: var(--wg-estado-vencida);
   border-style: solid;
+}
+/* A-14, A-15: al soltar, el widget se asienta donde lo dejó el Núcleo (`ui/movimiento/asentar.ts`). */
+.wg-edicion__widget.wg-asentando {
+  transition:
+    transform var(--dur-medio) var(--ease-salida),
+    border-color var(--dur-corto) var(--ease-salida);
+}
+/* A-13: mientras se arrastra no hay transición: sigue al puntero y al Núcleo sin retraso. */
+.wg-edicion__widget.wg-edicion__widget--arrastrando {
+  transition: none;
 }
 .wg-edicion__esquina {
   position: absolute;

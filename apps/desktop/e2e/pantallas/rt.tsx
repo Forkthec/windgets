@@ -3,6 +3,7 @@
 import { StrictMode, useState, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/ui/tema/tokens.css';
+import { Edicion } from '@/edicion/Edicion';
 import { Boton } from '@/ui/Boton/Boton';
 import { Casilla } from '@/ui/Casilla/Casilla';
 import { ProveedorDeResultado, useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
@@ -49,7 +50,53 @@ const conSesion = (() =>
     value: { state: 'signed_in', user_id: 'u-1', alias: 'Paula', token: 'valid' },
   })) as unknown as Invoke;
 
+// AN-05 (A-13 a A-16): dos widgets y un Núcleo que, como el real, no deja superponerlos: responde un poco después
+// con la posición libre.
+const widget = (widget_id: string, type: 'clock' | 'daily_tasks', x: number) => ({
+  widget_id,
+  type,
+  x,
+  y: 120,
+  width: 240,
+  height: 160,
+  is_active: true,
+});
+const RELOJ = widget('reloj', 'clock', 40);
+const TAREAS = widget('tareas', 'daily_tasks', 420);
+const nucleoDeEdicion = ((comando: string, params: { x: number; y: number }) => {
+  const ok = (value: unknown) => Promise.resolve({ ok: true, value });
+  if (comando === 'layer_get_initial_state')
+    return ok({
+      applied: {
+        template_id: 'default',
+        background: { source: 'template_default', catalog_image_id: null, uploaded_image_id: null },
+        colors: { primary: '#201B2B', secondary: '#DC026C', text: '#FFFFFF' },
+        palette_id: null,
+        font: { id: 'rubik', size: 'medium' },
+        widget_shape: 'suaves',
+        widget_shadow: false,
+        background_dim: 0,
+        background_blur_px: 0,
+      },
+      widgets: [RELOJ, TAREAS],
+      monitors: [{ id: '0', x: 0, y: 0, width: 1200, height: 800, scale_factor: 1 }],
+      wallpaper_state: 'ok',
+      wallpaper_fit: [],
+    });
+  if (comando === 'layout_edit_move') {
+    const collided =
+      params.x < TAREAS.x + TAREAS.width &&
+      TAREAS.x < params.x + RELOJ.width &&
+      params.y < TAREAS.y + TAREAS.height &&
+      TAREAS.y < params.y + RELOJ.height;
+    const rect = collided ? RELOJ : { ...RELOJ, x: params.x, y: params.y };
+    return new Promise((listo) => setTimeout(() => listo({ ok: true, value: { rect, collided } }), 250));
+  }
+  return ok({ dirty: false, state: 'unavailable', url: '' });
+}) as unknown as Invoke;
+
 const casos: Record<string, () => ReactElement> = {
+  edicion: () => <Edicion invocar={nucleoDeEdicion} />,
   // RT-04-CA11: casilla de completada y título de cada tarjeta en la misma línea (Planificador diario).
   alineacion: () => (
     <ul>
