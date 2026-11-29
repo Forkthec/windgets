@@ -8,12 +8,10 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `88bd639` (P62). Rama de trabajo `paso-63-borrador-tema` (MG-06), con push y PR en borrador; su CI está en
-  verde. Fusionarla requiere indicación explícita de la persona.
-- P64: rama `paso-64-tema-ts`, apilada sobre la de MG-06, con MG-06t, MG-07r y MG-07 (PR #88 en borrador, base
-  `paso-63-borrador-tema`). **Sus tres `[x]` de `COLA.md` están sin marcar**: márcalos cuando su CI quede en verde.
-- Orden de fusión: primero #87, después #88. Si #87 se fusiona con squash, cambia la base de #88 a `main` y trae `main`
-  a la rama con un merge (no hace falta push con fuerza).
+- `main` en `474a0aa` (P63, MG-06): el PR #87 se fusionó con squash el 29-nov por indicación de la persona.
+- P64: rama de trabajo `paso-64-tema-ts` con MG-06t, MG-07r y MG-07 (PR #88 en borrador, base `main`, ya con `main`
+  traído por merge). **Sus tres `[x]` de `COLA.md` están sin marcar**: márcalos cuando su CI quede en verde. Fusionar
+  #88 requiere indicación explícita de la persona.
 - `COLA.md`: 45 piezas marcadas. La última fila de `RELEVO.md` §11 es la de P64.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
@@ -22,7 +20,7 @@ cualquier apunte**.
 | #84 | MG-00, MG-02, EC-02, EC-14, AC-10 | Migración 0013 y SQLite 11; densidad sincronizada; velo con la variable `velo`; aviso del wallpaper en la ventana principal; manejador único de `session.expired` y EV-01 `token_expired` | RD-130, RD-131 |
 | #85 | MG-03, MG-05, CF-02 | `preference_get` y `preference_set` con `app_density` (`PreferenceUpdate`, cada campo sin pisar el otro); fila «Densidad» en Configuración | RD-132 |
 | #86 | CF-01 | Configuración con la tarjeta «Preferencias de la cuenta» (842 × 326) y sus tres filas | RD-133 |
-| rama `paso-63-borrador-tema` | MG-06 | Forma, sombra, Oscurecer y Desenfocar en `ThemeContent` y en `theme_draft_update`, con sus códigos; R19 | — |
+| #87 | MG-06 | Forma, sombra, Oscurecer y Desenfocar en `ThemeContent` y en `theme_draft_update`, con sus códigos; R19 | — |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -33,7 +31,7 @@ cualquier apunte**.
 
 1. Lee completos [`docs/AGENTS.md`](../AGENTS.md) y [`RELEVO.md`](RELEVO.md); sigue el arranque de `RELEVO.md` §7.
 2. Hora en Colombia: `Get-Date` (PowerShell).
-3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si el PR de MG-06 sigue
+3. `git fetch -q origin && git status -sb && git log --oneline -8`; `gh pr list --state open`. Si el PR #88 sigue
    abierto, pregunta antes de fusionarlo.
 4. Si la CI de `main` está en rojo, arreglarla es la siguiente pieza.
 
