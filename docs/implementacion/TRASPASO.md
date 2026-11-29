@@ -1,16 +1,17 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 18:17 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64, P65 y P67. La anterior (P60 a P63) anotó las 16:45 del mismo día.
+Actualizado el domingo 29-nov-2026, 18:28 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64, P65, P67 y P68. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
 cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `ee942db` (P66: la tarjeta arrastrada se ve entera, RD-135). Los PR #87 a #90 se fusionaron con squash el 29-nov;
-  la persona dio permiso para fusionar con la CI en verde y seguir con la cola.
-- `COLA.md`: 50 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- `main` en `463b7aa` (P67: PL-01). Los PR #87 a #91 se fusionaron con squash el 29-nov; la persona dio permiso para
+  fusionar con la CI en verde y seguir con la cola.
+- P68: rama `paso-68-arrastre-planificador` con PL-01ar, PR contra `main`.
+- `COLA.md`: 51 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -22,6 +23,7 @@ cualquier apunte**.
 | #88 | MG-06t, MG-07r, MG-07 | Pruebas del contrato del borrador del tema y de aplicarlo | — |
 | #89 | AN-05 | Arrastre y asentamiento de widgets y tarjetas; línea de inserción en el Kanban | RD-134 |
 | #90 | — (defecto de AN-05) | La tarjeta que se arrastra en el Kanban se ve entera | RD-135 |
+| #91 | PL-01 | Base del Planificador diario: saludo, resumen, filas y esqueleto | RD-136 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -69,7 +71,8 @@ cualquier apunte**.
   `docker run --rm -v "<repo>:/src" -v windgets-rust-target:/target -v windgets-cargo-home:/usr/local/cargo/registry
   -e CARGO_TARGET_DIR=/target -w /src windgets-rust cargo test --locked --manifest-path
   apps/desktop/src-tauri/Cargo.toml` (igual con `fmt --check` y `clippy`). Antes, `pnpm --filter desktop build`.
-- `cargo test` deja `apps/desktop/src-tauri/bindings/` sin seguimiento: bórralo antes del commit.
+- Corre `cargo` desde la carpeta del paquete (`-w /src/apps/desktop/src-tauri`): desde la raíz no lee
+  `.cargo/config.toml` y los tipos salen en `src-tauri/bindings/` (sin seguimiento; bórralo) y no en `src/types`.
 - En PowerShell 5.1, un guion con comillas dobles para `bash -c` se rompe: escríbelo en un archivo y móntalo.
 
 ## 4. Qué sigue
@@ -78,7 +81,7 @@ Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abi
 
 | Pieza | Talla | Nota |
 |---|---|---|
-| PL-01ar, PL-01br, PL-01c | S/M | Lo que abre PL-01: arrastre (Rust), `date` en `planner_get_today` (Rust) y «Próximas a vencer» |
+| PL-01a, PL-01br, PL-01c | S/M | Arrastre en la lista (TypeScript), `date` en `planner_get_today` (Rust) y «Próximas a vencer» |
 | PW-12r | L | `WidgetPatch` en Rust (columnas de `theme_widget` de la 0013) |
 | AC-ESC, WI-04 | — | Libres según P59; revalida |
 
