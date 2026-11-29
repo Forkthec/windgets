@@ -11,11 +11,12 @@ cualquier apunte**.
 - `main` en `47ea80b` (P64: MG-06t, MG-07r y MG-07). Los PR #87 y #88 se fusionaron con squash el 29-nov por
   indicación de la persona.
 - P65: rama de trabajo `paso-65-arrastre` con AN-05 (PR #89 en borrador, base `main`, ya con `main` traído por merge).
-  **Su `[x]` de `COLA.md` está sin marcar**: márcalo cuando su CI quede en verde. Fusionar #89 requiere indicación
+  Su CI quedó en verde y AN-05 está marcada. Fusionar #89 requiere indicación
   explícita de la persona.
-- La corrección de la tarjeta recortada al arrastrar en el Kanban va en otra sesión que arrancó la persona desde esta
-  (comparte la carpeta `D:\Documentos\GPI\windgets`): antes de cambiar de rama allí, mira `git status`.
-- `COLA.md`: 48 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- La corrección de la tarjeta recortada al arrastrar en el Kanban está en el PR #90 en borrador (`paso-66-recorte-kanban`,
+  base `paso-65-arrastre`; ocupa P66 y RD-135), hecha por otra sesión. Va después de #89; al fusionar #89, pasa la base
+  de #90 a `main`. Su copia de trabajo es `D:\Documentos\GPI\windgets-paso-66` (worktree).
+- `COLA.md`: 49 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
