@@ -4,6 +4,8 @@ import textos from '@/types/messages.es.json';
 import { MenuDeAcciones } from '@/ui/MenuDeAcciones/MenuDeAcciones';
 import { ATRIBUTO_SIN_INERTE } from '../MensajeResultado/MensajeResultado';
 import { VentanaEmergente } from './VentanaEmergente';
+import estilos from '../tema/tokens.css?raw';
+import capa from '@/capa/Capa.tsx?raw';
 
 afterEach(cleanup);
 
@@ -310,5 +312,34 @@ describe('AN-01 · A-01, A-02 y A-02b ventana emergente', () => {
     const encima = screen.getByRole('dialog', { name: 'Salir' }).parentElement;
     expect(abajo?.classList.contains('wg-fondo-emergente--apilado')).toBe(false);
     expect(encima?.classList.contains('wg-fondo-emergente--apilado')).toBe(true);
+  });
+});
+
+// EC-02 · Fondo oscurecido (docs/implementacion/SPEC_Escritorio_y_capa.md EC-02; CONSISTENCIA C12; RD-130). El velo lo
+// pinta la ventana emergente de la ventana principal; la capa del escritorio no dibuja ninguno.
+describe('EC-02 · Fondo oscurecido', () => {
+  it('el velo llena la ventana y usa la variable `velo` del tema (sin ella, el marco al 60 %)', () => {
+    const regla = estilos.slice(estilos.indexOf('\n.wg-fondo-emergente {'));
+    const cuerpo = regla.slice(0, regla.indexOf('}'));
+    expect(cuerpo).toContain('inset: 0;');
+    expect(cuerpo).toContain(
+      'background: var(--wg-velo, color-mix(in srgb, var(--wg-marco) 60%, transparent));',
+    );
+  });
+
+  it('se ve mientras hay una ventana emergente y se va al cerrarla', async () => {
+    const { unmount } = render(
+      <VentanaEmergente titulo="Ventana" alSalir={vi.fn()}>
+        contenido
+      </VentanaEmergente>,
+    );
+    expect(document.querySelector('.wg-fondo-emergente:not([data-saliendo])')).not.toBeNull();
+    unmount();
+    await waitFor(() => expect(document.querySelector('.wg-fondo-emergente')).toBeNull());
+  });
+
+  it('la capa del escritorio no dibuja velo', () => {
+    expect(capa).not.toContain('wg-fondo-emergente');
+    expect(capa).not.toContain('VentanaEmergente');
   });
 });

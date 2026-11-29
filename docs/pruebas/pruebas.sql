@@ -52,6 +52,15 @@ BEGIN
   RAISE EXCEPTION 'FALLO: % (no falló)', p_msg;
 END $$;
 
+SELECT t.ok(public._sync_fields('user_preference') = ARRAY['board_card_view','app_density'],
+            'MG-02: densidad y vista del tablero sincronizables');
+
+SELECT t.ok(public._sync_fields('theme') @> ARRAY['widget_shape','widget_shadow','background_dim','background_blur_px']
+        AND public._sync_fields('applied_theme') @> ARRAY['widget_shape','widget_shadow','background_dim','background_blur_px']
+        AND public._sync_fields('theme_widget') @> ARRAY['appearance_mode','appearance_palette_id','appearance_color_primary',
+            'appearance_color_secondary','appearance_color_text','opacity_pct','font_size_override','clock_hour_cycle','calendar_week_start'],
+        '0013: campos de personalizacion sincronizables');
+
 CREATE FUNCTION t.login(p_uid uuid) RETURNS void LANGUAGE sql AS
 $$ SELECT set_config('request.jwt.claim.sub', coalesce(p_uid::text, ''), false) $$;
 
@@ -114,6 +123,16 @@ BEGIN
     PERFORM t.eq((SELECT count(*) FROM applied_theme a JOIN theme th ON th.id = a.theme_id WHERE a.user_id = t.id(u) AND th.name = 'Mi tema' AND a.id = a.user_id), 1::bigint, 'semilla ' || u || ': tema aplicado');
     PERFORM t.eq((SELECT array_agg(type ORDER BY type) FROM widget WHERE user_id = t.id(u) AND is_default),
                  ARRAY['calendar','clock','daily_tasks','kanban'], 'semilla ' || u || ': 4 widgets por defecto');
+    PERFORM t.ok((SELECT app_density = 'compact' FROM user_preference WHERE user_id = t.id(u)),
+                 '0013: densidad inicial compacta');
+    PERFORM t.ok((SELECT bool_and(widget_shape = 'suaves' AND NOT widget_shadow AND background_dim = 0 AND background_blur_px = 0)
+                    FROM theme WHERE user_id = t.id(u)), '0013: valores iniciales del tema');
+    PERFORM t.ok((SELECT bool_and(widget_shape = 'suaves' AND NOT widget_shadow AND background_dim = 0 AND background_blur_px = 0)
+                    FROM applied_theme WHERE user_id = t.id(u)), '0013: valores iniciales del tema aplicado');
+    PERFORM t.ok((SELECT bool_and(appearance_mode = 'theme' AND appearance_palette_id IS NULL
+                        AND appearance_color_primary IS NULL AND appearance_color_secondary IS NULL AND appearance_color_text IS NULL
+                        AND opacity_pct = 0 AND font_size_override IS NULL AND clock_hour_cycle = 'h23' AND calendar_week_start = 'monday')
+                    FROM theme_widget WHERE user_id = t.id(u)), '0013: valores iniciales de los widgets del tema');
     PERFORM t.eq((SELECT count(*) FROM theme_widget WHERE user_id = t.id(u) AND is_active), 4::bigint, 'semilla ' || u || ': 4 widgets del tema activos');
     PERFORM t.eq((SELECT count(*) FROM card WHERE user_id = t.id(u)) + (SELECT count(*) FROM label WHERE user_id = t.id(u))
                  + (SELECT count(*) FROM uploaded_image WHERE user_id = t.id(u)), 0::bigint, 'semilla ' || u || ': sin tarjetas, etiquetas ni imágenes');

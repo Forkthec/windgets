@@ -78,8 +78,8 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | TK-05 | Nombres y valores distintos (Q1, P3, P4: base 14, radio 9, trazo 1,5, foco 2 px `tinta`, avisos D1) | M | `TEMAS_Y_TOKENS.md` §8.2 y §8.3 | `tokens.css`, usos de `relleno_*` y `sobre_accion` | TK-01 | V-07 (Q1-Q3), V-04 (avisos) | Prueba de tokens; módulos tocados |
 | [x] | TK-06 | Tokens de movimiento `--dur-*`, `--ease-*` y bloque reduced-motion | M | `ANIMACIONES.md` §3, §4 regla 10 | `tokens.css` | SEED-01 | V-04 | Prueba del módulo |
 | [ ] | TK-06v | Prueba de animaciones en verde (cierra F6-04a) | S | `ANIMACIONES.md` §7 | prueba de F6-04a | TK-06, AN-03 | V-04 | La prueba de F6-04a pasa |
-| [ ] | MG-00 | **Crear** la migración 0013 (nueva; nunca editar 0001-0012 aplicadas) | L | `SPEC_Personalizacion…:1117-1131` (columnas de `WidgetPatch`) y `:1232-1239` (S13 y `app_density`); `SPEC_Configuracion.md:178-187`; `DECISIONES.md` PR-0013, PR-DENS | `supabase/migrations/0013_*.sql`; `_sync_fields` de `theme`, `applied_theme` y `theme_widget` (redefinida en la 0013 desde `0003_funciones.sql:266-285`); `docs/local/sqlite_esquema.sql` y `apps/desktop/src-tauri/sqlite_esquema.sql` | SEED-01 | — | Prueba SQL de la CI: columnas, valores por defecto de la tabla de `:1117-1131`, `_sync_fields` incluye las columnas nuevas; ningún archivo 0001-0012 cambia. Anota en `docs/DUDAS.md` lo NO DEFINIDO |
-| [ ] | MG-02 | `_sync_fields('user_preference')` con `app_density` | M | `SPEC_Configuracion.md` CF-02 (`0003_funciones.sql:266`) | SQL de la 0013 (no se edita la 0003) | MG-00 | — | Prueba SQL |
+| [x] | MG-00 | **Crear** la migración 0013 (nueva; nunca editar 0001-0012 aplicadas) | L | `SPEC_Personalizacion…:1117-1131` (columnas de `WidgetPatch`) y `:1232-1239` (S13 y `app_density`); `SPEC_Configuracion.md:178-187`; `DECISIONES.md` PR-0013, PR-DENS | `supabase/migrations/0013_*.sql`; `_sync_fields` de `theme`, `applied_theme` y `theme_widget` (redefinida en la 0013 desde `0003_funciones.sql:266-285`); `docs/local/sqlite_esquema.sql` y `apps/desktop/src-tauri/sqlite_esquema.sql` | SEED-01 | — | Prueba SQL de la CI: columnas, valores por defecto de la tabla de `:1117-1131`, `_sync_fields` incluye las columnas nuevas; ningún archivo 0001-0012 cambia. Anota en `docs/DUDAS.md` lo NO DEFINIDO |
+| [x] | MG-02 | `_sync_fields('user_preference')` con `app_density` | M | `SPEC_Configuracion.md` CF-02 (`0003_funciones.sql:266`) | SQL de la 0013 (no se edita la 0003) | MG-00 | — | Prueba SQL |
 | [ ] | MG-03 | IPC-DESK-12/13 `app_density`: Rust | M | `SPEC_Configuracion.md` CF-02 (`contratos.md:291-292`) | `puente_ipc.rs`, `contratos.md` | MG-00 | — | `cargo test` |
 | [ ] | MG-05 | `preferencias.rs`: densidad sin pisar `board_card_view` | M | CF-02 (`preferencias.rs:42-65`) | `preferencias.rs` | MG-00 | — | `cargo test` con ambos campos |
 | [ ] | MG-06 | `theme_draft_update` acepta los campos nuevos (S13); ruta R19 | M | PW-13 (`SPEC_Personalizacion…:1149`, `:1232-1239`); `ERRORES_Y_PRUEBAS.md` R19 (`servicio_de_personalizacion_y_configuracion.rs:723`, `agregar.rs:545-548`) | orden Rust, `docs/contratos.md:228` | MG-00 | — | `cargo test`: un caso por código de la parte 8; `theme_get_draft` sin borrador devuelve su código y no el genérico |
@@ -212,7 +212,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | AC-05 | AC-05 a AC-08 (`data-testid` y píldora) | M | `:481`, `:573`, `:647`, `:707` | idem | AC-04 | — | Prueba por CA |
 | [ ] | AC-09 | AC-09 | S | `:783` | idem | AC-05 | — | Prueba por CA |
 | [x] | AC-10r | Sesión no guardada; ruta R14 | S | `ERRORES_Y_PRUEBAS.md` R14 (`servicio_de_sesion.rs:370`); `SESION_NO_GUARDADA` | `servicio_de_sesion.rs` | SEED-01 | — | `cargo test`: si no se persiste el token, devuelve `SESION_NO_GUARDADA` |
-| [ ] | AC-10 | Manejador único de `session.expired` | M | `:845`; `VentanaPrincipal.tsx:174-180` | invocador IPC, `VentanaPrincipal.tsx` | AC-10r | — | Prueba por CA; petición real |
+| [x] | AC-10 | Manejador único de `session.expired` | M | `:845`; `VentanaPrincipal.tsx:174-180` | invocador IPC, `VentanaPrincipal.tsx` | AC-10r | — | Prueba por CA; petición real |
 
 ### 3.8 Escritorio, widgets e instalador
 
@@ -222,7 +222,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 |---|---|---|---|---|---|---|---|---|
 | [ ] | EV-31 | Evento `pointer_moved` | L | `SPEC_Escritorio…:30-36`; `Capa.tsx:146`; `DECISIONES.md` PR-EV31 | Rust y TS (junto a EV-18 y EV-29) | SEED-01 | — | `cargo test`; Vitest. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
 | [ ] | EC-01 | Capa y escritorio: `Capa.tsx:146` y `data-testid`; ruta R07 | M | EC-01 (`:71`; diff `:101-103`; C-7 `:66`); `ERRORES_Y_PRUEBAS.md` R07 | `Capa.tsx`, `Capa.test.tsx` | EV-31, SEED-01 | — | `layer_get_initial_state` con `ok:false` da `ESCRITORIO_NO_CARGA`; geometría 100/125/150 % |
-| [ ] | EC-02 | Fondo oscurecido (variable `velo`) | S | EC-02 (`:109`; C12) | capa | TK-01 | — | Prueba por CA |
+| [x] | EC-02 | Fondo oscurecido (variable `velo`) | S | EC-02 (`:109`; C12) | capa | TK-01 | — | Prueba por CA |
 | [x] | EC-03 | Reloj y Reloj 12 horas: fecha y ciudad | M | EC-03 (`:113`) | widget de reloj | C3-06 | — | Prueba por CA |
 | [ ] | EC-04 | Calendario, Puntero encima y Semana desde domingo | M | EC-04 (`:126`) | widget de calendario | EV-31, MG-00 | — | Prueba por CA; geometría |
 | [ ] | EC-05 | Tareas del día, Sin tareas y Tarea vencida | M | EC-05 (`:139`) | widget de tareas | SEED-01 | V-01 | Prueba por CA |
@@ -235,7 +235,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
 | [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
 | [x] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
-| [ ] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
+| [x] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
 | [ ] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
 | [ ] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
 | [ ] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |

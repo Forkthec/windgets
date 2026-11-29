@@ -280,6 +280,45 @@ rechaza(*tw(width=99), "CHECK", "widget del tema: ancho 99")
 rechaza(*tw(height=99), "CHECK", "widget del tema: alto 99")
 rechaza(*tw(x=-1), "CHECK", "widget del tema: x negativa")
 db.execute(*tw())
+for tabla in ("theme", "applied_theme"):
+    valores = db.execute(f"SELECT widget_shape, widget_shadow, background_dim, background_blur_px FROM {tabla}").fetchone()
+    if valores != ("suaves", 0, 0, 0):
+        fallo(f"{tabla}: valores iniciales de personalizacion {valores}")
+    rechaza(f"UPDATE {tabla} SET background_dim = 20", (), "CHECK", f"{tabla}: oscurecimiento fuera de la lista")
+if db.execute("SELECT appearance_mode, appearance_palette_id, appearance_color_primary, appearance_color_secondary, "
+              "appearance_color_text, opacity_pct, font_size_override, clock_hour_cycle, calendar_week_start "
+              "FROM theme_widget").fetchone() != ("theme", None, None, None, None, 0, None, "h23", "monday"):
+    fallo("theme_widget: valores iniciales de apariencia y formato")
+rechaza("UPDATE theme_widget SET appearance_mode = 'free'", (), "CHECK", "color libre requiere los tres colores")
+rechaza("UPDATE theme_widget SET opacity_pct = 10", (), "CHECK", "opacidad fuera de la lista")
+if escalar("SELECT app_density FROM user_preference LIMIT 1") != "compact":
+    fallo("densidad inicial")
+rechaza("UPDATE user_preference SET app_density = 'grande'", (), "CHECK", "densidad fuera de la lista")
+ok("0013: valores iniciales de temas, widgets y densidad")
+for tabla in ("theme", "applied_theme"):
+    rechaza(f"UPDATE {tabla} SET widget_shape = 'ovaladas'", (), "CHECK", f"{tabla}: forma fuera de la lista")
+    rechaza(f"UPDATE {tabla} SET background_blur_px = 3", (), "CHECK", f"{tabla}: desenfoque fuera de la lista")
+rechaza("UPDATE theme_widget SET appearance_mode = 'mixto'", (), "CHECK", "apariencia fuera de la lista")
+rechaza("UPDATE theme_widget SET appearance_color_primary = '#12345'", (), "CHECK", "apariencia: color de 5 dígitos")
+rechaza("UPDATE theme_widget SET appearance_palette_id = 'no-existe'", (), "FOREIGN KEY", "apariencia: paleta fuera del catálogo")
+rechaza("UPDATE theme_widget SET font_size_override = 'huge'", (), "CHECK", "tamaño de fuente del widget fuera de la lista")
+rechaza("UPDATE theme_widget SET clock_hour_cycle = 'h24'", (), "CHECK", "formato del reloj fuera de la lista")
+rechaza("UPDATE theme_widget SET calendar_week_start = 'saturday'", (), "CHECK", "inicio de semana fuera de la lista")
+acepta("UPDATE theme_widget SET appearance_mode = 'free', appearance_color_primary = '#112233', "
+       "appearance_color_secondary = '#445566', appearance_color_text = '#FFFFFF'", (),
+       "color libre con los tres colores")
+db.execute("UPDATE theme_widget SET appearance_mode = 'theme', appearance_color_primary = NULL, "
+           "appearance_color_secondary = NULL, appearance_color_text = NULL")
+db.execute("UPDATE user_preference SET board_card_view = 'expanded'")
+db.execute("UPDATE user_preference SET app_density = 'comfortable'")
+if db.execute("SELECT board_card_view, app_density FROM user_preference").fetchone() != ("expanded", "comfortable"):
+    fallo("cambiar la densidad no debía pisar la vista de tarjetas")
+ok("preferencias: la densidad no pisa la vista de tarjetas")
+db.execute("UPDATE user_preference SET board_card_view = 'compact'")
+if db.execute("SELECT board_card_view, app_density FROM user_preference").fetchone() != ("compact", "comfortable"):
+    fallo("cambiar la vista de tarjetas no debía pisar la densidad")
+ok("preferencias: la vista de tarjetas no pisa la densidad")
+db.execute("UPDATE user_preference SET app_density = 'compact'")
 rechaza(*tw(), "UNIQUE", "widget del tema: una fila por (tema, widget)")
 db.execute("DELETE FROM widget WHERE type = 'news'")
 db.execute("DELETE FROM widget WHERE id = ? AND is_default = 0", (CAR,))

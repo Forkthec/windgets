@@ -4,6 +4,7 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { Escuchar } from '@/ipc/eventos';
 import type { AssetResolveParams, Invoke, LayerInitialState, ThemeContent, WallpaperState } from '@/types';
+import textos from '@/types/messages.es.json';
 import { Capa, recursoDelFondo } from './Capa';
 
 const POR_DEFECTO: ThemeContent = {
@@ -78,6 +79,9 @@ describe('HE-02-HU01 · Capa del wallpaper', () => {
     render(<Capa invocar={n.invocar} escuchar={n.escuchar} />);
     const wallpaper = await screen.findByRole('main', { name: 'Wallpaper' });
     expect(wallpaper.style.backgroundImage).toContain('C:/fondo/default.jpg');
+    // EC-14 (MB-07, EV-16): el aviso lo muestra la ventana principal (`AvisoDelWallpaper.test.tsx`), no la capa.
+    expect(screen.queryByText(textos.NO_SE_PUDO_MOSTRAR_EL_WALLPAPER)).toBeNull();
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('HE-02-HU01-CA05 · Sin sesión iniciada', async () => {

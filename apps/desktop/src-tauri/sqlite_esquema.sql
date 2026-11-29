@@ -454,3 +454,28 @@ CREATE TABLE external_widget_cache (
 
 -- Versión del esquema local (migraciones locales en repositorios_y_archivos_locales.rs). 10: máximo 3 etiquetas por tarjeta (0011).
 PRAGMA user_version = 10;
+
+-- Migracion local 11 (0013)
+ALTER TABLE theme ADD COLUMN widget_shape text NOT NULL DEFAULT 'suaves' CHECK (widget_shape IN ('rectas', 'suaves', 'redondas'));
+ALTER TABLE theme ADD COLUMN widget_shadow INTEGER NOT NULL DEFAULT 0 CHECK (widget_shadow IN (0, 1));
+ALTER TABLE theme ADD COLUMN background_dim INTEGER NOT NULL DEFAULT 0 CHECK (background_dim IN (0, 15, 30, 45, 60));
+ALTER TABLE theme ADD COLUMN background_blur_px INTEGER NOT NULL DEFAULT 0 CHECK (background_blur_px IN (0, 2, 4));
+
+ALTER TABLE applied_theme ADD COLUMN widget_shape text NOT NULL DEFAULT 'suaves' CHECK (widget_shape IN ('rectas', 'suaves', 'redondas'));
+ALTER TABLE applied_theme ADD COLUMN widget_shadow INTEGER NOT NULL DEFAULT 0 CHECK (widget_shadow IN (0, 1));
+ALTER TABLE applied_theme ADD COLUMN background_dim INTEGER NOT NULL DEFAULT 0 CHECK (background_dim IN (0, 15, 30, 45, 60));
+ALTER TABLE applied_theme ADD COLUMN background_blur_px INTEGER NOT NULL DEFAULT 0 CHECK (background_blur_px IN (0, 2, 4));
+
+ALTER TABLE theme_widget ADD COLUMN appearance_mode text NOT NULL DEFAULT 'theme' CHECK (appearance_mode IN ('theme', 'palette', 'free'));
+ALTER TABLE theme_widget ADD COLUMN appearance_palette_id text REFERENCES catalog_palette(id);
+ALTER TABLE theme_widget ADD COLUMN appearance_color_primary text CHECK (appearance_color_primary GLOB '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]');
+ALTER TABLE theme_widget ADD COLUMN appearance_color_secondary text CHECK (appearance_color_secondary GLOB '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]');
+ALTER TABLE theme_widget ADD COLUMN appearance_color_text text CHECK (appearance_color_text GLOB '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]') CHECK (appearance_mode <> 'free' OR (appearance_color_primary IS NOT NULL AND appearance_color_secondary IS NOT NULL AND appearance_color_text IS NOT NULL));
+ALTER TABLE theme_widget ADD COLUMN opacity_pct INTEGER NOT NULL DEFAULT 0 CHECK (opacity_pct IN (0, 25, 50, 75, 100));
+ALTER TABLE theme_widget ADD COLUMN font_size_override text CHECK (font_size_override IN ('small', 'medium', 'large'));
+ALTER TABLE theme_widget ADD COLUMN clock_hour_cycle text NOT NULL DEFAULT 'h23' CHECK (clock_hour_cycle IN ('h23', 'h12'));
+ALTER TABLE theme_widget ADD COLUMN calendar_week_start text NOT NULL DEFAULT 'monday' CHECK (calendar_week_start IN ('monday', 'sunday'));
+
+ALTER TABLE user_preference ADD COLUMN app_density text NOT NULL DEFAULT 'compact' CHECK (app_density IN ('compact', 'comfortable'));
+
+PRAGMA user_version = 11;

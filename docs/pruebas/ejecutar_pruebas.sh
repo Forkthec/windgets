@@ -71,7 +71,7 @@ aplicar supabase/seed.sql        # el seed se puede repetir sin duplicar ni fall
 REPO="$(dirname "$RAIZ")/supabase"
 [ -d "$REPO/migrations" ] || fallar "no se encontró $REPO/migrations"
 # pruebas.sql comprueba R7 con el máximo vigente de etiquetas por tarjeta (RD-96).
-for f in 0011_etiquetas_por_tarjeta.sql 0012_recorte_etiquetas.sql; do
+for f in 0011_etiquetas_por_tarjeta.sql 0012_recorte_etiquetas.sql 0013_personalizacion_y_densidad.sql; do
   echo "-- $f (del repositorio)"
   "${PSQL[@]}" -d windgets_test -f "$REPO/migrations/$f" >"$SALIDA" 2>&1 || fallar "falló $f"
 done

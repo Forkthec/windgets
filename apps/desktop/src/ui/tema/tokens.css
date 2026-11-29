@@ -462,13 +462,13 @@ textarea.wg-campo__entrada {
   cursor: not-allowed;
 }
 
-/* RT-02 y RD-72: la pantalla de fondo sigue visible, oscurecida por una sola capa del color del marco al 60 %, y no
-   responde. */
+/* RT-02 y RD-72: la pantalla de fondo sigue visible, oscurecida por una sola capa, y no responde. EC-02 (C12,
+   RD-130): la capa es la variable `velo` del tema; sin tema de Windgets, el color del marco al 60 %. */
 .wg-fondo-emergente {
   position: fixed;
   inset: 0;
   z-index: 950;
-  background: color-mix(in srgb, var(--wg-marco) 60%, transparent);
+  background: var(--wg-velo, color-mix(in srgb, var(--wg-marco) 60%, transparent));
   display: grid;
   place-items: center;
 }

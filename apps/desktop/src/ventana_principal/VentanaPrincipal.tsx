@@ -13,7 +13,13 @@ import { escuchar as escucharNucleo, type Escuchar } from '@/ipc/eventos';
 import type { Invoke, ScreenId, ScreenParams } from '@/types';
 import textos from '@/types/messages.es.json';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
-import { ProveedorDeResultado, useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
+import { createPortal } from 'react-dom';
+import {
+  ATRIBUTO_SIN_INERTE,
+  MensajeResultado,
+  ProveedorDeResultado,
+  useMensajeDeResultado,
+} from '@/ui/MensajeResultado/MensajeResultado';
 import {
   IconoDelMenu,
   TRAZO_ABRIR,
@@ -149,7 +155,7 @@ export interface VentanaPrincipalProps {
 type Sesion = 'consultando' | 'sin_sesion' | 'con_sesion';
 
 export function VentanaPrincipal({
-  invocar = invocarNucleo,
+  invocar: invocarReal = invocarNucleo,
   escuchar = escucharNucleo,
   pantallas = {},
   pantallasDeCuenta = {},
@@ -165,39 +171,86 @@ export function VentanaPrincipal({
   const temaInicialTerminado = useCallback(() => setPaletaInicial(null), []);
   const guardia = useRef<GuardiaDeSalida | null>(null);
   const fondo = useRef<HTMLDivElement>(null);
+  // AC-10 (RD-89): `vencida` muestra en Inicio de sesión el error `SESION_VENCIDA` hasta cerrarlo o iniciar sesión.
+  // `generacion` cambia cada vez que se inicia o se cierra la sesión: una respuesta o un evento de una sesión anterior
+  // ya no la cierra, y la segunda señal de un mismo vencimiento (evento y respuesta, o dos respuestas) no repite nada.
+  const [vencida, setVencida] = useState(false);
+  const generacion = useRef(0);
+  const estado = useRef<Sesion>('consultando');
 
   const iniciada = useCallback(() => {
     guardia.current = null;
+    generacion.current += 1;
+    estado.current = 'con_sesion';
+    setVencida(false);
     setSesion('con_sesion');
     setPantalla(PANTALLA_PRINCIPAL); // RT-01-ET04: siempre se abre la pantalla principal
   }, []);
   const cerrada = useCallback(() => {
     guardia.current = null;
+    generacion.current += 1;
+    estado.current = 'sin_sesion';
     setSesion('sin_sesion');
     setPaletaInicial(null);
     setCuenta('sign_in');
     setCorreoDeCuenta('');
   }, []);
 
+  // AC-10: la sesión de la generación `de` venció. El Núcleo ya borró el token sin tocar los datos locales
+  // (`sesion_vigente`, D-191): aquí solo se vuelve a Inicio de sesión con el aviso.
+  const vencer = useCallback(
+    (de: number) => {
+      if (de !== generacion.current || estado.current === 'sin_sesion') return;
+      cerrada();
+      setVencida(true);
+    },
+    [cerrada],
+  );
+  // AC-10: el manejador único de `session.expired`. Toda orden de la ventana principal pasa por aquí.
+  const invocar = useMemo<Invoke>(
+    () =>
+      ((comando: Parameters<Invoke>[0], params: Parameters<Invoke>[1]) => {
+        const de = generacion.current;
+        return invocarReal(comando, params).then((r) => {
+          if (!r.ok && r.error.code === 'session.expired') vencer(de);
+          return r;
+        });
+      }) as Invoke,
+    [invocarReal, vencer],
+  );
+
   // Al abrir la aplicación: con la sesión recordada, con o sin conexión, abre la pantalla principal
-  // (RT-01-CA04, CA05; IPC-AUTH-12 auth_get_session no pide credenciales).
+  // (RT-01-CA04, CA05; IPC-AUTH-12 auth_get_session no pide credenciales). Si mientras tanto la sesión cambió
+  // (por ejemplo, llegó EV-01 `token_expired`), la respuesta ya es vieja.
   useEffect(() => {
     let vigente = true;
-    void invocar('auth_get_session', {}).then((r) => {
-      if (!vigente) return;
+    const de = generacion.current;
+    void invocarReal('auth_get_session', {}).then((r) => {
+      if (!vigente || de !== generacion.current) return;
       if (r.ok && r.value.state === 'signed_in') iniciada();
       else cerrada();
     });
     return () => {
       vigente = false;
     };
-  }, [cerrada, iniciada, invocar]);
+  }, [cerrada, iniciada, invocarReal]);
 
-  // Al iniciar sesión (correo o Google) y al crear la cuenta llega session_changed (EV-01).
+  // Al iniciar sesión (correo o Google) y al crear la cuenta llega session_changed (EV-01). AC-10: con
+  // `reason: 'token_expired'`, la sesión venció.
   useEffect(
-    () => escuchar('session_changed', (carga) => (carga.state === 'signed_in' ? iniciada() : cerrada())),
-    [cerrada, escuchar, iniciada],
+    () =>
+      escuchar('session_changed', (carga) => {
+        if (carga.state === 'signed_in') iniciada();
+        else if (carga.reason === 'token_expired') vencer(generacion.current);
+        else cerrada();
+      }),
+    [cerrada, escuchar, iniciada, vencer],
   );
+  // AC-10 (parte 6): al volver por vencimiento, el foco va al campo de correo.
+  useEffect(() => {
+    if (vencida && sesion === 'sin_sesion')
+      fondo.current?.querySelector<HTMLInputElement>('input[type="email"]')?.focus();
+  }, [sesion, vencida]);
 
   // RT-02-ET08: con una ventana emergente abierta, la pantalla de fondo y el menú no responden.
   useEffect(() => {
@@ -427,6 +480,20 @@ export function VentanaPrincipal({
                   />
                 )}
                 {contenido}
+                {sesion === 'sin_sesion' &&
+                  vencida &&
+                  // AC-10: la píldora Error de AC-03 («Sesión vencida»); no se cierra sola (G5) y se anuncia con
+                  // `role="alert"`.
+                  createPortal(
+                    <div className="wg-resultados" {...{ [ATRIBUTO_SIN_INERTE]: '' }}>
+                      <MensajeResultado
+                        texto={textos.SESION_VENCIDA}
+                        tipo="error"
+                        alOcultar={() => setVencida(false)}
+                      />
+                    </div>,
+                    document.body,
+                  )}
                 {confirmarSalida && (
                   // DUDA: HE-17-HU03 el título de la confirmación no está definido; se usa «Salir».
                   <Confirmacion
