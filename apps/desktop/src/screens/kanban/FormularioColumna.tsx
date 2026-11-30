@@ -80,10 +80,19 @@ export function FormularioColumna({ columna, alGuardar, alCancelar, alDesaparece
       titulo={columna ? 'Editar columna' : 'Nueva columna'}
       alSalir={alCancelar}
       hayCambios={hayCambios}
+      clase="wg-formulario-catalogo"
       acciones={
         <>
-          <Boton onClick={alCancelar}>Cancelar</Boton>
-          <Boton principal type="submit" form={idFormulario} disabled={enCurso}>
+          <Boton data-testid="formulario-columna-cancelar" onClick={alCancelar}>
+            Cancelar
+          </Boton>
+          <Boton
+            principal
+            type="submit"
+            form={idFormulario}
+            disabled={enCurso}
+            data-testid="formulario-columna-guardar"
+          >
             Guardar
           </Boton>
         </>
@@ -92,6 +101,7 @@ export function FormularioColumna({ columna, alGuardar, alCancelar, alDesaparece
       <form
         id={idFormulario}
         className="wg-formulario"
+        data-testid="formulario-columna"
         aria-label="Formulario de columna"
         noValidate
         onSubmit={(e: FormEvent) => {
@@ -99,27 +109,31 @@ export function FormularioColumna({ columna, alGuardar, alCancelar, alDesaparece
           void ejecutar();
         }}
       >
-        <CampoTexto
-          id={campos.ids.name}
-          etiqueta="Nombre"
-          valor={nombre}
-          alCambiar={(v) => {
-            setNombre(v);
-            campos.alCorregir('name', v);
-          }}
-          mensaje={campos.mensajes.name}
-        />
-        <CatalogoColores
-          id={campos.ids.color_id}
-          etiqueta="Color"
-          colores={colores}
-          valor={color}
-          alCambiar={(v) => {
-            setColor(v);
-            campos.alCorregir('color_id', v);
-          }}
-          mensaje={campos.mensajes.color_id}
-        />
+        <div data-testid="formulario-columna-nombre">
+          <CampoTexto
+            id={campos.ids.name}
+            etiqueta="Nombre"
+            valor={nombre}
+            alCambiar={(v) => {
+              setNombre(v);
+              campos.alCorregir('name', v);
+            }}
+            mensaje={campos.mensajes.name}
+          />
+        </div>
+        <div data-testid="formulario-columna-color">
+          <CatalogoColores
+            id={campos.ids.color_id}
+            etiqueta="Color"
+            colores={colores}
+            valor={color}
+            alCambiar={(v) => {
+              setColor(v);
+              campos.alCorregir('color_id', v);
+            }}
+            mensaje={campos.mensajes.color_id}
+          />
+        </div>
       </form>
     </VentanaEmergente>
   );

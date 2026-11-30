@@ -483,7 +483,9 @@ export function Kanban() {
     setPorEliminar(null);
     const r = await invocar('column_delete', { id: columna.id });
     if (r.ok) mostrarResultado(r.result_message?.message ?? textos.COLUMNA_ELIMINADA);
-    else mostrarError(r.error);
+    // PL-10, parte 8: la columna que ya no existe dice su texto (RD-92); otro fallo, que no se eliminó.
+    else if (r.error.code === 'column.not_found') mostrarError(r.error);
+    else if (r.error.code !== 'session.expired') mostrarResultado(textos.COLUMNA_NO_ELIMINADA, 'error');
     void leer();
   };
 

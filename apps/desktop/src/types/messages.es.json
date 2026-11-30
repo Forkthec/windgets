@@ -36,6 +36,7 @@
   "COLUMNA_CREADA": "Columna creada.",
   "COLUMNA_DUPLICADA": "Ya existe una columna con ese nombre.",
   "COLUMNA_ELIMINADA": "Columna eliminada.",
+  "COLUMNA_NO_ELIMINADA": "No pudimos eliminar la columna. Intenta de nuevo más tarde.",
   "COLUMNA_NO_EXISTE": "Esta columna ya no existe.",
   "COLUMNA_POR_DEFECTO_NO_ELIMINABLE": "Las columnas por defecto no se pueden eliminar.",
   "COMPLETASTE_TODAS": "¡Completaste todas tus tarjetas de hoy!",

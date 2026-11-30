@@ -503,6 +503,16 @@ textarea.wg-campo__entrada {
   background: var(--wg-superficie-alta);
   box-shadow: var(--wg-sombra);
 }
+/* PL-10 (huellas 204-2047 a 204-2191): los formularios de etiqueta y de columna miden 420, con el campo de 372 × 34. */
+.wg-emergente.wg-formulario-catalogo {
+  width: 420px;
+  padding-inline: 23px;
+}
+.wg-emergente.wg-formulario-catalogo input.wg-campo__entrada:not([type='radio']) {
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+}
 .wg-emergente__cabecera {
   display: flex;
   flex: none;

@@ -165,3 +165,17 @@ describe('RD-92 · La columna que se va a eliminar ya no existe', () => {
     await loDiceYVuelveALeer(nucleo, lecturas);
   });
 });
+
+describe('PL-10 · la eliminación de una columna falla', () => {
+  it('lo dice como Error, que se queda hasta cerrarlo', async () => {
+    const { nucleo, ventana } = await pedirEliminar(await abrirTablero(0));
+    nucleo.responder('column_delete', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: '' },
+    }));
+    fireEvent.click(within(ventana).getByRole('button', { name: 'Confirmar' }));
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'No pudimos eliminar la columna. Intenta de nuevo más tarde.',
+    );
+  });
+});
