@@ -275,7 +275,7 @@ Rutas de `ERRORES_Y_PRUEBAS.md:144-196`. **Cada ruta R está en una sola pieza**
 |---|---|---|---|---|---|---|---|---|
 | [x] | F8-01 | Comparación completa app ↔ Figma con las huellas | L | `PLAN.md:47-59` (fase 8); F6-03 | `.trabajo/comparacion/` | toda la fase 7 | — | `TRAZABILIDAD.md` en verde o en la lista manual de Paula |
 | [ ] | F8-02 | Verificación completa y prueba manual | M | `PLAN.md` fase 8 | CI, Newman | F8-01 | — | `clean verify`, cobertura, Newman; lista manual de Paula |
-| [ ] | F9-01 | RD, edición final de las HU y `DUDAS.md` | L | `PLAN.md` fase 9 | `docs/rediseno.md`, `docs/HE-*.md`, `docs/DUDAS.md` | F8-02 | — | Revisión de texto |
+| [x] | F9-01 | RD, edición final de las HU y `DUDAS.md` | L | `PLAN.md` fase 9 | `docs/rediseno.md`, `docs/HE-*.md`, `docs/DUDAS.md` | F8-02 | — | Revisión de texto |
 | [x] | F9-02 | Manual y estado | M | `PLAN.md` fase 9 | `LEEME.md` y `PRUEBAS_Y_CIERRE.md` (se crean en la fase 3), `ESTADO.md` | F9-01 | — | Entrega martes 1-dic, 4:00 p. m. |
 
 ## §4. Capacidad
