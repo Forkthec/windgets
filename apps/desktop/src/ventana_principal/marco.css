@@ -551,8 +551,24 @@ body[data-sesion] .wg-formulario--tarjeta {
   font-family: var(--wg-fuente);
   box-shadow: 1px 3px 0 var(--wg-borde);
 }
+/* A-10 y A-11 (AN-04): el panel entra y sale desde la derecha con un fundido; `display` espera a que termine la
+   salida. Con «reducir movimiento», `--mov-panel` es 0 y queda solo el fundido. */
+.wg-panel-windi {
+  transition:
+    opacity var(--dur-corto) var(--ease-salida),
+    transform var(--dur-medio) var(--ease-salida),
+    display var(--dur-medio) allow-discrete;
+}
 .wg-panel-windi[hidden] {
   display: none;
+  opacity: 0;
+  transform: translateX(var(--mov-panel));
+}
+@starting-style {
+  .wg-panel-windi {
+    opacity: 0;
+    transform: translateX(var(--mov-panel));
+  }
 }
 .wg-panel-windi__cabecera {
   display: flex;

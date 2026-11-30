@@ -4,6 +4,7 @@ import type { AppError, Label, WindiMessage, WindiProposal } from '@/types';
 import textos from '@/types/messages.es.json';
 import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
+import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import windiSaludo from '../cuenta/activos/windi-saludo.svg';
 import { Propuesta } from './Propuesta';
@@ -309,9 +310,12 @@ export function Windi() {
             id={`${idCampo}-contador`}
             className="wg-windi__contador"
           >{`${largo} / ${WINDI_MENSAJE_MAX}`}</span>
-          <Boton principal disabled={!puedeEnviar} onClick={enviarCampo}>
-            Enviar
-          </Boton>
+          {/* WI-11 (2048:669): su nombre emergente. */}
+          <NombreEmergente texto="Enviar">
+            <Boton principal disabled={!puedeEnviar} onClick={enviarCampo}>
+              Enviar
+            </Boton>
+          </NombreEmergente>
         </div>
       </div>
     </section>

@@ -24,6 +24,8 @@ async function comprobarPanel(page: Page) {
   await page.getByRole('button', { name: 'Windi', exact: true }).click();
   const panel = page.getByTestId('windi-panel');
   await expect(panel).toBeVisible();
+  // A-10: se mide cuando termina la entrada.
+  await expect(panel).toHaveCSS('transform', 'none');
   const p = await caja(panel);
   cerca(p.x, 737);
   cerca(p.y, 4);
