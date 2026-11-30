@@ -640,3 +640,9 @@ indica, y todos los textos marcados PROPUESTA quedan aprobados como están. Paul
 | Edición final de las HU (F9-01) | Cada épica gana la sección «Cambios del rediseño» con las decisiones RD que la citan; el texto de los CA no se reescribe |
 | Filas «Pendiente» de `TRAZABILIDAD.md` | Pasan a la revisión visual de Paula (`PRUEBAS_Y_CIERRE.md` §4) |
 | Textos de `ESCRITORIO_NO_CARGA`, R19, AC-10 y «Preferencias de la cuenta» | Aprobados como se ven hoy |
+
+## P123 · Notificación de Windows (decisiones delegadas)
+
+- **S10 y EC-15r** · Reemplaza la fila de P122 que los dejaba fuera: se construyen. La activación de los botones se atiende dentro del proceso (la aplicación sigue en el área de notificación); no se registra un activador COM, así que con la aplicación cerrada los botones no hacen nada.
+- **EC-15 · aspecto** · Windows dibuja la notificación: las medidas del Figma (204:23336) no se pueden fijar.
+- **S10 · texto de `NOTIFICACIONES_BLOQUEADAS`** · PROPUESTA: «Windows tiene desactivadas las notificaciones de Windgets. Los recordatorios solo se ven en la aplicación.».

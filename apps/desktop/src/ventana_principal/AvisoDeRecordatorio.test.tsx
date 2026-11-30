@@ -33,8 +33,14 @@ describe('PL-EV32 · Recordatorio de una tarjeta', () => {
     await waitFor(() => expect(oyentes.get('card_reminder_due')).toBeTruthy());
     act(() => {
       for (const o of oyentes.get('card_reminder_due') ?? [])
-        o({ card_id: 'c-1', title: 'Entregar el informe', hour: 10 });
+        o({ card_id: 'c-1', title: 'Entregar el informe', hour: 10, notifications_blocked: true });
     });
     expect(await screen.findByText('Es la hora de «Entregar el informe».')).toBeTruthy();
+    // EC-15r: además, el aviso de que Windows no admitió la notificación.
+    expect(
+      screen.getByText(
+        'Windows tiene desactivadas las notificaciones de Windgets. Los recordatorios solo se ven en la aplicación.',
+      ),
+    ).toBeTruthy();
   });
 });

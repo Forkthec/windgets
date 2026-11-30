@@ -361,7 +361,7 @@ Los eventos se emiten con `emit` de Tauri a las vistas que los escuchan. Las vis
 | EV-29 | `pointer_wheel_forwarded` | `{ x: number, y: number, delta_x: number, delta_y: number }` en coordenadas de la capa; 120 unidades por muesca, positivo hacia arriba y hacia la derecha | Al girar la rueda del mouse con el cursor sobre un widget (Raw Input, como EV-18); la capa desplaza el contenido bajo el cursor (HE-06-HU01-CA09, ET10; P29, DUDAS) | C | HE-06-HU01 |
 | EV-31 | `pointer_moved` | `{ x: number, y: number, monitor_id: string, inside: boolean }` en coordenadas de la capa | Al mover el mouse sobre un widget interactivo, sin ícono ni ventana encima (Raw Input), como máximo uno cada 50 ms; `inside: false` una sola vez al salir | Capa | EC-04, EC-08 |
 | EV-30 | `wallpaper_fit_changed` | `{ monitors: WallpaperMonitorFit[] }` | Al guardar el ajuste de la imagen de un monitor o al cambiar los monitores; la capa vuelve a pintar el fondo (HE-02-HU14-ET04; P29) | C, P | HE-02-HU14 |
-| EV-32 | `card_reminder_due` | `{ card_id: Uuid, title: string, hour: number }` | Al empezar cada hora local, una vez por tarjeta y bloque, para las tarjetas no completadas programadas en ese bloque (PL-01, S10). No recupera horas ya empezadas al abrir la aplicación | C, P | PROPUESTA (PL-EV32r) |
+| EV-32 | `card_reminder_due` | `{ card_id: Uuid, title: string, hour: number, notifications_blocked?: boolean }`. Solo llega a la ventana si está a la vista, o si la notificación de Windows no se pudo mostrar (EC-15r) | Al empezar cada hora local, una vez por tarjeta y bloque, para las tarjetas no completadas programadas en ese bloque (PL-01, S10). No recupera horas ya empezadas al abrir la aplicación | C, P | PROPUESTA (PL-EV32r) |
 
 Total de eventos: 26.
 

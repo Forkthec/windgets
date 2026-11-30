@@ -2633,14 +2633,83 @@ pub fn vigilar_recordatorios(app: AppHandle) {
                 continue;
             };
             for (id, title) in vigia.por_avisar((dia, hora), tarjetas) {
-                let _ = app.emit(
-                    "card_reminder_due",
-                    EventMapCardReminderDue {
-                        card_id: crate::tipos::Uuid(id),
-                        title,
-                        hour: i64::from(hora),
-                    },
-                );
+                recordar(&app, id, title, hora);
+            }
+        }
+    });
+}
+
+/// EC-15r (S10, V-03): con la ventana a la vista, el aviso de la aplicación; si no, una notificación de Windows.
+fn recordar(app: &AppHandle, id: String, title: String, hora: u8) {
+    use crate::integracion_con_el_sistema::area_de_notificacion::VENTANA_PRINCIPAL;
+    use crate::integracion_con_el_sistema::recordatorio::{self, Entrega};
+    let a_la_vista = app.get_webview_window(VENTANA_PRINCIPAL).is_some_and(|v| {
+        v.is_visible().unwrap_or(false)
+            && v.is_focused().unwrap_or(false)
+            && !v.is_minimized().unwrap_or(false)
+    });
+    let entrega = recordatorio::entregar(a_la_vista, || {
+        let app = app.clone();
+        crate::integracion_con_el_sistema::notificar_recordatorio(
+            &recordatorio::xml(&id, &title, hora),
+            move |accion| atender_recordatorio(app.clone(), accion),
+        )
+    });
+    if let Entrega::EnLaAplicacion { bloqueadas } = entrega {
+        let _ = app.emit(
+            "card_reminder_due",
+            EventMapCardReminderDue {
+                card_id: crate::tipos::Uuid(id),
+                title,
+                hour: i64::from(hora),
+                notifications_blocked: bloqueadas.then_some(true),
+            },
+        );
+    }
+}
+
+/// Los botones de la notificación: «Abrir» muestra el detalle de la tarjeta; «Marcar como completada» la completa
+/// sin abrir la ventana y, si no se puede, abre la tarjeta para que se vea el motivo.
+fn atender_recordatorio(
+    app: AppHandle,
+    accion: crate::integracion_con_el_sistema::recordatorio::Accion,
+) {
+    use crate::integracion_con_el_sistema::area_de_notificacion::abrir_pantalla;
+    use crate::integracion_con_el_sistema::recordatorio::Accion;
+    tauri::async_runtime::spawn(async move {
+        let abrir = |id: String| {
+            abrir_pantalla(
+                &app,
+                crate::tipos::ScreenId::Kanban,
+                Some(crate::tipos::ScreenParams {
+                    card_id: Some(crate::tipos::Uuid(id)),
+                    date: None,
+                    calendar_view: None,
+                }),
+            );
+        };
+        match accion {
+            Accion::Abrir(id) => abrir(id),
+            Accion::Completar(id) => {
+                let nucleo = app.state::<Nucleo>();
+                let resultado = match usuario(&nucleo) {
+                    Ok(user_id) => nucleo
+                        .planificador
+                        .marcar_completada(
+                            &user_id,
+                            CardSetCompletedParams {
+                                card_id: crate::tipos::Uuid(id.clone()),
+                                completed: true,
+                            },
+                        )
+                        .await
+                        .map(|(tarjeta, _)| tarjeta),
+                    Err(e) => Err(e),
+                };
+                match resultado {
+                    Ok(tarjeta) => avisar_tarjetas(&app, vec![tarjeta.id], ChangeOp::Upsert),
+                    Err(_) => abrir(id),
+                }
             }
         }
     });

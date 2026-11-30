@@ -212,6 +212,10 @@ pub struct EventMapCardReminderDue {
     pub title: String,
     /// La hora de inicio del bloque, de 0 a 23.
     pub hour: i64,
+    /// EC-15r: debió llegar como notificación de Windows y están desactivadas o fallaron.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub notifications_blocked: Option<bool>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

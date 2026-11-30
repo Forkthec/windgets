@@ -55,7 +55,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [x] | SEED-01 | Pieza semilla: catálogo de errores, `tokens.css`, `marco.css`, Postman, `contratos.md`, `DUDAS.md` con sus puntos de extensión | M | `ERRORES_Y_PRUEBAS.md:256-266` (58 códigos PROPUESTA por grupo); `DECISIONES.md` PC-G1..PC-NUEVOS, S19; tabla de §1 | `errores.rs`, `messages.es.json`, `messages.rs`, `tokens.css`, `marco.css`, colección Postman | F6-01a | — | `cargo test`; prueba que compara largos de columna con los del dominio; no cambia comportamiento. «Huérfanas»: ninguna ruta R queda sin pieza dueña (ver §3.10); si al cerrar la cola alguna quedara, va a ER-04 |
-| [-] | S10-SP | Spike S10: notificación de Windows con botones, y plan B | L | `DECISIONES.md` S10, PR-S10; `SPEC_Planificador.md:160-166` | prueba de concepto; resultado en `DECISIONES.md` | — | — | Resultado escrito. Si el spike no logra botones, Paula decide entre notificación sin botones o aviso en la app |
+| [ ] | S10-SP | Spike S10: notificación de Windows con botones, y plan B | L | `DECISIONES.md` S10, PR-S10; `SPEC_Planificador.md:160-166` | prueba de concepto; resultado en `DECISIONES.md` | — | — | Resultado escrito. Si el spike no logra botones, Paula decide entre notificación sin botones o aviso en la app |
 
 ### 3.1 Cierre de L3
 
@@ -238,7 +238,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
 | [x] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
 | [x] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
-| [-] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
+| [ ] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
 | [x] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
 | [-] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
 | [x] | WE-01a | Landing: páginas principales | L | `:79` (diff `:160-172`) | `apps/landing` | — | V-02 | Playwright de la landing |
