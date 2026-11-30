@@ -1025,6 +1025,7 @@ pub mod ajuste_del_fondo;
 mod apariencia_del_widget;
 mod aplicar;
 pub mod distribucion;
+mod distribucion_predefinida;
 mod eliminar_tema;
 pub mod escritorio;
 mod guardado;

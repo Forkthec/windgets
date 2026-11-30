@@ -37,6 +37,13 @@ export function descripcionDeWidget(widget: WidgetItem): string {
   return widget.distinguishing_value || tipoDeWidget(widget);
 }
 
+/** PW-13: las distribuciones predefinidas, en este orden. */
+const DISTRIBUCIONES = [
+  ['original', 'Original'],
+  ['reloj-derecha', 'Reloj a la derecha'],
+  ['kanban-centrado', 'Kanban centrado'],
+] as const;
+
 export interface WidgetsProps {
   /** PW-01: dentro del paso 4 de Personalización, que ya es el `main` de la ventana. */
   incrustado?: boolean;
@@ -88,6 +95,12 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
     if (r.ok) mostrarResultado(r.result_message?.message ?? '');
     else mostrarError(r.error);
     await leer();
+  };
+
+  const distribuir = async (preset: string) => {
+    const r = await invocar('layout_preset_apply', { preset });
+    if (r.ok) mostrarResultado(textos.CAMBIOS_GUARDADOS);
+    else mostrarError(r.error);
   };
 
   useEffect(() => {
@@ -223,6 +236,21 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
           ))}
         </ul>
       )}
+      {/* PW-13 (223:15683): la distribución de los cuatro widgets por defecto, en el tema aplicado. */}
+      <div className="wg-widgets-panel__distribucion" role="group" aria-label="Distribución predefinida">
+        <span>Distribución predefinida</span>
+        <div className="wg-widgets-panel__distribuciones">
+          {DISTRIBUCIONES.map(([preset, nombre]) => (
+            <Boton
+              key={preset}
+              data-testid={`distribucion-${preset}`}
+              onClick={() => void distribuir(preset)}
+            >
+              {nombre}
+            </Boton>
+          ))}
+        </div>
+      </div>
       {porAjustar && <AjustesDeWidget widget={porAjustar} alCerrar={() => setPorAjustar(null)} />}
       {porConfigurar && (
         <FormularioDeWidget

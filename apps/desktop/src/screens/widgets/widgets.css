@@ -226,3 +226,16 @@ body[data-sesion] .wg-subpantalla-widget__acciones .wg-boton {
   flex-direction: column;
   gap: 8px;
 }
+.wg-widgets-panel__distribucion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--wg-tinta);
+  font-size: 14px;
+}
+.wg-widgets-panel__distribuciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

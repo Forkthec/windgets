@@ -602,3 +602,9 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **PW-12 · botón** · La spec usa «Configurar» para todos; hoy «Configurar» abre los datos de Clima y Texto. Valor usado: un botón «Apariencia» en todos y «Configurar» sin cambio.
 - **PW-12 · Reloj sin elegir** · La columna nace en `h23`; para no contradecir D-214, sin elección el Reloj sigue el formato de Windows («El de Windows»).
 - **PW-12 · contraste con colores libres** · Sin aviso de contraste en la ventana. Destino: edición final.
+
+## P118 · Distribución predefinida (decisiones delegadas)
+
+- **PW-13 · posiciones** · Los documentos nombran las distribuciones pero no sus medidas. Valor usado: sobre la referencia 1920 × 1080, «Reloj a la derecha» deja Tareas y Kanban a la izquierda y Reloj y Calendario en x = 1080; «Kanban centrado» deja el Kanban en x = 380 y Tareas a su derecha. Destino: Paula.
+- **PW-13 · widgets agregados** · No se mueven; si la persona puso uno dentro del rectángulo de los cuatro por defecto, puede quedar debajo. Destino: edición final.
+- **Dependabot, alerta 2 (`glib` < 0.20)** · Llega por GTK, que solo se compila en Linux (la CI); el instalador de Windows no lo incluye y subirlo exige cambiar la versión de Tauri. Valor usado: sin cambio antes de la entrega. Destino: equipo.

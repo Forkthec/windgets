@@ -39,9 +39,9 @@ use crate::tipos::{
     AppliedThemeView, ApplyMode, AssetResolveParams, AssetResolveResult,
     EventMapAppliedThemeChanged, EventMapCardReminderDue, EventMapCatalogUpdated,
     EventMapDayChanged, EventMapWallpaperStatusChanged, EventMapWidgetsChanged, LayerInitialState,
-    ThemeDraftApplyParams, ThemeDraftSaveAsParams, ThemeDraftSaveResult, ThemeIdResult,
-    WallpaperState, WallpaperStatus, WidgetCatalog, WidgetDeleteParams, WidgetItem, WidgetPatch,
-    WidgetSetActiveParams, WidgetSettings, WidgetSettingsSetParams,
+    LayoutPresetApplyParams, ThemeDraftApplyParams, ThemeDraftSaveAsParams, ThemeDraftSaveResult,
+    ThemeIdResult, WallpaperState, WallpaperStatus, WidgetCatalog, WidgetDeleteParams, WidgetItem,
+    WidgetPatch, WidgetSetActiveParams, WidgetSettings, WidgetSettingsSetParams,
 };
 use crate::tipos::{
     CalendarDay, CalendarDayParams, CalendarMonth, CalendarMonthParams, CalendarWeek,
@@ -2086,6 +2086,37 @@ pub async fn widget_delete(
         );
     }
     Ok(con_mensaje(r))
+}
+
+/// IPC-LAY-07 `layout_preset_apply` (PW-13): una distribución predefinida en el tema aplicado. Avisa con EV-12
+/// `widgets_changed` para que la capa la pinte.
+#[tauri::command]
+pub async fn layout_preset_apply(
+    app: AppHandle,
+    nucleo: State<'_, Nucleo>,
+    params: LayoutPresetApplyParams,
+) -> Result<IpcResult<()>, ()> {
+    let ahora = RelojDelSistema.ahora_ms();
+    let r = match usuario(&nucleo) {
+        Ok(user_id) => {
+            nucleo
+                .personalizacion
+                .aplicar_distribucion(nucleo.planificador.base(), &user_id, &params.preset, ahora)
+                .await
+        }
+        Err(e) => Err(e),
+    };
+    if let Ok(movidos) = &r {
+        let _ = app.emit(
+            "widgets_changed",
+            EventMapWidgetsChanged {
+                widget_ids: movidos.iter().cloned().map(crate::tipos::Uuid).collect(),
+                op: ChangeOp::Upsert,
+                origin: OriginKind::Local,
+            },
+        );
+    }
+    Ok(leido(r.map(|_| ())))
 }
 
 /// IPC-WID-10 `widget_settings_set` (PW-12): cambia o lee los ajustes de un widget del tema aplicado. Un cambio
