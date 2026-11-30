@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 21:10 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el domingo 29-nov-2026, 21:20 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P70. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -8,10 +8,10 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `a34c198`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
+- `main` en `0efa2f7`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-80-mas-reportes` con PL-08, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 63 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- En curso: rama `paso-81-etiquetas` con PL-09, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 64 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -36,6 +36,7 @@ cualquier apunte**.
 | P78 | PL-06t | «Programar»: asignar y quitar un bloque de la Agenda diaria solo con el teclado | RD-145 |
 | P79 | PL-07 | Reportes con las tarjetas de la huella, filtro de etiquetas desplegable, gráfica con foco y globo, y fallo de lectura con «Reintentar» | RD-146 |
 | P80 | PL-08 | «Más reportes»: cuatro cifras y seis secciones con IPC-REP-06 `report_get_more`, y Reportes sin la tarjeta del marco | RD-147 |
+| P81 | PL-09 | Etiquetas con las filas de la huella, «Editar» y «Eliminar» en cada una, esqueleto y fallos con su texto | RD-148 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en

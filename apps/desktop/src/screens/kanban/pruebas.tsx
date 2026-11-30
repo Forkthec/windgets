@@ -595,10 +595,13 @@ export async function abrirPantalla(
   await screen.findByRole('main', { name: nombre });
   await act(async () => {});
   // A-32: en una máquina cargada la lectura puede pasar de 200 ms y el esqueleto del tablero se queda 300.
-  if (pantalla === 'kanban' || pantalla === 'calendar' || pantalla === 'agenda')
-    await waitFor(() => expect(screen.queryByTestId(/^(kanban|calendario|agenda)-esqueleto$/)).toBeNull(), {
-      timeout: 3000,
-    });
+  if (pantalla === 'kanban' || pantalla === 'calendar' || pantalla === 'agenda' || pantalla === 'labels')
+    await waitFor(
+      () => expect(screen.queryByTestId(/^(kanban|calendario|agenda|etiquetas)-esqueleto$/)).toBeNull(),
+      {
+        timeout: 3000,
+      },
+    );
   return nucleo;
 }
 

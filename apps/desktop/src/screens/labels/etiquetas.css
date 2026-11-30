@@ -1,20 +1,55 @@
-/* Rediseño de Etiquetas (docs/rediseno.md RD-54; Figma 84:461 «Contenido» de 84:458 «Etiquetas · Claro», boceto):
- * cada etiqueta en una fila de fondo de columna con radio 6 y «Nueva etiqueta» abajo a la izquierda. */
+/* Etiquetas (PL-09, huella 204-1078; reemplaza las medidas de RD-54): filas de 44 con paso 48, radio 9 y
+ * `superficie_alta`, muestra de 15 y botones de 32; sin la tarjeta del marco. «Nueva etiqueta» sigue abajo (RD-54). */
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='labels'] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
 .wg-etiquetas .wg-lista {
-  gap: 10px;
+  gap: 4px;
   margin: 0;
 }
 .wg-etiquetas .wg-lista__elemento {
-  min-height: 44px;
   box-sizing: border-box;
-  padding: 4px 6px 4px 14px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 6px;
-  background: var(--wgm-columna);
+  border-radius: 9px;
+  background: var(--wg-superficie-alta);
+}
+.wg-etiquetas .wg-muestra-color {
+  flex: none;
+  width: 15px;
+  height: 15px;
 }
 .wg-etiquetas .wg-lista__nombre {
-  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body[data-sesion] .wg-etiquetas .wg-lista__elemento .wg-icono-boton {
+  box-sizing: border-box;
+  width: 32px;
+  min-width: 0;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
 }
 .wg-etiquetas__acciones {
   margin-top: 28px;
+}
+.wg-etiquetas__fallo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.wg-etiquetas__fallo > p {
+  margin: 0;
 }

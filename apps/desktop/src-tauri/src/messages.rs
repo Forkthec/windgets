@@ -564,6 +564,12 @@ pub const PANEL_DIA_NO_CARGA: &str =
 pub const AYUDA_ESCRIBIR_ANIO: &str = "Escribe un año entre 1970 y 2100.";
 /// `REPORTE_NO_CARGA` (PL-07, parte 8, G1i): no se pudo calcular el reporte. Texto PROPUESTA.
 pub const REPORTE_NO_CARGA: &str = "No se pudo cargar el reporte.";
+/// `ETIQUETAS_NO_CARGAN` (PL-09, parte 8): no se pudieron leer las etiquetas. Texto PROPUESTA.
+pub const ETIQUETAS_NO_CARGAN: &str =
+    "No pudimos cargar tus etiquetas. Intenta de nuevo más tarde.";
+/// `ETIQUETA_NO_ELIMINADA` (PL-09, parte 8): la eliminación falló. Texto PROPUESTA.
+pub const ETIQUETA_NO_ELIMINADA: &str =
+    "No pudimos eliminar la etiqueta. Intenta de nuevo más tarde.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -859,6 +865,8 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("PANEL_DIA_NO_CARGA", PANEL_DIA_NO_CARGA),
     ("AYUDA_ESCRIBIR_ANIO", AYUDA_ESCRIBIR_ANIO),
     ("REPORTE_NO_CARGA", REPORTE_NO_CARGA),
+    ("ETIQUETAS_NO_CARGAN", ETIQUETAS_NO_CARGAN),
+    ("ETIQUETA_NO_ELIMINADA", ETIQUETA_NO_ELIMINADA),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),
