@@ -1,7 +1,7 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 13:33 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P126 (del 29 al 30-nov). La anterior (P60 a P63) anotó las
+Actualizado el lunes 30-nov-2026, 14:01 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P129 (del 29 al 30-nov). La anterior (P60 a P63) anotó las
 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -9,11 +9,12 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- **Todo el código está en `main`** (hasta #149; los PR que se cerraron sin fusionar entraron dentro de otro que traía
-  sus ramas apiladas). Sin PR abiertos salvo el de este traspaso.
-- `COLA.md`: 155 de 156 piezas marcadas. Falta solo F8-02 (la prueba manual con sesión iniciada).
-- La persona dio permiso de fusionar al estar la CI en verde; el 30-nov pidió decidir lo pendiente, probar y publicar.
-- **No se publicó:** falta aplicar las migraciones en Supabase (§4.1) y en esa máquina no había acceso.
+- **Todo está en `main`** (hasta #152 y el PR de P128; los PR que se cerraron sin fusionar entraron dentro de otro que
+  traía sus ramas apiladas).
+- `COLA.md`: 155 de 156 piezas marcadas. Falta solo F8-02 (la prueba manual con sesión iniciada en Windows).
+- Últimos cambios: P127 (sincroniza aunque la nube no tenga la 0013), P128 (centrado de Inicio de sesión y Registro,
+  RD-189) y P129 (el reloj se calibra contra un servidor real).
+- La persona dio permiso de fusionar al estar la CI en verde. **No se publicó la versión** (§4.1).
 
 | PR | Pieza | Qué dejó | RD |
 |---|---|---|---|
@@ -135,19 +136,17 @@ cualquier apunte**.
 
 ## 4. Qué sigue
 
-### 4.1 Para publicar, en este orden
+### 4.1 Para publicar
 
-1. **Aplicar en Supabase las migraciones que faltan** (desde P127 la aplicación funciona sin ellas, pero la forma, la
-   sombra, Oscurecer, Desenfocar, los ajustes de cada widget y la densidad no se sincronizan hasta aplicarlas):
-   **Aplicar las que faltan** (`supabase link --project-ref <ref>` y `supabase db push`, cada
-   una en su transacción). `DUDAS.md` (P43b) dice que `0011` y `0012` no se aplicaron, y no hay nota de que
-   `0013_personalizacion_y_densidad.sql` se haya aplicado. La aplicación escribe sus columnas (densidad, forma, sombra,
-   Oscurecer, Desenfocar y los ajustes de cada widget): sin ella la sincronización puede fallar. Estas sesiones no
-   tocaron la nube.
-2. **Prueba manual** con el instalador de `main`: [`PRUEBAS_Y_CIERRE.md`](PRUEBAS_Y_CIERRE.md) §3, filas 2 a 13 (es
-   F8-02). Las filas sin sesión ya se probaron.
-3. **Publicar:** el flujo `release` (botón «Run workflow» sobre `main`, tipo `menor`: sale v0.7.0). El despliegue de las
-   funciones pide la aprobación del environment `produccion`.
+1. **Publicar:** el flujo `release` (botón «Run workflow» sobre `main`, tipo `menor`: sale v0.7.0). El despliegue de las
+   funciones pide la aprobación del environment `produccion` (equipo `windgets`).
+2. **Actualizar Supabase** (quien lo administre; no bloquea la publicación desde P127): `supabase link --project-ref
+   <ref>`, `supabase db push --dry-run` para ver cuáles faltan y `supabase db push`. Mientras falte la `0013`, la forma,
+   la sombra, Oscurecer, Desenfocar, los ajustes de cada widget y la densidad quedan en cada computador. La `0012` deja
+   máximo 3 etiquetas por tarjeta. Si faltara la `0010`, antes deben estar en el bucket `catalog` los archivos de
+   `templates/claro/`.
+3. **Prueba manual** (F8-02): [`PRUEBAS_Y_CIERRE.md`](PRUEBAS_Y_CIERRE.md) §3, filas 2 a 13. El Núcleo ya se probó
+   contra un Supabase local con el esquema antiguo y con el nuevo.
 
 ### 4.2 Fuera de la primera versión
 

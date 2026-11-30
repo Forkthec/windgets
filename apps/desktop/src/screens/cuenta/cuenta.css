@@ -614,3 +614,27 @@
     background: CanvasText;
   }
 }
+
+/* RD-189: composición centrada de Inicio de sesión y Registro. */
+.wg-cuenta:is([aria-label='Inicio de sesión'], [aria-label='Registro']) {
+  padding: 24px;
+  gap: 40px;
+}
+.wg-cuenta:is([aria-label='Inicio de sesión'], [aria-label='Registro']) .wg-cuenta__cabecera {
+  width: 100%;
+  max-width: 750.5px;
+  height: auto;
+  min-height: 32px;
+  padding: 0;
+  margin-inline: auto;
+  align-items: center;
+}
+.wg-cuenta:is([aria-label='Inicio de sesión'], [aria-label='Registro']) .wg-cuenta__cuerpo {
+  width: 100%;
+  padding: 0;
+  margin-block: auto;
+  justify-content: center;
+}
+.wg-cuenta[aria-label='Registro'] .wg-cuenta__cabecera {
+  max-width: 609px;
+}

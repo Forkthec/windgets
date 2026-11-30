@@ -66,17 +66,24 @@ function cerca(real: number[], figma: number[]) {
   );
 }
 
-test('RD-19 · Inicio de sesión y Registro siguen la composición del Figma (66:4, 66:162)', async ({
+test('RD-19, RD-189 · Inicio de sesión y Registro conservan las medidas del Figma (66:4, 66:162)', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.setViewportSize({ width: 1240, height: 820 });
   await page.goto('/');
-  // AC-ESC: el marco de 1093 va centrado (a 1240, 73,5 más a la derecha) y mide como la huella 66-4.
-  const [nx0, ny0, nw0] = await caja(page, '.wg-nota');
-  cerca([nx0, ny0, nw0], [586, 92, 377]);
-  cerca(await caja(page, '.wg-globo'), [270, 184, 239, 49]);
-  cerca((await caja(page, '.wg-cuenta__ilustracion')).slice(0, 3), [213, 246, 356]);
+  // AC-ESC: los tamaños son los de la huella 66-4. Las posiciones ya no son las de la huella (quedaba 32 px a la
+  // izquierda): RD-189 centra Windi y la nota a lo ancho y en el alto libre (AC-ESC.spec.ts).
+  const [nx0, , nw0] = await caja(page, '.wg-nota');
+  const [gx0, gy0, gw0, gh0] = await caja(page, '.wg-globo');
+  cerca([nw0, gw0, gh0], [377, 239, 49]);
+  const [ix, iy, iw] = await caja(page, '.wg-cuenta__ilustracion');
+  cerca([iw], [356]);
+  cerca([(ix + nx0 + nw0) / 2], [620]);
+  // El globo conserva su sitio respecto de la ilustración.
+  cerca([gx0 - ix], [57]);
+  // El globo sigue sobre la ilustración, a la distancia del Figma (183,5 y 246).
+  cerca([iy - gy0], [62]);
   // A 1240 × 820 la pantalla cabe sin desplazarse.
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(820);
   // Tampoco en la ventana de 1200 × 800, el tamaño con que abre.
@@ -86,8 +93,8 @@ test('RD-19 · Inicio de sesión y Registro siguen la composición del Figma (66
   await page.setViewportSize({ width: 1240, height: 930 });
   await page.getByRole('link', { name: 'Regístrate' }).click();
   await expect(page.getByRole('main', { name: 'Registro' })).toBeVisible();
-  const [, arriba, ancho] = await caja(page, '.wg-nota');
-  cerca([arriba, ancho], [64, 333]);
+  const [, , ancho] = await caja(page, '.wg-nota');
+  cerca([ancho], [333]);
   // El globo de Registro queda a la izquierda de la nota, sin tocarla.
   const [gx, , gancho] = await caja(page, '.wg-globo');
   const [nx] = await caja(page, '.wg-nota');
