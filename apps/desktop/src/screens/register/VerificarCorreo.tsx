@@ -92,6 +92,7 @@ export function VerificarCorreo({ reenvioDisponible, alRegresar }: VerificarCorr
       // «Registro» en la miga de pan hace lo mismo que «Regresar» (CA08): vuelve al formulario con lo diligenciado.
       niveles={[{ texto: 'Registro', alElegir: alRegresar }, { texto: 'Verificar correo' }]}
       {...PASOS_CENTRADOS.verificar}
+      alRegresar={alRegresar}
     >
       {/* ET14: sin conexión, el aviso va en la parte superior del paso. */}
       {!enLinea && <Aviso texto={TEXTOS.SIN_CONEXION_REGISTRO} />}
@@ -117,10 +118,7 @@ export function VerificarCorreo({ reenvioDisponible, alRegresar }: VerificarCorr
           mensaje={campos.mensajes.code}
         />
         {/* docs/rediseno.md RD-17, RD-18: «Regresar» junto a «Verificar»; debajo, «Reenviar código». */}
-        <AccionesDelPaso
-          alRegresar={alRegresar}
-          motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Verificar')}
-        >
+        <AccionesDelPaso motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Verificar')}>
           <Boton principal type="submit" disabled={!enLinea || envioVerificar.enCurso}>
             Verificar
           </Boton>

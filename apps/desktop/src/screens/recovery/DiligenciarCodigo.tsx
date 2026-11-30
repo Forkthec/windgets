@@ -95,7 +95,12 @@ export function DiligenciarCodigo({
   const puedeReenviar = enLinea && segundos === 0 && !envioReenviar.enCurso;
 
   return (
-    <PasoDeRecuperacion nombre="Diligenciar código" {...PASOS_CENTRADOS.codigo} enLinea={enLinea}>
+    <PasoDeRecuperacion
+      nombre="Diligenciar código"
+      {...PASOS_CENTRADOS.codigo}
+      enLinea={enLinea}
+      alRegresar={alRegresar}
+    >
       {aviso && enLinea && <Aviso texto={aviso} />}
       <form
         className="wg-formulario"
@@ -119,10 +124,7 @@ export function DiligenciarCodigo({
           mensaje={campos.mensajes.code}
         />
         {/* docs/rediseno.md RD-17, RD-18: «Regresar» junto a «Verificar»; debajo, «Reenviar código». */}
-        <AccionesDelPaso
-          alRegresar={alRegresar}
-          motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Verificar')}
-        >
+        <AccionesDelPaso motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Verificar')}>
           <Boton principal type="submit" disabled={!enLinea || envioVerificar.enCurso}>
             Verificar
           </Boton>

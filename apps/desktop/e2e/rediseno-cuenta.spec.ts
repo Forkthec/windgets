@@ -72,9 +72,11 @@ test('RD-19 · Inicio de sesión y Registro siguen la composición del Figma (66
   await page.emulateMedia({ colorScheme: 'light' });
   await page.setViewportSize({ width: 1240, height: 820 });
   await page.goto('/');
-  cerca(await caja(page, '.wg-nota'), [602, 135, 552, 624]);
-  cerca(await caja(page, '.wg-globo'), [141, 269, 347, 84]);
-  cerca(await caja(page, '.wg-cuenta__ilustracion'), [58, 361, 513, 319]);
+  // AC-ESC: el marco de 1093 va centrado (a 1240, 73,5 más a la derecha) y mide como la huella 66-4.
+  const [nx0, ny0, nw0] = await caja(page, '.wg-nota');
+  cerca([nx0, ny0, nw0], [586, 92, 377]);
+  cerca(await caja(page, '.wg-globo'), [270, 184, 239, 49]);
+  cerca((await caja(page, '.wg-cuenta__ilustracion')).slice(0, 3), [213, 246, 356]);
   // A 1240 × 820 la pantalla cabe sin desplazarse.
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(820);
   // Tampoco en la ventana de 1200 × 800, el tamaño con que abre.
@@ -85,7 +87,7 @@ test('RD-19 · Inicio de sesión y Registro siguen la composición del Figma (66
   await page.getByRole('link', { name: 'Regístrate' }).click();
   await expect(page.getByRole('main', { name: 'Registro' })).toBeVisible();
   const [, arriba, ancho] = await caja(page, '.wg-nota');
-  cerca([arriba, ancho], [138, 552]);
+  cerca([arriba, ancho], [64, 333]);
   // El globo de Registro queda a la izquierda de la nota, sin tocarla.
   const [gx, , gancho] = await caja(page, '.wg-globo');
   const [nx] = await caja(page, '.wg-nota');
@@ -100,7 +102,8 @@ test('RD-20 · Las pantallas centradas siguen el Figma (84:22) con el logo centr
   await page.getByRole('link', { name: '¿Olvidaste tu contraseña?' }).click();
   await expect(page.getByRole('main', { name: 'Recuperar contraseña' })).toBeVisible();
   const nota = await caja(page, '.wg-nota');
-  cerca(nota, [355, 131, 570, 420]);
+  // AC-ESC (84-22): 404 de ancho, centrada; el alto sale del contenido.
+  cerca([nota[0], nota[1], nota[2]], [438, 94, 404]);
   const logo = await caja(page, '.wg-cuenta__logo');
   cerca([logo[0] + logo[2] / 2], [nota[0] + nota[2] / 2]);
   // Márgenes iguales a los dos lados de la nota.
@@ -152,7 +155,7 @@ test('RD-23 · Con un tema de contraste, la opción elegida y el paso actual sig
   expect(contorno).toBe('solid');
 });
 
-test('RD-25 · En las pantallas centradas, «Regresar» y la miga de pan van subrayados', async ({ page }) => {
+test('RD-25 · En las pantallas centradas, la miga de pan va subrayada', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: '¿Olvidaste tu contraseña?' }).click();
   const subrayado = (selector: string) =>
@@ -160,6 +163,5 @@ test('RD-25 · En las pantallas centradas, «Regresar» y la miga de pan van sub
       .locator(selector)
       .first()
       .evaluate((e) => getComputedStyle(e).textDecorationLine);
-  expect(await subrayado('.wg-acciones__regresar')).toContain('underline');
   expect(await subrayado('.wg-miga__nivel')).toContain('underline');
 });

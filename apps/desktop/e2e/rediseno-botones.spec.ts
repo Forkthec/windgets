@@ -294,7 +294,7 @@ test('RD-99 · Excepción: en las pantallas de cuenta el botón principal sigue 
   const formulario = await page.locator('.wg-nota .wg-formulario').boundingBox();
   const caja = await boton.boundingBox();
   expect(caja?.width).toBeCloseTo(formulario?.width ?? 0, 0);
-  expect(caja?.height).toBe(47);
+  expect(caja?.height).toBe(36); // AC-ESC: controles de 36
 });
 
 // MB-10 (L4-02): hover del Principal con la capa de puntero, deshabilitado sin opacidad, radio 9 y anillo con

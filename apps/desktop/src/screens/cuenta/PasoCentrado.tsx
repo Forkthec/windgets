@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import { IconoRegresar } from '@/ui/Iconos/Iconos';
 import { MigaDePan, type NivelDeMiga } from '@/ui/MigaDePan/MigaDePan';
+import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 
-// docs/rediseno.md RD-16 a RD-18 (Figma «01 · Acceso»: Verificar correo, Recuperar contraseña, Diligenciar
-// código y Nueva contraseña): dentro de la nota centrada, la miga de pan arriba, el título y el subtítulo, y al
-// final «Regresar» a la izquierda del botón principal.
+// docs/rediseno.md RD-16 a RD-18 y AC-ESC (Figma «01 · Acceso», huellas 84-x): dentro de la nota centrada, la miga de
+// pan arriba, «Regresar» como flecha junto al título, el subtítulo, y al final el botón principal.
 
 export interface PasoCentradoProps {
   /** Nombre accesible del paso (región). */
@@ -12,14 +13,36 @@ export interface PasoCentradoProps {
   niveles: readonly NivelDeMiga[];
   titulo: string;
   subtitulo: string;
+  /** Vuelve al paso o la pantalla anterior sin completar la acción (RT-03-ET05). */
+  alRegresar: () => void;
   children: ReactNode;
 }
 
-export function PasoCentrado({ nombre, niveles, titulo, subtitulo, children }: PasoCentradoProps) {
+export function PasoCentrado({
+  nombre,
+  niveles,
+  titulo,
+  subtitulo,
+  alRegresar,
+  children,
+}: PasoCentradoProps) {
   return (
     <section className="wg-paso-centrado" aria-label={nombre}>
       <MigaDePan niveles={niveles} separador="/" />
-      <h1 className="wg-nota__titulo">{titulo}</h1>
+      <div className="wg-paso-centrado__encabezado">
+        <NombreEmergente texto="Regresar">
+          <button
+            type="button"
+            className="wg-paso-centrado__regresar"
+            data-testid="cuenta-regresar"
+            aria-label="Regresar"
+            onClick={alRegresar}
+          >
+            <IconoRegresar />
+          </button>
+        </NombreEmergente>
+        <h1 className="wg-nota__titulo">{titulo}</h1>
+      </div>
       <p className="wg-nota__subtitulo">{subtitulo}</p>
       {children}
     </section>
@@ -27,24 +50,17 @@ export function PasoCentrado({ nombre, niveles, titulo, subtitulo, children }: P
 }
 
 export interface AccionesDelPasoProps {
-  /** Vuelve al paso o la pantalla anterior sin completar la acción (RT-03-ET05). */
-  alRegresar: () => void;
   /** El botón principal del paso. */
   children: ReactNode;
   /** Sin conexión: por qué el botón principal está deshabilitado (RD-18). */
   motivoSinConexion?: string | null;
 }
 
-/** «Regresar» a la izquierda y el botón principal a la derecha (RD-17). */
-export function AccionesDelPaso({ alRegresar, children, motivoSinConexion }: AccionesDelPasoProps) {
+/** El botón principal, abajo a la derecha (RD-17, AC-ESC). */
+export function AccionesDelPaso({ children, motivoSinConexion }: AccionesDelPasoProps) {
   return (
     <>
-      <div className="wg-acciones">
-        <button type="button" className="wg-enlace wg-acciones__regresar" onClick={alRegresar}>
-          Regresar
-        </button>
-        {children}
-      </div>
+      <div className="wg-acciones">{children}</div>
       {motivoSinConexion && <p className="wg-acciones__motivo">{motivoSinConexion}</p>}
     </>
   );
