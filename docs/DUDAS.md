@@ -530,6 +530,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **PL-01 · saludo sin alias y «una vez por sesión»** · Valor usado: «Hola» y el aviso `PERFIL_NO_DISPONIBLE` una vez por apertura de la ventana; con `session.expired` no sale (ya avisa AC-10). Destino: Paula, que además aprueba el texto PROPUESTA.
 - **PL-01 · vacío con «Completadas: 0 de 0»** · La spec lo pide y HE-12-HU03-ET06 dice que sin tarjetas no hay resumen. Valor usado: sin resumen, como estaba. Destino: Paula.
 - **PL-01 · barra de etiqueta con varias etiquetas** · La huella dibuja una barra por fila. Valor usado: el color de la primera etiqueta; sin etiquetas, sin barra. Destino: ninguno.
+- **PL-DENS · alcance** · La spec también nombra Agenda, Calendario, Reportes y Tareas como pantallas que leen la densidad, sin medidas para «Cómoda»: solo cambian el Planificador diario y el Kanban, que sí las tienen. Destino: Paula.
 
 ### Personalización y widgets (PW, MG)
 - **MG-06 · texto de `draft.not_open` y `widget.not_configurable` (R19)** · ERRORES_Y_PRUEBAS pide un código `draft.*` estable sin fijar cuál ni su texto. Valor usado: `draft.not_open` (el borrador desapareció entre abrirlo y usarlo) y `widget.not_configurable` (configurar un widget que no es Clima ni Texto), los dos con el texto de G1h. Destino: Paula.

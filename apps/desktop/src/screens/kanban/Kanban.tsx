@@ -48,6 +48,7 @@ import { ENCABEZADO, type LugarDeSoltar, movimientoDelArrastre, ordenDelArrastre
 import { type Linea, lineaDeInsercion } from './insercion';
 import { asentar, type Caja } from '@/ui/movimiento/asentar';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
+import { useDensidad } from '../useDensidad';
 
 // P-KAN-01 Tablero Kanban (Menú principal > Planificador > Tablero Kanban; HE-09-HU01). Las columnas y las
 // tarjetas vienen del Núcleo (IPC-CARD-05); la pantalla se vuelve a leer con cards_changed y columns_changed.
@@ -402,6 +403,7 @@ function Columna({
 
 export function Kanban() {
   const { invocar, escuchar } = useNucleo();
+  const densidad = useDensidad(invocar, escuchar);
   const mostrarResultado = useMensajeDeResultado();
   const mostrarError = useMostrarError();
   const [columnas, setColumnas] = useState<BoardColumn[] | null>(null);
@@ -668,7 +670,13 @@ export function Kanban() {
   const enElMaximo = (columnas?.length ?? 0) >= 10;
 
   return (
-    <main className="wg-kanban" aria-label="Tablero Kanban" aria-busy={cargando} data-testid="kanban">
+    <main
+      className="wg-kanban"
+      aria-label="Tablero Kanban"
+      aria-busy={cargando}
+      data-testid="kanban"
+      data-densidad={densidad}
+    >
       {/* HE-09-HU07-ET01 y RD-74 (§3.6): el cambio de vista es un interruptor de dos íconos, con la vista actual
           resaltada (`aria-pressed`). «Nueva tarjeta» va en Por hacer y «Nueva columna» es la columna fantasma. */}
       <div className="wg-fila wg-kanban__barra-superior" data-testid="kanban-vista">

@@ -8,6 +8,7 @@ import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/Me
 import { useNucleo, useParametrosDeNavegacion } from '@/ventana_principal/VentanaPrincipal';
 import textos from '@/types/messages.es.json';
 import { fechaIso, fechaLarga, hoy } from '../tarjeta/fechas';
+import { useDensidad } from '../useDensidad';
 import { MiniCalendario } from './MiniCalendario';
 import { NOMBRE_DE_PRIORIDAD, NOMBRE_DE_TIPO } from '../tarjeta/nombres';
 import './planificador.css';
@@ -159,6 +160,7 @@ function Resumen({ summary, esHoy }: { summary: PlannerSummary; esHoy: boolean }
 
 export function PlannerDaily() {
   const { invocar, escuchar } = useNucleo();
+  const densidad = useDensidad(invocar, escuchar);
   const mostrarResultado = useMensajeDeResultado();
   const mostrarError = useMostrarError();
   const [dia, setDia] = useState<PlannerToday | null>(null);
@@ -280,6 +282,7 @@ export function PlannerDaily() {
       aria-busy={cargando}
       className="wg-planificador-diario"
       data-testid="planificador"
+      data-densidad={densidad}
     >
       {esqueleto && (
         <div className="wg-planificador__esqueleto" data-testid="planificador-esqueleto">
