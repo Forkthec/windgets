@@ -41,3 +41,25 @@ for (const [pantalla, boton] of [
     await expect(ventana.getByText('Este campo es obligatorio.').first()).toBeVisible();
     expect((await caja(ventana)).height).toBeGreaterThan(v.height);
   });
+
+test('PL-10 · ningún color queda cortado en «Nueva columna»', async ({ page }) => {
+  await page.setViewportSize({ width: 960, height: 600 });
+  await page.goto('/');
+  await page.getByLabel('Correo electrónico').fill('usuario.prueba@example.com');
+  await page.getByLabel('Contraseña', { exact: true }).fill('Clave123');
+  await page.getByRole('button', { name: 'Iniciar sesión' }).click();
+  await page
+    .getByRole('navigation', { name: 'Menú principal' })
+    .getByRole('button', { name: 'Tablero Kanban' })
+    .click();
+  await page.getByRole('button', { name: 'Nueva columna', exact: true }).first().click();
+  const ventana = page.getByRole('dialog', { name: 'Nueva columna' });
+  await expect(ventana).toHaveCSS('transform', 'none');
+  const v = await caja(ventana);
+  const opciones = ventana.getByRole('radio');
+  await expect(opciones.first()).toBeVisible();
+  for (const opcion of await opciones.all()) {
+    const c = await caja(opcion);
+    expect(c.x + c.width).toBeLessThanOrEqual(v.x + v.width);
+  }
+});

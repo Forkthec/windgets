@@ -505,6 +505,11 @@ textarea.wg-campo__entrada {
   box-shadow: var(--wg-sombra);
 }
 /* PL-10 (huellas 204-2047 a 204-2191): los formularios de etiqueta y de columna miden 420, con el campo de 372 × 34. */
+/* Los nueve colores del catálogo bajan de línea: ninguno queda cortado dentro de la ventana. */
+.wg-fila.wg-catalogo-colores {
+  flex-wrap: wrap;
+  row-gap: calc(var(--wg-unidad) * 2);
+}
 .wg-emergente.wg-formulario-catalogo {
   width: 420px;
   padding-inline: 23px;
