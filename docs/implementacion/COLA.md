@@ -115,7 +115,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | AN-05 | Arrastre y asentamiento (widgets y tarjetas) | M | A-13..A-19 | `edicion/`, `screens/kanban/` | TK-06 | V-05 (`card_move`) | F6-04a |
 | [x] | AN-06 | Carga, esqueleto y estado vacío | S | A-31..A-33, A-36 | `screens/reports/Seccion.tsx`, `ui/EstadoVacio` | TK-06 | — | F6-04a |
 | [x] | AN-07 | Calendario y Windi | S | A-20..A-22, A-24, A-37 | calendario, `Windi.tsx` | TK-06 | — | F6-04a |
-| [-] | AN-08 | Instalador A-34 y A-35 (I-13) | S | A-34, A-35; `ANIMACIONES.md` §8 | instalador | IN-01 | V-04 | F6-04a |
+| [ ] | AN-08 | Instalador A-34 y A-35 (I-13) | S | A-34, A-35; `ANIMACIONES.md` §8 | instalador | IN-01 | V-04 | F6-04a |
 
 ### 3.4 L5 Planificador
 
@@ -240,13 +240,13 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
 | [x] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
 | [x] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
-| [-] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
+| [ ] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
 | [x] | WE-01a | Landing: páginas principales | L | `:79` (diff `:160-172`) | `apps/landing` | — | V-02 | Playwright de la landing |
 | [x] | WE-01b | Landing: resto de WE-01; ruta R30 | M | `:79`; `ERRORES_Y_PRUEBAS.md` R30 (`descarga.ts:19-29`) | `apps/landing` | WE-01a | V-02 | Red caída da `DESCARGA_SIN_CONEXION`; `!respuesta.ok`, `DESCARGA_NO_DISPONIBLE` |
-| [-] | IN-01 | Instalador NSIS | L | `:180` | NSIS | IN-00 | — | Build; prueba por CA |
-| [-] | IN-02 | IN-02; rutas R27, R28, R29 | M | `:277`; `ERRORES_Y_PRUEBAS.md` R27 (`installer.nsi:473-518`), R28 (`:452-457`), R29 (`:266-268`) | `installer.nsi` | IN-01 | — | `pruebas/instalador.ps1`: archivo bloqueado → `REVERSION_FALLIDA`; ejecutable ausente → `ABRIR_APLICACION_FALLIDO`; unidad de red → `ESPACIO_NO_MEDIBLE` |
-| [-] | IN-03 | IN-03 | S | `:335` | NSIS | IN-02 | — | Prueba por CA |
-| [-] | IN-04 | IN-04 a IN-07 | M | `:388-495` | NSIS | IN-03 | — | Prueba por CA |
+| [ ] | IN-01 | Instalador NSIS | L | `:180` | NSIS | IN-00 | — | Build; prueba por CA |
+| [ ] | IN-02 | IN-02; rutas R27, R28, R29 | M | `:277`; `ERRORES_Y_PRUEBAS.md` R27 (`installer.nsi:473-518`), R28 (`:452-457`), R29 (`:266-268`) | `installer.nsi` | IN-01 | — | `pruebas/instalador.ps1`: archivo bloqueado → `REVERSION_FALLIDA`; ejecutable ausente → `ABRIR_APLICACION_FALLIDO`; unidad de red → `ESPACIO_NO_MEDIBLE` |
+| [ ] | IN-03 | IN-03 | S | `:335` | NSIS | IN-02 | — | Prueba por CA |
+| [ ] | IN-04 | IN-04 a IN-07 | M | `:388-495` | NSIS | IN-03 | — | Prueba por CA |
 
 ### 3.9 Lo de HU v13 que el Figma dibuja
 

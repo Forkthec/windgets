@@ -646,3 +646,10 @@ indica, y todos los textos marcados PROPUESTA quedan aprobados como están. Paul
 - **S10 y EC-15r** · Reemplaza la fila de P122 que los dejaba fuera: se construyen. La activación de los botones se atiende dentro del proceso (la aplicación sigue en el área de notificación); no se registra un activador COM, así que con la aplicación cerrada los botones no hacen nada.
 - **EC-15 · aspecto** · Windows dibuja la notificación: las medidas del Figma (204:23336) no se pueden fijar.
 - **S10 · texto de `NOTIFICACIONES_BLOQUEADAS`** · PROPUESTA: «Windows tiene desactivadas las notificaciones de Windgets. Los recordatorios solo se ven en la aplicación.».
+
+## P124 · Instalador (decisiones delegadas)
+
+- **IN-00 a IN-04** · Reemplaza la fila de P122 que los dejaba fuera. NSIS no dibuja interruptores, radios, sombras ni el botón Destructivo sin complementos (D-194): quedan la casilla, los diálogos y la barra nativos como diferencia aceptada (S17).
+- **IN-02 · avance** · «Instalando… N %» cambia al terminar cada etapa (0, 20, 70, 85 y 100), no de forma continua.
+- **AN-08 · transiciones (I-13)** · Vale F7:46 y F2b:5: sin transición entre pasos; la barra de avance es la de Windows.
+- **R27 a R29 · textos** · PROPUESTA de la spec. Sus casos (archivo bloqueado, ejecutable ausente y unidad de red) no tienen prueba automática: quedan en la prueba manual.

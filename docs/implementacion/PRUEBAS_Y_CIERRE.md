@@ -37,6 +37,7 @@ Pendiente de correr por quien tenga los secretos: Newman contra Supabase (`docs/
 | 13 | Desconectar internet, hacer cambios y reconectar | Aviso sin conexión y luego sincroniza | |
 | 14 | Cerrar la ventana y «Salir» desde el área de notificación | El escritorio sigue al cerrar y vuelve a Windows al salir | |
 | 15 | Desinstalar | Se quita sin errores | |
+| 16 | Instalador: carpeta y espacio en «Opciones de instalación», avance y «Abrir Windgets» | Los textos se ven completos y la aplicación abre | |
 
 ## 4. Comparación con el Figma
 

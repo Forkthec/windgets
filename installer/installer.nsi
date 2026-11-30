@@ -91,6 +91,12 @@ CRCCheck off
 ; DUDA: CD-02-HU01-CA04 pide ver el espacio disponible y el requerido sin texto literal (docs/DUDAS.md).
 !define TXT_ESPACIO_REQUERIDO "Espacio requerido: ${ESPACIO_REQUERIDO_MB} MB"
 !define TXT_ESPACIO_DISPONIBLE "Espacio disponible:"
+; IN-01 a IN-03: carpeta, avance y los tres avisos de las rutas R27 a R29 (textos PROPUESTA).
+!define TXT_CARPETA "Carpeta de instalación:"
+!define TXT_INSTALANDO "Instalando Windgets"
+!define TXT_NO_MEDIBLE "No pudimos comprobar el espacio en disco. Libera al menos 500 MB e intenta de nuevo."
+!define TXT_NO_ABRE "No pudimos abrir Windgets. Ábrelo desde el menú Inicio."
+!define TXT_REVERSION "No pudimos deshacer todos los cambios. Elimina la carpeta %LOCALAPPDATA%\Programs\Windgets y vuelve a intentarlo."
 
 ; Variables que usa la macro CheckIfAppIsRunning de utils.nsh (Tauri).
 Var PassiveMode
@@ -98,6 +104,8 @@ Var PassiveMode
 Var Arranque          ; 1 si «Abrir la aplicación al iniciar Windows» está marcada (CD-02-HU02)
 Var Estado            ; "", "completa" o "incompleta"
 Var EspacioLibreMB
+Var EspacioMedido     ; 0 si Windows no pudo medir el espacio libre (R29)
+Var ReversionFallida  ; 1 si al deshacer quedaron archivos (R27)
 Var EnCurso           ; 1 mientras corre el paso Instalación en curso
 Var Cancelar          ; 1 cuando se confirmó «Cancelar instalación» con la instalación en curso
 Var Respaldo          ; carpeta de la instalación anterior, renombrada mientras se instala
@@ -265,7 +273,15 @@ FunctionEnd
 
 Function MedirEspacio
   ${GetRoot} "$INSTDIR" $1
+  StrCpy $EspacioMedido 1
+  ClearErrors
   ${DriveSpace} "$1\" "/D=F /S=M" $EspacioLibreMB
+  ${If} ${Errors}
+  ${OrIf} $EspacioLibreMB == ""
+    StrCpy $EspacioMedido 0
+    StrCpy $EspacioLibreMB 0
+  ${EndIf}
+  ClearErrors
 FunctionEnd
 
 ; La instalación está completa si el Núcleo existe y la última instalación terminó; incompleta si una
@@ -321,7 +337,7 @@ FunctionEnd
 Page custom PaginaOpciones SalirDeOpciones
 
 Function PaginaOpciones
-  !insertmacro MUI_HEADER_TEXT "Opciones" "${PRODUCTNAME} ${VERSION}"
+  !insertmacro MUI_HEADER_TEXT "Opciones de instalación" "${PRODUCTNAME} ${VERSION}"
   nsDialogs::Create 1018
   Pop $0
   ${If} $0 == error
@@ -329,12 +345,16 @@ Function PaginaOpciones
   ${EndIf}
 
   Call MedirEspacio
-  ${NSD_CreateLabel} 0 0 100% 12u "${TXT_ESPACIO_REQUERIDO}"
+  ${NSD_CreateLabel} 0 0 100% 24u "${TXT_CARPETA} $INSTDIR"
   Pop $0
-  ${NSD_CreateLabel} 0 14u 100% 12u "${TXT_ESPACIO_DISPONIBLE} $EspacioLibreMB MB"
+  ${If} $EspacioMedido = 1
+    ${NSD_CreateLabel} 0 28u 100% 12u "${TXT_ESPACIO_DISPONIBLE} $EspacioLibreMB MB · ${TXT_ESPACIO_REQUERIDO}"
+  ${Else}
+    ${NSD_CreateLabel} 0 28u 100% 12u "${TXT_ESPACIO_REQUERIDO}"
+  ${EndIf}
   Pop $0
 
-  ${NSD_CreateCheckbox} 0 36u 100% 12u "${TXT_ARRANQUE}"
+  ${NSD_CreateCheckbox} 0 48u 100% 12u "${TXT_ARRANQUE}"
   Pop $CasillaArranque
   ${If} $Arranque = 1
     ${NSD_Check} $CasillaArranque
@@ -348,7 +368,11 @@ Function PaginaOpciones
 
   ; Con menos de 500 MB libres: mensaje y «Instalar» deshabilitada (RT-04, opción deshabilitada).
   ${If} $EspacioLibreMB < ${ESPACIO_REQUERIDO_MB}
-    ${NSD_CreateLabel} 0 56u 100% 24u "${TXT_SIN_ESPACIO}"
+    ${If} $EspacioMedido = 1
+      ${NSD_CreateLabel} 0 68u 100% 24u "${TXT_SIN_ESPACIO}"
+    ${Else}
+      ${NSD_CreateLabel} 0 68u 100% 24u "${TXT_NO_MEDIBLE}"
+    ${EndIf}
     Pop $0
     EnableWindow $BotonInstalar 0
   ${EndIf}
@@ -412,8 +436,8 @@ FunctionEnd
 ; ---------------------------------------------------------------------------------------------------------
 ; Paso Instalación en curso.
 ; ---------------------------------------------------------------------------------------------------------
-!define MUI_PAGE_HEADER_TEXT "Instalación en curso"
-!define MUI_PAGE_HEADER_SUBTEXT "${PRODUCTNAME} ${VERSION}"
+!define MUI_PAGE_HEADER_TEXT "${TXT_INSTALANDO}"
+!define MUI_PAGE_HEADER_SUBTEXT "Instalando… 0 %"
 !define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "${TXT_COMPLETADA}"
 !define MUI_INSTFILESPAGE_FINISHHEADER_SUBTEXT ""
 !define MUI_INSTFILESPAGE_ABORTHEADER_TEXT "${TXT_FALLA}"
@@ -451,6 +475,10 @@ FunctionEnd
 ; sesión (RT-01-ET06; CD-02-HU01-CA02).
 Function AbrirWindgets
   Pop $0
+  ${IfNot} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
+    MessageBox MB_ICONEXCLAMATION "${TXT_NO_ABRE}" /SD IDOK
+    Return
+  ${EndIf}
   nsis_tauri_utils::RunAsUser "$INSTDIR\${MAINBINARYNAME}.exe" ""
   ; Avanza al final (cierra el instalador) sin pasar por «Cancelar».
   SendMessage $HWNDPARENT 0x408 1 0
@@ -475,11 +503,19 @@ Function Revertir
   ; SetOutPath la deja como carpeta de trabajo del instalador y Windows no borra una carpeta en uso: se sale
   ; de ella antes de borrarla (CD-02-HU03-CA02, RNF-15).
   SetOutPath "$TEMP"
+  StrCpy $ReversionFallida 0
   ${If} ${FileExists} "$INSTDIR\*.*"
     RMDir /r "$INSTDIR"
   ${EndIf}
+  ${If} ${FileExists} "$INSTDIR\*.*"
+    StrCpy $ReversionFallida 1
+  ${EndIf}
+  ClearErrors
   ${If} $Respaldo != ""
     Rename "$Respaldo" "$INSTDIR"
+    ${If} ${Errors}
+      StrCpy $ReversionFallida 1
+    ${EndIf}
   ${EndIf}
 
   ${If} $HabiaInstalacion = 0
@@ -511,6 +547,11 @@ FunctionEnd
 !macro PuntoDeCancelacion
   ${If} $Cancelar = 1
     Call Revertir
+    ${If} $ReversionFallida = 1
+      MessageBox MB_ICONSTOP "${TXT_REVERSION}" /SD IDOK
+      SetErrorLevel 4
+      Quit
+    ${EndIf}
     MessageBox MB_ICONINFORMATION "${TXT_CANCELADA}" /SD IDOK
     SetErrorLevel 1
     Quit
@@ -520,6 +561,11 @@ FunctionEnd
 ; Falla: revierte, informa y ofrece «Reintentar» (vuelve al paso Opciones) o «Cerrar» (CD-02-HU01-CA08, ET23).
 !macro FallaDeInstalacion
   Call Revertir
+  ${If} $ReversionFallida = 1
+    MessageBox MB_ICONSTOP "${TXT_REVERSION}" /SD IDOK
+    SetErrorLevel 4
+    Quit
+  ${EndIf}
   !insertmacro Elegir "${TXT_FALLA}" "Reintentar" "Cerrar"
   ${If} $R9 = 1
     Exec '"$EXEPATH"'
@@ -589,6 +635,7 @@ Section WebView2
 SectionEnd
 
 Section Install
+  !insertmacro MUI_HEADER_TEXT "${TXT_INSTALANDO}" "Instalando… 20 %"
   ClearErrors
   !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
   ClearErrors
@@ -632,6 +679,7 @@ Section Install
   ${EndIf}
   !insertmacro PuntoDeCancelacion
 
+  !insertmacro MUI_HEADER_TEXT "${TXT_INSTALANDO}" "Instalando… 70 %"
   WriteUninstaller "$INSTDIR\uninstall.exe"
   !insertmacro SiHayError
 
@@ -666,6 +714,7 @@ Section Install
   !insertmacro SiHayError
   !insertmacro PuntoDeCancelacion
 
+  !insertmacro MUI_HEADER_TEXT "${TXT_INSTALANDO}" "Instalando… 85 %"
   ; Accesos directos en el escritorio y en el menú Inicio (CD-02-HU01-ET11).
   CreateShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
   !insertmacro SiHayError
@@ -683,6 +732,7 @@ Section Install
   EnableWindow $0 0
   !insertmacro PuntoDeCancelacion
 
+  !insertmacro MUI_HEADER_TEXT "${TXT_INSTALANDO}" "Instalando… 100 %"
   ${If} $Respaldo != ""
     RMDir /r "$Respaldo"
   ${EndIf}

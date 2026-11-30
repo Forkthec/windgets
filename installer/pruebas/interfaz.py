@@ -423,10 +423,11 @@ def salida(proceso, esperado, segundos=60):
 def comprobar_opciones(inf, h):
     """CD-02-HU01-ET01: espacio requerido, casilla marcada por defecto, «Instalar» y «Cancelar»."""
     vistos = textos(h)
-    if ESPACIO_REQUERIDO not in vistos:
-        raise Falla(f"El paso Opciones no muestra «{ESPACIO_REQUERIDO}». Muestra: {vistos}")
-    if not any(t.startswith("Espacio disponible: ") for t in vistos):
-        raise Falla(f"El paso Opciones no muestra el espacio disponible. Muestra: {vistos}")
+    # IN-01: el espacio disponible y el requerido van en una línea.
+    if not any(t.startswith("Espacio disponible: ") and t.endswith(ESPACIO_REQUERIDO) for t in vistos):
+        raise Falla(f"El paso Opciones no muestra el espacio disponible y «{ESPACIO_REQUERIDO}». Muestra: {vistos}")
+    if not any(t.startswith("Carpeta de instalación: ") for t in vistos):
+        raise Falla(f"El paso Opciones no muestra la carpeta de instalación. Muestra: {vistos}")
     casilla = control(h, ARRANQUE)
     if win32gui.SendMessage(casilla, win32con.BM_GETCHECK, 0, 0) != win32con.BST_CHECKED:
         raise Falla(f"La casilla «{ARRANQUE}» no está marcada por defecto.")
@@ -552,7 +553,7 @@ def pruebas_compatible(inf: Informe, instalador: Path, temporal: Path, disco_peq
         pulsar(h, ID_SIGUIENTE)
         fin = time.time() + 60
         while time.time() < fin:
-            if win32gui.GetWindowText(win32gui.GetDlgItem(h, ID_ENCABEZADO)) == "Instalación en curso" and habilitado(
+            if win32gui.GetWindowText(win32gui.GetDlgItem(h, ID_ENCABEZADO)) == "Instalando Windgets" and habilitado(
                 h, ID_CANCELAR
             ):
                 break
