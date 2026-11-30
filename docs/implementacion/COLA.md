@@ -162,7 +162,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | PW-07r | Imágenes del fondo: disco lleno y permisos; ruta R20 | S | `ERRORES_Y_PRUEBAS.md` R20 (`imagenes.rs:165`, `:167`, `:195`); `IMAGEN_NO_GUARDADA` | `imagenes.rs` | SEED-01 | — | `cargo test`: sin permisos o disco lleno da `IMAGEN_NO_GUARDADA` |
 | [ ] | PW-08 | Ajuste por monitor | S | PW-08 (`:657`) | `AjusteDelFondo.tsx` | PW-07 | — | Prueba por CA |
 | [ ] | PW-09 | Paso 3 Colores y tipografía | M | PW-09 (`:725`) | `Colores.tsx`, `Paletas.tsx`, `Tipografia.tsx` | PW-01, TK-02 | V-07 | Prueba por CA; contrastes |
-| [ ] | PW-10 | Paso 4 Widgets: lista, botones del título, error de carga; `widget_set_active` sin tema (DUDAS.md:377, P43 (3)) | L | PW-10 (`:811`) | `widgets/Widgets.tsx` | PW-01 | V-05 | Prueba por CA; geometría |
+| [x] | PW-10 | Paso 4 Widgets: lista, botones del título, error de carga; `widget_set_active` sin tema (DUDAS.md:377, P43 (3)) | L | PW-10 (`:811`) | `widgets/Widgets.tsx` | PW-01 | V-05 | Prueba por CA; geometría |
 | [ ] | PW-11 | Agregar widget y sus ocho subpantallas; ruta R11 | L | PW-11 (`:907`); `ERRORES_Y_PRUEBAS.md` R11 (`Personalization.tsx:303`, `AgregarCarrusel.tsx:68`, `AgregarImagenEstatica.tsx:38`) | `AgregarWidget.tsx` y subpantallas | PW-10, SEED-01 | — | Prueba por CA; el selector de archivos que falla da `IMAGEN_ILEGIBLE` u `OPERACION_FALLIDA` |
 | [ ] | PW-12r | Configurar widget: `WidgetPatch` en Rust (NUEVA) | L | PW-12 (`:1015`; tabla `:1117-1131`) | orden Rust de widgets | MG-06 | — | `cargo test`: un caso por valor fuera de lista |
 | [ ] | PW-12 | Configurar widget: pantalla y selectores (NUEVA) | L | PW-12 (`:1015`) | `widgets/` | PW-12r, PW-11 | — | Prueba por CA; geometría |
