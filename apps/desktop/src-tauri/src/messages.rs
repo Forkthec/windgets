@@ -605,6 +605,8 @@ pub const SESION_NO_GUARDADA: &str = "No pudimos guardar tu sesión. Vuelve a in
 /// `ZONA_HORARIA_NO_DISPONIBLE` (EC-03): el Reloj no pudo leer la zona horaria del equipo para su ciudad. Texto
 /// PROPUESTA de `SPEC_Escritorio_y_capa.md` EC-03.
 pub const NO_PUDIMOS_LEER_LA_ZONA_HORARIA: &str = "No pudimos leer la zona horaria de tu equipo.";
+/// `WIDGET_NO_CARGA` (EC-11, C-6): un widget no pudo leer sus datos. Texto PROPUESTA.
+pub const WIDGET_NO_CARGA: &str = "No pudimos cargar este widget. Intenta de nuevo más tarde.";
 
 // ── Instalador y web (IN, WE) ──
 
@@ -896,6 +898,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
         "NO_PUDIMOS_LEER_LA_ZONA_HORARIA",
         NO_PUDIMOS_LEER_LA_ZONA_HORARIA,
     ),
+    ("WIDGET_NO_CARGA", WIDGET_NO_CARGA),
     // ── Instalador y web (IN, WE) ──
     // ── Errores y lecturas silenciosas (ER) ──
 ];

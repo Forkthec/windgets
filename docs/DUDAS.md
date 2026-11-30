@@ -569,6 +569,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **EC-03 · texto de `ZONA_HORARIA_NO_DISPONIBLE`** · PROPUESTA de la spec: «No pudimos leer la zona horaria de tu equipo.». Valor usado: ese texto, en lugar de la ciudad. Destino: Paula.
 - **EC-02 · `capa-velo`** · La parte 9 de la spec pide el `data-testid` `capa-velo`, pero dice también que la capa no dibuja el velo y que ninguna fuente pide que lo dibuje: el velo es el de `VentanaEmergente` en la ventana principal. Valor usado: sin elemento de velo en la capa; el velo de la ventana emergente toma la variable `velo` (RD-130). Los `data-testid` propios del velo y de la píldora del aviso quedan para L4-01. Destino: L4-01.
 - **EC-14 · aviso del wallpaper** · La spec mide una píldora con «Cerrar» y la tabla de `data-testid` pide `aviso-wallpaper` y `aviso-wallpaper-cerrar`; hoy el aviso es el mensaje de advertencia de la ventana principal (RD-64, `AvisoDelWallpaper`, 6 s, «Cerrar mensaje»). Valor usado: ese mensaje, que la spec da por coincidente (parte 9); la forma de la píldora y sus `data-testid` son del área de avisos nueva. Destino: C3-01 y L4-01.
+- **EC-11 · medidas del Reproductor** · La spec mide 228 × 91 y los iconos de 24; el tamaño del widget lo fija la distribución (HE-05) y su letra la escala. Valor usado: sin cambio de medidas; solo la opacidad, los `data-testid` y el fallo de lectura. Destino: Paula.
 
 ### Instalador y web (IN, WE)
 
