@@ -10,7 +10,9 @@ import {
   type DragEndEvent,
 } from '@dnd-kit/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { AgendaBlock, AgendaDay, Card } from '@/types';
+import textos from '@/types/messages.es.json';
+import { Programar } from './Programar';
+import type { AgendaBlock, AgendaDay, Card, CardAssignTimeBlockParams } from '@/types';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
@@ -26,7 +28,7 @@ import { avisoDelArrastre } from '../planner_daily/arrastre';
 // P-AGE-01 Agenda diaria (Menú principal > Planificador > Agenda diaria; HE-11-HU01). Los bloques y las tarjetas
 // vienen del Núcleo (IPC-CARD-09), que lee solo la base local: sin conexión muestra lo guardado (ET08). El
 // indicador «Sin conexión» de CA06 es de HE-15-HU02. Las tarjetas se asignan a un bloque con drag-and-drop
-// (HE-11-HU02).
+// (HE-11-HU02) o, con el teclado, desde «Programar» (PL-06t).
 
 /** «10:00 – 11:00» (contratos.md, `CardDetail.time_block.label`). */
 export function textoDelBloque(hora: number): string {
@@ -42,9 +44,12 @@ function TarjetaDeLaAgenda({
   tarjeta,
   alAbrir,
   alQuitar,
+  alProgramar,
 }: {
   tarjeta: Card;
   alAbrir: (id: string) => void;
+  /** Enter sobre la tarjeta (PL-06t). */
+  alProgramar: (tarjeta: Card) => void;
   /** Solo en un bloque horario: «Quitar del horario» (HE-11-HU03-ET01). */
   alQuitar?: (id: string) => void;
 }) {
@@ -57,6 +62,13 @@ function TarjetaDeLaAgenda({
       className={`wg-tarjeta${arrastre.isDragging ? ' wg-tarjeta--arrastrada' : ''}`}
       style={transform ? { transform: `translate(${transform.x}px, ${transform.y}px)` } : undefined}
       {...arrastre.listeners}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        // El Enter de sus botones sigue siendo de ellos (el título abre el Detalle).
+        if (e.key !== 'Enter' || e.target !== e.currentTarget) return;
+        e.preventDefault();
+        alProgramar(tarjeta);
+      }}
     >
       <button type="button" className="wg-tarjeta__titulo" onClick={() => alAbrir(tarjeta.id)}>
         {tarjeta.title}
@@ -79,6 +91,7 @@ function Bloque({
   arrastrando,
   alAbrir,
   alQuitar,
+  alProgramar,
   alUbicar,
 }: {
   bloque: AgendaBlock;
@@ -86,6 +99,7 @@ function Bloque({
   arrastrando: boolean;
   alAbrir: (id: string) => void;
   alQuitar: (id: string) => void;
+  alProgramar: (tarjeta: Card) => void;
   alUbicar: (nodo: HTMLElement | null) => void;
 }) {
   const lugar: BloqueDeSoltar = { hora: bloque.hour };
@@ -118,7 +132,13 @@ function Bloque({
         {bloque.cards.length > 0 && (
           <ul className="wg-columna__tarjetas">
             {bloque.cards.map((t) => (
-              <TarjetaDeLaAgenda key={t.id} tarjeta={t} alAbrir={alAbrir} alQuitar={alQuitar} />
+              <TarjetaDeLaAgenda
+                key={t.id}
+                tarjeta={t}
+                alAbrir={alAbrir}
+                alQuitar={alQuitar}
+                alProgramar={alProgramar}
+              />
             ))}
           </ul>
         )}
@@ -169,17 +189,8 @@ export function Agenda() {
   // HE-11-HU02: al soltar sobre un bloque, el Núcleo asigna la tarjeta (ET09) o explica por qué no (ET10, ET11);
   // en ese caso la tarjeta vuelve a su lugar de origen al volver a leer la agenda.
   const sensores = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
-  const soltada = useCallback(
-    async ({ active, over }: DragEndEvent) => {
-      setArrastrando(false);
-      const desde = (active.data.current as { hora: number | null } | undefined)?.hora ?? null;
-      const asignacion = asignacionDelArrastre(
-        String(active.id),
-        desde,
-        over?.data.current as BloqueDeSoltar | undefined,
-        dia,
-      );
-      if (!asignacion) return;
+  const asignar = useCallback(
+    async (asignacion: CardAssignTimeBlockParams) => {
       const r = await invocar('card_assign_time_block', asignacion);
       if (r.ok) mostrarResultado(r.result_message?.message ?? '');
       else {
@@ -190,7 +201,21 @@ export function Agenda() {
       }
       await leer();
     },
-    [dia, invocar, leer, mostrarError, mostrarResultado],
+    [invocar, leer, mostrarError, mostrarResultado],
+  );
+  const soltada = useCallback(
+    async ({ active, over }: DragEndEvent) => {
+      setArrastrando(false);
+      const desde = (active.data.current as { hora: number | null } | undefined)?.hora ?? null;
+      const asignacion = asignacionDelArrastre(
+        String(active.id),
+        desde,
+        over?.data.current as BloqueDeSoltar | undefined,
+        dia,
+      );
+      if (asignacion) await asignar(asignacion);
+    },
+    [asignar, dia],
   );
 
   // HE-11-HU03: quitar la tarjeta del bloque la devuelve a Tarjetas sin horario con «Tarjeta quitada del
@@ -204,6 +229,25 @@ export function Agenda() {
     },
     [invocar, leer, mostrarError, mostrarResultado],
   );
+
+  // PL-06t: la tarjeta que se está programando y, al terminar, la que recupera el foco en su lugar nuevo.
+  const [programando, setProgramando] = useState<Card | null>(null);
+  const porEnfocar = useRef<string | null>(null);
+  useEffect(() => {
+    if (!porEnfocar.current) return;
+    const nodo = document.querySelector<HTMLElement>(`[data-testid="agenda-tarjeta-${porEnfocar.current}"]`);
+    porEnfocar.current = null;
+    nodo?.focus();
+  }, [agenda]);
+  const libres = (agenda?.blocks ?? [])
+    .filter((b) => !b.is_past && b.cards.length === 0)
+    .map((b) => ({ hora: b.hour, texto: textoDelBloque(b.hour) }));
+  const programar = (tarjeta: Card) => {
+    // DUDA: PL-06t no define qué pasa sin bloques que ofrecer (un día pasado). Valor usado: el aviso de bloque pasado.
+    if (libres.length === 0 && tarjeta.scheduled_hour === null)
+      mostrarResultado(textos.BLOQUE_YA_PASO, 'advertencia');
+    else setProgramando(tarjeta);
+  };
 
   return (
     <main className="wg-agenda-diaria" data-testid="agenda" aria-label="Agenda diaria" aria-busy={cargando}>
@@ -246,6 +290,7 @@ export function Agenda() {
                   arrastrando={arrastrando}
                   alAbrir={tarjetas.abrirDetalle}
                   alQuitar={(id) => void quitar(id)}
+                  alProgramar={programar}
                   alUbicar={(nodo) => {
                     bloques.current[bloque.hour] = nodo;
                   }}
@@ -264,13 +309,35 @@ export function Agenda() {
               ) : (
                 <ul className="wg-columna__tarjetas">
                   {agenda.unscheduled.map((t) => (
-                    <TarjetaDeLaAgenda key={t.id} tarjeta={t} alAbrir={tarjetas.abrirDetalle} />
+                    <TarjetaDeLaAgenda
+                      key={t.id}
+                      tarjeta={t}
+                      alAbrir={tarjetas.abrirDetalle}
+                      alProgramar={programar}
+                    />
                   ))}
                 </ul>
               )}
             </section>
           </div>
         </DndContext>
+      )}
+      {programando && (
+        <Programar
+          bloques={libres}
+          conBloque={programando.scheduled_hour !== null}
+          alAsignar={(hora) => {
+            porEnfocar.current = programando.id;
+            setProgramando(null);
+            void asignar({ card_id: programando.id, date: dia, hour: hora });
+          }}
+          alQuitar={() => {
+            porEnfocar.current = programando.id;
+            setProgramando(null);
+            void quitar(programando.id);
+          }}
+          alCerrar={() => setProgramando(null)}
+        />
       )}
       {tarjetas.ventanas}
     </main>

@@ -182,6 +182,23 @@ body[data-sesion] .wg-agenda-diaria .wg-tarjeta .wg-boton {
   border-radius: 9px;
   background: var(--wg-superficie);
 }
+/* PL-06t: la tarjeta recibe el foco (Enter abre «Programar»). */
+.wg-agenda-diaria .wg-tarjeta:focus-visible {
+  outline: 2px solid var(--wg-tinta);
+  outline-offset: -2px;
+}
+.wg-programar__lista {
+  width: 100%;
+  padding: 4px;
+  border: 1.5px solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: 9px;
+  background: var(--wg-superficie);
+  color: var(--wg-tinta);
+  font: inherit;
+}
+.wg-programar__lista option {
+  padding: 4px 8px;
+}
 /* §6.4: los títulos sin la línea debajo. */
 .wg-agenda-diaria .wg-tarjeta__titulo {
   padding: 0;
