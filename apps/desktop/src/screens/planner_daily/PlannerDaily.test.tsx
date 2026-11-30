@@ -297,6 +297,112 @@ describe('PL-01c · Próximas a vencer (S12, RD-98)', () => {
     expect(nombres()).toEqual([]);
   });
 });
+describe('PL-01b · Mini calendario y día elegido (S11)', () => {
+  const mini = () => screen.getByTestId('planificador-mini-calendario');
+  const dia = (nombre: string) => within(mini()).getByRole('button', { name: nombre });
+  const fecha = () => screen.getByTestId('saludo-fecha').textContent;
+  const nueva = () => screen.getByRole('button', { name: 'Nueva tarjeta' }) as HTMLButtonElement;
+  const elegir = (nombre: string) =>
+    act(async () => {
+      fireEvent.click(dia(nombre));
+    });
+  const HOY_LARGO = 'Sábado, 14 de noviembre';
+  const FALLO = 'No pudimos cargar tu día. Intenta de nuevo más tarde.';
+
+  it('muestra el mes actual sin días de otros meses, con hoy elegido', async () => {
+    await abrir();
+    expect(within(mini()).getByRole('heading', { name: 'Noviembre 2026' })).toBeTruthy();
+    expect(within(mini()).getAllByRole('button')).toHaveLength(30);
+    expect(dia(HOY_LARGO).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('elegir un día cambia la fecha, el resumen y la lista; «hoy» vuelve sin `date`', async () => {
+    const nucleo = await abrir([
+      tarjeta({ title: 'Pagar la luz', due_date: HOY }),
+      tarjeta({ title: 'Exposición', due_date: '2026-11-20' }),
+    ]);
+    await elegir('Viernes, 20 de noviembre');
+    expect(fecha()).toBe('Viernes, 20 de noviembre');
+    expect(llamadasA(nucleo, 'planner_get_today').at(-1)).toEqual({ date: '2026-11-20' });
+    const deEseDia = screen.getByRole('list', { name: 'Tarjetas del día' });
+    expect(within(deEseDia).getByText('Exposición')).toBeTruthy();
+    expect(within(deEseDia).queryByText('Pagar la luz')).toBeNull();
+    expect(dia('Viernes, 20 de noviembre').getAttribute('aria-pressed')).toBe('true');
+    expect(dia(HOY_LARGO).getAttribute('aria-pressed')).toBe('false');
+    await elegir(HOY_LARGO);
+    expect(llamadasA(nucleo, 'planner_get_today').at(-1)).toEqual({});
+    expect(screen.getByRole('list', { name: 'Tarjetas de hoy' })).toBeTruthy();
+  });
+
+  it('«Nueva tarjeta» crea con la fecha del día elegido', async () => {
+    await abrir();
+    await elegir('Viernes, 20 de noviembre');
+    expect(screen.getByText('No tienes tarjetas para este día.')).toBeTruthy();
+    await act(async () => {
+      fireEvent.click(nueva());
+    });
+    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    expect((within(formulario).getByLabelText('Fecha límite') as HTMLInputElement).value).toBe('20/11/2026');
+  });
+
+  it('en un día pasado «Nueva tarjeta» va deshabilitada con su motivo', async () => {
+    await abrir();
+    expect(nueva().disabled).toBe(false);
+    await elegir('Domingo, 1 de noviembre');
+    expect(nueva().disabled).toBe(true);
+    expect(screen.getByText('No puedes crear tarjetas en días pasados.')).toBeTruthy();
+  });
+
+  it('resalta los días con vencidas, pendientes y todas completadas', async () => {
+    await abrir([
+      tarjeta({ title: 'Vencida', due_date: '2026-11-02', is_overdue: true }),
+      tarjeta({ title: 'Pendiente', due_date: '2026-11-20' }),
+      tarjeta({ title: 'Hecha', due_date: '2026-11-05', column_id: HECHO.id, is_completed: true }),
+    ]);
+    expect(dia('Lunes, 2 de noviembre').classList.contains('wg-mini__dia--vencida')).toBe(true);
+    expect(dia('Viernes, 20 de noviembre').classList.contains('wg-mini__dia--pendiente')).toBe(true);
+    expect(dia('Jueves, 5 de noviembre').classList.contains('wg-mini__dia--completada')).toBe(true);
+    expect(dia(HOY_LARGO).className).toBe('wg-mini__dia wg-mini__dia--hoy');
+  });
+
+  it('si la lectura del día elegido falla, se queda el anterior y «Reintentar» lo lee', async () => {
+    const nucleo = await abrir([tarjeta({ title: 'Pagar la luz', due_date: HOY })]);
+    let falla = true;
+    nucleo.responder('planner_get_today', (params) =>
+      falla
+        ? { ok: false, error: { code: 'internal.unexpected', message: '' } }
+        : {
+            ok: true,
+            value: {
+              date: (params as { date: string }).date,
+              items: [],
+              summary: { total: 0, completed: 0, remaining: 0, percent: 0 },
+            },
+          },
+    );
+    await elegir('Viernes, 20 de noviembre');
+    expect(screen.getByRole('alert').textContent).toBe(FALLO);
+    expect(fecha()).toBe(HOY_LARGO);
+    falla = false;
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    });
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(fecha()).toBe('Viernes, 20 de noviembre');
+  });
+
+  it('si falla la primera lectura lo dice en lugar de quedarse cargando', async () => {
+    await abrirPantalla('planner_daily', 'Planificador diario', PlannerDaily, [], (n) => {
+      n.responder('planner_get_today', () => ({
+        ok: false,
+        error: { code: 'internal.unexpected', message: '' },
+      }));
+    });
+    expect((await screen.findByRole('alert', {}, { timeout: 3000 })).textContent).toBe(FALLO);
+    expect(screen.getByRole('main', { name: 'Planificador diario' }).getAttribute('aria-busy')).toBe('false');
+    expect(screen.queryByTestId('planificador-esqueleto')).toBeNull();
+  });
+});
 /** Los mensajes de la aplicación; la región de anuncios del arrastre (dnd-kit) también tiene rol de estado. */
 function mensajes() {
   return screen

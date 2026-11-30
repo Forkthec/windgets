@@ -137,6 +137,55 @@ test('PL-01c · a 960×600 el panel pasa debajo de la lista, sin desplazar la p�
   expect(await sinDesplazamiento(page)).toBe(true);
 });
 
+test('PL-01b · mini calendario en (751, 272), 317 × 195, y elegir un día (1200×800)', async ({ page }) => {
+  await entrar(page, TAMANOS[0], ['Exposición']);
+  const mini = page.getByTestId('planificador-mini-calendario');
+  const panel = await caja(page, 'planificador-mini-calendario');
+  cerca(panel.x, 751, 'x del mini calendario');
+  cerca(panel.y, 272, 'y del mini calendario');
+  cerca(panel.width, 317, 'ancho del mini calendario');
+  expect(panel.height).toBeGreaterThanOrEqual(193);
+  expect(panel.height).toBeLessThanOrEqual(216);
+  const titulo = await mini.getByRole('heading').boundingBox();
+  cerca(titulo?.x ?? 0, 765, 'x del mes');
+  cerca(titulo?.y ?? 0, 285, 'y del mes');
+  const columnas = mini.locator('.wg-mini__columna');
+  for (const [i, columna] of (await columnas.all()).entries()) {
+    const c = await columna.boundingBox();
+    cerca((c?.x ?? 0) + (c?.width ?? 0) / 2, 781 + 36 * i, `centro de la columna ${i + 1}`);
+    cerca(c?.y ?? 0, 322, `y de la columna ${i + 1}`);
+  }
+  // Hoy tiene una pendiente: resaltado de 32 × 17.
+  const hoy = mini.locator('.wg-mini__dia--hoy');
+  const resaltado = await hoy.locator('.wg-mini__numero').boundingBox();
+  cerca(resaltado?.width ?? 0, 32, 'ancho del resaltado');
+  cerca(resaltado?.height ?? 0, 17, 'alto del resaltado');
+  await expect(hoy).toHaveAttribute('aria-pressed', 'true');
+  // Otro día del mes: cambia la fecha; con el teclado se vuelve a hoy.
+  const nombreDeHoy = (await hoy.getAttribute('aria-label')) ?? '';
+  const otro = mini.locator('.wg-mini__dia:not(.wg-mini__dia--hoy)').first();
+  await otro.click();
+  await expect(page.getByTestId('saludo-fecha')).toHaveText((await otro.getAttribute('aria-label')) ?? '');
+  await expect(otro).toHaveAttribute('aria-pressed', 'true');
+  await expect(otro.locator('.wg-mini__numero')).toHaveCSS('border-top-width', /^1(\.5)?px$/);
+  await mini.getByRole('button', { name: nombreDeHoy }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('saludo-fecha')).toHaveText(nombreDeHoy);
+  expect(await sinDesplazamiento(page)).toBe(true);
+});
+
+test('PL-01b · a 960×600 el panel y el mini calendario van en dos columnas bajo la lista', async ({
+  page,
+}) => {
+  await entrar(page, TAMANOS[1], ['Exposición']);
+  const panel = await caja(page, 'planificador-proximas');
+  const mini = await caja(page, 'planificador-mini-calendario');
+  cerca(mini.y, panel.y, 'y de las dos columnas');
+  expect(mini.x).toBeGreaterThanOrEqual(panel.x + panel.width);
+  expect(mini.x + mini.width).toBeLessThanOrEqual(960 - 24);
+  expect(mini.y + mini.height).toBeLessThanOrEqual(600);
+  expect(await sinDesplazamiento(page)).toBe(true);
+});
 test('PL-01 · con muchas tarjetas solo se desplaza la lista (960×600)', async ({ page }) => {
   await entrar(
     page,

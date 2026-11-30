@@ -546,6 +546,8 @@ pub const PROXIMAS_NO_CARGAN: &str =
     "No pudimos cargar las próximas tarjetas. Intenta de nuevo más tarde.";
 /// «Próximas a vencer» sin tarjetas (PL-01c, S12). Texto PROPUESTA.
 pub const PROXIMAS_VACIAS: &str = "No tienes tarjetas próximas a vencer.";
+/// `PLANIFICADOR_NO_CARGA` (PL-01, parte 8): no se pudo leer el día. Texto PROPUESTA.
+pub const PLANIFICADOR_NO_CARGA: &str = "No pudimos cargar tu día. Intenta de nuevo más tarde.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -833,6 +835,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("ARRASTRE_SIN_HORA", ARRASTRE_SIN_HORA),
     ("PROXIMAS_NO_CARGAN", PROXIMAS_NO_CARGAN),
     ("PROXIMAS_VACIAS", PROXIMAS_VACIAS),
+    ("PLANIFICADOR_NO_CARGA", PLANIFICADOR_NO_CARGA),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),

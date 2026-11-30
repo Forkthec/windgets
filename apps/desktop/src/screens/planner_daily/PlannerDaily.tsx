@@ -6,7 +6,9 @@ import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { useNucleo, useParametrosDeNavegacion } from '@/ventana_principal/VentanaPrincipal';
-import { fechaLarga } from '../tarjeta/fechas';
+import textos from '@/types/messages.es.json';
+import { fechaIso, fechaLarga, hoy } from '../tarjeta/fechas';
+import { MiniCalendario } from './MiniCalendario';
 import { NOMBRE_DE_PRIORIDAD, NOMBRE_DE_TIPO } from '../tarjeta/nombres';
 import './planificador.css';
 import { ProximasAVencer } from './ProximasAVencer';
@@ -125,7 +127,7 @@ function Elemento({ item, etiquetas, alAbrir, alCompletar, retenida }: ElementoP
  * todas completadas agrega «¡Completaste todas tus tarjetas de hoy!» (ET05). docs/rediseno.md RD-38 (Figma 81:25 a
  * 81:27): se ven «Completadas» y una barra; «Te quedan» y el porcentaje quedan para los lectores de pantalla.
  */
-function Resumen({ summary }: { summary: PlannerSummary }) {
+function Resumen({ summary, esHoy }: { summary: PlannerSummary; esHoy: boolean }) {
   const { total, completed, remaining, percent } = summary;
   return (
     <section
@@ -148,7 +150,7 @@ function Resumen({ summary }: { summary: PlannerSummary }) {
         <div className="wg-planificador__avance" style={{ width: `${percent}%` }} />
       </div>
       {/* DUDA: HE-12-HU03 es de tipo resultado, pero CA04 pide verlo al consultar: va en el resumen. */}
-      {remaining === 0 && (
+      {remaining === 0 && esHoy && (
         <span className="wg-planificador__logro">¡Completaste todas tus tarjetas de hoy!</span>
       )}
     </section>
@@ -168,11 +170,32 @@ export function PlannerDaily() {
   const diaActual = useRef<PlannerToday | null>(null);
   diaActual.current = dia;
 
-  const leer = useCallback(async () => {
-    const [r, e] = await Promise.all([invocar('planner_get_today', {}), invocar('label_list', {})]);
-    if (e.ok) setEtiquetas(new Map(e.value.map((l: Label) => [l.id, l])));
-    if (r.ok) setDia(r.value);
-  }, [invocar]);
+  // PL-01b (S11): el día elegido en el mini calendario; `null` es hoy.
+  const elegido = useRef<string | null>(null);
+  // Solo cuenta la lectura más reciente.
+  const turno = useRef(0);
+  // El día cuya lectura falló, para reintentarlo; `undefined` si ninguna falló.
+  const [fallo, setFallo] = useState<string | null | undefined>(undefined);
+
+  const leerDia = useCallback(
+    async (fecha: string | null) => {
+      const propio = ++turno.current;
+      const [r, e] = await Promise.all([
+        invocar('planner_get_today', fecha ? { date: fecha } : {}),
+        invocar('label_list', {}),
+      ]);
+      if (propio !== turno.current) return;
+      if (e.ok) setEtiquetas(new Map(e.value.map((l: Label) => [l.id, l])));
+      // Si falla, se queda el día que se veía (parte 8).
+      if (r.ok) {
+        elegido.current = fecha;
+        setDia(r.value);
+        setFallo(undefined);
+      } else setFallo(fecha);
+    },
+    [invocar],
+  );
+  const leer = useCallback(() => leerDia(elegido.current), [leerDia]);
 
   useEffect(() => {
     void leer();
@@ -244,18 +267,29 @@ export function PlannerDaily() {
   const sensores = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
   // A-32 (PL-01): el esqueleto sale si la carga pasa de 200 ms y, visible, dura al menos 300.
-  const esqueleto = useEsqueleto(dia === null);
+  const cargando = dia === null && fallo === undefined;
+  const esqueleto = useEsqueleto(cargando);
+  const hoyIso = fechaIso(hoy());
+  const esHoy = dia?.date === hoyIso;
+  // IPC-CARD-14: no se crean tarjetas en un día pasado.
+  const pasado = !!dia && dia.date < hoyIso;
 
   return (
     <main
       aria-label="Planificador diario"
-      aria-busy={dia === null}
+      aria-busy={cargando}
       className="wg-planificador-diario"
       data-testid="planificador"
     >
       {esqueleto && (
         <div className="wg-planificador__esqueleto" data-testid="planificador-esqueleto">
           <Esqueleto />
+        </div>
+      )}
+      {!esqueleto && fallo !== undefined && (
+        <div className="wg-fila wg-planificador__fallo">
+          <p role="alert">{textos.PLANIFICADOR_NO_CARGA}</p>
+          <Boton onClick={() => void leerDia(fallo)}>Reintentar</Boton>
         </div>
       )}
       {!esqueleto && dia && (
@@ -267,17 +301,24 @@ export function PlannerDaily() {
               acompaña al estado vacío (ET06; HE-12-HU03-ET06). */}
             <div className="wg-fila wg-planificador__cabecera">
               <Saludo fecha={fechaLarga(dia.date)} />
-              <Boton principal onClick={() => tarjetas.abrirNueva(dia.date)}>
+              <Boton
+                principal
+                disabled={pasado}
+                motivo={pasado ? textos.NO_CREAR_EN_DIAS_PASADOS : undefined}
+                onClick={() => tarjetas.abrirNueva(dia.date)}
+              >
                 Nueva tarjeta
               </Boton>
             </div>
             {dia.items.length === 0 ? (
               // ET06
-              <EstadoVacio texto="No tienes tarjetas para hoy." />
+              <EstadoVacio
+                texto={esHoy ? 'No tienes tarjetas para hoy.' : 'No tienes tarjetas para este día.'}
+              />
             ) : (
               <>
                 {/* HE-12-HU03-ET06: sin tarjetas no hay resumen. */}
-                <Resumen summary={dia.summary} />
+                <Resumen summary={dia.summary} esHoy={esHoy} />
                 {/* ET02, ET03: por hora y después las sin hora, como las ordena el Núcleo. */}
                 <DndContext
                   sensors={sensores}
@@ -287,7 +328,7 @@ export function PlannerDaily() {
                   <ul
                     ref={arrastre.lista}
                     className="wg-columna__tarjetas wg-planificador"
-                    aria-label="Tarjetas de hoy"
+                    aria-label={esHoy ? 'Tarjetas de hoy' : 'Tarjetas del día'}
                     data-testid="planificador-lista"
                   >
                     {dia.items.map((item) => (
@@ -323,9 +364,13 @@ export function PlannerDaily() {
               </>
             )}
           </div>
-          {/* PL-01c (S12): la columna derecha; el mini calendario es de PL-01b. */}
+          {/* PL-01c (S12) y PL-01b (S11): la columna derecha. */}
           <div className="wg-planificador__derecha">
             <ProximasAVencer dia={dia} alAbrir={tarjetas.abrirDetalle} />
+            <MiniCalendario
+              elegido={dia.date}
+              alElegir={(fecha) => void leerDia(fecha === hoyIso ? null : fecha)}
+            />
           </div>
         </div>
       )}

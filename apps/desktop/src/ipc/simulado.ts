@@ -542,10 +542,11 @@ const respuestas: Respuestas = {
     };
   },
   // HE-12-HU01: las tarjetas de hoy (fecha límite o bloque de hoy), por hora y después las sin hora.
-  planner_get_today: () => {
+  planner_get_today: ({ date }) => {
     const ahora = new Date();
     const dos = (n: number) => String(n).padStart(2, '0');
-    const hoy = `${ahora.getFullYear()}-${dos(ahora.getMonth() + 1)}-${dos(ahora.getDate())}`;
+    // PL-01br (S11): sin `date`, hoy.
+    const hoy = date ?? `${ahora.getFullYear()}-${dos(ahora.getMonth() + 1)}-${dos(ahora.getDate())}`;
     const items = tarjetasSimuladas
       .filter((t) => t.due_date === hoy || t.scheduled_date === hoy)
       .map((card) => ({ card, hour: card.scheduled_date === hoy ? card.scheduled_hour : null }))

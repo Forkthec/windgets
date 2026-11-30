@@ -346,15 +346,17 @@ export function crearNucleo(tarjetas: Card[] = []): {
     ],
     [
       'planner_get_today',
-      () => {
+      (params) => {
+        // PL-01br (S11): sin `date`, hoy.
+        const dia = (params as { date?: string }).date ?? HOY;
         const deHoy = nucleo.tarjetas
-          .filter((t) => t.due_date === HOY || t.scheduled_date === HOY)
-          .map((card) => ({ card, hour: card.scheduled_date === HOY ? card.scheduled_hour : null }))
+          .filter((t) => t.due_date === dia || t.scheduled_date === dia)
+          .map((card) => ({ card, hour: card.scheduled_date === dia ? card.scheduled_hour : null }))
           .sort((a, b) => (a.hour ?? 99) - (b.hour ?? 99));
         const completed = deHoy.filter((i) => i.card.is_completed).length;
         const total = deHoy.length;
         const hoy: PlannerToday = {
-          date: HOY,
+          date: dia,
           items: deHoy,
           summary: {
             total,
