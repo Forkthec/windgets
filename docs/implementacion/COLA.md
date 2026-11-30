@@ -142,7 +142,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | PL-13 | Mover a | M | PL-13 (`:975`; `card_move` `:1001`) | `MoverTarjeta` | PL-12 | V-05 (`card_move`) | Prueba por CA |
 | [x] | PL-14 | Confirmaciones M-08 a M-14 | S | PL-14 (`:1005`) | confirmaciones | PL-13 | — | Prueba por CA |
 | [ ] | PL-15 | Windi superpuesto (6 estados) | S | PL-15 (`:1036`) | Planificador | PL-14, WI-01 | — | Prueba por CA |
-| [ ] | PL-EV32r | Evento EV-32 `card_reminder_due`: Rust | M | `SPEC_Planificador.md:1129`; `DECISIONES.md` PR-EV32 | Rust | PL-01br, SEED-01 | — | `cargo test`. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
+| [x] | PL-EV32r | Evento EV-32 `card_reminder_due`: Rust | M | `SPEC_Planificador.md:1129`; `DECISIONES.md` PR-EV32 | Rust | PL-01br, SEED-01 | — | `cargo test`. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
 | [ ] | PL-EV32 | Evento EV-32: TypeScript | S | ídem | tipos generados, vista | PL-EV32r | — | Vitest |
 
 ### 3.5 L6 Personalización y Configuración
