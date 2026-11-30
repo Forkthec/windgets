@@ -1,4 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as EventoDeTeclado } from 'react';
+import textos from '@/types/messages.es.json';
+import { Boton } from '@/ui/Boton/Boton';
+import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
+import { diaDeLaTecla } from './teclado';
 import type { CalendarMonth, CalendarMonthDay, CalendarWeek, CalendarWeekDay, ScreenParams } from '@/types';
 import { NavegacionDeFecha } from '@/ui/NavegacionDeFecha/NavegacionDeFecha';
 import { IconoAlerta, IconoReloj } from '@/ui/Iconos/Iconos';
@@ -56,10 +60,22 @@ function clasesDelDia(esHoy: boolean, estado: EstadoDelDia | undefined): string 
  * El número o el nombre del día y el ícono de reloj con pendientes (ET17). El número es un botón para llegar con
  * el teclado; su selección sube a la celda, que abre el Panel del día (HE-10-HU03-ET01, ET08).
  */
-function EncabezadoDelDia({ texto, estado }: { texto: string; estado: EstadoDelDia | undefined }) {
+function EncabezadoDelDia({
+  texto,
+  estado,
+  fecha,
+  enTab = true,
+}: {
+  texto: string;
+  estado: EstadoDelDia | undefined;
+  /** En la rejilla mensual: su fecha, para llevarle el foco con las flechas. */
+  fecha?: string;
+  /** En la rejilla mensual solo un día está en el orden de Tab (S7). */
+  enTab?: boolean;
+}) {
   return (
     <span className="wg-fila wg-calendario__encabezado">
-      <button type="button" className="wg-calendario__numero">
+      <button type="button" className="wg-calendario__numero" data-fecha={fecha} tabIndex={enTab ? 0 : -1}>
         {texto}
       </button>
       {estado?.has_pending && <IconoReloj />}
@@ -84,21 +100,27 @@ function DiaDelMes({
   numero,
   dia,
   esHoy,
+  fecha,
+  enTab,
   alSeleccionar,
 }: {
   numero: number;
   dia: CalendarMonthDay | undefined;
   esHoy: boolean;
+  fecha: string;
+  enTab: boolean;
   alSeleccionar: () => void;
 }) {
   return (
     // HE-10-HU03-ET01, ET08: cualquier parte de la celda, con sus títulos y «+N más», abre el Panel del día.
     <td
+      role="gridcell"
+      data-testid={`calendario-dia-${fecha}`}
       className={`${clasesDelDia(esHoy, dia)} wg-calendario__celda`}
       aria-current={esHoy ? 'date' : undefined}
       onClick={alSeleccionar}
     >
-      <EncabezadoDelDia texto={String(numero)} estado={dia} />
+      <EncabezadoDelDia texto={String(numero)} estado={dia} fecha={fecha} enTab={enTab} />
       {dia && dia.preview.length > 0 && (
         <ul className="wg-calendario__tarjetas">
           {dia.preview.map((t) => (
@@ -132,11 +154,12 @@ function DiaDeLaSemana({
     <section
       className={`${clasesDelDia(esHoy, dia)} wg-calendario__celda`}
       aria-label={`${nombre} ${fechaVisible(dia.date)}`}
+      data-testid={`calendario-semana-dia-${dia.date}`}
       aria-current={esHoy ? 'date' : undefined}
       onClick={alSeleccionar}
     >
       <h3>
-        <EncabezadoDelDia texto={`${nombre} ${fechaVisible(dia.date)}`} estado={dia} />
+        <EncabezadoDelDia texto={`${nombre} ${fechaVisible(dia.date)}`} estado={dia} fecha={dia.date} />
       </h3>
       <Vencidas estado={dia} />
       {dia.cards.length > 0 && (
@@ -163,18 +186,32 @@ export function Calendario() {
   // P-CAL-02: el día del Panel del día abierto, o ninguno (HE-10-HU03).
   const [diaAbierto, setDiaAbierto] = useState<string | null>(null);
 
+  // La última lectura falló (parte 8): se ofrece «Reintentar».
+  const [fallo, setFallo] = useState(false);
+  // Con la rejilla ya leída, cambiar de mes no la quita: el foco del teclado se queda en su día (S7).
+  const [leido, setLeido] = useState(false);
+
   const leer = useCallback(async () => {
     if (vista.tipo === 'mes') {
       const r = await invocar('calendar_get_month', { year: vista.anio, month: vista.mes + 1 });
-      if (r.ok) setDatos({ tipo: 'mes', mes: r.value });
+      if (r.ok) {
+        setDatos({ tipo: 'mes', mes: r.value });
+        setLeido(true);
+      }
+      setFallo(!r.ok);
     } else {
       const r = await invocar('calendar_get_week', { week_start: fechaIso(vista.lunes) });
       if (r.ok) setDatos({ tipo: 'semana', semana: r.value });
+      setFallo(!r.ok);
     }
   }, [invocar, vista]);
+  // A-32: el esqueleto sale si la carga pasa de 200 ms.
+  const cargando = datos === null && !fallo;
+  const esqueleto = useEsqueleto(cargando && (vista.tipo === 'semana' || !leido));
 
   useEffect(() => {
     setDatos(null);
+    setFallo(false);
     void leer();
     const dejarTarjetas = escuchar('cards_changed', () => void leer());
     // «Hoy» es la fecha del computador: a las 00:00 cambia el día resaltado (EV-22).
@@ -225,13 +262,31 @@ export function Calendario() {
   const aSemana = () =>
     setVista((v) => (v.tipo === 'semana' ? v : { tipo: 'semana', lunes: lunesDe(hoy()) }));
 
+  // Parte 6: al cerrar el Panel del día el foco vuelve a su día.
+  const cerrarElPanel = () => {
+    document.querySelector<HTMLElement>(`.wg-calendario-pantalla [data-fecha="${diaAbierto}"]`)?.focus();
+    setDiaAbierto(null);
+  };
+  const cerrarConEscape = (e: EventoDeTeclado) => {
+    if (e.key === 'Escape' && diaAbierto && !e.defaultPrevented) cerrarElPanel();
+  };
+  const mesSinTarjetas =
+    vista.tipo === 'mes' &&
+    datos?.tipo === 'mes' &&
+    datos.mes.days.every((d) => d.preview.length === 0 && d.extra_count === 0);
+
   const esMes = vista.tipo === 'mes';
   const titulo =
     vista.tipo === 'mes'
       ? nombreDelMes(vista.anio, vista.mes)
       : `Semana del ${fechaVisible(fechaIso(vista.lunes))} al ${fechaVisible(fechaIso(masDias(vista.lunes, 6)))}`;
   return (
-    <main className="wg-calendario-pantalla" aria-label="Calendario" aria-busy={datos === null}>
+    <main
+      className="wg-calendario-pantalla"
+      data-testid="calendario"
+      aria-label="Calendario"
+      aria-busy={cargando}
+    >
       {/* docs/rediseno.md RD-76 y RD-77 (rediseno_final_prototipos.md §6.3; reemplaza la disposición de RD-53): toda la
           navegación arriba. El mes es un botón que abre «Mes y año»; flechas ‹ ›, «Ir a hoy» y, a la derecha, Mes | Semana
           siempre visibles (HE-10-HU01-ET04, ET07; HE-10-HU02-ET04, ET06, ET08). */}
@@ -264,18 +319,37 @@ export function Calendario() {
           </div>
         }
       />
-      <div className={`wg-calendario__cuerpo${diaAbierto ? ' wg-calendario__cuerpo--con-panel' : ''}`}>
-        {vista.tipo === 'mes' && (
+      {!esqueleto && fallo && (
+        <div className="wg-fila wg-calendario__aviso" data-testid="calendario-aviso">
+          <p role="alert">{textos.CALENDARIO_NO_CARGA}</p>
+          <Boton onClick={() => void leer()}>Reintentar</Boton>
+        </div>
+      )}
+      {/* E9: un mes sin tarjetas lo dice (PROPUESTA D9). */}
+      {!esqueleto && !fallo && mesSinTarjetas && (
+        <p className="wg-calendario__aviso">{textos.MES_SIN_TARJETAS}</p>
+      )}
+      <div
+        className={`wg-calendario__cuerpo${diaAbierto ? ' wg-calendario__cuerpo--con-panel' : ''}`}
+        onKeyDown={cerrarConEscape}
+      >
+        {esqueleto && (
+          <div data-testid="calendario-esqueleto">
+            <Esqueleto />
+          </div>
+        )}
+        {!esqueleto && vista.tipo === 'mes' && (
           <VistaMensual
             vista={vista}
             mes={datos?.tipo === 'mes' ? datos.mes : null}
             hoyEs={hoyEs}
             titulo={titulo}
             alSeleccionar={setDiaAbierto}
+            alCambiarDeMes={(anio, mes) => setVista({ tipo: 'mes', anio, mes })}
           />
         )}
-        {vista.tipo === 'semana' && datos?.tipo === 'semana' && (
-          <div className="wg-calendario-semana" aria-label={titulo}>
+        {!esqueleto && vista.tipo === 'semana' && datos?.tipo === 'semana' && (
+          <div className="wg-calendario-semana" data-testid="calendario-semana" aria-label={titulo}>
             {datos.semana.days.map((dia, i) => (
               <DiaDeLaSemana
                 key={dia.date}
@@ -293,7 +367,7 @@ export function Calendario() {
             alAbrirTarjeta={tarjetas.abrirDetalle}
             // HE-10-HU04-ET02: el Formulario de tarjeta con la fecha límite del día ya diligenciada.
             alNuevaTarjeta={(dia) => tarjetas.abrirNueva(dia.date)}
-            alCerrar={() => setDiaAbierto(null)}
+            alCerrar={cerrarElPanel}
           />
         )}
       </div>
@@ -308,42 +382,88 @@ interface VistaMensualProps {
   hoyEs: string;
   titulo: string;
   alSeleccionar: (fecha: string) => void;
+  alCambiarDeMes: (anio: number, mes: number) => void;
 }
 
-function VistaMensual({ vista, mes, hoyEs, titulo, alSeleccionar }: VistaMensualProps) {
+function VistaMensual({ vista, mes, hoyEs, titulo, alSeleccionar, alCambiarDeMes }: VistaMensualProps) {
   const porFecha = new Map((mes?.days ?? []).map((d) => [d.date, d]));
+  const delMes = (fecha: string) =>
+    fecha.startsWith(fechaIso(new Date(vista.anio, vista.mes, 1)).slice(0, 8));
+  // S7: un solo día en el orden de Tab; las flechas mueven el foco.
+  const [activo, setActivo] = useState<string | null>(null);
+  const [anuncio, setAnuncio] = useState('');
+  const porEnfocar = useRef<string | null>(null);
+  const rejilla = useRef<HTMLTableElement>(null);
+  const enTab =
+    activo && delMes(activo) ? activo : delMes(hoyEs) ? hoyEs : fechaIso(new Date(vista.anio, vista.mes, 1));
+  useEffect(() => {
+    if (!porEnfocar.current) return;
+    const boton = rejilla.current?.querySelector<HTMLElement>(`[data-fecha="${porEnfocar.current}"]`);
+    if (!boton) return;
+    porEnfocar.current = null;
+    boton.focus();
+  });
+  const alTeclear = (e: EventoDeTeclado) => {
+    const origen = (e.target as HTMLElement).dataset.fecha;
+    if (!origen) return;
+    const [a = 0, m = 1, d = 1] = origen.split('-').map(Number);
+    const destino = diaDeLaTecla(new Date(a, m - 1, d), e.key);
+    if (!destino) return;
+    e.preventDefault();
+    const fecha = fechaIso(destino);
+    porEnfocar.current = fecha;
+    setActivo(fecha);
+    if (!delMes(fecha)) {
+      setAnuncio(nombreDelMes(destino.getFullYear(), destino.getMonth()));
+      alCambiarDeMes(destino.getFullYear(), destino.getMonth());
+    }
+  };
   return (
-    <table className="wg-calendario" aria-label={titulo}>
-      <thead>
-        <tr>
-          {DIAS.map((d) => (
-            // RD-53 (84:188 «Lun»): el día abreviado; el nombre completo queda como nombre accesible.
-            <th key={d} scope="col" aria-label={d}>
-              {d.slice(0, 3)}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {semanasDelMes(vista.anio, vista.mes).map((semana, i) => (
-          <tr key={i}>
-            {semana.map((numero, j) => {
-              // HE-10-HU03-ET09: las celdas que no son de un día del mes no abren el Panel del día.
-              if (numero === null) return <td key={j} />;
-              const fecha = fechaIso(new Date(vista.anio, vista.mes, numero));
-              return (
-                <DiaDelMes
-                  key={j}
-                  numero={numero}
-                  dia={porFecha.get(fecha)}
-                  esHoy={fecha === hoyEs}
-                  alSeleccionar={() => alSeleccionar(fecha)}
-                />
-              );
-            })}
+    <>
+      <span className="wg-oculto" aria-live="polite" data-testid="calendario-anuncio">
+        {anuncio}
+      </span>
+      <table
+        ref={rejilla}
+        className="wg-calendario"
+        data-testid="calendario-mes"
+        role="grid"
+        aria-label={titulo}
+        onKeyDown={alTeclear}
+      >
+        <thead>
+          <tr>
+            {DIAS.map((d) => (
+              // RD-53 (84:188 «Lun»): el día abreviado; el nombre completo queda como nombre accesible.
+              <th key={d} scope="col" aria-label={d}>
+                {d.slice(0, 3)}
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {semanasDelMes(vista.anio, vista.mes).map((semana, i) => (
+            <tr key={i}>
+              {semana.map((numero, j) => {
+                // HE-10-HU03-ET09: las celdas que no son de un día del mes no abren el Panel del día.
+                if (numero === null) return <td key={j} role="gridcell" />;
+                const fecha = fechaIso(new Date(vista.anio, vista.mes, numero));
+                return (
+                  <DiaDelMes
+                    key={j}
+                    numero={numero}
+                    dia={porFecha.get(fecha)}
+                    esHoy={fecha === hoyEs}
+                    fecha={fecha}
+                    enTab={fecha === enTab}
+                    alSeleccionar={() => alSeleccionar(fecha)}
+                  />
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }

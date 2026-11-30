@@ -37,8 +37,8 @@ async function elegir(opcion: string) {
 
 /** La celda del día `numero` del mes que se muestra. */
 function dia(numero: number) {
-  const celda = within(screen.getByRole('table'))
-    .getAllByRole('cell')
+  const celda = within(screen.getByRole('grid'))
+    .getAllByRole('gridcell')
     .find((c) => c.querySelector('.wg-calendario__numero')?.textContent === String(numero));
   if (!celda) throw new Error(`No está el día ${numero}`);
   return celda;
@@ -82,9 +82,9 @@ describe('HE-10-HU01 · Calendario en vista mensual', () => {
     ]);
     // El 1 de noviembre de 2026 es domingo: va en la última columna de la primera semana.
     const primeraSemana = screen.getAllByRole('row')[1];
-    expect(primeraSemana && within(primeraSemana).getAllByRole('cell').at(-1)?.textContent).toBe('1');
+    expect(primeraSemana && within(primeraSemana).getAllByRole('gridcell').at(-1)?.textContent).toBe('1');
     expect(numeros()).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
-    expect(screen.getByRole('cell', { current: 'date' })).toBe(dia(14));
+    expect(screen.getByRole('gridcell', { current: 'date' })).toBe(dia(14));
     expect(document.querySelectorAll('[aria-current="date"]')).toHaveLength(1);
     // ET03: cada tarjeta en el día de su fecha límite, con su título.
     expect(contenido(20).titulos).toEqual(['Entregar informe']);
@@ -110,7 +110,7 @@ describe('HE-10-HU01 · Calendario en vista mensual', () => {
     expect(numeros()).toHaveLength(31);
     expect(contenido(24).titulos).toEqual(['Navidad']);
     // Diciembre no tiene el día actual.
-    expect(screen.queryByRole('cell', { current: 'date' })).toBeNull();
+    expect(screen.queryByRole('gridcell', { current: 'date' })).toBeNull();
     await elegir('Mes siguiente');
     expect(screen.getByRole('heading', { name: 'Enero 2027' })).toBeTruthy();
   });
@@ -131,14 +131,14 @@ describe('HE-10-HU01 · Calendario en vista mensual', () => {
     // ET07: «Hoy» vuelve al mes actual con el día actual resaltado.
     await elegir('Ir a hoy');
     expect(screen.getByRole('heading', { name: 'Noviembre 2026' })).toBeTruthy();
-    expect(screen.getByRole('cell', { current: 'date' })).toBe(dia(14));
+    expect(screen.getByRole('gridcell', { current: 'date' })).toBe(dia(14));
   });
 
   it('HE-10-HU01-CA06 · Mes sin tarjetas', async () => {
     await abrir([tarjeta({ title: 'Otro mes', due_date: '2026-12-01' })]);
     // Todos los días del mes, sin tarjetas.
     expect(numeros()).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
-    expect(within(screen.getByRole('table')).queryAllByRole('listitem')).toEqual([]);
+    expect(within(screen.getByRole('grid')).queryAllByRole('listitem')).toEqual([]);
     expect(document.querySelectorAll('.wg-calendario__mas')).toHaveLength(0);
   });
 });
@@ -346,8 +346,8 @@ describe('HE-10-HU03 · Tarjetas de un día desde el calendario', () => {
   it('HE-10-HU03-CA05 · Seleccionar la celda del día fuera de su número', async () => {
     const nucleo = await abrir(DEL_VEINTE);
     // ET09: una celda que no es de un día del mes no abre el Panel del día.
-    const vacia = within(screen.getByRole('table'))
-      .getAllByRole('cell')
+    const vacia = within(screen.getByRole('grid'))
+      .getAllByRole('gridcell')
       .find((c) => c.querySelector('.wg-calendario__numero') === null);
     await act(async () => {
       fireEvent.click(vacia as HTMLElement);
@@ -589,7 +589,7 @@ describe('HE-10-HU05 · Días con tarjetas vencidas o pendientes', () => {
     await act(async () => {});
     expect(resaltado(13)).toBe('rojo');
     expect(vencidas(dia(13))?.textContent).toBe('1 vencida');
-    expect(screen.getByRole('cell', { current: 'date' })).toBe(dia(14));
+    expect(screen.getByRole('gridcell', { current: 'date' })).toBe(dia(14));
   });
 
   it('HE-10-HU05-CA08 · Resaltado en la vista semanal', async () => {
@@ -659,7 +659,7 @@ describe('RD-77 · Selector de mes y año', () => {
     await act(async () => {
       fireEvent.click(within(selector).getByRole('button', { name: 'Marzo' }));
     });
-    expect(screen.getByRole('table', { name: 'Marzo 2030' })).toBeTruthy();
+    expect(screen.getByRole('grid', { name: 'Marzo 2030' })).toBeTruthy();
     expect(screen.queryByRole('dialog', { name: 'Mes y año' })).toBeNull();
   });
 
@@ -670,7 +670,7 @@ describe('RD-77 · Selector de mes y año', () => {
     });
     const panel = screen.getByRole('region', { name: 'Panel del día' });
     expect(panel.closest('.wg-calendario__cuerpo--con-panel')).not.toBeNull();
-    expect(screen.getByRole('table')).toBeTruthy();
+    expect(screen.getByRole('grid')).toBeTruthy();
     fireEvent.click(within(panel).getByRole('button', { name: 'Cerrar' }));
     expect(screen.queryByRole('region', { name: 'Panel del día' })).toBeNull();
   });
