@@ -613,22 +613,56 @@ body[data-sesion] * {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--wg-accion) 70%, transparent) transparent;
 }
-/* P131: la fecha y su botón de calendario van en la misma línea, a la altura del campo. */
-body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha {
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 4px;
-}
-body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha > .wg-campo {
-  flex: 1;
-  min-width: 0;
-}
-body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha > .wg-selector-fecha {
-  margin: 24px 0 0;
-}
 /* P131: el título «Bloque horario» ocupa su propia línea (un `legend` no obedece la rejilla). */
 body[data-sesion] .wg-formulario--tarjeta .wg-formulario__bloque > legend {
   float: left;
   width: 100%;
   margin-bottom: 0;
+}
+/* P132 (204:1915): el calendario va dentro del campo de fecha, a la izquierda. */
+body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha {
+  position: relative;
+  display: block;
+}
+body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha input.wg-campo__entrada {
+  width: 100%;
+  padding-left: 40px;
+}
+body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha > .wg-selector-fecha {
+  position: absolute;
+  top: 24px;
+  left: 4px;
+  margin: 0;
+}
+body[data-sesion] .wg-formulario--tarjeta .wg-selector-fecha__flotante {
+  right: auto;
+  left: 0;
+}
+/* P132 (204:1915): cada opción de Tipo y Prioridad es su propia ficha. */
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] {
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'] {
+  border: 1.5px solid var(--wg-linea);
+  border-radius: 9px;
+}
+/* P132: la lista de etiquetas empuja lo de abajo en lugar de taparlo. */
+body[data-sesion] .wg-formulario--tarjeta .wg-etiquetas-desplegable__lista {
+  position: static;
+  box-shadow: none;
+}
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] {
+  gap: 4px;
+}
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'] {
+  padding-inline: 7px;
+}
+body[data-sesion] .wg-formulario--tarjeta .wg-etiquetas-desplegable__lista .wg-boton {
+  white-space: nowrap;
+}
+body[data-sesion] .wg-formulario--tarjeta .wg-etiquetas-desplegable__lista .wg-fila {
+  flex-wrap: wrap;
 }

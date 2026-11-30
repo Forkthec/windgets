@@ -1,3 +1,4 @@
+import { IconoListo } from '@/ui/Iconos/Iconos';
 import type { CatalogItem } from '@/types';
 
 // Sección «Paletas» de Personalización del wallpaper (HE-02-HU07-ET01): el catálogo de paletas con el nombre y
@@ -27,7 +28,7 @@ export function Paletas({ paletas, actual, alElegir, mensaje }: PaletasProps) {
             >
               <span className="wg-paletas__nombre">
                 {/* PW-09: la elegida lleva «✓»; el lector de pantalla ya la oye como presionada. */}
-                {p.id === actual && <span aria-hidden="true">✓ </span>}
+                {p.id === actual && <IconoListo />}
                 {p.name}
               </span>
               <span className="wg-paletas__muestras" aria-hidden="true">

@@ -62,3 +62,18 @@ export function fechaCorta(iso: string, referencia: Date = hoy()): string {
   const texto = `${dia} ${MESES_CORTOS[mes - 1]}`;
   return anio === referencia.getFullYear() ? texto : `${texto} ${anio}`;
 }
+
+/**
+ * Pone las barras de DD/MM/AAAA mientras se escribe al final del campo. Al borrar, pegar con barras o corregir en
+ * medio, deja el texto como está.
+ */
+export function conBarras(texto: string, antes: string): string {
+  if (texto.length <= antes.length || !texto.startsWith(antes)) return texto;
+  // La barra que ya está puesta no se duplica si la persona la teclea.
+  if (antes.endsWith('/') && texto === `${antes}/`) return antes;
+  if (/^\d{8}$/.test(texto)) return `${texto.slice(0, 2)}/${texto.slice(2, 4)}/${texto.slice(4)}`;
+  // Un dígito de más sin barra: se intercala.
+  let r = texto.replace(/^(\d{2})(\d)$/, '$1/$2').replace(/^(\d{2}\/\d{2})(\d)$/, '$1/$2');
+  if (texto.length === antes.length + 1 && /^(\d{2}|\d{2}\/\d{2})$/.test(r)) r += '/';
+  return r;
+}

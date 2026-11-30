@@ -24,7 +24,7 @@ describe('RT-02 · Menú de acciones', () => {
   it('RT-02-CA10 · Agrupar las acciones de un elemento', () => {
     // ET10: el botón «⋮» se llama «Acciones de <nombre del elemento>».
     const boton = menuDeTrabajo();
-    expect(boton.textContent).toBe('⋮');
+    expect(boton.querySelector('svg')).toBeTruthy();
     expect(boton.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(boton);
     const menu = screen.getByRole('menu', { name: 'Acciones de Trabajo' });

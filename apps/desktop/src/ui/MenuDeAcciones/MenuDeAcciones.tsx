@@ -1,3 +1,4 @@
+import { IconoOpcionesVerticales } from '@/ui/Iconos/Iconos';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent as EventoDeTeclado, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -65,7 +66,7 @@ export function posicionDelMenu(
 export function MenuDeAcciones({
   nombre,
   opciones,
-  boton = '⋮',
+  boton = <IconoOpcionesVerticales />,
   etiqueta,
   className,
   enLugar = false,

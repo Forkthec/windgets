@@ -1,3 +1,4 @@
+import { IconoAlerta, IconoInfo, IconoListo, IconoProhibido } from '@/ui/Iconos/Iconos';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { textoDelError } from '@/ipc/textoDelError';
@@ -30,11 +31,11 @@ export const DURACION_DEL_TIPO: Record<TipoDeMensaje, number | null> = {
   error: null,
 };
 
-const ICONO_DEL_TIPO: Record<TipoDeMensaje, string> = {
-  exito: '✓',
-  info: 'ⓘ',
-  advertencia: '⚠',
-  error: '⛔',
+const ICONO_DEL_TIPO: Record<TipoDeMensaje, () => ReactNode> = {
+  exito: () => <IconoListo />,
+  info: () => <IconoInfo />,
+  advertencia: () => <IconoAlerta />,
+  error: () => <IconoProhibido />,
 };
 
 /**
@@ -107,7 +108,7 @@ export function MensajeResultado({ texto, tipo = 'exito', alOcultar }: MensajeRe
       }}
     >
       <span className="wg-resultado__icono" aria-hidden="true">
-        {ICONO_DEL_TIPO[tipo]}
+        {ICONO_DEL_TIPO[tipo]()}
       </span>
       <span className="wg-resultado__texto">{texto}</span>
       <NombreEmergente texto="Cerrar">

@@ -1,3 +1,4 @@
+import { conBarras } from '@/screens/tarjeta/fechas';
 import { RANGO_DIAS_MAXIMOS } from '@/reglas/limites';
 import { useCallback, useState } from 'react';
 import { estaVacio, useMensajesDeCampo, type Validador } from '@/reglas/formulario';
@@ -114,7 +115,7 @@ export function SelectorRango({ alAplicar, deshabilitado = false }: SelectorRang
               etiqueta="Fecha de inicio"
               placeholder="DD/MM/AAAA"
               valor={fechas.start}
-              alCambiar={cambiar('start')}
+              alCambiar={(v) => cambiar('start')(conBarras(v, fechas.start))}
               mensaje={campos.mensajes.start}
             />
             <SelectorFecha
@@ -130,7 +131,7 @@ export function SelectorRango({ alAplicar, deshabilitado = false }: SelectorRang
               etiqueta="Fecha de fin"
               placeholder="DD/MM/AAAA"
               valor={fechas.end}
-              alCambiar={cambiar('end')}
+              alCambiar={(v) => cambiar('end')(conBarras(v, fechas.end))}
               mensaje={campos.mensajes.end}
             />
             <SelectorFecha
