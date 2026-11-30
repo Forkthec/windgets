@@ -141,7 +141,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | PL-12 | Detalle de tarjeta y su estado sin datos | S | PL-12 (`:938`) | `screens/tarjeta/` | PL-11 | — | Prueba por CA |
 | [x] | PL-13 | Mover a | M | PL-13 (`:975`; `card_move` `:1001`) | `MoverTarjeta` | PL-12 | V-05 (`card_move`) | Prueba por CA |
 | [x] | PL-14 | Confirmaciones M-08 a M-14 | S | PL-14 (`:1005`) | confirmaciones | PL-13 | — | Prueba por CA |
-| [ ] | PL-15 | Windi superpuesto (6 estados) | S | PL-15 (`:1036`) | Planificador | PL-14, WI-01 | — | Prueba por CA |
+| [x] | PL-15 | Windi superpuesto (6 estados) | S | PL-15 (`:1036`) | Planificador | PL-14, WI-01 | — | Prueba por CA |
 | [x] | PL-EV32r | Evento EV-32 `card_reminder_due`: Rust | M | `SPEC_Planificador.md:1129`; `DECISIONES.md` PR-EV32 | Rust | PL-01br, SEED-01 | — | `cargo test`. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
 | [ ] | PL-EV32 | Evento EV-32: TypeScript | S | ídem | tipos generados, vista | PL-EV32r | — | Vitest |
 
@@ -156,8 +156,8 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | PW-03 | Guardar como tema y Renombrar tema | S | PW-03 (`:238`; G2) | `GuardarComoTema.tsx`, `RenombrarTema.tsx` | PW-02 | — | «Escribe un nombre para el tema.» |
 | [x] | PW-04 | Avisos del paso 1 y del tema | S | PW-04 (`:331`) | `messages.es.json` (bloque Personalización) | PW-02 | V-04 | Prueba por CA |
 | [x] | PW-05 | Barra de guardado | M | PW-05 (`:399`; `Personalization.tsx:604-650`) | `Personalization.tsx` | PW-02 | — | Prueba por CA; geometría |
-| [ ] | PW-06 | Ventanas de confirmación M-02, M-04, M-05, M-06, M-07, M-15 | S | PW-06 (`:477`) | `Personalization.tsx` | PW-05, L4-07 | — | Prueba por CA |
-| [ ] | PW-06c | Clima y RD-106: «Salir sin guardar» solo si la ciudad elegida es distinta de la inicial | S | `SPEC_Personalizacion…:550-552`; `DECISIONES.md:72`, `:201` (D-RD106); commit `af1a38a` | formulario de Clima; `docs/rediseno.md:206`; `docs/DUDAS.md` | PW-06 | — | Misma ciudad inicial: no pide descarte; otra ciudad: sí. Se corrige `rediseno.md:206` y se anota en `docs/DUDAS.md` |
+| [x] | PW-06 | Ventanas de confirmación M-02, M-04, M-05, M-06, M-07, M-15 | S | PW-06 (`:477`) | `Personalization.tsx` | PW-05, L4-07 | — | Prueba por CA |
+| [x] | PW-06c | Clima y RD-106: «Salir sin guardar» solo si la ciudad elegida es distinta de la inicial | S | `SPEC_Personalizacion…:550-552`; `DECISIONES.md:72`, `:201` (D-RD106); commit `af1a38a` | formulario de Clima; `docs/rediseno.md:206`; `docs/DUDAS.md` | PW-06 | — | Misma ciudad inicial: no pide descarte; otra ciudad: sí. Se corrige `rediseno.md:206` y se anota en `docs/DUDAS.md` |
 | [x] | PW-07 | Paso 2 Fondo: «Oscurecer» y «Desenfocar» (NUEVA) | M | PW-07 (`:556`) | `AjusteDelFondo.tsx`, `wallpaper.css` | PW-01, MG-06t | — | Prueba por CA; geometría |
 | [x] | PW-07r | Imágenes del fondo: disco lleno y permisos; ruta R20 | S | `ERRORES_Y_PRUEBAS.md` R20 (`imagenes.rs:165`, `:167`, `:195`); `IMAGEN_NO_GUARDADA` | `imagenes.rs` | SEED-01 | — | `cargo test`: sin permisos o disco lleno da `IMAGEN_NO_GUARDADA` |
 | [ ] | PW-08 | Ajuste por monitor | S | PW-08 (`:657`) | `AjusteDelFondo.tsx` | PW-07 | — | Prueba por CA |
@@ -168,7 +168,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | PW-12 | Configurar widget: pantalla y selectores (NUEVA) | L | PW-12 (`:1015`) | `widgets/` | PW-12r, PW-11 | — | Prueba por CA; geometría |
 | [ ] | PW-13 | Forma de los widgets y Distribución predefinida: interfaz | M | PW-13 (`:1149-1253`; radios 0/9/22, sombra) | `Personalization.tsx`, vista previa | MG-07, PW-01 | — | Radios 0/9/22 en la vista previa; sombra activa/inactiva; cada distribución mueve los widgets; «Cambios sin guardar» |
 | [x] | PW-14 | Organizar widgets (S14) | M | PW-14 (`:1257`) | `edicion/` | AN-05 | — | Prueba por CA; geometría |
-| [ ] | PW-15 | Windi superpuesto | S | PW-15 (`:1345`) | `screens/` | PW-14, WI-01 | — | Prueba por CA |
+| [x] | PW-15 | Windi superpuesto | S | PW-15 (`:1345`) | `screens/` | PW-14, WI-01 | — | Prueba por CA |
 | [x] | CF-01 | Pantalla Configuración | M | `SPEC_Configuracion.md:59` (diff `:125-134`) | `screens/settings/` | L4-02 | — | Prueba por CA |
 | [x] | CF-02 | Control de densidad: interfaz | M | `:142`; CA-D1..D6 (`:444-462`) | `Settings.tsx` | MG-03, MG-05 | — | Una prueba por CA-D1..D6 |
 | [x] | PL-DENS | El Planificador lee la densidad | L | CF-02 (`:178-187`); `DECISIONES.md` PR-DENS | Planificador | CF-02, PL-03 | — | Vitest; geometría |

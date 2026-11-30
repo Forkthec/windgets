@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 00:48 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el lunes 30-nov-2026, 00:51 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P88. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -10,8 +10,8 @@ cualquier apunte**.
 
 - `main` en `0fc5bea`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-105-marco` con WI-01, WI-02, WI-03, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 111 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- En curso: rama `paso-106-widgets-paso` con PW-06, PW-06c, PL-15, PW-15, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 115 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -61,6 +61,7 @@ cualquier apunte**.
 | P103 |  | Esquinas y sombra de los widgets en Personalización, en la vista previa y en el escritorio (PW-13 sigue abierta) | RD-170 |
 | P104 | EC-09 | Contador del carrusel, animación pausada con su píldora y aviso cuando un widget de imagen no puede leer | RD-171 |
 | P105 | WI-01, WI-02, WI-03 | Windi: botón de 48, panel de 351, mensajes con borde, campo en error y puntos de «Escribiendo…» | RD-172 |
+| P106 | PW-06, PW-06c, PL-15, PW-15 | Confirmaciones de temas y widgets con sus títulos, descarte del Clima y prueba del panel de Windi superpuesto | RD-173 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
