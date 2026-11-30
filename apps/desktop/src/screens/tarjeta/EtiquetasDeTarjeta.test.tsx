@@ -20,7 +20,7 @@ async function abrirFormulario(etiquetas: Label[]) {
   const nucleo = await abrirPantalla('kanban', 'Tablero Kanban', Kanban);
   nucleo.etiquetas.splice(0, nucleo.etiquetas.length, ...etiquetas);
   fireEvent.click(screen.getByRole('button', { name: 'Nueva tarjeta' }));
-  const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+  const formulario = screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
   await act(async () => {}); // label_list
   return { nucleo, formulario };
 }
@@ -95,7 +95,7 @@ describe('HE-07-HU02 · Asignar etiquetas a una tarjeta', () => {
     fireEvent.click(await within(etiquetaNueva).findByRole('radio', { name: 'Azul' }));
     fireEvent.click(within(etiquetaNueva).getByRole('button', { name: 'Guardar' }));
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Nueva etiqueta' })).toBeNull());
-    expect(screen.getByRole('dialog', { name: 'Formulario de tarjeta' })).toBe(formulario);
+    expect(screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBe(formulario);
     expect((within(formulario).getByLabelText('Título') as HTMLInputElement).value).toBe('Repasar');
     expect((within(formulario).getByLabelText('Descripción') as HTMLInputElement).value).toBe('Capítulo 3');
     expect(await within(formulario).findByLabelText('Estudio')).toBeTruthy();
@@ -152,7 +152,7 @@ describe('RD-92 · Una etiqueta elegida ya no existe', () => {
 
   /** El mensaje queda en el campo Etiquetas, con el foco, y «Casa» sale de la lista y de la selección. */
   function loDiceEnElCampoYQuitaCasa(formulario: HTMLElement) {
-    expect(screen.getByRole('dialog', { name: 'Formulario de tarjeta' })).toBe(formulario);
+    expect(screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBe(formulario);
     const aviso = within(formulario).getByText(YA_NO_EXISTE);
     expect(campo(formulario).getAttribute('aria-describedby')).toBe(aviso.id);
     expect(campo(formulario).getAttribute('aria-invalid')).toBe('true');
@@ -192,7 +192,7 @@ describe('RD-92 · Una etiqueta elegida ya no existe', () => {
       const detalle = screen.getByRole('dialog', { name: 'Detalle de tarjeta' });
       fireEvent.click(within(detalle).getByRole('button', { name: 'Editar' }));
     });
-    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    const formulario = screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     abrirCampo(formulario);
     fireEvent.click(within(formulario).getByLabelText('Estudio'));
     eliminarCasaAlGuardar(nucleo, 'card_update');
@@ -258,7 +258,7 @@ describe('RD-96 · Una tarjeta llega con más etiquetas que el máximo', () => {
       const detalle = screen.getByRole('dialog', { name: 'Detalle de tarjeta' });
       fireEvent.click(within(detalle).getByRole('button', { name: 'Editar' }));
     });
-    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    const formulario = screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     const guardar = () =>
       act(async () => {
         fireEvent.click(within(formulario).getByRole('button', { name: 'Guardar' }));
@@ -308,7 +308,7 @@ describe('RD-96 · Una tarjeta llega con más etiquetas que el máximo', () => {
     await guardar();
     expect(cambios(nucleo)).toEqual([expect.objectContaining({ title: 'Informe final' })]);
     expect(cambios(nucleo)[0]).not.toHaveProperty('label_ids');
-    expect(screen.queryByRole('dialog', { name: 'Formulario de tarjeta' })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBeNull();
     expect(screen.getByText('Tarjeta actualizada.')).toBeTruthy();
     expect(nucleo.tarjetas[0]?.label_ids).toEqual(IDS);
   });
@@ -344,7 +344,7 @@ describe('PL-11 · el campo Etiquetas', () => {
       error: { code: 'internal.unexpected', message: '' },
     }));
     fireEvent.click(screen.getByRole('button', { name: 'Nueva tarjeta' }));
-    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    const formulario = screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     await act(async () => {});
     const texto = 'No pudimos cargar tus etiquetas. Intenta de nuevo más tarde.';
     expect(screen.getByRole('alert').textContent).toContain(texto);

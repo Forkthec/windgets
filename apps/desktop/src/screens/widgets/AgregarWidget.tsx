@@ -1,3 +1,4 @@
+import { IconoDeWidget } from './IconoDeWidget';
 import { useEffect, useState } from 'react';
 import { AgregarClima } from './AgregarClima';
 import { AgregarAnimacion } from './AgregarAnimacion';
@@ -40,8 +41,7 @@ function Grupo({
               motivo={e.disabled_reason ?? undefined}
               onClick={() => alElegir(e.type)}
             >
-              {/* DUDA: HE-04-HU04 el ícono de cada widget no está definido; recuadro neutro. */}
-              <span className="wg-icono-widget" data-tipo={e.type} aria-hidden="true" />
+              <IconoDeWidget tipo={e.type} />
               <span className="wg-lista__nombre">{e.name}</span>
               <span>{e.description}</span>
             </Boton>

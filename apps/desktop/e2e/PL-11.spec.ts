@@ -34,7 +34,7 @@ for (const tamano of [
 
     await menu.getByRole('button', { name: 'Tablero Kanban' }).click();
     await page.getByRole('button', { name: 'Nueva tarjeta' }).click();
-    const ventana = page.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    const ventana = page.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     await expect(ventana).toHaveCSS('transform', 'none');
     cerca((await caja(ventana)).width, 560, 'ancho de la ventana');
     await ventana.getByRole('button', { name: 'Etiquetas asignadas' }).click();

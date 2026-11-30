@@ -138,7 +138,7 @@ describe('HE-12-HU01 · Planificador diario', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Nueva tarjeta' }));
     });
     // ET11: el Formulario de tarjeta con la fecha límite de hoy diligenciada.
-    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    const formulario = screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     expect((within(formulario).getByLabelText('Fecha límite') as HTMLInputElement).value).toBe('14/11/2026');
     fireEvent.change(within(formulario).getByLabelText('Título'), { target: { value: 'Comprar pan' } });
     await act(async () => {
@@ -341,7 +341,7 @@ describe('PL-01b · Mini calendario y día elegido (S11)', () => {
     await act(async () => {
       fireEvent.click(nueva());
     });
-    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    const formulario = screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     expect((within(formulario).getByLabelText('Fecha límite') as HTMLInputElement).value).toBe('20/11/2026');
   });
 

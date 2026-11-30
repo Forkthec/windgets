@@ -37,7 +37,7 @@ test('PL-12 · medidas, textos sin datos y destinos de «Editar» y «Eliminar»
     await expect(detalle.getByText(texto)).toBeVisible();
 
   await detalle.getByTestId('detalle-editar').click();
-  const formulario = page.getByRole('dialog', { name: 'Formulario de tarjeta' });
+  const formulario = page.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
   await expect(formulario.getByLabel('Título')).toHaveValue('Entregar ensayo');
   // Cancelar la edición vuelve al Detalle.
   await page.keyboard.press('Escape');

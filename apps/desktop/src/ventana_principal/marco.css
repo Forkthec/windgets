@@ -349,7 +349,11 @@ body[data-sesion] .wg-boton:where(:not(.wg-boton--icono)) {
 body[data-sesion] .wg-emergente {
   border: 1.5px solid var(--wg-borde);
   border-radius: 10px;
-  background: var(--wgm-emergente);
+  /* P134 (204:1849, 204:1915): las ventanas son una nota de papel con la esquina doblada. */
+  background:
+    linear-gradient(225deg, var(--wg-superficie-baja) 11px, var(--wg-borde) 11px 12.5px, transparent 12.5px)
+      top right / 22px 22px no-repeat,
+    var(--wg-superficie-alta, var(--wgm-emergente));
   box-shadow: 3px 5px 0 var(--wg-borde);
   color: var(--wg-tinta);
 }
@@ -712,4 +716,108 @@ body[data-sesion]
   > :not(button) {
   right: 0;
   left: auto;
+}
+/* P134 (204:1849): el Detalle de tarjeta en dos columnas, con el nombre del dato encima. */
+body[data-sesion] .wg-detalle {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+body[data-sesion] .wg-detalle__fila {
+  flex-direction: column;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 4px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+body[data-sesion] .wg-detalle__fila > dt::after {
+  content: none;
+}
+body[data-sesion] .wg-detalle__fila > dt {
+  color: var(--wg-texto);
+  font-size: 12px;
+}
+.wg-detalle__fila[data-testid='detalle-titulo'] {
+  order: -1;
+}
+.wg-detalle__fila[data-testid='detalle-etiquetas'] {
+  order: 1;
+}
+.wg-detalle__fila[data-testid='detalle-descripcion'] {
+  order: 2;
+}
+.wg-detalle__fila[data-testid='detalle-bloque'] {
+  order: 3;
+}
+.wg-detalle__fila[data-testid='detalle-columna'] {
+  order: 4;
+}
+.wg-detalle__fila:is([data-testid='detalle-tipo'], [data-testid='detalle-prioridad']) > dd {
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: var(--wg-detalle, var(--wg-accion));
+  color: var(--wg-sobre-detalle, var(--wg-sobre-accion));
+}
+/* P134 (203:6696): «Agregar widget» como filas con ícono, nombre y descripción debajo. */
+.wg-subpantalla-widget__catalogo {
+  gap: 6px;
+}
+.wg-subpantalla-widget h2 {
+  margin: 8px 0 4px;
+  color: var(--wg-texto);
+  font-size: 12px;
+  font-weight: 500;
+}
+body[data-sesion] .wg-subpantalla-widget__catalogo .wg-boton {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: 0 10px;
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  padding: 5px 10px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 8px;
+  background: var(--wg-superficie);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+.wg-subpantalla-widget__catalogo .wg-icono-widget {
+  grid-row: span 2;
+}
+.wg-subpantalla-widget__catalogo .wg-boton > span:last-child {
+  color: var(--wg-texto);
+  font-size: 11px;
+}
+/* El ícono de widget dibuja su trazo: sin el recuadro neutro. */
+.wg-icono-widget,
+.wg-catalogo .wg-icono-widget {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: transparent;
+}
+body[data-sesion] .wg-icono-widget[data-tipo] {
+  border: 0;
+  background: transparent;
+}
+body[data-sesion] .wg-detalle__fila:is([data-testid='detalle-tipo'], [data-testid='detalle-prioridad']) > dd {
+  color: var(--wg-sobre-detalle, var(--wg-sobre-accion));
+  font-size: 13px;
+}
+/* P134 (204:1915): las fichas de Tipo y Prioridad, de 32 de alto con borde de tinta. */
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'] {
+  min-height: 32px;
+  padding-inline: 10px;
+  border-color: var(--wg-tinta);
+  font-size: 13px;
+}
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'][aria-checked='true'] {
+  border-color: var(--wg-detalle, var(--wg-accion));
 }
