@@ -345,16 +345,21 @@ body[data-sesion] .wg-boton:where(:not(.wg-boton--icono)) {
 }
 
 /* ---------- Ventanas emergentes y confirmaciones (RD-34, RD-72) ---------- */
+/* MB-22 (204:25071): papel de radio 10 con borde de 1,5 `borde` y sombra dura 3,5. */
 body[data-sesion] .wg-emergente {
-  border: 1px solid var(--wg-linea);
-  border-radius: 12px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 10px;
   background: var(--wgm-emergente);
-  box-shadow: none;
+  box-shadow: 3px 5px 0 var(--wg-borde);
   color: var(--wg-tinta);
 }
+/* PW-06: las confirmaciones miden 424; con tres opciones, 512. */
 body[data-sesion] .wg-confirmacion {
-  width: min(480px, calc(100vw - 64px));
-  padding: 20px 24px 24px;
+  width: min(424px, calc(100vw - 32px));
+  padding: 18px 20px 14px;
+}
+body[data-sesion] .wg-confirmacion:has(.wg-emergente__acciones > :nth-child(3)) {
+  width: min(512px, calc(100vw - 32px));
 }
 .wg-confirmacion__pregunta {
   margin: 0;
@@ -458,7 +463,7 @@ body[data-sesion] .wg-emergente__cabecera {
   margin-bottom: 16px;
 }
 body[data-sesion] .wg-emergente__cabecera > h2 {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 body[data-sesion] .wg-confirmacion .wg-emergente__cabecera {
