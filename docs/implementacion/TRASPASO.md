@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 12:06 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el lunes 30-nov-2026, 13:33 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P126 (del 29 al 30-nov). La anterior (P60 a P63) anotó las
 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
@@ -81,6 +81,7 @@ cualquier apunte**.
 | P123 | EC-15r | Notificación de Windows con «Abrir» y «Marcar como completada», y aviso si están desactivadas | RD-186 |
 | P124 | IN-00, IN-01, IN-02, IN-03, IN-04, AN-08 | «Opciones de instalación» con carpeta y espacio, «Instalando Windgets» con avance y avisos R27 a R29 | RD-187 |
 | P125 | S10-SP | Corrección del recordatorio hallada al probar en Windows, resultado del spike S10 y pruebas hechas | — |
+| P127 |  | Los cambios rechazados por campos nuevos se reenvían sin ellos | RD-188 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -136,7 +137,9 @@ cualquier apunte**.
 
 ### 4.1 Para publicar, en este orden
 
-1. **Aplicar en Supabase las migraciones que faltan** (`supabase link --project-ref <ref>` y `supabase db push`, cada
+1. **Aplicar en Supabase las migraciones que faltan** (desde P127 la aplicación funciona sin ellas, pero la forma, la
+   sombra, Oscurecer, Desenfocar, los ajustes de cada widget y la densidad no se sincronizan hasta aplicarlas):
+   **Aplicar las que faltan** (`supabase link --project-ref <ref>` y `supabase db push`, cada
    una en su transacción). `DUDAS.md` (P43b) dice que `0011` y `0012` no se aplicaron, y no hay nota de que
    `0013_personalizacion_y_densidad.sql` se haya aplicado. La aplicación escribe sus columnas (densidad, forma, sombra,
    Oscurecer, Desenfocar y los ajustes de cada widget): sin ella la sincronización puede fallar. Estas sesiones no
