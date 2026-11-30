@@ -167,7 +167,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | PW-12r | Configurar widget: `WidgetPatch` en Rust (NUEVA) | L | PW-12 (`:1015`; tabla `:1117-1131`) | orden Rust de widgets | MG-06 | — | `cargo test`: un caso por valor fuera de lista |
 | [ ] | PW-12 | Configurar widget: pantalla y selectores (NUEVA) | L | PW-12 (`:1015`) | `widgets/` | PW-12r, PW-11 | — | Prueba por CA; geometría |
 | [ ] | PW-13 | Forma de los widgets y Distribución predefinida: interfaz | M | PW-13 (`:1149-1253`; radios 0/9/22, sombra) | `Personalization.tsx`, vista previa | MG-07, PW-01 | — | Radios 0/9/22 en la vista previa; sombra activa/inactiva; cada distribución mueve los widgets; «Cambios sin guardar» |
-| [ ] | PW-14 | Organizar widgets (S14) | M | PW-14 (`:1257`) | `edicion/` | AN-05 | — | Prueba por CA; geometría |
+| [x] | PW-14 | Organizar widgets (S14) | M | PW-14 (`:1257`) | `edicion/` | AN-05 | — | Prueba por CA; geometría |
 | [ ] | PW-15 | Windi superpuesto | S | PW-15 (`:1345`) | `screens/` | PW-14, WI-01 | — | Prueba por CA |
 | [x] | CF-01 | Pantalla Configuración | M | `SPEC_Configuracion.md:59` (diff `:125-134`) | `screens/settings/` | L4-02 | — | Prueba por CA |
 | [x] | CF-02 | Control de densidad: interfaz | M | `:142`; CA-D1..D6 (`:444-462`) | `Settings.tsx` | MG-03, MG-05 | — | Una prueba por CA-D1..D6 |

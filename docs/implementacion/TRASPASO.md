@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 23:37 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el domingo 29-nov-2026, 23:42 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P88. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -10,8 +10,8 @@ cualquier apunte**.
 
 - `main` en `4858ad5`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-93-cuenta` con AC-02, AC-03, AC-04, AC-09, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 87 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- En curso: rama `paso-94-sincronizacion` con PW-14, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 88 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -49,6 +49,7 @@ cualquier apunte**.
 | P91 | EC-05, EC-06, EC-07, EC-10 | Widgets Tareas del día, Kanban, Clima y Texto: rótulos, casilla de 13,5, tarea vencida, vacíos y fallos visibles | RD-158 |
 | P92 | WI-04, WI-05, WI-07, WI-09 | Windi: un mensaje por cada causa de fallo, «Reintentar» y propuesta descartada sin botones | RD-159 |
 | P93 | AC-02, AC-03, AC-04, AC-09 | Pantallas de cuenta: errores del servidor en píldora con «×» y «Cerrar sesión» destructivo | RD-160 |
+| P94 | PW-14 | Organizar widgets: título, barra flotante con «Cancelar» y «Listo», avisos en píldora y estado sin widgets | RD-161 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
