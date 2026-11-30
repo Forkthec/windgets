@@ -630,3 +630,10 @@ body[data-sesion] .wg-formulario--tarjeta {
 /* ── Instalador y web (IN, WE) ── */
 
 /* ── Errores y lecturas silenciosas (ER) ── */
+/* C3-03 (MB-05): el velo del panel modal de Windi. */
+.wg-panel-windi__velo {
+  position: fixed;
+  inset: 0;
+  z-index: 899;
+  background: var(--wg-velo, rgb(0 0 0 / 40%));
+}

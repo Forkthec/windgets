@@ -613,3 +613,8 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 
 - **ER-04 · R22 a R24** · Son tareas de fondo sin pantalla (avisos sin sesión, refresco de clima y noticias, vigilancia de carga). Valor usado: sin aviso, como propuso `ERRORES_Y_PRUEBAS.md`; la persona sigue viendo el último dato y el widget muestra su propio error si no carga. Destino: edición final.
 - **ER-04 · `app_exit`, `app_set_menu_collapsed` y `app_set_last_screen`** · Valor usado: sin cambio; un aviso por no recordar el menú o la última pantalla distrae más de lo que informa. Destino: Paula.
+
+## P120 · Marco, colores y sincronización (decisiones delegadas)
+
+- **L4-08 · rellenos de estado en temas propios (Q1)** · Las cuatro tablas de los temas de Windgets ya usan los valores del Figma. Para los demás, la fórmula propuesta (30 % del estado) deja el relleno «completada» del tema por defecto sin verde reconocible. Valor usado: sin cambio en la fórmula (70 % del estado). Destino: Paula.
+- **CF-05 · «Reintentar» del indicador** · No hay orden en el contrato para forzar la sincronización, y el Núcleo reintenta solo. Valor usado: el indicador sin «Reintentar». Destino: edición final.
