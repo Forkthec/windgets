@@ -52,20 +52,25 @@ function tarjetaEnTablero(titulo: string) {
   return screen.getByRole('button', { name: titulo }).closest('li') as HTMLElement;
 }
 
-/** Abre «Mover a» en el botón de acciones «⋮» de la tarjeta (ET10). */
+/** Abre «Mover a» en el botón de acciones «⋮» de la tarjeta (ET10): la ventana de PL-13. */
 async function abrirMoverA(titulo: string) {
   fireEvent.click(within(tarjetaEnTablero(titulo)).getByRole('button', { name: `Acciones de ${titulo}` }));
   await act(async () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Mover a' }));
   });
-  return screen.getByRole('menu', { name: 'Mover a' });
+  return screen.getByRole('dialog', { name: 'Mover a' });
 }
 
-/** «Mover a» de la tarjeta y la columna elegida. */
+const campoColumna = () => screen.getByRole('combobox', { name: 'Columna' }) as HTMLSelectElement;
+const nombresDeLasOpciones = () => Array.from(campoColumna().options).map((o) => o.textContent);
+
+/** «Mover a» de la tarjeta, la columna elegida y «Guardar». */
 async function moverA(titulo: string, destino: string) {
-  await abrirMoverA(titulo);
+  const ventana = await abrirMoverA(titulo);
+  const opcion = Array.from(campoColumna().options).find((o) => o.textContent === destino);
+  fireEvent.change(campoColumna(), { target: { value: opcion?.value } });
   await act(async () => {
-    fireEvent.click(screen.getByRole('menuitemradio', { name: destino }));
+    fireEvent.click(within(ventana).getByRole('button', { name: 'Guardar' }));
   });
 }
 
@@ -187,13 +192,23 @@ describe('HE-09-HU02 · Mover una tarjeta', () => {
 
   it('HE-09-HU02-CA09 · Columna actual en la opción «Mover a»', async () => {
     const nucleo = await abrirPantalla('kanban', 'Tablero Kanban', Kanban, [tarjeta({ title: ENTREGAR })]);
-    // ET11: todas las columnas en su orden, con la actual marcada y deshabilitada.
-    const opciones = within(await abrirMoverA(ENTREGAR)).getAllByRole('menuitemradio');
-    expect(opciones.map((o) => o.textContent)).toEqual(['Por hacer', 'En progreso', 'Hecho']);
-    const [actual] = opciones;
-    expect(actual?.getAttribute('aria-checked')).toBe('true');
-    expect((actual as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.click(actual as HTMLElement);
+    // ET11: todas las columnas en su orden; la actual sale elegida y «Guardar» con ella no mueve nada (PL-13).
+    const ventana = await abrirMoverA(ENTREGAR);
+    expect(nombresDeLasOpciones()).toEqual(['Por hacer', 'En progreso', 'Hecho']);
+    expect(campoColumna().value).toBe(POR_HACER.id);
+    await act(async () => {
+      fireEvent.click(within(ventana).getByRole('button', { name: 'Guardar' }));
+    });
+    expect(llamadasA(nucleo, 'card_move')).toHaveLength(0);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('PL-13 · «Cancelar» cierra «Mover a» sin mover nada', async () => {
+    const nucleo = await abrirPantalla('kanban', 'Tablero Kanban', Kanban, [tarjeta({ title: ENTREGAR })]);
+    const ventana = await abrirMoverA(ENTREGAR);
+    fireEvent.change(campoColumna(), { target: { value: HECHO.id } });
+    fireEvent.click(within(ventana).getByRole('button', { name: 'Cancelar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(llamadasA(nucleo, 'card_move')).toHaveLength(0);
   });
 
@@ -203,16 +218,11 @@ describe('HE-09-HU02 · Mover una tarjeta', () => {
       tarjeta({ title: 'Llamar al cliente' }),
     ]);
     expect(titulosDe('Por hacer').at(-1)).toBe('Llamar al cliente');
-    const menu = await abrirMoverA('Llamar al cliente');
-    // ET14 (RT-02-ET12): la lista completa se dibuja fuera del tablero, que no la recorta.
-    expect(
-      within(menu)
-        .getAllByRole('menuitemradio')
-        .map((o) => o.textContent),
-    ).toEqual(['Por hacer', 'En progreso', 'Hecho']);
+    const ventana = await abrirMoverA('Llamar al cliente');
+    // ET14: la ventana con la lista completa se dibuja fuera del tablero, que no la recorta.
+    expect(nombresDeLasOpciones()).toEqual(['Por hacer', 'En progreso', 'Hecho']);
     const tablero = document.querySelector('.wg-tablero') as HTMLElement;
-    expect(tablero.contains(menu)).toBe(false);
-    expect(menu.parentElement).toBe(document.body);
+    expect(tablero.contains(ventana)).toBe(false);
     // ET14: el tablero de la pantalla no tiene barra vertical propia; el widget Kanban no cambia.
     const reglaDelTablero = /\.wg-tablero \{([^}]*)\}/.exec(estilos)?.[1] ?? '';
     expect(reglaDelTablero).toContain('overflow-x: auto;');
