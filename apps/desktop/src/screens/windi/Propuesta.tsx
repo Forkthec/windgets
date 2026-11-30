@@ -99,9 +99,21 @@ export function Propuesta({
       <ul className="wg-windi__propuesta-tarjetas">
         {propuesta.items.map((item, i) => (
           <li key={item.card_id ?? `nueva-${i}`}>
-            <p className="wg-windi__propuesta-titulo" data-testid="windi-propuesta-titulo">
-              {item.title}
-            </p>
+            {propuesta.action === 'create_label' && item.changes ? (
+              // WI-08 (2171:2200): la etiqueta nueva como chip, con su punto del color del catálogo (D3).
+              <p className="wg-windi__chip" data-testid="windi-etiqueta-chip">
+                <span
+                  className="wg-muestra-color"
+                  aria-hidden="true"
+                  style={{ background: String((item.changes as Record<string, unknown>).hex ?? '') }}
+                />
+                <span>{item.title}</span>
+              </p>
+            ) : (
+              <p className="wg-windi__propuesta-titulo" data-testid="windi-propuesta-titulo">
+                {item.title}
+              </p>
+            )}
             {propuesta.action === 'edit' && item.changes && (
               <ul aria-label="Cambios">
                 {Object.entries(item.changes).map(([dato, nuevo]) => (
@@ -133,12 +145,7 @@ export function Propuesta({
             )}
             {propuesta.action === 'create_label' && item.changes && (
               // HE-14-HU10-CA01 (P29): el color de cada etiqueta nueva, con su muestra.
-              <p>
-                <span
-                  className="wg-muestra-color"
-                  aria-hidden="true"
-                  style={{ background: String((item.changes as Record<string, unknown>).hex ?? '') }}
-                />
+              <p data-testid="windi-propuesta-color">
                 {`Color: ${String((item.changes as Record<string, unknown>).color_name ?? '')}`}
               </p>
             )}
