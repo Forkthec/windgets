@@ -351,6 +351,7 @@ test('RD-100 · Todo botón sin texto visible tiene `aria-label`', async ({ page
     await boton(page, seccion).click();
     await revisar(`Wallpaper, ${seccion}`);
   }
+  await boton(page, '1 Tema').click();
   await boton(page, 'Guardar como tema').click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await revisar('Guardar como tema');

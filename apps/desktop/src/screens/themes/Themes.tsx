@@ -19,7 +19,19 @@ function fechaDeModificacion(instante: string): string {
   return escribirFecha(new Date(instante));
 }
 
-export function Themes() {
+export interface ThemesProps {
+  /** PW-02: la lista «Mis temas» del paso 1 de Personalización, donde elegir un tema lo pone en edición. */
+  enEdicion?: { id: string; alElegir: (id: string) => void };
+}
+
+/** «24 nov»: la fecha de las filas de «Mis temas» (PW-02). */
+const fechaCorta = (instante: string) =>
+  new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short' })
+    .format(new Date(instante))
+    .replace('.', '');
+
+export function Themes({ enEdicion }: ThemesProps = {}) {
+  const Raiz = enEdicion ? 'div' : 'main';
   const { invocar, escuchar } = useNucleo();
   const mostrarResultado = useMensajeDeResultado();
   const mostrarError = useMostrarError();
@@ -93,15 +105,34 @@ export function Themes() {
   };
 
   return (
-    <main className="wg-temas" aria-label="Temas" aria-busy={temas === null}>
+    <Raiz className="wg-temas" aria-label={enEdicion ? undefined : 'Temas'} aria-busy={temas === null}>
       {temas && (
         <>
           {/* ET01, ET02: del más reciente al más antiguo, como los ordena el Núcleo. */}
-          <ul className="wg-lista" aria-label="Lista de temas">
+          <ul
+            className="wg-lista"
+            aria-label={enEdicion ? 'Mis temas' : 'Lista de temas'}
+            data-testid="tema-lista"
+          >
             {temas.map((t) => (
-              <li key={t.id} className="wg-fila wg-lista__elemento">
-                <span className="wg-lista__nombre">{t.name}</span>
-                <span>{fechaDeModificacion(t.last_modified_at)}</span>
+              <li key={t.id} className="wg-fila wg-lista__elemento" data-testid={`tema-fila-${t.id}`}>
+                {enEdicion ? (
+                  <button
+                    type="button"
+                    className="wg-temas__elegir wg-lista__nombre"
+                    aria-current={t.id === enEdicion.id ? 'true' : undefined}
+                    onClick={() => enEdicion.alElegir(t.id)}
+                  >
+                    {t.name}
+                  </button>
+                ) : (
+                  <span className="wg-lista__nombre">{t.name}</span>
+                )}
+                {enEdicion ? (
+                  !t.is_applied && <span>{fechaCorta(t.last_modified_at)}</span>
+                ) : (
+                  <span>{fechaDeModificacion(t.last_modified_at)}</span>
+                )}
                 {t.is_applied && <span className="wg-indicador">Aplicado</span>}
                 {/* ET05: cambios guardados que aún no se ven en el escritorio ni en la aplicación. */}
                 {t.is_applied && t.has_unapplied_changes && (
@@ -112,13 +143,16 @@ export function Themes() {
                   <span className="wg-indicador">Cambios sin guardar</span>
                 )}
                 {/* HE-03-HU03-ET05: deshabilitada en el tema aplicado, salvo con cambios sin aplicar. */}
-                <Boton
-                  disabled={t.is_applied && !t.has_unapplied_changes}
-                  motivo={textos.TEMA_YA_APLICADO}
-                  onClick={() => setPorAplicar(t)}
-                >
-                  Aplicar
-                </Boton>
+                {/* En Personalización se aplica desde la barra inferior (PW-05). */}
+                {!enEdicion && (
+                  <Boton
+                    disabled={t.is_applied && !t.has_unapplied_changes}
+                    motivo={textos.TEMA_YA_APLICADO}
+                    onClick={() => setPorAplicar(t)}
+                  >
+                    Aplicar
+                  </Boton>
+                )}
                 {/* ET01 (RT-02-ET10): «Renombrar» y «Eliminar» en el botón de acciones «⋮» del tema. «Eliminar»
                     está deshabilitada en el tema aplicado, con su texto al pasar el mouse (HE-03-HU05-ET04, D-037). */}
                 <MenuDeAcciones
@@ -191,6 +225,6 @@ export function Themes() {
           alCancelar={() => setSinGuardar(null)}
         />
       )}
-    </main>
+    </Raiz>
   );
 }

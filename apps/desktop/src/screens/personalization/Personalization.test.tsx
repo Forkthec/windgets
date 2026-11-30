@@ -214,7 +214,8 @@ describe('HE-02-HU10 · Personalización del wallpaper', () => {
     for (const seccion of ['Plantillas', 'Imagen de fondo', 'Colores', 'Tipografía', 'Paletas'] as const) {
       expect(within(region(seccion)).getByRole('heading', { name: seccion })).toBeTruthy();
     }
-    for (const opcion of ['Guardar', 'Guardar como tema', 'Aplicar', 'Cancelar']) {
+    region('Plantillas');
+    for (const opcion of ['Guardar', 'Guardar como tema', 'Aplicar', 'Cancelar cambios']) {
       expect(screen.getByRole('button', { name: opcion })).toBeTruthy();
     }
   });
@@ -537,7 +538,11 @@ describe('HE-02-HU05 · Colores del tema', () => {
   const vistaPrevia = () => screen.getByRole('region', { name: 'Vista previa del escritorio' });
   const campo = (nombre: string) =>
     within(seccion()).getByRole('textbox', { name: nombre }) as HTMLInputElement;
-  const boton = (nombre: string) => screen.getByRole('button', { name: nombre }) as HTMLButtonElement;
+  /** «Guardar como tema» vive en el paso 1 (PW-02): se abre antes de buscarla. */
+  const boton = (nombre: string) => {
+    if (nombre === 'Guardar como tema') region('Plantillas');
+    return screen.getByRole('button', { name: nombre }) as HTMLButtonElement;
+  };
 
   /** Diligencia un valor hexadecimal y sale del campo. */
   function diligenciar(nombre: string, valor: string) {
@@ -872,7 +877,7 @@ describe('HE-02-HU13 · Cancelar los cambios sin guardar', () => {
 
   it('HE-02-HU13-CA01 · Cancelar los cambios sin guardar', async () => {
     const nucleo = await conCambios(false);
-    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar cambios' }));
     // ET01, ET02: la vista previa vuelve a lo guardado, sin guardar nada, con el mensaje de resultado.
     expect((await screen.findByRole('status')).textContent).toContain('No se guardaron cambios.');
     expect(llamadasA(nucleo, 'theme_draft_discard')).toEqual([{}]);
@@ -1461,7 +1466,7 @@ describe('Rediseño · Personalización del wallpaper (P32)', () => {
     const botones = Array.from(barra.parentElement?.querySelectorAll('button') ?? []).map(
       (b) => b.textContent,
     );
-    expect(botones).toEqual(['Cancelar', 'Guardar', 'Guardar como tema', 'Aplicar']);
+    expect(botones).toEqual(['Cancelar cambios', 'Guardar', 'Aplicar']);
   });
 });
 
@@ -1506,7 +1511,7 @@ describe('RD-83 · Personalización: ninguna acción falla en silencio', () => {
 
   it.each([
     ['elegir una plantilla', 'theme_draft_update', /Minimal/],
-    ['«Cancelar»', 'theme_draft_discard', 'Cancelar'],
+    ['«Cancelar»', 'theme_draft_discard', 'Cancelar cambios'],
     ['«Restablecer colores»', 'theme_draft_reset', 'Restablecer colores'],
     ['«Aplicar»', 'theme_draft_apply', 'Aplicar'],
     ['«Catálogo de imágenes»', 'catalog_list', 'Catálogo de imágenes'],

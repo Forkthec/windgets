@@ -67,7 +67,7 @@ describe('RD-87 · Una paleta que el catálogo desactivó', () => {
       },
     );
     await act(async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'Paletas' }));
+      fireEvent.click(await screen.findByRole('button', { name: '3 Colores y tipografía' }));
     });
     const seccion = screen.getByRole('region', { name: 'Paletas' });
     await act(async () => {

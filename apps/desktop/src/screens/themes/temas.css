@@ -20,3 +20,19 @@
   margin-top: 20px;
   color: var(--wg-texto);
 }
+/* PW-02 (203:6362): la fila de «Mis temas»; la del tema en edición, resaltada (P1). */
+.wg-temas__elegir {
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.wg-temas .wg-lista__elemento:has(> .wg-temas__elegir[aria-current='true']) {
+  border: 2px solid var(--wg-principal-legible, var(--wg-accion));
+  background: var(--wg-superficie-baja);
+}

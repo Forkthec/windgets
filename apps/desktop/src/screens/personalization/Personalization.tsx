@@ -29,6 +29,7 @@ import { Paletas } from './Paletas';
 import { VistaPrevia } from './VistaPrevia';
 import { familia, PIXELES_DEL_TAMANO } from '@/ui/tema/temaAplicado';
 import { Tipografia } from './Tipografia';
+import { Themes } from '../themes/Themes';
 import { Widgets } from '../widgets/Widgets';
 import { textoDelError } from '@/ipc/textoDelError';
 import './wallpaper.css';
@@ -385,8 +386,8 @@ export function Personalization() {
     : yaAplicado
       ? textos.TEMA_YA_APLICADO
       : borrador.dirty || borrador.applied_unsaved
-        ? 'Cambios en la vista previa'
-        : '';
+        ? 'Cambios sin guardar'
+        : 'Tema guardado';
   return (
     <main className="wg-wallpaper" aria-label="Personalización del wallpaper" aria-busy={borrador === null}>
       {borrador && (
@@ -451,6 +452,28 @@ export function Personalization() {
                 <section key={nombre} aria-label={nombre} className="wg-wallpaper__seccion">
                   <h2 className="wg-wallpaper__encabezado-seccion">{nombre}</h2>
                   <div className="wg-wallpaper__filas">
+                    {nombre === 'Mis temas' && (
+                      // PW-02: «Guardar como tema» y la lista de temas; elegir uno lo pone en edición.
+                      <>
+                        <Boton
+                          disabled={colorVacio || enElMaximo}
+                          motivo={enElMaximo ? textos.MAXIMO_DE_TEMAS : undefined}
+                          motivoAlPasar
+                          aria-describedby={enElMaximo ? 'wg-wallpaper-motivo-maximo' : undefined}
+                          onClick={() => setGuardandoComo(true)}
+                        >
+                          Guardar como tema
+                        </Boton>
+                        {enElMaximo && (
+                          <span id="wg-wallpaper-motivo-maximo" className="wg-oculto">
+                            {textos.MAXIMO_DE_TEMAS}
+                          </span>
+                        )}
+                        <Themes
+                          enEdicion={{ id: borrador.theme_id, alElegir: (id) => void seleccionar(id) }}
+                        />
+                      </>
+                    )}
                     {nombre === 'Plantillas' && (
                       // HE-02-HU02-ET01, ET02, ET04: solo el catálogo, sin crear plantillas ni subir archivos.
                       <ul className="wg-wallpaper__plantillas" aria-label="Catálogo de plantillas">
@@ -609,7 +632,7 @@ export function Personalization() {
             <p id="wg-wallpaper-estado" className="wg-wallpaper__estado" aria-live="polite">
               {estadoDeLaBarra}
             </p>
-            <Boton onClick={() => void cancelar()}>Cancelar</Boton>
+            <Boton onClick={() => void cancelar()}>Cancelar cambios</Boton>
             {/* ET04: sin cambios sin guardar, «Guardar» queda deshabilitada con su motivo. */}
             <Boton
               disabled={!borrador.dirty || colorVacio}
@@ -623,20 +646,6 @@ export function Personalization() {
             {!borrador.dirty && !colorVacio && (
               <span id="wg-wallpaper-motivo-guardar" className="wg-oculto">
                 {textos.SIN_CAMBIOS_PARA_GUARDAR}
-              </span>
-            )}
-            <Boton
-              disabled={colorVacio || enElMaximo}
-              motivo={enElMaximo ? textos.MAXIMO_DE_TEMAS : undefined}
-              motivoAlPasar
-              aria-describedby={enElMaximo ? 'wg-wallpaper-motivo-maximo' : undefined}
-              onClick={() => setGuardandoComo(true)}
-            >
-              Guardar como tema
-            </Boton>
-            {enElMaximo && (
-              <span id="wg-wallpaper-motivo-maximo" className="wg-oculto">
-                {textos.MAXIMO_DE_TEMAS}
               </span>
             )}
             {/* HE-02-HU12-CA06, ET06: «Aplicar» deshabilitada; su motivo es el estado de la barra (RD-46). */}

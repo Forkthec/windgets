@@ -10,7 +10,7 @@ const PASOS: Paso[] = [1, 2, 3, 4];
 
 /** Las secciones que muestra el panel de cada paso; el 4 muestra la lista de widgets. */
 export const SECCIONES_DEL_PASO = {
-  1: ['Plantillas'],
+  1: ['Mis temas', 'Plantillas'],
   2: ['Imagen de fondo'],
   3: ['Colores', 'Tipografía', 'Paletas'],
   4: [],

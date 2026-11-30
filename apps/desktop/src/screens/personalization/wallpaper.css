@@ -98,6 +98,9 @@
   background: var(--wg-superficie-baja);
   font-weight: 700;
 }
+.wg-wallpaper__acciones {
+  border-top: 1px solid var(--wg-linea);
+}
 .wg-wallpaper__widgets {
   margin-top: 24px;
 }
