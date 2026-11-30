@@ -151,7 +151,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | PW-01 | Marco de pasos y barra expandida | L | PW-01 (`:31`; `Personalization.tsx:56`, `:394`, `wallpaper.css:66`) | `Personalization.tsx`, `wallpaper.css`, `Widgets.tsx` | TK-02 | — | Prueba por CA; geometría |
+| [x] | PW-01 | Marco de pasos y barra expandida | L | PW-01 (`:31`; `Personalization.tsx:56`, `:394`, `wallpaper.css:66`) | `Personalization.tsx`, `wallpaper.css`, `Widgets.tsx` | TK-02 | — | Prueba por CA; geometría |
 | [ ] | PW-02 | Paso 1 Tema: «Mis temas», marca de cambios, M-04; ruta R10 | S | PW-02 (`:131`); `ERRORES_Y_PRUEBAS.md` R10 (`temaAplicado.ts:61`) | `Themes.tsx`, `Personalization.tsx`, `temaAplicado.ts` | PW-01 | — | Prueba por CA; con `theme_get_applied` rechazado sale `TEMA_INICIAL_NO_APLICADO` |
 | [ ] | PW-03 | Guardar como tema y Renombrar tema | S | PW-03 (`:238`; G2) | `GuardarComoTema.tsx`, `RenombrarTema.tsx` | PW-02 | — | «Escribe un nombre para el tema.» |
 | [ ] | PW-04 | Avisos del paso 1 y del tema | S | PW-04 (`:331`) | `messages.es.json` (bloque Personalización) | PW-02 | V-04 | Prueba por CA |
