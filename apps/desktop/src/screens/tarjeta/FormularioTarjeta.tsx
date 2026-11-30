@@ -1,5 +1,5 @@
 import { TARJETA_DESCRIPCION_MAX, TARJETA_ETIQUETAS_MAX, TARJETA_TITULO_MAX } from '@/reglas/limites';
-import { useCallback, useEffect, useId, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState, type CSSProperties, type FormEvent } from 'react';
 import { useEnvioUnico } from '@/reglas/envio';
 import { estaVacio, useMensajesDeCampo, type Validador } from '@/reglas/formulario';
 import type {
@@ -178,30 +178,40 @@ export function FormularioTarjeta({
   const [avisoDeEtiquetas, setAvisoDeEtiquetas] = useState('');
   const idDelAviso = `${idFormulario}-aviso-de-etiquetas`;
 
+  // R09 (PL-11): si las etiquetas no se pueden leer, el formulario lo dice en vez de salir sin ellas en silencio.
+  const [sinLeerEtiquetas, setSinLeerEtiquetas] = useState(false);
+  const recibirEtiquetas = useCallback(
+    (r: Result<Label[]>) => {
+      setSinLeerEtiquetas(!r.ok);
+      if (r.ok) setEtiquetas(r.value);
+      else if (r.error.code !== 'session.expired') mostrarResultado(textos.ETIQUETAS_NO_CARGAN, 'error');
+    },
+    [mostrarResultado],
+  );
   // HE-07-HU01-ET12; HE-07-HU02-ET03, ET10: solo las etiquetas creadas, en el orden del Núcleo (A a la Z).
-  const leerEtiquetas = useCallback(async () => {
-    const r = await invocar('label_list', {});
-    if (r.ok) setEtiquetas(r.value);
-  }, [invocar]);
+  const leerEtiquetas = useCallback(
+    async () => recibirEtiquetas(await invocar('label_list', {})),
+    [invocar, recibirEtiquetas],
+  );
   useEffect(() => {
     let vigente = true;
     void invocar('label_list', {}).then((r) => {
-      if (vigente && r.ok) setEtiquetas(r.value);
+      if (vigente) recibirEtiquetas(r);
     });
     return () => {
       vigente = false;
     };
-  }, [invocar]);
+  }, [invocar, recibirEtiquetas]);
 
   // RD-92: una etiqueta elegida se eliminó en otro computador: se vuelve a leer la lista y se quita de la
   // selección, porque ya no aparece para desmarcarla.
   const soltarEtiquetasEliminadas = useCallback(async () => {
     const r = await invocar('label_list', {});
+    recibirEtiquetas(r);
     if (!r.ok) return;
-    setEtiquetas(r.value);
     const quedan = new Set(r.value.map((e) => e.id));
     setValores((v) => ({ ...v, label_ids: v.label_ids.filter((id) => quedan.has(id)) }));
-  }, [invocar]);
+  }, [invocar, recibirEtiquetas]);
 
   const cambiar = (campo: Campo) => (valor: string) => {
     setValores((v) => ({ ...v, [campo]: valor }));
@@ -227,7 +237,8 @@ export function FormularioTarjeta({
       }
       if (error.field && campos.mostrarDelNucleo([error])) return;
       if (error.code === 'card.not_found' && alNoExistir) alNoExistir(textoDelError(error));
-      else mostrarError(error);
+      // R13 (PL-11, G1h): al guardar, un fallo sin texto dice que no se pudo completar la operación.
+      else mostrarError({ message: error.message || textos.SERVICIO_NO_DISPONIBLE });
     },
     [alNoExistir, campos, idDelAviso, mostrarError, soltarEtiquetasEliminadas],
   );
@@ -311,10 +322,13 @@ export function FormularioTarjeta({
       titulo="Formulario de tarjeta"
       alSalir={alCancelar}
       hayCambios={hayCambios}
+      clase="wg-formulario-de-tarjeta"
       acciones={
         <>
-          <Boton onClick={alCancelar}>Cancelar</Boton>
-          <Boton principal type="submit" form={idFormulario} disabled={enCurso}>
+          <Boton data-testid="tarjeta-cancelar" onClick={alCancelar}>
+            Cancelar
+          </Boton>
+          <Boton principal type="submit" form={idFormulario} disabled={enCurso} data-testid="tarjeta-guardar">
             Guardar
           </Boton>
         </>
@@ -323,6 +337,7 @@ export function FormularioTarjeta({
       <form
         id={idFormulario}
         className="wg-formulario wg-formulario--tarjeta"
+        data-testid="formulario-tarjeta"
         aria-label="Formulario de tarjeta"
         noValidate
         onSubmit={(e: FormEvent) => {
@@ -373,6 +388,7 @@ export function FormularioTarjeta({
         {/* HE-07-HU02-ET01 y RD-75 (§3.8): desplegable con casillas; las elegidas se ven como chips de su color. */}
         <div
           className="wg-campo wg-etiquetas-desplegable"
+          data-testid="tarjeta-etiquetas"
           role="group"
           aria-label="Etiquetas"
           aria-describedby={avisoDeEtiquetas ? idDelAviso : undefined}
@@ -392,7 +408,11 @@ export function FormularioTarjeta({
               <span className="wg-etiquetas-desplegable__vacio">Elige etiquetas</span>
             ) : (
               elegidas.map((e) => (
-                <span key={e.id} className="wg-chip">
+                <span
+                  key={e.id}
+                  className="wg-chip wg-chip--etiqueta"
+                  style={{ '--wg-chip-color': e.color_hex } as CSSProperties}
+                >
                   <span className="wg-muestra-color" style={{ background: e.color_hex }} aria-hidden="true" />
                   {e.name}
                 </span>
@@ -401,7 +421,9 @@ export function FormularioTarjeta({
           </button>
           {listaAbierta && (
             <div className="wg-etiquetas-desplegable__lista">
-              {etiquetas.length === 0 ? (
+              {sinLeerEtiquetas ? (
+                <span>{textos.ETIQUETAS_NO_CARGAN}</span>
+              ) : etiquetas.length === 0 ? (
                 // ET07: estado vacío con «Nueva etiqueta».
                 <span className="wg-fila">
                   <span>Aún no tienes etiquetas.</span>

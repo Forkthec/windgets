@@ -335,3 +335,30 @@ describe('RD-96 · Una tarjeta llega con más etiquetas que el máximo', () => {
     expect(cambios(nucleo)).toEqual([expect.objectContaining({ label_ids: despues })]);
   });
 });
+
+describe('PL-11 · el campo Etiquetas', () => {
+  it('R09: si las etiquetas no se pueden leer, lo dice y no afirma que no haya', async () => {
+    const nucleo = await abrirPantalla('kanban', 'Tablero Kanban', Kanban);
+    nucleo.responder('label_list', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: '' },
+    }));
+    fireEvent.click(screen.getByRole('button', { name: 'Nueva tarjeta' }));
+    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    await act(async () => {});
+    const texto = 'No pudimos cargar tus etiquetas. Intenta de nuevo más tarde.';
+    expect(screen.getByRole('alert').textContent).toContain(texto);
+    abrirCampo(formulario);
+    expect(within(formulario).getByText(texto)).toBeTruthy();
+    expect(within(formulario).queryByText('Aún no tienes etiquetas.')).toBeNull();
+  });
+
+  it('la ficha de una etiqueta elegida lleva su color', async () => {
+    const { formulario } = await abrirFormulario([etiqueta('Casa', 1)]);
+    abrirCampo(formulario);
+    fireEvent.click(within(formulario).getByLabelText('Casa'));
+    const ficha = formulario.querySelector<HTMLElement>('.wg-chip--etiqueta');
+    expect(ficha?.textContent).toBe('Casa');
+    expect(ficha?.style.getPropertyValue('--wg-chip-color')).toBe('#2196F3');
+  });
+});
