@@ -3,6 +3,7 @@ import { act, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { LayerInitialState, MediaSession } from '@/types';
 import { crearNucleo } from '../screens/kanban/pruebas';
+import estilos from '@/ui/tema/tokens.css?raw';
 import { Capa } from './Capa';
 
 const ESTADO: LayerInitialState = {
@@ -126,5 +127,39 @@ describe('HE-06-HU09 · Controlar la reproducción desde el widget', () => {
     // ET04: si la aplicación no admite «Anterior», ese control queda deshabilitado.
     nucleo.emitir('media_session_changed', { ...SONANDO, can_previous: false });
     expect(boton(widget, 'Anterior').disabled).toBe(true);
+  });
+});
+
+describe('EC-11 · estados del Reproductor', () => {
+  it('sin música lleva la marca con la que sus controles se ven al 0,4', async () => {
+    const { widget } = await pintar(SIN_SESION);
+    const caja = within(widget).getByTestId('widget-reproductor');
+    expect(caja.classList.contains('wg-widget-reproductor--sin-musica')).toBe(true);
+    expect(/\.wg-widget-reproductor--sin-musica button:disabled \{\s*opacity: 0\.4;/.test(estilos)).toBe(
+      true,
+    );
+    expect(within(widget).getByTestId('reproductor-sin-musica')).toBeTruthy();
+  });
+
+  it('si la sesión no se puede leer lo dice dentro del widget, y un cambio posterior lo quita', async () => {
+    const n = crearNucleo();
+    n.nucleo.responder('layer_get_initial_state', () => ({ ok: true, value: ESTADO }));
+    n.nucleo.responder('asset_resolve', () => ({ ok: true, value: { url: '', state: 'unavailable' } }));
+    n.nucleo.responder('media_get_session', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: '' },
+    }));
+    render(<Capa invocar={n.invocar} escuchar={n.escuchar} />);
+    const widget = await screen.findByRole('region', { name: 'Reproductor de música' });
+    await act(async () => {});
+    expect(within(widget).getByRole('alert').textContent).toBe(
+      'No pudimos cargar este widget. Intenta de nuevo más tarde.',
+    );
+    expect(within(widget).queryByTestId('reproductor-sin-musica')).toBeNull();
+    await act(async () => {
+      n.nucleo.emitir('media_session_changed', SONANDO);
+    });
+    expect(within(widget).queryByRole('alert')).toBeNull();
+    expect(within(widget).getByText('Canción')).toBeTruthy();
   });
 });

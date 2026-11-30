@@ -1618,6 +1618,14 @@ button.wg-tarjeta__titulo:focus-visible {
   justify-content: center;
   gap: calc(var(--wg-unidad) * 2);
 }
+/* EC-11 (huella 2233-9574): sin música, los tres controles al 0,4. */
+.wg-widget-reproductor--sin-musica button:disabled {
+  opacity: 0.4;
+}
+/* EC-11 (huella 2233-9574): sin música, los tres controles al 0,4. */
+.wg-widget-reproductor--sin-musica button:disabled {
+  opacity: 0.4;
+}
 .wg-widget-reproductor img,
 .wg-widget-reproductor__icono {
   flex: 0 0 auto;

@@ -49,6 +49,11 @@ test('RD-12 · En Registro, «¿Ya tienes cuenta? Inicia sesión» abre Inicio d
 
 // Caja de un elemento en px CSS, redondeada: [x, y, ancho, alto].
 async function caja(page: import('@playwright/test').Page, selector: string) {
+  await expect(page.locator(selector).first()).toBeVisible();
+  // Con la máquina cargada, medir antes de que lleguen las fuentes daba otra altura de línea.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
   const r = await page.locator(selector).first().boundingBox();
   if (!r) throw new Error(`${selector} no se ve`);
   return [r.x, r.y, r.width, r.height].map(Math.round);

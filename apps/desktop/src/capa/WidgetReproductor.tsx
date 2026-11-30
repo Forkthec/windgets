@@ -15,12 +15,20 @@ export interface WidgetReproductorProps {
 export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps) {
   const [sesion, setSesion] = useState<MediaSession | null>(null);
 
+  // EC-11, parte 8 (C-6): si la sesión no se puede leer, el widget lo dice.
+  const [fallo, setFallo] = useState(false);
+
   useEffect(() => {
     let vigente = true;
     void invocar('media_get_session', {}).then((r) => {
-      if (vigente && r.ok) setSesion(r.value);
+      if (!vigente) return;
+      if (r.ok) setSesion(r.value);
+      setFallo(!r.ok);
     });
-    const dejar = escuchar('media_session_changed', setSesion);
+    const dejar = escuchar('media_session_changed', (nueva) => {
+      setSesion(nueva);
+      setFallo(false);
+    });
     return () => {
       vigente = false;
       dejar();
@@ -29,9 +37,14 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
 
   const hay = sesion?.has_session ?? false;
   return (
-    <div className="wg-widget-reproductor">
-      {hay ? (
-        <div className="wg-fila">
+    <div
+      className={`wg-widget-reproductor${hay ? '' : ' wg-widget-reproductor--sin-musica'}`}
+      data-testid="widget-reproductor"
+    >
+      {fallo ? (
+        <p role="alert">{textos.WIDGET_NO_CARGA}</p>
+      ) : hay ? (
+        <div className="wg-fila" data-testid="reproductor-pista">
           {sesion?.thumbnail_url ? (
             <img src={sesion.thumbnail_url} alt="" width={64} height={64} />
           ) : (
@@ -45,12 +58,13 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
           </div>
         </div>
       ) : (
-        <p>{textos.SIN_MUSICA}</p>
+        <p data-testid="reproductor-sin-musica">{textos.SIN_MUSICA}</p>
       )}
       {/* ET07: sin sesión, los controles deshabilitados (RT-04). */}
       <div className="wg-fila">
         <button
           type="button"
+          data-testid="reproductor-anterior"
           aria-label="Anterior"
           disabled={!hay || !sesion?.can_previous}
           onClick={() => void invocar('media_skip_previous', {})}
@@ -59,6 +73,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
         </button>
         <button
           type="button"
+          data-testid="reproductor-play"
           aria-label={sesion?.status === 'playing' ? 'Pausar' : 'Reproducir'}
           disabled={!hay || !sesion?.can_play_pause}
           onClick={() => void invocar('media_toggle_play_pause', {})}
@@ -67,6 +82,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
         </button>
         <button
           type="button"
+          data-testid="reproductor-siguiente"
           aria-label="Siguiente"
           disabled={!hay || !sesion?.can_next}
           onClick={() => void invocar('media_skip_next', {})}
