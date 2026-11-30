@@ -22,7 +22,9 @@ export function medirMarco(anchoVentana: number, altoVentana: number): MedidasDe
 /** Mantiene las variables al día mientras cambia el tamaño de la ventana; devuelve cómo dejar de hacerlo. */
 export function escalarMarco(destino: Window = window): () => void {
   // Las pruebas de geometría miden 1:1 contra el Figma y piden no escalar.
-  if ((destino as unknown as Record<string, boolean>).__WG_SIN_ESCALA__) return () => undefined;
+  const marcas = destino as unknown as Record<string, boolean>;
+  if (marcas.__WG_SIN_ESCALA__ || (import.meta.env.VITE_SIN_ESCALA === '1' && !marcas.__WG_CON_ESCALA__))
+    return () => undefined;
   const cuerpo = destino.document.body;
   const aplicar = () => {
     const { escala, ancho, alto } = medirMarco(destino.innerWidth, destino.innerHeight);

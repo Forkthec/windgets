@@ -318,7 +318,7 @@ describe('HE-02-HU03 · Imagen de fondo', () => {
     const nucleo = await abrir();
     await screen.findByRole('list', { name: 'Catálogo de plantillas' });
     // ET01, ET02: la imagen actual, las tres opciones y el texto de «Subir imagen».
-    for (const opcion of ['Subir imagen', 'Catálogo de imágenes', 'Quitar imagen']) {
+    for (const opcion of ['Subir imagen', 'Catálogo de imágenes', 'Sin imagen']) {
       expect(within(seccion()).getByRole('button', { name: opcion })).toBeTruthy();
     }
     // RD-45 (Figma 91:1935).
@@ -502,7 +502,7 @@ describe('HE-02-HU03 · Imagen de fondo', () => {
 describe('HE-02-HU04 · Quitar la imagen de fondo', () => {
   const seccion = () => region('Imagen de fondo');
   const vistaPrevia = () => screen.getByRole('region', { name: 'Vista previa del escritorio' });
-  const quitar = () => within(seccion()).getByRole('button', { name: 'Quitar imagen' }) as HTMLButtonElement;
+  const quitar = () => within(seccion()).getByRole('button', { name: 'Sin imagen' }) as HTMLButtonElement;
 
   it('HE-02-HU04-CA01 · Quitar la imagen de fondo', async () => {
     const nucleo = await abrir();
@@ -517,7 +517,7 @@ describe('HE-02-HU04 · Quitar la imagen de fondo', () => {
     expect(llamadasA(nucleo, 'theme_draft_update').at(-1)).toEqual({
       patch: { background: { source: 'template_default' } },
     });
-    expect(within(seccion()).getByText('Imagen de fondo de la plantilla')).toBeTruthy();
+    expect(within(seccion()).getByText('Plantilla')).toBeTruthy();
   });
 
   it('HE-02-HU04-CA02 · Quitar imagen sin imagen elegida', async () => {
@@ -1550,18 +1550,16 @@ describe('PW-07 · «Oscurecer» y «Desenfocar» el fondo', () => {
   it('los pasos de la sección se guardan en el tema en edición', async () => {
     const nucleo = await abrir();
     const seccion = () => region('Imagen de fondo');
-    const grupo = within(seccion()).getByTestId('fondo-oscurecer');
-    expect(
-      within(grupo)
-        .getAllByRole('radio')
-        .map((b) => b.textContent),
-    ).toEqual(['0 %', '15 %', '30 %', '45 %', '60 %']);
+    // RD-201: son deslizadores que avanzan por pasos.
+    const oscurecer = within(seccion()).getByTestId('fondo-oscurecer') as HTMLInputElement;
+    expect([oscurecer.min, oscurecer.max]).toEqual(['0', '4']);
     await act(async () => {
-      fireEvent.click(within(grupo).getByRole('radio', { name: '30 %' }));
+      fireEvent.change(oscurecer, { target: { value: '2' } }); // 30 %
     });
-    const desenfocar = within(seccion()).getByTestId('fondo-desenfocar');
+    const desenfocar = within(seccion()).getByTestId('fondo-desenfocar') as HTMLInputElement;
+    expect([desenfocar.min, desenfocar.max]).toEqual(['0', '2']);
     await act(async () => {
-      fireEvent.click(within(desenfocar).getByRole('radio', { name: '4 px' }));
+      fireEvent.change(desenfocar, { target: { value: '2' } }); // 4 px
     });
     expect(llamadasA(nucleo, 'theme_draft_update')).toEqual([
       { patch: { background_dim: 30 } },

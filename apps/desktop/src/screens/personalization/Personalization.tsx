@@ -20,6 +20,7 @@ import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { useAvisoDeLectura } from '@/ui/MensajeResultado/useAvisoDeLectura';
 import { Segmentado } from '@/ui/Segmentado/Segmentado';
+import { Deslizador } from './Deslizador';
 import { Selector } from '@/ui/Selector/Selector';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useGuardiaDeSalida, useNucleo } from '@/ventana_principal/VentanaPrincipal';
@@ -61,8 +62,8 @@ export function avisoDeContraste(legibilidad: Legibility): string | null {
 const miniaturaDelCatalogo = (ruta: string | undefined) => (ruta ? urlDeArchivo(ruta) : undefined);
 
 /** PW-07: los pasos decididos de «Oscurecer» (tope 60 %) y de «Desenfocar». */
-const PASOS_DE_OSCURECER = [0, 15, 30, 45, 60].map((n) => ({ valor: String(n), texto: `${n} %` }));
-const PASOS_DE_DESENFOCAR = [0, 2, 4].map((n) => ({ valor: String(n), texto: `${n} px` }));
+const PASOS_DE_OSCURECER = [0, 15, 30, 45, 60];
+const PASOS_DE_DESENFOCAR = [0, 2, 4];
 
 const FORMAS = [
   { valor: 'rectas', texto: 'Rectas' },
@@ -600,39 +601,49 @@ export function Personalization() {
                     {nombre === 'Imagen de fondo' && (
                       // HE-02-HU03-ET01, ET02: la imagen actual y las tres opciones.
                       <>
-                        <p className="wg-wallpaper__fila">
-                          {fondo?.source === 'template_default'
-                            ? 'Imagen de fondo de la plantilla'
-                            : fondo?.source === 'own'
-                              ? 'Imagen propia'
-                              : 'Imagen del catálogo de imágenes'}
-                        </p>
-                        <div className="wg-wallpaper__opciones">
+                        <div className="wg-wallpaper__opciones wg-wallpaper__opciones--fondo">
+                          {/* RD-201 (203:6496): el catálogo es un campo con la imagen actual a la derecha. */}
+                          <button
+                            type="button"
+                            className="wg-wallpaper__campo-catalogo"
+                            aria-label="Catálogo de imágenes"
+                            onClick={() => void abrirCatalogoDeImagenes()}
+                          >
+                            <span>Catálogo de imágenes</span>
+                            <span className="wg-wallpaper__campo-valor">
+                              {fondo?.source === 'template_default'
+                                ? 'Plantilla'
+                                : fondo?.source === 'own'
+                                  ? 'Propia'
+                                  : (imagenes?.find((i) => i.id === fondo?.catalog_image_id)?.name ?? '')}
+                            </span>
+                          </button>
                           <Boton onClick={() => void subirImagen()}>Subir imagen</Boton>
-                          <Boton onClick={() => void abrirCatalogoDeImagenes()}>Catálogo de imágenes</Boton>
                           {/* HE-02-HU04: vuelve a la imagen de la plantilla (ET01); con ella, deshabilitada (ET02). */}
                           <Boton
                             disabled={fondo?.source === 'template_default'}
                             motivo={textos.FONDO_YA_POR_DEFECTO}
                             onClick={() => void cambiar({ background: { source: 'template_default' } })}
                           >
-                            Quitar imagen
+                            Sin imagen
                           </Boton>
                         </div>
                         {/* PW-07: se guardan con el tema (IPC-THEME-05, S13). */}
-                        <Segmentado
-                          etiqueta={`Oscurecer · ${borrador.content.background_dim} %`}
+                        <Deslizador
+                          etiqueta="Oscurecer"
                           testId="fondo-oscurecer"
-                          opciones={PASOS_DE_OSCURECER}
-                          valor={String(borrador.content.background_dim)}
-                          alCambiar={(v) => void cambiar({ background_dim: Number(v) })}
+                          pasos={PASOS_DE_OSCURECER}
+                          unidad="%"
+                          valor={borrador.content.background_dim}
+                          alCambiar={(v) => void cambiar({ background_dim: v })}
                         />
-                        <Segmentado
-                          etiqueta={`Desenfocar · ${borrador.content.background_blur_px} px`}
+                        <Deslizador
+                          etiqueta="Desenfocar"
                           testId="fondo-desenfocar"
-                          opciones={PASOS_DE_DESENFOCAR}
-                          valor={String(borrador.content.background_blur_px)}
-                          alCambiar={(v) => void cambiar({ background_blur_px: Number(v) })}
+                          pasos={PASOS_DE_DESENFOCAR}
+                          unidad="px"
+                          valor={borrador.content.background_blur_px}
+                          alCambiar={(v) => void cambiar({ background_blur_px: v })}
                         />
                         {/* HE-02-HU14 (P29): el ajuste de la imagen en cada monitor, propio de este computador. */}
                         <AjusteDelFondo invocar={invocar} escuchar={escuchar} />
