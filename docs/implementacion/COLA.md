@@ -206,11 +206,11 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [x] | AC-01 | AC-01; ruta R12 | M | `:105`; `ERRORES_Y_PRUEBAS.md` R12 (`SignIn.tsx:50`, `Register.tsx:72`, `VerificarCorreo.tsx:61`, `Recovery.tsx:47`, `DiligenciarCodigo.tsx:69`, `NuevaContra…`) | `screens/sign_in/` y vecinas | L4-03, SEED-01 | V-06 | Prueba por CA; cada archivo de R12 muestra su error |
-| [ ] | AC-02 | AC-02 | M | `:200` | `screens/` de cuenta | AC-01 | V-06 | Prueba por CA |
-| [ ] | AC-03 | AC-03 | M | `:300` | idem | AC-02 | V-06 | Prueba por CA |
-| [ ] | AC-04 | AC-04 | M | `:383` | idem | AC-03 | V-06 | Prueba por CA |
+| [x] | AC-02 | AC-02 | M | `:200` | `screens/` de cuenta | AC-01 | V-06 | Prueba por CA |
+| [x] | AC-03 | AC-03 | M | `:300` | idem | AC-02 | V-06 | Prueba por CA |
+| [x] | AC-04 | AC-04 | M | `:383` | idem | AC-03 | V-06 | Prueba por CA |
 | [ ] | AC-05 | AC-05 a AC-08 (`data-testid` y píldora) | M | `:481`, `:573`, `:647`, `:707` | idem | AC-04 | — | Prueba por CA |
-| [ ] | AC-09 | AC-09 | S | `:783` | idem | AC-05 | — | Prueba por CA |
+| [x] | AC-09 | AC-09 | S | `:783` | idem | AC-05 | — | Prueba por CA |
 | [x] | AC-10r | Sesión no guardada; ruta R14 | S | `ERRORES_Y_PRUEBAS.md` R14 (`servicio_de_sesion.rs:370`); `SESION_NO_GUARDADA` | `servicio_de_sesion.rs` | SEED-01 | — | `cargo test`: si no se persiste el token, devuelve `SESION_NO_GUARDADA` |
 | [x] | AC-10 | Manejador único de `session.expired` | M | `:845`; `VentanaPrincipal.tsx:174-180` | invocador IPC, `VentanaPrincipal.tsx` | AC-10r | — | Prueba por CA; petición real |
 
