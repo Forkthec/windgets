@@ -27,23 +27,122 @@
 .wg-selector-mes {
   position: relative;
 }
-.wg-selector-mes__flotante {
-  width: 240px;
+/* «Mes y año» (PL-05, huella 204-1442): 392 × 260, año de 110 × 36 con flechas de 36 y 12 meses de 83 × 32 en 4
+ * columnas. Controles con radio 9 y `borde_campo` de 1,5 (R6). */
+.wg-calendario-pantalla .wg-selector-mes__flotante {
+  box-sizing: border-box;
+  width: 392px;
+  height: 260px;
+  padding: 6px 11px;
 }
-.wg-selector-mes__anio {
-  justify-content: space-between;
+.wg-calendario-pantalla .wg-selector-mes__anio {
+  flex-wrap: nowrap;
   gap: 4px;
-  margin-bottom: 8px;
+  margin: 0 0 17px;
 }
-.wg-selector-mes__anio input {
-  width: 72px;
-  min-height: 32px;
+.wg-selector-mes__rotulo {
+  box-sizing: border-box;
+  width: 59px;
+  padding-left: 2px;
+  color: var(--wg-tinta);
+  font-size: 14px;
+}
+body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__anio button,
+body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__meses button,
+body[data-sesion] .wg-calendario-pantalla .wg-escribir-anio__campo {
+  box-sizing: border-box;
+  border: 1.5px solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: 9px;
+}
+body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__anio button {
+  width: 36px;
+  min-width: 0;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+}
+body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__anio button.wg-selector-mes__valor {
+  width: 110px;
+  background: var(--wg-superficie);
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wg-calendario-pantalla .wg-selector-mes__meses {
+  display: grid;
+  grid-template-columns: repeat(4, 83px);
+  gap: 20px 9px;
+}
+body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__meses button {
+  width: 83px;
+  height: 32px;
+  min-height: 0;
+  font-weight: 500;
+}
+/* «Escribir año» (huella 219-14757): marco de 360 × 364 con teclas de 105 × 32. */
+.wg-calendario-pantalla .wg-escribir-anio {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 360px;
+  height: 364px;
+  padding: 13px 15px;
+}
+.wg-calendario-pantalla .wg-escribir-anio h3 {
+  margin: 0 0 13px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 25px;
+}
+body[data-sesion] .wg-calendario-pantalla .wg-escribir-anio__campo {
+  flex: none;
+  width: 328px;
+  height: 36px;
+  min-height: 0;
   text-align: center;
 }
-.wg-selector-mes__meses {
+.wg-calendario-pantalla .wg-escribir-anio__ayuda {
+  margin: 10px 0 16px;
+  color: var(--wg-texto);
+  font-size: 13px;
+  line-height: 18px;
+}
+.wg-escribir-anio__teclas {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(3, 105px);
+  grid-auto-rows: 32px;
+  gap: 12px 6px;
+}
+body[data-sesion] .wg-calendario-pantalla .wg-escribir-anio__tecla {
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--wg-linea);
+  border-radius: 9px;
+  background: var(--wg-superficie);
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+body[data-sesion] .wg-calendario-pantalla .wg-escribir-anio__listo {
+  box-sizing: border-box;
+  justify-self: end;
+  width: 66px;
+  height: 36px;
+  min-height: 0;
+  margin-top: -2px;
+}
+body[data-sesion] .wg-calendario-pantalla .wg-escribir-anio__cancelar {
+  box-sizing: border-box;
+  align-self: flex-end;
+  width: 91px;
+  height: 36px;
+  min-height: 0;
+  margin-top: 18px;
 }
 
 /* Mes: celdas compactas que reparten el alto. */

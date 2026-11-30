@@ -2,6 +2,7 @@
   "ALIAS_MUY_LARGO": "El alias no puede superar los 30 caracteres.",
   "ANIMACION_EN_PAUSA": "En pausa por alto consumo de recursos.",
   "ARRASTRE_SIN_HORA": "Suelta la tarjeta junto a otra que tenga hora para cambiar su hora.",
+  "AYUDA_ESCRIBIR_ANIO": "Escribe un año entre 1970 y 2100.",
   "BIENVENIDA": "¡Bienvenido, <alias>! Tu cuenta fue creada correctamente.",
   "BLOQUE_DESPUES_DE_FECHA_LIMITE": "No puedes programar la tarjeta después de su fecha límite.",
   "BLOQUE_INVALIDO": "Elige una hora entre las 00:00 y las 23:00.",
