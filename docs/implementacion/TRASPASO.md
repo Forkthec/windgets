@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 10:54 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el lunes 30-nov-2026, 11:21 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P122 (del 29 al 30-nov). La anterior (P60 a P63) anotó las
 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
@@ -12,7 +12,7 @@ cualquier apunte**.
 - **Todo está en `main`** (#113 a #121, #136 a #142 y #146; #122 a #135 y #143 a #145 se cerraron porque otro PR traía
   sus ramas apiladas). Si #146 sigue abierto, es lo primero: fusiónalo con la CI en verde.
 - Sin trabajo en curso.
-- `COLA.md`: 154 piezas marcadas, 8 fuera de la v1 (`[-]`) y 1 pendiente (F8-02, la prueba manual).
+- `COLA.md`: 155 piezas marcadas, 8 fuera de la v1 (`[-]`) y 1 pendiente (F8-02, la prueba manual).
 - La persona dio permiso de fusionar al estar la CI en verde y el 30-nov pidió no preguntar y decidir lo pendiente.
 
 | PR | Pieza | Qué dejó | RD |
@@ -80,6 +80,7 @@ cualquier apunte**.
 | P122 | EC-15, HU-01, HU-02, HU-03, F8-01, F9-02 | Manual de uso, pruebas y cierre, decisiones delegadas sobre lo que queda fuera de la v1 | RD-185 |
 | P123 | EC-15r | Notificación de Windows con «Abrir» y «Marcar como completada», y aviso si están desactivadas | RD-186 |
 | P124 | IN-00, IN-01, IN-02, IN-03, IN-04, AN-08 | «Opciones de instalación» con carpeta y espacio, «Instalando Windgets» con avance y avisos R27 a R29 | RD-187 |
+| P125 | S10-SP | Corrección del recordatorio hallada al probar en Windows, resultado del spike S10 y pruebas hechas | — |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en

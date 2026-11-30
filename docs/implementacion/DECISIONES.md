@@ -371,3 +371,11 @@ Conteo de filas por sección:
 | 9 | Rutas genéricas | 11 |
 
 Pendiente de Paula: lo que esté en la sección 1 (V-01 a V-08; V-08 abierta desde el 27-nov). Las filas de la sección 1 exigen respuesta explícita; en el resto, vacía significa aprobada.
+
+## Resultado del spike S10 (30-nov-2026, Windows 11, aplicación instalada)
+
+- Con la identidad `com.forktech.windgets` que deja el instalador, Windows aceptó y guardó en el centro de
+  notificaciones un toast con «Abrir» y «Marcar como completada» (lanzado desde PowerShell con el mismo XML).
+- Consultar el ajuste de notificaciones **falla** (0x80070490) mientras la aplicación no ha notificado nunca: se
+  corrigió para mostrar el toast en ese caso (P125).
+- Sin comprobar: elegir cada botón con la aplicación real, que necesita una sesión iniciada. No hace falta el plan B.
