@@ -448,7 +448,7 @@ export type ErrorParams = { [key in string]: ErrorParamsValue };
 
 export type ErrorParamsValue = string | number;
 
-export type EventMap = { session_changed: EventMapSessionChanged, auth_google_result: EventMapAuthGoogleResult, connectivity_changed: EventMapConnectivityChanged, sync_status_changed: SyncStatus, sync_completed: EventMapSyncCompleted, sync_conflicts_resolved: EventMapSyncConflictsResolved, cards_changed: EntityChange, labels_changed: EntityChange, columns_changed: EntityChange, themes_changed: EntityChange, applied_theme_changed: EventMapAppliedThemeChanged, widgets_changed: EventMapWidgetsChanged, layout_changed: EventMapLayoutChanged, draft_changed: EventMapDraftChanged, layout_edit_state_changed: EventMapLayoutEditStateChanged, wallpaper_status_changed: EventMapWallpaperStatusChanged, monitors_changed: EventMapMonitorsChanged, wallpaper_fit_changed: EventMapWallpaperFitChanged, pointer_forwarded: EventMapPointerForwarded, pointer_released: EventMapPointerReleased, media_session_changed: MediaSession, widget_data_changed: EventMapWidgetDataChanged, animation_pause_changed: EventMapAnimationPauseChanged, day_changed: EventMapDayChanged, navigate_requested: EventMapNavigateRequested, exit_requested: EventMapExitRequested, catalog_updated: EventMapCatalogUpdated, preference_changed: EventMapPreferenceChanged, time_format_changed: TimeFormat, };
+export type EventMap = { session_changed: EventMapSessionChanged, auth_google_result: EventMapAuthGoogleResult, connectivity_changed: EventMapConnectivityChanged, sync_status_changed: SyncStatus, sync_completed: EventMapSyncCompleted, sync_conflicts_resolved: EventMapSyncConflictsResolved, cards_changed: EntityChange, labels_changed: EntityChange, columns_changed: EntityChange, themes_changed: EntityChange, applied_theme_changed: EventMapAppliedThemeChanged, widgets_changed: EventMapWidgetsChanged, layout_changed: EventMapLayoutChanged, draft_changed: EventMapDraftChanged, layout_edit_state_changed: EventMapLayoutEditStateChanged, wallpaper_status_changed: EventMapWallpaperStatusChanged, monitors_changed: EventMapMonitorsChanged, wallpaper_fit_changed: EventMapWallpaperFitChanged, pointer_forwarded: EventMapPointerForwarded, pointer_released: EventMapPointerReleased, media_session_changed: MediaSession, widget_data_changed: EventMapWidgetDataChanged, animation_pause_changed: EventMapAnimationPauseChanged, day_changed: EventMapDayChanged, navigate_requested: EventMapNavigateRequested, exit_requested: EventMapExitRequested, catalog_updated: EventMapCatalogUpdated, preference_changed: EventMapPreferenceChanged, time_format_changed: TimeFormat, card_reminder_due: EventMapCardReminderDue, };
 
 export type EventMapAnimationPauseChanged = { widget_ids: Array<Uuid>, paused: boolean, };
 
@@ -457,6 +457,15 @@ export type EventMapAppliedThemeChanged = { theme_id: Uuid, origin: OriginKind, 
 export type EventMapAuthGoogleResult = { status: EventMapAuthGoogleResultStatus, is_new_account?: boolean, alias?: string, message: string, };
 
 export type EventMapAuthGoogleResultStatus = "success" | "cancelled" | "error" | "email_too_long";
+
+/**
+ * EV-32: empieza el bloque horario de una tarjeta no completada.
+ */
+export type EventMapCardReminderDue = { card_id: Uuid, title: string, 
+/**
+ * La hora de inicio del bloque, de 0 a 23.
+ */
+hour: number, };
 
 export type EventMapCatalogUpdated = { kinds: Array<CatalogKind>, };
 

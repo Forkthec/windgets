@@ -892,6 +892,8 @@ export interface EventMap {
   preference_changed: { board_card_view: 'compact' | 'expanded'; app_density: 'compact' | 'comfortable'; origin: OriginKind };
   /** EV-28: el formato de hora corta de Windows cambió (HE-04-HU03-CA04). */
   time_format_changed: TimeFormat;
+  /** EV-32: empieza el bloque horario de una tarjeta no completada. */
+  card_reminder_due: { card_id: Uuid; title: string; hour: number };
 }
 
 export type EventName = keyof EventMap;

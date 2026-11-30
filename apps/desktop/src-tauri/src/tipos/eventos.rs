@@ -204,6 +204,16 @@ pub struct EventMapDayChanged {
     pub date: DateIso,
 }
 
+/// EV-32: empieza el bloque horario de una tarjeta no completada.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub struct EventMapCardReminderDue {
+    pub card_id: Uuid,
+    pub title: String,
+    /// La hora de inicio del bloque, de 0 a 23.
+    pub hour: i64,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export, export_to = "index.ts")]
 pub struct EventMapNavigateRequested {
@@ -275,6 +285,7 @@ pub struct EventMap {
     pub catalog_updated: EventMapCatalogUpdated,
     pub preference_changed: EventMapPreferenceChanged,
     pub time_format_changed: TimeFormat,
+    pub card_reminder_due: EventMapCardReminderDue,
 }
 
 #[derive(TS)]
