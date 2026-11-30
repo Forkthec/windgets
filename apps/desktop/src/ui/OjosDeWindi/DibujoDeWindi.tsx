@@ -4,6 +4,7 @@ import { COLOR_DE_LOS_OJOS, OjosDeWindi, type EstadoDeLosOjos } from './OjosDeWi
 // (MB-27). Colores fijos (D2/C7): cuerpo «Amarillo» #FFCA22 con trazo `borde` 1,5 (la única variable), boca #27152B.
 // Sin conexión o con error, la boca es recta. Las ondas, el punto de propuesta y el botón de 48 son de MB-05 (C3-03).
 export const AMARILLO_DE_WINDI = '#FFCA22';
+export const CUADRO_DE_WINDI = '-0.5 12.5 52 52';
 
 export interface DibujoDeWindiProps {
   tamano: number;
@@ -24,7 +25,8 @@ export function DibujoDeWindi({
       data-testid="windi-dibujo"
       width={tamano}
       height={tamano}
-      viewBox="0 0 48 48"
+      // El cuerpo va de x = 0,8 a 50,7 y de y = 14 a 62,9: el recuadro lo contiene entero, con su trazo.
+      viewBox={CUADRO_DE_WINDI}
       aria-hidden="true"
     >
       <path

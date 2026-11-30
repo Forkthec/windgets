@@ -866,11 +866,10 @@ describe('HE-02-HU13 · Cancelar los cambios sin guardar', () => {
   }
 
   /**
-   * Elige otra pantalla en el Menú principal y devuelve el mensaje que aparece. RD-42: en esta pantalla el menú se
+   * Elige otra pantalla en el Menú principal y devuelve el mensaje que aparece. P131: el menú está siempre a la vista; antes se
    * muestra con «Personalización».
    */
   async function salir() {
-    fireEvent.click(screen.getByRole('button', { name: 'Personalización' }));
     fireEvent.click(within(menu()).getByRole('button', { name: 'Planificador diario' }));
     return screen.findByRole('dialog');
   }
@@ -1537,7 +1536,6 @@ describe('RD-83 · Personalización: ninguna acción falla en silencio', () => {
       value: { dirty: true, applied_unsaved: false, theme_name: 'Mi tema' },
     }));
     nucleo.responder('theme_draft_discard', falla);
-    fireEvent.click(screen.getByRole('button', { name: 'Personalización' }));
     const menu = screen.getByRole('navigation', { name: 'Menú principal' });
     fireEvent.click(within(menu).getByRole('button', { name: 'Planificador diario' }));
     const dialogo = await screen.findByRole('dialog');

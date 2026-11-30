@@ -389,66 +389,6 @@ body[data-sesion] .wg-confirmacion .wg-boton:not(.wg-boton--principal) {
   }
 }
 
-/* ---------- Pantalla completa: Personalización del wallpaper (RD-42; Figma 91:1638, 1360 × 850) ---------- */
-body[data-sesion] .wg-ventana-principal--completa {
-  display: flex;
-  flex-direction: column;
-  grid-template-columns: none;
-}
-/* 91:1639 «windgets» (27 px negrita) en x = 38, 91:1640 «Personalización» (16 px peso 500, selección) en x = 220 y
- * 91:1641 «Sincronizado» (15 px) a la derecha, en y ≈ 30. */
-.wg-cabecera-completa {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  height: 32px;
-  margin: 22px 43px 0 38px;
-}
-.wg-cabecera-completa__marca {
-  width: 182px;
-  color: var(--wg-tinta);
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 32px;
-}
-.wg-cabecera-completa__seccion {
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--wgm-seleccion-texto);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.wg-cabecera-completa__seccion:focus-visible {
-  outline: 2px solid var(--wgm-seleccion-texto);
-  outline-offset: 2px;
-}
-.wg-cabecera-completa .wg-indicador-sincronizacion {
-  margin-left: auto;
-  font-size: 15px;
-}
-/* `position: relative` aquí y en la tarjeta: los textos ocultos (`.wg-oculto`, absolutos) quedan dentro del área que se
-   desplaza y no alargan la página. */
-.wg-ventana-principal__completa {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-}
-@media (width < 1000px) {
-  .wg-cabecera-completa {
-    margin-inline: 24px;
-  }
-  .wg-cabecera-completa__marca {
-    width: auto;
-    margin-right: 24px;
-  }
-}
-
 /* ---------- Ventanas emergentes (RD-50, RD-51; Figma 84:514, 84:550, 84:594) ---------- */
 /* RD-72 (D-23; reemplaza RD-34 y RD-50 en ese punto): las acciones abajo a la derecha, la principal a la derecha. */
 body[data-sesion] .wg-emergente__acciones {
@@ -496,7 +436,15 @@ body[data-sesion] .wg-formulario--tarjeta {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 16px 24px;
-  min-width: min(700px, calc(100vw - 120px));
+  /* P131: la ventana mide 560 (PL-11); el mínimo de 700 de antes la desbordaba hacia los lados. */
+  min-width: 0;
+}
+body[data-sesion] .wg-formulario--tarjeta > * {
+  min-width: 0;
+}
+/* P131: las opciones que no caben en su columna bajan de línea. */
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] {
+  flex-wrap: wrap;
 }
 .wg-formulario__celda {
   display: flex;
@@ -636,4 +584,51 @@ body[data-sesion] .wg-formulario--tarjeta {
   inset: 0;
   z-index: 899;
   background: var(--wg-velo, rgb(0 0 0 / 40%));
+}
+
+/* P131: el indicador de sincronización de Personalización, que no usa el encabezado de pantalla. */
+.wg-solo-sincronizacion {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  padding: 12px 24px 0;
+}
+/* P131: contraído (56 px), el botón va debajo del logo; al lado quedaban encimados. */
+.wg-ventana-principal--menu-contraido .wg-menu__cabeza {
+  height: 78px;
+}
+.wg-ventana-principal--menu-contraido .wg-menu__marca {
+  top: 12px;
+  left: 16px;
+}
+.wg-ventana-principal--menu-contraido .wg-menu__ocultar {
+  top: 44px;
+  left: 13px;
+}
+.wg-ventana-principal--menu-contraido .wg-menu__navegacion {
+  padding-top: 8px;
+}
+/* P131: las barras de desplazamiento toman los colores del tema, no el gris del sistema. */
+body[data-sesion] * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--wg-accion) 70%, transparent) transparent;
+}
+/* P131: la fecha y su botón de calendario van en la misma línea, a la altura del campo. */
+body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 4px;
+}
+body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha > .wg-campo {
+  flex: 1;
+  min-width: 0;
+}
+body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha > .wg-selector-fecha {
+  margin: 24px 0 0;
+}
+/* P131: el título «Bloque horario» ocupa su propia línea (un `legend` no obedece la rejilla). */
+body[data-sesion] .wg-formulario--tarjeta .wg-formulario__bloque > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0;
 }

@@ -160,7 +160,17 @@ export function Personalization() {
   }, [avisarLectura, invocar, leerPaletas, leerTemas]);
 
   // Los temas guardados cambian al guardar, crear o eliminar uno (EV-12 `themes_changed`).
-  useEffect(() => escuchar('themes_changed', () => void leerTemas()), [escuchar, leerTemas]);
+  useEffect(
+    () =>
+      escuchar('themes_changed', () => {
+        void leerTemas();
+        // P131: si la vista previa se abrió antes de la primera descarga, pasa al tema que acaba de llegar.
+        void invocar('theme_draft_open', {}).then((r) => {
+          if (r.ok) setBorrador(r.value);
+        });
+      }),
+    [escuchar, invocar, leerTemas],
+  );
 
   // HE-02-HU03-ET11: la ruta local de la imagen de fondo propia o del catálogo del tema en edición.
   const recursoDeImagen =

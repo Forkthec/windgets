@@ -421,12 +421,30 @@ impl ServicioDePersonalizacion {
         user_id: &str,
         theme_id: Option<&str>,
     ) -> Result<ThemeDraftView, AppError> {
-        if let Some(borrador) = self.con_borrador(|b| b.clone())
+        let anterior = self.con_borrador(|b| b.clone());
+        // P131: abierta antes de la primera descarga, la vista previa es del tema provisional. Cuando ya llegó el
+        // tema aplicado de la cuenta, pasa a él; si no, aplicar o guardar intentaba crear otro «Mi tema» y fallaba.
+        let llego_el_tema = match &anterior {
+            Some(b) if b.theme_id == TEMA_INICIAL_VIRTUAL => {
+                Self::aplicado(base, user_id).await?.is_some()
+            }
+            _ => false,
+        };
+        if let Some(borrador) = &anterior
+            && !llego_el_tema
             && theme_id.is_none_or(|id| id == borrador.theme_id)
         {
             return Ok(borrador.vista());
         }
-        let nuevo = self.cargar(base, user_id, theme_id).await?;
+        let theme_id = theme_id.filter(|id| !(llego_el_tema && *id == TEMA_INICIAL_VIRTUAL));
+        let mut nuevo = self.cargar(base, user_id, theme_id).await?;
+        // Lo que la persona ya había cambiado en el tema provisional no se pierde.
+        if let Some(b) = anterior
+            && llego_el_tema
+            && b.dirty()
+        {
+            nuevo.contenido = b.contenido;
+        }
         let vista = nuevo.vista();
         self.con_borrador(|b| *b = Some(nuevo));
         Ok(vista)
