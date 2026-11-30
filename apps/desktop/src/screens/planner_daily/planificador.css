@@ -117,6 +117,7 @@ body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily']
 
 /* La lista en (201, 186): filas de 529 × 44 con paso 46; toma el alto que queda y se desplaza por dentro. */
 .wg-columna__tarjetas.wg-planificador {
+  position: relative; /* A-19: referencia de la línea de inserción */
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -275,4 +276,31 @@ body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily']
 }
 .wg-proximas__aviso > p {
   margin: 0;
+}
+
+/* PL-01a (S6) · Arrastre en la lista: la línea de inserción de 518 × 3 en `detalle` (Figma 217:11426; A-19), que se
+ * mueve solo con `transform`, y el asentamiento de las filas al soltar (A-18). */
+.wg-planificador__insercion {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  z-index: 2;
+  width: min(518px, calc(100% - 4px));
+  height: 3px;
+  background: var(--wg-detalle, var(--wg-accion));
+  pointer-events: none;
+  transition:
+    opacity var(--dur-medio) var(--ease-salida),
+    transform var(--dur-medio) var(--ease-salida);
+}
+@starting-style {
+  .wg-planificador__insercion {
+    opacity: 0;
+  }
+}
+.wg-planificador__fila.wg-asentando {
+  transition:
+    transform var(--dur-medio) var(--ease-salida),
+    box-shadow var(--dur-corto) var(--ease-salida),
+    outline-color var(--dur-instante) var(--ease-salida);
 }

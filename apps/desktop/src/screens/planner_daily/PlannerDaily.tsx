@@ -1,3 +1,4 @@
+import { DndContext, PointerSensor, useDraggable, useSensor, useSensors } from '@dnd-kit/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Label, PlannerItem, PlannerSummary, PlannerToday, ScreenParams } from '@/types';
 import { Boton } from '@/ui/Boton/Boton';
@@ -11,6 +12,7 @@ import './planificador.css';
 import { ProximasAVencer } from './ProximasAVencer';
 import { Saludo } from './Saludo';
 import { useVentanasDeTarjeta } from '../tarjeta/useVentanasDeTarjeta';
+import { ACCESIBILIDAD_DEL_ARRASTRE, useArrastreDeLaLista } from './useArrastreDeLaLista';
 
 // P-PLA-01 Planificador diario, la pantalla principal (Menú principal > Planificador > Planificador diario;
 // HE-12-HU01). Las tarjetas vienen del Núcleo (IPC-CARD-08), que lee solo la base local: sin conexión muestra
@@ -39,6 +41,8 @@ interface ElementoProps {
   etiquetas: ReadonlyMap<string, Label>;
   alAbrir: (id: string) => void;
   alCompletar: (id: string, completada: boolean) => void;
+  /** A-18: el `transform` con el que se soltó la fila, mientras el Núcleo responde. */
+  retenida: string | undefined;
 }
 
 /**
@@ -51,8 +55,12 @@ export function detalleDeLaFila(item: PlannerItem, etiquetas: ReadonlyMap<string
 
 // PL-01 (huella 204-622): fila de 44 con la barra de la etiqueta a la izquierda, la casilla, y el título sobre la hora
 // y el detalle; la prioridad (RD-39) y la «i» al final.
-function Elemento({ item, etiquetas, alAbrir, alCompletar }: ElementoProps) {
+function Elemento({ item, etiquetas, alAbrir, alCompletar, retenida }: ElementoProps) {
   const { card, hour } = item;
+  // PL-01a (S6): la fila se arrastra para cambiar su hora.
+  const arrastre = useDraggable({ id: card.id });
+  const { transform } = arrastre;
+  const desplazada = transform ? `translate(${transform.x}px, ${transform.y}px)` : retenida;
   // La barra lleva el color de la primera etiqueta; el nombre va escrito en el detalle.
   const etiqueta = card.label_ids.flatMap((id) => etiquetas.get(id) ?? [])[0];
   return (
@@ -60,8 +68,14 @@ function Elemento({ item, etiquetas, alAbrir, alCompletar }: ElementoProps) {
     // HE-12-HU02-ET01 (P26): un clic en el borde vacío de la tarjeta, fuera de la casilla y de la «i», también la
     // alterna. La casilla sigue siendo el control del teclado.
     <li
-      className={`wg-tarjeta wg-fila wg-planificador__fila${card.is_completed ? ' wg-tachada' : ''}`}
+      ref={arrastre.setNodeRef}
+      className={`wg-tarjeta wg-fila wg-planificador__fila${card.is_completed ? ' wg-tachada' : ''}${
+        arrastre.isDragging || retenida ? ' wg-tarjeta--arrastrada' : ''
+      }`}
       data-testid={`planificador-fila-${card.id}`}
+      data-asentar={card.id}
+      style={desplazada ? { transform: desplazada } : undefined}
+      {...arrastre.listeners}
       onClick={(e) => {
         if (e.target === e.currentTarget) alCompletar(card.id, !card.is_completed);
       }}
@@ -97,6 +111,7 @@ function Elemento({ item, etiquetas, alAbrir, alCompletar }: ElementoProps) {
         type="button"
         className="wg-boton wg-boton-informacion"
         aria-label={`Ver detalle de ${card.title}`}
+        onPointerDown={(e) => e.stopPropagation()}
         onClick={() => alAbrir(card.id)}
       >
         i
@@ -224,6 +239,10 @@ export function PlannerDaily() {
     return () => pendientes.forEach((t) => clearTimeout(t));
   }, []);
 
+  // PL-01a (S6): arrastrar empieza al desplazar el puntero unos píxeles, así un clic sigue marcando la tarjeta.
+  const arrastre = useArrastreDeLaLista(dia, leer);
+  const sensores = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+
   // A-32 (PL-01): el esqueleto sale si la carga pasa de 200 ms y, visible, dura al menos 300.
   const esqueleto = useEsqueleto(dia === null);
 
@@ -260,28 +279,47 @@ export function PlannerDaily() {
                 {/* HE-12-HU03-ET06: sin tarjetas no hay resumen. */}
                 <Resumen summary={dia.summary} />
                 {/* ET02, ET03: por hora y después las sin hora, como las ordena el Núcleo. */}
-                <ul
-                  className="wg-columna__tarjetas wg-planificador"
-                  aria-label="Tarjetas de hoy"
-                  data-testid="planificador-lista"
+                <DndContext
+                  sensors={sensores}
+                  accessibility={ACCESIBILIDAD_DEL_ARRASTRE}
+                  {...arrastre.manejadores}
                 >
-                  {dia.items.map((item) => (
-                    <Elemento
-                      key={item.card.id}
-                      item={
-                        elegidas.has(item.card.id)
-                          ? {
-                              ...item,
-                              card: { ...item.card, is_completed: elegidas.get(item.card.id) === true },
-                            }
-                          : item
-                      }
-                      etiquetas={etiquetas}
-                      alAbrir={tarjetas.abrirDetalle}
-                      alCompletar={completar}
-                    />
-                  ))}
-                </ul>
+                  <ul
+                    ref={arrastre.lista}
+                    className="wg-columna__tarjetas wg-planificador"
+                    aria-label="Tarjetas de hoy"
+                    data-testid="planificador-lista"
+                  >
+                    {dia.items.map((item) => (
+                      <Elemento
+                        key={item.card.id}
+                        item={
+                          elegidas.has(item.card.id)
+                            ? {
+                                ...item,
+                                card: { ...item.card, is_completed: elegidas.get(item.card.id) === true },
+                              }
+                            : item
+                        }
+                        etiquetas={etiquetas}
+                        alAbrir={tarjetas.abrirDetalle}
+                        alCompletar={completar}
+                        retenida={
+                          arrastre.retenida?.id === item.card.id ? arrastre.retenida.transform : undefined
+                        }
+                      />
+                    ))}
+                    {/* A-19: dónde caería la fila que se arrastra. */}
+                    {arrastre.linea !== null && (
+                      <li
+                        className="wg-planificador__insercion"
+                        data-testid="planificador-linea-insercion"
+                        aria-hidden="true"
+                        style={{ transform: `translateY(${arrastre.linea}px)` }}
+                      />
+                    )}
+                  </ul>
+                </DndContext>
               </>
             )}
           </div>

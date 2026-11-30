@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 18:54 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el domingo 29-nov-2026, 19:08 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P70. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -8,11 +8,10 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `a01fec1` (P69: PL-01c y el arreglo de foco). Los PR #87 a #93 se fusionaron con squash el 29-nov; la
-  persona dio permiso para fusionar con la CI en verde y seguir con la cola. Ese permiso fue para esa sesión: en una
-  nueva, vuelve a preguntar.
-- P70: rama `paso-70-planificador-fecha` con PL-01br, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 53 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- `main` en `f83e146`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
+  ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
+- En curso: rama `paso-71-arrastre-planificador` con PL-01a, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 54 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -27,6 +26,7 @@ cualquier apunte**.
 | #91 | PL-01 | Base del Planificador diario: saludo, resumen, filas y esqueleto | RD-136 |
 | #92 | PL-01ar | Códigos de fecha y hora que no existen al asignar un bloque | — |
 | #93 | PL-01c | «Próximas a vencer» y el foco al cerrar una ventana | RD-137 |
+| P71 | PL-01a | Arrastrar una fila del Planificador diario le cambia la hora, con línea de inserción | RD-138 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en

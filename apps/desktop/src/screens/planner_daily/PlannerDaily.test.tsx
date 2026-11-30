@@ -147,7 +147,7 @@ describe('HE-12-HU01 · Planificador diario', () => {
     // ET12 (D-214): se crea con las reglas de HE-07-HU01, en Por hacer, y aparece en la lista.
     expect(llamadasA(nucleo, 'card_create')).toHaveLength(1);
     expect(nucleo.tarjetas.find((t) => t.title === 'Comprar pan')?.column_id).toBe(POR_HACER.id);
-    expect(screen.getByRole('status').textContent).toContain('Tarjeta creada.');
+    expect(mensajes()).toContain('Tarjeta creada.');
     expect(lista()).toEqual(['Comprar pan']);
   });
 });
@@ -297,6 +297,15 @@ describe('PL-01c · Próximas a vencer (S12, RD-98)', () => {
     expect(nombres()).toEqual([]);
   });
 });
+/** Los mensajes de la aplicación; la región de anuncios del arrastre (dnd-kit) también tiene rol de estado. */
+function mensajes() {
+  return screen
+    .queryAllByRole('status')
+    .filter((e) => !e.id.startsWith('DndLiveRegion'))
+    .map((e) => e.textContent)
+    .join(' ');
+}
+
 /** Alterna la casilla de completada de una tarjeta. */
 /** Espera a que la casilla envíe su valor (§3.1: 300 ms después del último clic). */
 async function esperarEnvio() {
@@ -345,7 +354,7 @@ describe('HE-12-HU02 · Casilla de completada en el planificador diario', () => 
     // ET02: en Hecho. ET05: tachada. ET07: el mensaje de resultado (RT-04).
     expect(pagar.column_id).toBe(HECHO.id);
     expect(tachada('Pagar la luz')).toBe(true);
-    expect(screen.getByRole('status').textContent).toContain('¡Bien hecho! Tarjeta completada.');
+    expect(mensajes()).toContain('¡Bien hecho! Tarjeta completada.');
   });
 
   it('HE-12-HU02-CA02 · Desmarcar una tarjeta completada', async () => {
@@ -356,7 +365,7 @@ describe('HE-12-HU02 · Casilla de completada en el planificador diario', () => 
     // ET03: vuelve a En progreso, sin tachar y sin mensaje.
     expect(pagar.column_id).toBe(EN_PROGRESO.id);
     expect(tachada('Pagar la luz')).toBe(false);
-    expect(screen.queryByRole('status')).toBeNull();
+    expect(mensajes()).toBe('');
   });
 
   it('HE-12-HU02-CA03 · Desmarcar una tarjeta cuya columna anterior fue eliminada', async () => {
