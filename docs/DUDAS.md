@@ -536,6 +536,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **MG-06 · `layout_preset`** · La tabla de S13 lo incluye, pero no hay columna y las posiciones de «Reloj a la derecha» y «Kanban centrado» no están medidas. Valor usado: fuera de MG-06; lo construye PW-13 con sus medidas. Destino: PW-13.
 - **MG-06 · forma sin tipo cerrado en el parche** · Para responder `widget_shape.invalid` y no un error de formato, `widget_shape` llega como texto y Oscurecer y Desenfocar como número. Valor usado: así; `ThemeContent` sí usa la lista cerrada `WidgetShape`. Destino: ninguno.
 - **MG-06 · aplicar copia las columnas nuevas** · `theme_apply` usa la misma lista de columnas que el guardado, así que la copia aplicada ya lleva forma, sombra, Oscurecer y Desenfocar. Valor usado: así; MG-07r agrega su prueba. Destino: MG-07r.
+- **PW-14 · valores usados** · El texto de un guardado que falla sigue siendo el del Núcleo y no `ORGANIZAR_WIDGETS_FALLIDO`; la píldora mide hasta 480 y no se ajusta a la miga; el título va sobre una tarjeta para leerse sobre cualquier fondo (PROPUESTA); «Sin widgets activos» y su ayuda son PROPUESTA. Destino: Paula.
 
 ### Configuración (CF)
 - **CF-03 · texto del fallo al leer el inicio automático** · `autostart_get` no declara errores (IPC-DESK-10), pero el transporte puede fallar (R06) y la spec pide un texto propio PROPUESTA. Valor usado: «No pudimos leer el inicio automático. Intenta de nuevo.» (`NO_PUDIMOS_LEER_EL_INICIO_AUTOMATICO`, aviso de Error). Destino: Paula.

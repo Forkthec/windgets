@@ -138,12 +138,14 @@ async function soltar(elemento: HTMLElement) {
 describe('HE-05-HU01 · Abrir la pantalla de edición', () => {
   it('HE-05-HU01-CA01 · Abrir la pantalla de edición', async () => {
     const pantalla = await abrir(nucleo([RELOJ, TAREAS]));
-    // ET04: la barra superior con el texto y «Guardar» y «Cancelar»; sin menú principal (ET01).
+    // ET04 y PW-14: la instrucción arriba y la barra flotante con «Cancelar» y «Listo»; sin menú principal (ET01).
     const barra = within(pantalla).getByRole('toolbar', { name: 'Barra de edición' });
     expect(
-      within(barra).getByText('Arrastra los widgets para moverlos o desde su esquina para cambiar su tamaño'),
+      within(pantalla).getByText(
+        'Arrastra los widgets para moverlos o desde su esquina para cambiar su tamaño',
+      ),
     ).toBeTruthy();
-    expect(within(barra).getByRole('button', { name: 'Guardar' })).toBeTruthy();
+    expect(within(barra).getByRole('button', { name: 'Listo' })).toBeTruthy();
     expect(within(barra).getByRole('button', { name: 'Cancelar' })).toBeTruthy();
     expect(screen.queryByRole('navigation', { name: 'Menú principal' })).toBeNull();
     // ET02, ET03: los widgets activos en su posición y tamaño reales, con el borde de edición.
@@ -368,7 +370,7 @@ describe('HE-05-HU04 · Guardar la distribución (pantalla de edición)', () => 
     await abrir(n);
     await arrastrar(widget('Reloj'), 0, 500);
     await soltar(widget('Reloj'));
-    fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Listo' }));
     // ET01, ET02: el Núcleo guarda en el tema aplicado y cierra la pantalla de edición.
     await waitFor(() => expect(n.de('layout_edit_save')).toEqual([{}]));
   });
@@ -427,7 +429,7 @@ describe('HE-05-HU02 a HU04 · Distribución a escala', () => {
     await screen.findByRole('main', { name: 'Pantalla de edición' });
     await arrastrar(widget('Reloj'), 0, 500);
     await soltar(widget('Reloj'));
-    fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Listo' }));
     await act(async () => {
       await Promise.resolve();
     });
@@ -452,7 +454,7 @@ describe('HE-05-HU02 a HU04 · Distribución a escala', () => {
     await soltar(widget('Reloj'));
     expect(screen.getByRole('alert').textContent).toBe(mensaje);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Listo' }));
     });
     expect(screen.getByRole('alert').textContent).toBe(mensaje);
     expect(screen.getByRole('main', { name: 'Pantalla de edición' })).toBeTruthy();
@@ -568,7 +570,7 @@ describe('RD-83 · Pantalla de edición', () => {
   }
 
   it.each([
-    ['«Guardar»', 'layout_edit_save', 'Guardar'],
+    ['«Guardar»', 'layout_edit_save', 'Listo'],
     ['«Cancelar»', 'layout_edit_cancel', 'Cancelar'],
   ])('RD-83 · %s sin texto muestra el genérico', async (_, comando, opcion) => {
     await abrir(conFalla(comando));
@@ -577,5 +579,22 @@ describe('RD-83 · Pantalla de edición', () => {
     });
     expect(screen.getByRole('alert').textContent).toBe('Ocurrió un error inesperado. Intenta de nuevo.');
     expect(screen.getByRole('main', { name: 'Pantalla de edición' })).toBeTruthy();
+  });
+});
+
+describe('PW-14 · Avisos de Organizar widgets', () => {
+  it('al superponer dos widgets sale el aviso y se puede cerrar', async () => {
+    await abrir(nucleo([RELOJ, TAREAS], { mover: () => ({ rect: RELOJ, collided: true }) }));
+    await arrastrar(widget('Reloj'), TAREAS.x - RELOJ.x, TAREAS.y - RELOJ.y);
+    expect(screen.getByTestId('organizar-aviso').textContent).toContain('Los widgets se superponen.');
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
+    });
+    expect(screen.queryByTestId('organizar-aviso')).toBeNull();
+  });
+
+  it('sin widgets activos lo explica', async () => {
+    await abrir(nucleo([]));
+    expect(screen.getByTestId('organizar-vacio').textContent).toContain('Sin widgets activos');
   });
 });
