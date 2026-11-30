@@ -1,17 +1,18 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 18:43 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P69. La anterior (P60 a P63) anotó las 16:45 del mismo día.
+Actualizado el domingo 29-nov-2026, 18:54 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P70. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
 cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `9f7c1f7` (P68: PL-01ar). Los PR #87 a #92 se fusionaron con squash el 29-nov; la persona dio permiso para
-  fusionar con la CI en verde y seguir con la cola. Ese permiso fue para esa sesión: en una nueva, vuelve a preguntar.
-- P69: rama `paso-69-proximas` con PL-01c y el arreglo de foco, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 52 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- `main` en `a01fec1` (P69: PL-01c y el arreglo de foco). Los PR #87 a #93 se fusionaron con squash el 29-nov; la
+  persona dio permiso para fusionar con la CI en verde y seguir con la cola. Ese permiso fue para esa sesión: en una
+  nueva, vuelve a preguntar.
+- P70: rama `paso-70-planificador-fecha` con PL-01br, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 53 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -25,6 +26,7 @@ cualquier apunte**.
 | #90 | — (defecto de AN-05) | La tarjeta que se arrastra en el Kanban se ve entera | RD-135 |
 | #91 | PL-01 | Base del Planificador diario: saludo, resumen, filas y esqueleto | RD-136 |
 | #92 | PL-01ar | Códigos de fecha y hora que no existen al asignar un bloque | — |
+| #93 | PL-01c | «Próximas a vencer» y el foco al cerrar una ventana | RD-137 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -82,7 +84,7 @@ Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abi
 
 | Pieza | Talla | Nota |
 |---|---|---|
-| PL-01a, PL-01br, PL-01b | M | Arrastre en la lista (TypeScript, con la línea de inserción), `date` en `planner_get_today` (Rust) y el mini calendario |
+| PL-01b, PL-01a | M | Mini calendario con `diaElegido` (debajo del panel) y arrastre en la lista con la línea de inserción |
 | PW-12r | L | `WidgetPatch` en Rust (columnas de `theme_widget` de la 0013) |
 | AC-ESC, WI-04 | — | Libres según P59; revalida |
 

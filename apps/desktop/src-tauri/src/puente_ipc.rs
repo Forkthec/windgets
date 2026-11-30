@@ -31,9 +31,9 @@ use crate::tipos::{
     Connectivity, EntityChange, ErrorCode, EventMapAuthGoogleResultStatus,
     EventMapConnectivityChanged, EventMapSessionChanged, EventMapSessionChangedReason,
     EventMapSessionChangedState, ImageImportParams, ImageImportResult, IpcErr, IpcOk, IpcResult,
-    KanbanWidgetData, Label, LabelCreateParams, NoParams, OriginKind, PlannerToday, SessionInfo,
-    ThemeDraftOpenParams, ThemeDraftResetParams, ThemeDraftSelectParams, ThemeDraftStatus,
-    ThemeDraftUpdateParams, ThemeDraftView, ThemeSummary,
+    KanbanWidgetData, Label, LabelCreateParams, NoParams, OriginKind, PlannerGetTodayParams,
+    PlannerToday, SessionInfo, ThemeDraftOpenParams, ThemeDraftResetParams, ThemeDraftSelectParams,
+    ThemeDraftStatus, ThemeDraftUpdateParams, ThemeDraftView, ThemeSummary,
 };
 use crate::tipos::{
     AppliedThemeView, ApplyMode, AssetResolveParams, AssetResolveResult,
@@ -2557,15 +2557,20 @@ pub async fn card_assign_time_block(
     Ok(con_mensaje(r))
 }
 
-/// IPC-CARD-08 `planner_get_today` (HE-12-HU01): el planificador diario de hoy.
+/// IPC-CARD-08 `planner_get_today` (HE-12-HU01): el planificador diario de hoy o, con `date`, de ese día (S11).
 #[tauri::command]
 pub async fn planner_get_today(
     nucleo: State<'_, Nucleo>,
-    params: NoParams,
+    params: PlannerGetTodayParams,
 ) -> Result<IpcResult<PlannerToday>, ()> {
-    let _ = params;
+    let dia = params.date.as_ref().map(|d| d.0.as_str());
     Ok(leido(match usuario(&nucleo) {
-        Ok(user_id) => nucleo.planificador.planificador_de_hoy(&user_id).await,
+        Ok(user_id) => {
+            nucleo
+                .planificador
+                .planificador_del_dia(&user_id, dia)
+                .await
+        }
         Err(e) => Err(e),
     }))
 }

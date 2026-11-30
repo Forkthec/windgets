@@ -244,3 +244,41 @@ fn rd_98_un_limite_fuera_de_1_a_3_es_limit_out_of_range() {
         );
     }
 }
+
+#[test]
+fn pl_01br_con_date_lee_ese_dia_con_sus_horas_y_su_resumen() {
+    // S11: las tarjetas con fecha límite ese día y las de un bloque de ese día; la hora es la de ese día.
+    let servicio = con_semilla();
+    tarjeta_en(&servicio, POR_HACER, "Vence el 20", "2026-11-20", 1024.0);
+    let bloque = tarjeta_en(&servicio, POR_HACER, "Bloque el 20", "2026-11-25", 2048.0);
+    con_bloque(&servicio, &bloque, "2026-11-20", 9);
+    tarjeta_en(&servicio, POR_HACER, "De hoy", "2026-11-14", 3072.0);
+    let dia = bloquear(servicio.planificador_del_dia(USUARIO, Some("2026-11-20"))).unwrap();
+    assert_eq!(dia.date, DateIso("2026-11-20".into()));
+    assert_eq!(
+        lista(&dia),
+        [
+            ("Bloque el 20".to_string(), Some(9)),
+            ("Vence el 20".to_string(), None),
+        ]
+    );
+    assert_eq!((dia.summary.total, dia.summary.completed), (2, 0));
+    // Sin `date`, y con la de hoy, es el planificador de hoy.
+    let hoy = bloquear(servicio.planificador_del_dia(USUARIO, Some("2026-11-14"))).unwrap();
+    assert_eq!(lista(&hoy), lista(&de_hoy(&servicio)));
+}
+
+#[test]
+fn pl_01br_un_dia_pasado_se_puede_leer_y_una_fecha_que_no_existe_responde_su_codigo() {
+    let servicio = con_semilla();
+    let pasada = bloquear(servicio.planificador_del_dia(USUARIO, Some("2026-11-01"))).unwrap();
+    assert!(pasada.items.is_empty());
+    assert_eq!(pasada.summary.total, 0);
+    for mala in ["2026-13-40", "", "14/11/2026"] {
+        let e = bloquear(servicio.planificador_del_dia(USUARIO, Some(mala)))
+            .err()
+            .unwrap();
+        assert_eq!(e.code, ErrorCode::DueDateInvalid, "{mala}");
+        assert_eq!(e.field.as_deref(), Some("date"));
+    }
+}

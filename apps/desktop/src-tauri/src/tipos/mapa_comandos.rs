@@ -158,7 +158,7 @@ pub struct CommandMapCardSetCompleted {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export, export_to = "index.ts")]
 pub struct CommandMapPlannerGetToday {
-    pub params: NoParams,
+    pub params: PlannerGetTodayParams,
     pub result: PlannerToday,
 }
 

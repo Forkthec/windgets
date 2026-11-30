@@ -1449,16 +1449,36 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
     /// rediseno_final_backend.md §3.5: el desempate es la creación y el id, no `position`, que cambia al mover la
     /// tarjeta a Hecho: completar una tarjeta ya no la cambia de lugar.
     pub async fn planificador_de_hoy(&self, user_id: &str) -> Result<PlannerToday, AppError> {
-        let hoy = self.calendario.hoy().format("%Y-%m-%d").to_string();
+        self.planificador_del_dia(user_id, None).await
+    }
+
+    /// PL-01br (S11): el mismo planificador para el día `pedido` (el mini calendario); sin él, hoy. Una fecha que no
+    /// existe responde `due_date.invalid` en `date`. «Vencida» se sigue contando respecto de hoy.
+    pub async fn planificador_del_dia(
+        &self,
+        user_id: &str,
+        pedido: Option<&str>,
+    ) -> Result<PlannerToday, AppError> {
+        let elegido = match pedido {
+            None => self.calendario.hoy(),
+            Some(valor) => fecha(valor).ok_or_else(|| {
+                error(
+                    ErrorCode::DueDateInvalid,
+                    messages::FECHA_INVALIDA,
+                    Some("date"),
+                )
+            })?,
+        };
+        let del_dia = elegido.format("%Y-%m-%d").to_string();
         let pool = self.base.pool().await.map_err(de_sqlx)?;
         let filas = sqlx::query(&format!(
             "{SELECT_TARJETA} WHERE c.user_id = ? AND (c.due_date = ? OR c.scheduled_date = ?) \
              ORDER BY c.scheduled_date = ? DESC, c.scheduled_hour, c.created_at, c.id"
         ))
         .bind(user_id)
-        .bind(&hoy)
-        .bind(&hoy)
-        .bind(&hoy)
+        .bind(&del_dia)
+        .bind(&del_dia)
+        .bind(&del_dia)
         .fetch_all(pool)
         .await
         .map_err(de_sqlx)?;
@@ -1471,7 +1491,7 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
                 tarjeta_de_fila(fila, etiquetas.get(&id).cloned().unwrap_or_default(), dia)
                     .map_err(de_sqlx)?;
             let hora = (tarjeta.scheduled_date.as_ref().map(|d| d.0.as_str())
-                == Some(hoy.as_str()))
+                == Some(del_dia.as_str()))
             .then(|| tarjeta.scheduled_hour.clone())
             .flatten();
             items.push(PlannerItem {
@@ -1490,7 +1510,7 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
             (completadas as f64 * 100.0 / total as f64).round()
         };
         Ok(PlannerToday {
-            date: DateIso(hoy),
+            date: DateIso(del_dia),
             items,
             summary: PlannerSummary {
                 total,

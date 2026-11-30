@@ -160,6 +160,15 @@ pub struct CardListUpcomingParams {
     pub limit: i64,
 }
 
+// PL-01br (S11): sin `date`, el día de hoy.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub struct PlannerGetTodayParams {
+    #[ts(optional)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<DateIso>,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export, export_to = "index.ts")]
 pub struct AgendaDayParams {

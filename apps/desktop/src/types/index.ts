@@ -322,7 +322,7 @@ export type CommandMapMediaSkipPrevious = { params: NoParams, result: null, };
 
 export type CommandMapMediaTogglePlayPause = { params: NoParams, result: null, };
 
-export type CommandMapPlannerGetToday = { params: NoParams, result: PlannerToday, };
+export type CommandMapPlannerGetToday = { params: PlannerGetTodayParams, result: PlannerToday, };
 
 export type CommandMapPreferenceGet = { params: NoParams, result: Preference, };
 
@@ -660,6 +660,8 @@ export type PlacementVariant1Kind = "end";
 export type PlacementVariant2 = { kind: PlacementVariant2Kind, card_id: Uuid, };
 
 export type PlacementVariant2Kind = "before";
+
+export type PlannerGetTodayParams = { date?: DateIso, };
 
 export type PlannerItem = { card: Card, hour: Hour | null, };
 
