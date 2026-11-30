@@ -192,8 +192,9 @@ body[data-sesion] .wg-menu {
   line-height: 23px;
   white-space: nowrap;
 }
+/* RD-200: contraído, el logo y la flecha van centrados en la barra de 56 px, uno sobre otro, en el eje de los iconos. */
 .wg-ventana-principal--menu-contraido .wg-menu__marca {
-  left: 3px;
+  left: 16px;
 }
 .wg-menu__simbolo {
   flex: none;
@@ -216,8 +217,9 @@ body[data-sesion] .wg-menu {
   cursor: pointer;
 }
 .wg-ventana-principal--menu-contraido .wg-menu__ocultar {
-  left: 26px;
-  width: 30px;
+  top: 41px;
+  left: 8px;
+  width: 40px;
 }
 .wg-menu__ocultar:hover {
   background: var(--wg-superficie-baja);

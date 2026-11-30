@@ -95,13 +95,13 @@ for (const tamano of TAMANOS) {
         testid: 'barra-logo',
         huella: '204-32252',
         capa: 'Windgets (logo)',
-        caja: { x: 3, y: 15, w: 24, h: 24 },
+        caja: { x: 16, y: 15, w: 24, h: 24 },
       },
       {
         testid: 'barra-contraer',
         huella: '204-32252',
         capa: 'Ocultar menú',
-        caja: { x: 26, y: 9, w: 30, h: 36 },
+        caja: { x: 8, y: 41, w: 40, h: 36 },
       },
       ...PLANIFICADOR.map(([pantalla], i) => ({
         testid: `barra-opcion-${pantalla}`,
