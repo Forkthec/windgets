@@ -185,9 +185,9 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | WI-01 | Panel vacío: sin ilustración ni rótulo en el chat, radios, foco D6 | M | WI-01 (`:57`; diff `:92-98`) | `Windi.tsx`, `windi.css` | C3-03 | — | Prueba por CA; geometría 351×551 |
-| [ ] | WI-02 | Mensaje muy largo: contador en error y alto del campo | M | WI-02 (`:103`) | `Windi.tsx`, `windi.css` | WI-01 | — | HU01-CA05 con 2001 caracteres; Enter no envía |
-| [ ] | WI-03 | Escribiendo (puntos animados) | S | WI-03 (`:136`) | `Windi.tsx`, `windi.css` | WI-01 | — | Prueba por CA |
+| [x] | WI-01 | Panel vacío: sin ilustración ni rótulo en el chat, radios, foco D6 | M | WI-01 (`:57`; diff `:92-98`) | `Windi.tsx`, `windi.css` | C3-03 | — | Prueba por CA; geometría 351×551 |
+| [x] | WI-02 | Mensaje muy largo: contador en error y alto del campo | M | WI-02 (`:103`) | `Windi.tsx`, `windi.css` | WI-01 | — | HU01-CA05 con 2001 caracteres; Enter no envía |
+| [x] | WI-03 | Escribiendo (puntos animados) | S | WI-03 (`:136`) | `Windi.tsx`, `windi.css` | WI-01 | — | Prueba por CA |
 | [x] | WI-04 | Errores de Windi (G1a, G1b, G1d); rutas R01, R02, R03, R04 | M | WI-04 (`:168`; diff `:214-221`); `ERRORES_Y_PRUEBAS.md` R01-R04 | `Windi.tsx`, `Propuesta.tsx` | C3-05, SEED-01 | — | Petición real de cada ruta: `label_list` y `windi_get_conversation` rechazados no quedan en silencio |
 | [x] | WI-05 | Propuesta: botones ocultos en Descartada y medidas | M | WI-05 (`:229`) | `Propuesta.tsx`, `windi.css` | WI-04 | — | HU03-CA01, CA04, CA05, CA07 |
 | [x] | WI-06 | Propuestas de Crear, Cambiar y Mover | S | WI-06 (`:289`) | `Propuesta.tsx` | WI-05 | — | HU04, HU05 y HU06: una por CA |
