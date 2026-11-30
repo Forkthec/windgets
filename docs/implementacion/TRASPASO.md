@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 00:59 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el lunes 30-nov-2026, 01:00 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 en adelante (del 29 al 30-nov). La anterior (P60 a P63) anotó las 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -9,8 +9,8 @@ cualquier apunte**.
 ## 1. Estado al cerrar
 
 - `main` en `3669b52`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
-  ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-108-animaciones` con AN-04, WI-11, PR contra `main`. Si sigue abierto, su CI manda.
+  ese permiso a la sesión del 29-nov y el 30-nov pidió fusionar todo sin preguntar (ver §4).
+- En curso: rama `paso-109-manual` con , PR contra `main`. Si sigue abierto, su CI manda.
 - `COLA.md`: 118 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
@@ -64,6 +64,7 @@ cualquier apunte**.
 | P106 | PW-06, PW-06c, PL-15, PW-15 | Confirmaciones de temas y widgets con sus títulos, descarte del Clima y prueba del panel de Windi superpuesto | RD-173 |
 | P107 | PL-EV32 | La aplicación avisa cuando empieza el bloque horario de una tarjeta | RD-174 |
 | P108 | AN-04, WI-11 | El panel de Windi entra y sale animado y «Enviar» tiene su nombre emergente | RD-175 |
+| P109 |  | Traspaso al día: piezas sin cerrar y por qué, fusión de los PR apilados y lista de pruebas manuales | — |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
