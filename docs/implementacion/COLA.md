@@ -153,8 +153,8 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 |---|---|---|---|---|---|---|---|---|
 | [x] | PW-01 | Marco de pasos y barra expandida | L | PW-01 (`:31`; `Personalization.tsx:56`, `:394`, `wallpaper.css:66`) | `Personalization.tsx`, `wallpaper.css`, `Widgets.tsx` | TK-02 | — | Prueba por CA; geometría |
 | [x] | PW-02 | Paso 1 Tema: «Mis temas», marca de cambios, M-04; ruta R10 | S | PW-02 (`:131`); `ERRORES_Y_PRUEBAS.md` R10 (`temaAplicado.ts:61`) | `Themes.tsx`, `Personalization.tsx`, `temaAplicado.ts` | PW-01 | — | Prueba por CA; con `theme_get_applied` rechazado sale `TEMA_INICIAL_NO_APLICADO` |
-| [ ] | PW-03 | Guardar como tema y Renombrar tema | S | PW-03 (`:238`; G2) | `GuardarComoTema.tsx`, `RenombrarTema.tsx` | PW-02 | — | «Escribe un nombre para el tema.» |
-| [ ] | PW-04 | Avisos del paso 1 y del tema | S | PW-04 (`:331`) | `messages.es.json` (bloque Personalización) | PW-02 | V-04 | Prueba por CA |
+| [x] | PW-03 | Guardar como tema y Renombrar tema | S | PW-03 (`:238`; G2) | `GuardarComoTema.tsx`, `RenombrarTema.tsx` | PW-02 | — | «Escribe un nombre para el tema.» |
+| [x] | PW-04 | Avisos del paso 1 y del tema | S | PW-04 (`:331`) | `messages.es.json` (bloque Personalización) | PW-02 | V-04 | Prueba por CA |
 | [x] | PW-05 | Barra de guardado | M | PW-05 (`:399`; `Personalization.tsx:604-650`) | `Personalization.tsx` | PW-02 | — | Prueba por CA; geometría |
 | [ ] | PW-06 | Ventanas de confirmación M-02, M-04, M-05, M-06, M-07, M-15 | S | PW-06 (`:477`) | `Personalization.tsx` | PW-05, L4-07 | — | Prueba por CA |
 | [ ] | PW-06c | Clima y RD-106: «Salir sin guardar» solo si la ciudad elegida es distinta de la inicial | S | `SPEC_Personalizacion…:550-552`; `DECISIONES.md:72`, `:201` (D-RD106); commit `af1a38a` | formulario de Clima; `docs/rediseno.md:206`; `docs/DUDAS.md` | PW-06 | — | Misma ciudad inicial: no pide descarte; otra ciudad: sí. Se corrige `rediseno.md:206` y se anota en `docs/DUDAS.md` |
