@@ -124,6 +124,7 @@
   "PROXIMAS_NO_CARGAN": "No pudimos cargar las próximas tarjetas. Intenta de nuevo más tarde.",
   "PROXIMAS_VACIAS": "No tienes tarjetas próximas a vencer.",
   "RANGO_MUY_LARGO": "El rango máximo es de un año.",
+  "RECORDATORIO_DE_TARJETA": "Es la hora de «<título>».",
   "REENVIO_EN_SEGUNDOS": "Puedes pedir un nuevo código en <segundos restantes> s.",
   "REPORTE_NO_CARGA": "No se pudo cargar el reporte.",
   "SALIR_SIN_GUARDAR": "Tienes cambios sin guardar. ¿Deseas salir sin guardarlos?",

@@ -533,6 +533,8 @@ pub const NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU: &str =
     "No pudimos guardar la preferencia del menú. Intenta de nuevo.";
 
 // ── Planificador (PL) ──
+/// `RECORDATORIO_DE_TARJETA` (PL-EV32): empezó el bloque horario de una tarjeta y se avisa en la aplicación.
+pub const RECORDATORIO_DE_TARJETA: &str = "Es la hora de «<título>».";
 /// `PERFIL_NO_DISPONIBLE` (PL-01, MB-08): no se pudo leer el alias para el saludo. Texto PROPUESTA.
 pub const PERFIL_NO_DISPONIBLE: &str =
     "No pudimos cargar tu perfil. Mostramos el saludo sin tu nombre.";
@@ -883,6 +885,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
         NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU,
     ),
     // ── Planificador (PL) ──
+    ("RECORDATORIO_DE_TARJETA", RECORDATORIO_DE_TARJETA),
     ("PERFIL_NO_DISPONIBLE", PERFIL_NO_DISPONIBLE),
     ("BLOQUE_INVALIDO", BLOQUE_INVALIDO),
     ("ARRASTRE_SIN_HORA", ARRASTRE_SIN_HORA),
