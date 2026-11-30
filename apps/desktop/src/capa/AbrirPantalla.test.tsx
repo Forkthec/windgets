@@ -200,7 +200,7 @@ describe('HE-06-HU08 · Abrir la pantalla relacionada desde un widget', () => {
     // La pantalla Calendario con el Panel del día abierto en ese día.
     expect(screen.getByRole('main', { name: 'Calendario' })).toBeTruthy();
     const panel = await screen.findByRole('region', { name: 'Panel del día' });
-    expect(within(panel).getByRole('heading', { name: '20/11/2026' })).toBeTruthy();
+    expect(within(panel).getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeTruthy();
     expect(within(panel).getByText('Entregar informe')).toBeTruthy();
   });
 

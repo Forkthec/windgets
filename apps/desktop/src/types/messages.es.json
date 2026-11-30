@@ -109,6 +109,7 @@
   "ORDEN_DE_COLUMNAS_INVALIDO": "No pudimos reordenar las columnas. Intenta de nuevo.",
   "OSCURECIMIENTO_FUERA_DE_LA_LISTA": "Elige un nivel de oscurecimiento de la lista.",
   "PALETA_NO_DISPONIBLE": "Esta paleta ya no está disponible. Elige otra.",
+  "PANEL_DIA_NO_CARGA": "No pudimos cargar las tarjetas de este día. Intenta de nuevo más tarde.",
   "PERFIL_NO_DISPONIBLE": "No pudimos cargar tu perfil. Mostramos el saludo sin tu nombre.",
   "PERSONALIZACION_REMOTA_CON_CAMBIOS": "Se aplicó una personalización más reciente desde otro computador. Tus cambios sin guardar se conservan.",
   "PLANIFICADOR_NO_CARGA": "No pudimos cargar tu día. Intenta de nuevo más tarde.",

@@ -125,3 +125,50 @@ describe('PL-03 (S7) · la rejilla con teclado', () => {
     expect(enfocado()).toBe('2026-11-20');
   });
 });
+
+describe('PL-04 · estados del Panel del día', () => {
+  const abrirDia = async (fecha: string) => {
+    await act(async () => {
+      fireEvent.click(boton(fecha));
+    });
+    return screen.getByRole('region', { name: 'Panel del día' });
+  };
+
+  it('al abrirse el foco entra al encabezado, con la fecha larga', async () => {
+    await abrir();
+    const panel = await abrirDia('2026-11-20');
+    const titulo = within(panel).getByRole('heading', { name: 'Viernes, 20 de noviembre' });
+    expect(document.activeElement).toBe(titulo);
+  });
+
+  it('si la lectura falla lo dice con «Reintentar», que vuelve a leer', async () => {
+    let falla = true;
+    await abrir([], (n) => {
+      n.responder('calendar_get_day', () =>
+        falla
+          ? { ok: false, error: { code: 'internal.unexpected', message: '' } }
+          : { ok: true, value: { date: '2026-11-20', cards: [], can_create: true } },
+      );
+    });
+    const panel = await abrirDia('2026-11-20');
+    expect(within(panel).getByRole('alert').textContent).toBe(
+      'No pudimos cargar las tarjetas de este día. Intenta de nuevo más tarde.',
+    );
+    expect(panel.getAttribute('aria-busy')).toBe('false');
+    falla = false;
+    await act(async () => {
+      fireEvent.click(within(panel).getByRole('button', { name: 'Reintentar' }));
+    });
+    expect(within(panel).queryByRole('alert')).toBeNull();
+    expect(within(panel).getByText('No tienes tarjetas para este día.')).toBeTruthy();
+  });
+
+  it('un día que tarda en llegar muestra el esqueleto', async () => {
+    await abrir([], (n) => {
+      n.responder('calendar_get_day', () => new Promise(() => {}) as never);
+    });
+    const panel = await abrirDia('2026-11-20');
+    expect(await within(panel).findByTestId('panel-del-dia-esqueleto', {}, { timeout: 2000 })).toBeTruthy();
+    expect(panel.getAttribute('aria-busy')).toBe('true');
+  });
+});
