@@ -394,7 +394,8 @@ pub async fn calibrar<N: NubeDeSincronizacion>(
             "UPDATE sync_state SET clock_offset_ms = ?, clock_calibrated_at = ? WHERE id = 1",
         )
         .bind(servidor - ahora_ms)
-        .bind(&hora.0)
+        // La nube responde con microsegundos y «+00:00»; la base local guarda milisegundos y «Z».
+        .bind(instante(servidor))
         .execute(base.pool().await?)
         .await?;
     }
@@ -753,6 +754,8 @@ mod pruebas {
         paginas: Mutex<Vec<SyncPullResult>>,
         cursores_pedidos: Mutex<Vec<i64>>,
         hora: Option<i64>,
+        /// La hora tal como la escribe la nube, para probar su lectura.
+        hora_cruda: Option<String>,
         catalogo: Mutex<Option<CatalogPullResultVariant2>>,
         versiones_pedidas: Mutex<Vec<i64>>,
     }
@@ -817,6 +820,9 @@ mod pruebas {
         }
 
         async fn server_time(&self, _token: &str) -> Result<Instant, FallaDeAuth> {
+            if let Some(cruda) = &self.hora_cruda {
+                return Ok(Instant(cruda.clone()));
+            }
             self.hora
                 .map(|h| Instant(instante(h)))
                 .ok_or(FallaDeAuth::SinRespuesta)
@@ -1429,6 +1435,27 @@ mod pruebas {
             nube.recibidos.lock().unwrap()[0].p_clock_offset_ms,
             tres_horas
         );
+    }
+
+    #[test]
+    fn p129_la_hora_de_la_nube_con_microsegundos_calibra_el_reloj() {
+        // PostgREST escribe `timestamptz` con microsegundos y «+00:00»; la base local solo admite milisegundos y «Z».
+        let base = BaseLocal::en_memoria();
+        let nube = NubeDePrueba {
+            hora_cruda: Some("2026-11-14T17:25:00.123456+00:00".into()),
+            ..Default::default()
+        };
+        bloquear(calibrar(&base, &nube, &SESION, AHORA)).unwrap();
+        let (desfase, hora): (i64, String) = bloquear(async {
+            sqlx::query_as(
+                "SELECT clock_offset_ms, clock_calibrated_at FROM sync_state WHERE id = 1",
+            )
+            .fetch_one(base.pool().await.unwrap())
+            .await
+            .unwrap()
+        });
+        assert_eq!(desfase, 3 * 3_600_000 + 123);
+        assert_eq!(hora, "2026-11-14T17:25:00.123Z");
     }
 
     // RD-96 · Máximo 3 etiquetas por tarjeta frente a lo que llega de la nube.
