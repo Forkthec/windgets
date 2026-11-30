@@ -351,6 +351,14 @@ pub const WIDGETS_NO_CARGAN: &str = "No se pudieron cargar los widgets.";
 /// V-05 (3): activar o agregar un widget sin tema aplicado. Texto PROPUESTA.
 pub const WIDGET_SIN_TEMA_APLICADO: &str =
     "Aún no hay un tema aplicado. Aplica un tema en Personalización e intenta de nuevo.";
+/// `widget_opacity.invalid` (PW-12). Texto PROPUESTA.
+pub const TRANSPARENCIA_NO_VALIDA: &str = "Elige una transparencia de la lista.";
+/// `widget_font_size.invalid` (PW-12). Texto PROPUESTA.
+pub const TAMANO_DE_WIDGET_NO_VALIDO: &str = "Elige un tamaño de texto de la lista.";
+/// `widget_format.invalid` (PW-12). Texto PROPUESTA.
+pub const FORMATO_DE_WIDGET_NO_VALIDO: &str = "Elige un formato de la lista.";
+/// `widget_appearance.invalid` (PW-12). Texto PROPUESTA.
+pub const APARIENCIA_NO_VALIDA: &str = "Elige una apariencia válida.";
 
 // HE-04-HU05 · Agregar el widget Clima (IPC-WID-04, IPC-WID-07; INT-04).
 /// `city.not_found` (CA04).
@@ -807,6 +815,10 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("WIDGET_YA_AGREGADO", WIDGET_YA_AGREGADO),
     ("WIDGETS_NO_CARGAN", WIDGETS_NO_CARGAN),
     ("WIDGET_SIN_TEMA_APLICADO", WIDGET_SIN_TEMA_APLICADO),
+    ("TRANSPARENCIA_NO_VALIDA", TRANSPARENCIA_NO_VALIDA),
+    ("TAMANO_DE_WIDGET_NO_VALIDO", TAMANO_DE_WIDGET_NO_VALIDO),
+    ("FORMATO_DE_WIDGET_NO_VALIDO", FORMATO_DE_WIDGET_NO_VALIDO),
+    ("APARIENCIA_NO_VALIDA", APARIENCIA_NO_VALIDA),
     ("CIUDAD_NO_ENCONTRADA", CIUDAD_NO_ENCONTRADA),
     ("CIUDAD_DUPLICADA", CIUDAD_DUPLICADA),
     ("CIUDAD_MUY_LARGA", CIUDAD_MUY_LARGA),

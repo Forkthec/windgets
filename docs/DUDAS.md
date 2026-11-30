@@ -595,3 +595,10 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **WE-01 · lo que no se tomó de la lámina 84:1050** · El título va a 20 px y no a 40 para no competir con el titular aprobado ni sacar el botón de la pantalla en móvil; no se cambia el fondo lila de la lámina; quedan sin construir el tema oscuro (84:1059), el botón para cerrar el aviso (G5) y el ajuste de las duraciones a `ANIMACIONES.md`. El texto de la red caída es PROPUESTA: «No pudimos conectar para iniciar la descarga. Revisa tu conexión e intenta de nuevo.». Destino: Paula.
 
 ### Errores y lecturas silenciosas (ER)
+
+## P117 · Configurar widget (decisiones delegadas)
+
+- **PW-12 · dónde se guardan los ajustes** · La spec propone `patch.widgets` en `theme_draft_update`. Valor usado: la orden `widget_settings_set` guarda al elegir en el tema aplicado, como el interruptor de la lista; evita tocar el borrador, guardar y aplicar antes de la entrega. Destino: Paula.
+- **PW-12 · botón** · La spec usa «Configurar» para todos; hoy «Configurar» abre los datos de Clima y Texto. Valor usado: un botón «Apariencia» en todos y «Configurar» sin cambio.
+- **PW-12 · Reloj sin elegir** · La columna nace en `h23`; para no contradecir D-214, sin elección el Reloj sigue el formato de Windows («El de Windows»).
+- **PW-12 · contraste con colores libres** · Sin aviso de contraste en la ventana. Destino: edición final.

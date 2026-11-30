@@ -70,7 +70,10 @@ impl ServicioDePersonalizacion {
         let pool = base.pool().await.map_err(de_sqlx)?;
         let ahora = instante(ahora_ms).0;
         let filas = sqlx::query(
-            "SELECT widget_id, is_active, x, y, width, height, ref_width, ref_height FROM theme_widget              WHERE user_id = ? AND theme_id = ?",
+            "SELECT widget_id, is_active, x, y, width, height, ref_width, ref_height, field_mods, appearance_mode, \
+             appearance_palette_id, appearance_color_primary, appearance_color_secondary, appearance_color_text, \
+             opacity_pct, font_size_override, clock_hour_cycle, calendar_week_start FROM theme_widget \
+             WHERE user_id = ? AND theme_id = ?",
         )
         .bind(user_id)
         .bind(desde)
@@ -123,6 +126,17 @@ impl ServicioDePersonalizacion {
             .execute(&mut *tx)
             .await
             .map_err(de_sqlx)?;
+            // PW-12: los ajustes que la persona eligió viajan con la copia.
+            let elegidos = super::apariencia_del_widget::elegidos_de_la_fila(f)?;
+            let mut fields = fields;
+            if !elegidos.is_empty() {
+                let (mas, mods) = campos(&elegidos, &ahora);
+                super::apariencia_del_widget::escribir(&mut tx, user_id, &id, &elegidos, &mods)
+                    .await?;
+                if let (Some(todos), Value::Object(mas)) = (fields.as_object_mut(), mas) {
+                    todos.extend(mas);
+                }
+            }
             encolar_cambio(&mut tx, "theme_widget", &id, "upsert", &fields, &ahora)
                 .await
                 .map_err(de_sqlx)?;

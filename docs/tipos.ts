@@ -61,6 +61,7 @@ export type ErrorCode =
   | 'draft.unsaved_changes' | 'draft.unsaved_changes_on_apply' | 'draft.no_changes'
   | 'theme.limit_reached' | 'theme.already_applied' | 'theme.applied_not_deletable' | 'theme.content_duplicate'
   | 'theme.not_found' | 'palette.not_found'
+  | 'widget_opacity.invalid' | 'widget_font_size.invalid' | 'widget_format.invalid' | 'widget_appearance.invalid'
   | 'background.already_default'
   | 'template.not_found' | 'font.not_found' | 'image.not_found'
   // imágenes y catálogos
@@ -574,6 +575,9 @@ export interface WidgetCatalogEntry {
 }
 export interface WidgetCatalog { external: WidgetCatalogEntry[]; local: WidgetCatalogEntry[] }
 export interface WidgetSetActiveParams { widget_id: Uuid; active: boolean }
+export interface WidgetSettings { widget_id: Uuid; appearance_mode: string; palette_id: string | null; colors: ThemeColors | null; opacity_pct: number; font_size: FontSize | null; hour_cycle: string | null; week_start: string | null }
+export interface WidgetPatch { appearance_mode?: string; palette_id?: string; colors?: ThemeColors; opacity_pct?: number; font_size?: string; hour_cycle?: string; week_start?: string }
+export interface WidgetSettingsSetParams { widget_id: Uuid; patch: WidgetPatch }
 export interface WidgetAddParams { type: AddableWidgetType; config: WidgetConfig }
 export interface WidgetConfigureParams { widget_id: Uuid; config: WeatherConfig | TextConfig }
 /** IPC-WID-08 `weather_city_search` (HE-04-HU05-ET18; P29). */
@@ -619,6 +623,7 @@ export interface LayerInitialState {
   wallpaper_state: WallpaperState;
   /** HE-02-HU14 (P29): el ajuste de la imagen en cada monitor, en el orden de `monitors`. */
   wallpaper_fit: WallpaperMonitorFit[];
+  widget_settings?: WidgetSettings[];
 }
 export interface WallpaperStatus { state: WallpaperState }
 /** HE-02-HU14 (P29): Rellenar, Ajustar, Expandir, Mosaico, Centrar y Extender, como en Windows. */
@@ -788,6 +793,7 @@ export interface CommandMap {
   widget_list: { params: NoParams; result: WidgetItem[] };
   widget_catalog_get: { params: NoParams; result: WidgetCatalog };
   widget_set_active: { params: WidgetSetActiveParams; result: WidgetItem };
+  widget_settings_set: { params: WidgetSettingsSetParams; result: WidgetSettings };
   widget_add: { params: WidgetAddParams; result: WidgetItem };
   widget_configure: { params: WidgetConfigureParams; result: WidgetItem };
   weather_city_search: { params: WeatherCitySearchParams; result: GeocodeResult[] };

@@ -53,9 +53,11 @@ function zonaDelSistema(): string | undefined {
 export interface RelojProps {
   invocar: Invoke;
   escuchar: Escuchar;
+  /** PW-12: «24 h» o «12 h» elegido para este widget; sin elegir, el formato de Windows. */
+  ciclo?: string | null;
 }
 
-export function Reloj({ invocar, escuchar }: RelojProps) {
+export function Reloj({ invocar, escuchar, ciclo }: RelojProps) {
   const [ahora, setAhora] = useState(() => new Date());
   const [formato, setFormato] = useState<TimeFormat>(FORMATO_POR_DEFECTO);
   // EC-03: la ciudad de la zona; se vuelve a leer con EV-28 (cambio regional).
@@ -101,7 +103,10 @@ export function Reloj({ invocar, escuchar }: RelojProps) {
         {ciudad ?? textos.NO_PUDIMOS_LEER_LA_ZONA_HORARIA}
       </p>
       <time className="wg-reloj__hora" data-testid="reloj-hora" dateTime={ahora.toISOString()}>
-        {horaDelReloj(ahora, formato)}
+        {horaDelReloj(
+          ahora,
+          ciclo === 'h12' || ciclo === 'h23' ? { ...formato, hour_cycle: ciclo } : formato,
+        )}
       </time>
       <p className="wg-reloj__fecha" data-testid="reloj-fecha">
         {fechaDelReloj(ahora)}

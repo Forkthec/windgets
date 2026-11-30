@@ -13,6 +13,7 @@ import { WidgetClima } from './WidgetClima';
 import { WidgetNoticias } from './WidgetNoticias';
 import { WidgetImagen } from './WidgetImagen';
 import { WidgetCarrusel } from './WidgetCarrusel';
+import { estiloDeLosAjustes } from './ajustesDeWidget';
 import { WidgetAnimacion } from './WidgetAnimacion';
 import { WidgetTexto } from './WidgetTexto';
 import { WidgetWindi } from './WidgetWindi';
@@ -203,6 +204,7 @@ export function Capa({
   if (!pintado || pintado.estado.wallpaper_state === 'hidden') return null;
 
   const { colors } = pintado.estado.applied;
+  const ajustesDe = (id: string) => pintado.estado.widget_settings?.find((a) => a.widget_id === id);
   // HE-02-HU14 (P29): cada monitor con su ajuste; `null` es Extender (una sola imagen sobre todos).
   const principal = monitorPrincipal(pintado.estado.monitors);
   const fondos = pintado.imagen
@@ -267,14 +269,24 @@ export function Capa({
             position: 'absolute',
             ...aEscala(w, monitorPrincipal(pintado.estado.monitors)),
             ...formaDelWidget(pintado.estado.applied.widget_shape, pintado.estado.applied.widget_shadow),
+            // PW-12: los colores, la transparencia y el tamaño propios de este widget.
+            ...estiloDeLosAjustes(ajustesDe(w.widget_id)),
           }}
         >
-          {w.type === 'clock' && <Reloj invocar={invocar} escuchar={escuchar} />}
+          {w.type === 'clock' && (
+            <Reloj invocar={invocar} escuchar={escuchar} ciclo={ajustesDe(w.widget_id)?.hour_cycle} />
+          )}
           {w.type === 'daily_tasks' && <TareasDelDia invocar={invocar} escuchar={escuchar} />}
           {w.type === 'kanban' && (
             <WidgetKanban invocar={invocar} escuchar={escuchar} escucharArrastre={escucharArrastre} />
           )}
-          {w.type === 'calendar' && <WidgetCalendario invocar={invocar} escuchar={escuchar} />}
+          {w.type === 'calendar' && (
+            <WidgetCalendario
+              invocar={invocar}
+              escuchar={escuchar}
+              desdeDomingo={ajustesDe(w.widget_id)?.week_start === 'sunday'}
+            />
+          )}
           {w.type === 'weather' && (
             <WidgetClima widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
           )}

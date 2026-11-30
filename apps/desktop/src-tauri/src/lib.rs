@@ -128,6 +128,7 @@ pub fn run() {
             puente_ipc::wallpaper_fit_set,
             puente_ipc::widget_list,
             puente_ipc::widget_set_active,
+            puente_ipc::widget_settings_set,
             puente_ipc::widget_delete,
             puente_ipc::layout_edit_open,
             puente_ipc::layout_edit_move,

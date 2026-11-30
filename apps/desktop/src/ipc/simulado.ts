@@ -1,4 +1,6 @@
 import type {
+  FontSize,
+  WidgetSettings,
   AppError,
   BoardColumn,
   Card,
@@ -98,6 +100,9 @@ const TEMA_SIMULADO: ThemeDraftView = {
 };
 
 // Los cuatro widgets por defecto de la semilla de la cuenta, activos (HE-04-HU01-ET04).
+/** PW-12: los ajustes que se van eligiendo en la ventana «Configurar». */
+const AJUSTES_SIMULADOS = new Map<string, WidgetSettings>();
+
 const WIDGETS_SIMULADOS: WidgetItem[] = (
   [
     ['reloj', 'clock', 'Reloj'],
@@ -333,6 +338,26 @@ const respuestas: Respuestas = {
     if (!w) return error({ code: 'widget.not_found', message: textos.WIDGET_NO_EXISTE });
     w.is_active = active;
     return { ok: true, value: { ...w } };
+  },
+  widget_settings_set: ({ widget_id, patch }) => {
+    const antes = AJUSTES_SIMULADOS.get(widget_id) ?? {
+      widget_id,
+      appearance_mode: 'theme',
+      palette_id: null,
+      colors: null,
+      opacity_pct: 0,
+      font_size: null,
+      hour_cycle: null,
+      week_start: null,
+    };
+    const { font_size, ...resto } = patch;
+    const despues = {
+      ...antes,
+      ...resto,
+      ...(font_size ? { font_size: font_size === 'theme' ? null : (font_size as FontSize) } : {}),
+    };
+    AJUSTES_SIMULADOS.set(widget_id, despues);
+    return { ok: true, value: despues };
   },
   theme_draft_select: ({ theme_id }) =>
     theme_id === TEMA_ELIMINADO ? conTemaSimulado(theme_id) : { ok: true, value: TEMA_SIMULADO },

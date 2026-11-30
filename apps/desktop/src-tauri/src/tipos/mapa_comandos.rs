@@ -486,6 +486,13 @@ pub struct CommandMapWidgetSetActive {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export, export_to = "index.ts")]
+pub struct CommandMapWidgetSettingsSet {
+    pub params: WidgetSettingsSetParams,
+    pub result: WidgetSettings,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
 pub struct CommandMapWidgetAdd {
     pub params: WidgetAddParams,
     pub result: WidgetItem,
@@ -828,6 +835,7 @@ pub struct CommandMap {
     pub widget_list: CommandMapWidgetList,
     pub widget_catalog_get: CommandMapWidgetCatalogGet,
     pub widget_set_active: CommandMapWidgetSetActive,
+    pub widget_settings_set: CommandMapWidgetSettingsSet,
     pub widget_add: CommandMapWidgetAdd,
     pub widget_configure: CommandMapWidgetConfigure,
     pub weather_city_search: CommandMapWeatherCitySearch,

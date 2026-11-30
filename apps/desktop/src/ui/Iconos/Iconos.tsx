@@ -162,6 +162,16 @@ export function IconoCarpeta(props: IconoProps) {
   return <IconoDeTrazo trazo="M1.8 3.6H7.2L9 5.4H16.2V14.4H1.8Z" {...props} />;
 }
 
+/** La paleta de «Apariencia» de un widget. */
+export function IconoPaleta(props: IconoProps) {
+  return (
+    <IconoDeTrazo
+      trazo="M9 1.8a7.2 7.2 0 1 0 0 14.4c1 0 1.6-.8 1.6-1.6c0-1-.9-1.2-.9-2.1c0-.8.7-1.3 1.5-1.3h1.7c1.9 0 3.3-1.4 3.3-3.2C16.2 4.5 13 1.8 9 1.8ZM5.4 8.1h.01M7.65 5.2h.01M11.25 5.2h.01"
+      {...props}
+    />
+  );
+}
+
 /** El engranaje de «Configurar». */
 export function IconoEngranaje(props: IconoProps) {
   return (

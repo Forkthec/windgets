@@ -40,8 +40,8 @@ use crate::tipos::{
     EventMapAppliedThemeChanged, EventMapCardReminderDue, EventMapCatalogUpdated,
     EventMapDayChanged, EventMapWallpaperStatusChanged, EventMapWidgetsChanged, LayerInitialState,
     ThemeDraftApplyParams, ThemeDraftSaveAsParams, ThemeDraftSaveResult, ThemeIdResult,
-    WallpaperState, WallpaperStatus, WidgetCatalog, WidgetDeleteParams, WidgetItem,
-    WidgetSetActiveParams,
+    WallpaperState, WallpaperStatus, WidgetCatalog, WidgetDeleteParams, WidgetItem, WidgetPatch,
+    WidgetSetActiveParams, WidgetSettings, WidgetSettingsSetParams,
 };
 use crate::tipos::{
     CalendarDay, CalendarDayParams, CalendarMonth, CalendarMonthParams, CalendarWeek,
@@ -2086,6 +2086,43 @@ pub async fn widget_delete(
         );
     }
     Ok(con_mensaje(r))
+}
+
+/// IPC-WID-10 `widget_settings_set` (PW-12): cambia o lee los ajustes de un widget del tema aplicado. Un cambio
+/// avisa con EV-12 `widgets_changed` para que la capa lo pinte.
+#[tauri::command]
+pub async fn widget_settings_set(
+    app: AppHandle,
+    nucleo: State<'_, Nucleo>,
+    params: WidgetSettingsSetParams,
+) -> Result<IpcResult<WidgetSettings>, ()> {
+    let ahora = RelojDelSistema.ahora_ms();
+    let r = match usuario(&nucleo) {
+        Ok(user_id) => {
+            nucleo
+                .personalizacion
+                .ajustar_widget(
+                    nucleo.planificador.base(),
+                    &user_id,
+                    &params.widget_id.0,
+                    &params.patch,
+                    ahora,
+                )
+                .await
+        }
+        Err(e) => Err(e),
+    };
+    if r.is_ok() && params.patch != WidgetPatch::default() {
+        let _ = app.emit(
+            "widgets_changed",
+            EventMapWidgetsChanged {
+                widget_ids: vec![params.widget_id.clone()],
+                op: ChangeOp::Upsert,
+                origin: OriginKind::Local,
+            },
+        );
+    }
+    Ok(leido(r))
 }
 
 /// IPC-WID-03 `widget_set_active` (HE-04-HU02): activa o desactiva un widget del tema aplicado. Avisa con
