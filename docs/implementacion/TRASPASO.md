@@ -1,7 +1,7 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
 Actualizado el lunes 30-nov-2026, 00:59 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P88. La anterior (P60 a P63) anotó las 16:45 del mismo día.
+cerrar la sesión de Claude Code que hizo P64, P65 y P67 en adelante (del 29 al 30-nov). La anterior (P60 a P63) anotó las 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
 cualquier apunte**.
@@ -117,31 +117,54 @@ cualquier apunte**.
 
 ## 4. Qué sigue
 
-Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abierta; V-01 a V-07 están respondidas).
-Hoy, con las dependencias cumplidas:
+La persona pidió el 29 y 30-nov: terminar todo lo que se pueda, **primero el diseño** y luego la funcionalidad;
+fusionar en `main` cada PR con la CI en verde sin preguntar; **decidir por ella y por Paula** lo que haga falta,
+eligiendo lo más conveniente y anotándolo en `DUDAS.md` como «decisión delegada»; y dejar este archivo al día.
 
-| Pieza | Talla | Nota |
-|---|---|---|
-| EC-05, EC-07, EC-10 | M, S, S | Widgets de la capa (V-01 respondida) |
-| ER-04, CF-06 | S, S | Lecturas silenciosas y Configuración |
-| PL-DENS, PW-12r | L, L | Densidad en el Planificador y `WidgetPatch` en Rust |
-| WI-04, EV-31, AC-02, PW-14, IN-00, WE-01a, HU-01, AC-ESC | S a L | Revisa su spec antes: algunas piden Windows real |
+### 4.1 Primero: fusionar lo que quede abierto
 
-**Pendiente de la persona (Paula o el equipo):**
-- Aprobar **HE-13-HU06** (`docs/hu_v13.md`), la HU de «Más reportes» que entró con #104.
-- **PL-EV32:** falta el texto del aviso del recordatorio con la ventana enfocada.
-- **PL-15** espera WI-01, que espera C3-01.
-- Revisar las dudas `PL-02` a `PL-14`, `PL-EV32r` y `EC-11` de `DUDAS.md`: textos PROPUESTA y choques entre la spec, el
-  Figma y los CA.
-- Probar en Windows, a mano, la edición del escritorio.
+Cada rama `paso-NN` contiene a la anterior (van apiladas). Con `gh pr list --state open`, toma el PR más antiguo; si su
+CI está en verde: `gh pr ready N`, `gh pr merge N --squash --match-head-commit <sha de la rama>`, comprueba que
+`git diff origin/main <sha>` quede vacío y, en la rama siguiente, `git merge -s ours origin/main` y `git push` (la CI
+vuelve a correr). En esta máquina eso lo hace `.trabajo/herramientas/mergear.ps1` (no está en git).
 
-**No se pueden hacer todavía:**
-- C3-01: depende de cambios locales de otro compañero en `MensajeResultado` y `VentanaEmergente`. Detrás esperan C3-02
-  a C3-04, L4-01, L4-06, L4-07, L4-09, AN-02, WI-01, EC-09, y el «Reintentar» de CF-02 y CF-05.
-- TK-02 y lo que cuelga de ella (TK-01v, L4-08, PW-01): esperan V-08 (Rosa y Enfoque).
-- AN-04 (A-10, A-11): espera confirmación de Paula; no edites `PanelDeWindi` para esas animaciones.
-- S10-SP (y EC-15r): necesita Rust en Windows de verdad.
+Si urge tener todo en `main`: la rama más nueva contiene todas; basta con traerle `main` (`merge -s ours`, solo si
+`main` es igual a una rama ya contenida), esperar su CI y fusionarla; los PR intermedios quedan incluidos y se cierran.
 
+### 4.2 Piezas sin cerrar (calcular sobre `COLA.md`)
+
+| Piezas | Qué falta o por qué no se hizo |
+|---|---|
+| PW-08, PW-09, PW-10 | Composición del panel de 300; lo funcional ya existe |
+| PW-11, PW-12r, PW-12 | Subpantallas de «Agregar widget» y «Configurar widget» (`WidgetPatch` en Rust) |
+| PW-13 | Hecho forma y sombra; falta «Distribución predefinida» (`layout_preset` en el Núcleo) |
+| C3-02, C3-03, L4-06, L4-07, L4-09 | Ranura de acciones, panel modal con velo e `inert`, ventanas |
+| L4-08, AC-05, CF-05 | Selector de colores, `data-testid` de cuenta, «Reintentar» del indicador (sin orden en el contrato) |
+| EV-31, EC-01, EC-04, EC-08r, EC-08 | Piden Rust de Windows (Raw Input): no se puede comprobar en Docker ni en la CI de Linux |
+| S10-SP, EC-15r, EC-15 | Notificación de Windows: necesita Windows con Rust |
+| IN-00 a IN-04, AN-08 | Instalador NSIS: necesita compilarlo y probarlo en Windows |
+| ER-04, ER-05 | Fallos de tareas de fondo (sin superficie donde mostrarlos) y pendientes de documentos |
+| HU-01 a HU-03, F8-01, F8-02, F9-01, F9-02 | Piezas sin marco, comparación con el Figma, prueba manual, HU y manual |
+
+### 4.3 Probar a mano en Windows antes de entregar
+
+1. Instalar y abrir la aplicación; iniciar sesión con correo y con Google.
+2. Escritorio: widgets de Tareas del día (casilla), Kanban (arrastrar), Clima, Texto, Imagen, Carrusel y Animación.
+3. Personalización: los cuatro pasos; «Oscurecer» y «Desenfocar» **sobre el escritorio real**; forma y sombra; aplicar.
+4. Organizar widgets («Listo» y «Cancelar»), y el panel de Windi abierto sobre cada pantalla.
+5. Recordatorio: una tarjeta con bloque horario muestra «Es la hora de «…».» al empezar la hora.
+
+### 4.4 Pendiente de la persona (Paula o el equipo)
+
+- Aprobar **HE-13-HU06** (`docs/hu_v13.md`) y revisar en `DUDAS.md` las decisiones delegadas y los textos PROPUESTA.
+- Rosa pastel y Enfoque existen como colores de la app; para elegirlos falta una migración del catálogo en Supabase.
+- C3-01 se rehízo sin los cambios que un compañero no subió: que no los suba encima.
+- GitHub avisa de una vulnerabilidad moderada en las dependencias (Dependabot, alerta 2): sin revisar.
+
+### 4.5 Ojo
+
+- No pases Prettier sobre `apps/desktop/e2e` entero: reformatea las huellas de `e2e/figma` y rompe F6-05.
+- Si cambias `messages.rs`, corre `cargo fmt`, clippy y `cargo test` en Docker y revisa su salida.
 ## 5. Lo que aprendí
 
 - **Contratos con campos opcionales:** para guardar un campo sin pisar otro (`preference_set`) o para responder un
