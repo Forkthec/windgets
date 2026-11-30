@@ -152,6 +152,13 @@ body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily']
   border-radius: 9px;
   background: var(--wg-superficie);
 }
+/* PL-DENS (217:11582): en «Cómoda», filas de 60 con paso 64. */
+.wg-planificador-diario[data-densidad='comfortable'] .wg-columna__tarjetas.wg-planificador {
+  gap: 4px;
+}
+.wg-planificador-diario[data-densidad='comfortable'] .wg-planificador .wg-tarjeta.wg-planificador__fila {
+  min-height: 60px;
+}
 /* La barra de la etiqueta: 4 × 36, en el borde izquierdo de la fila y a 4 de su borde superior. */
 .wg-planificador__etiqueta {
   position: absolute;

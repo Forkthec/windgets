@@ -152,6 +152,10 @@ body[data-sesion] .wg-kanban .wg-kanban__barra-superior .wg-segmentado__opcion {
   background: var(--wg-superficie-alta, var(--wg-superficie));
   cursor: pointer;
 }
+/* PL-DENS (220:22023): en «Cómoda», la tarjeta sube de 70 a 78. */
+.wg-kanban[data-densidad='comfortable'] .wg-tarjeta.wg-kanban__tarjeta {
+  min-height: 78px;
+}
 .wg-kanban .wg-tarjeta.wg-kanban__tarjeta--vencida {
   border-left: 4px solid var(--wg-estado-vencida);
   padding-left: 6px;
