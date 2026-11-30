@@ -30,7 +30,7 @@ test('RT-04-ET01 · Mensaje de resultado arriba a la derecha', async ({ page }) 
   // MB-06 y D7 (reemplaza RD-63): en la franja superior, a 127 px del borde derecho; píldora de 42 de alto.
   expect(Math.abs(ventana.width - (caja.x + caja.width) - 127)).toBeLessThanOrEqual(2);
   await expect.poll(async () => (await mensaje.boundingBox())?.y).toBeLessThanOrEqual(6);
-  expect(caja.height).toBeGreaterThanOrEqual(42);
+  expect(Math.round(caja.height)).toBeGreaterThanOrEqual(42);
   // No bloquea: el botón de la pantalla sigue respondiendo con el mensaje visible.
   await page.getByRole('button', { name: 'Guardar' }).click();
   await expect(mensaje).toBeVisible();

@@ -4,7 +4,7 @@
 .wg-wallpaper {
   display: flex;
   flex-direction: column;
-  padding: 35px 43px 30px 42px;
+  padding: 8px 20px 16px 32px;
 }
 @media (width < 1000px) {
   .wg-wallpaper {
@@ -12,41 +12,48 @@
   }
 }
 
-/* 91:1642 título (36 px negrita, y = 92), 91:1643 subtítulo (17 px, y = 146) y 91:1644 «Tema en edición» (317 × 68
- * en y = 89, a la derecha). */
+/* PW-01 (203:6362): título de 26 a la izquierda y los pasos a la derecha, en una sola fila. */
 .wg-wallpaper__cabecera {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
 }
 .wg-wallpaper__titulo {
-  margin: 3px 0 0;
+  margin: 0;
   color: var(--wg-tinta);
-  font-size: 36px;
+  font-size: 26px;
   font-weight: 700;
-  line-height: 43px;
+  line-height: 32px;
 }
 .wg-wallpaper__subtitulo {
-  margin: 11px 0 0 1px;
+  margin: 0;
   color: var(--wg-texto);
-  font-size: 17px;
+  font-size: 12px;
+}
+/* «Vista previa de <tema>» y «Tema en edición» comparten la fila sobre la vista previa. */
+.wg-wallpaper__previa-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
 }
 .wg-wallpaper__tema {
   box-sizing: border-box;
-  width: 317px;
-  min-height: 68px;
-  padding: 9px 16px 8px;
-  border-radius: 12px;
+  width: 240px;
+  padding: 4px 12px;
+  border-radius: 9px;
   background: var(--wg-superficie);
 }
 .wg-wallpaper__tema .wg-campo {
-  gap: 4px;
+  gap: 0;
 }
 .wg-wallpaper__tema .wg-campo__etiqueta {
   color: var(--wg-texto);
-  font-size: 13px;
+  font-size: 11px;
 }
 .wg-wallpaper__tema .wg-campo__entrada {
   width: 100%;
@@ -56,34 +63,75 @@
   background: transparent;
   color: var(--wg-tinta);
   font: inherit;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 500;
 }
 
-/* La vista previa (774 px) y el inspector (469 px) con 32 px entre ellos; empiezan en y = 201. */
+/* PW-01 (203:6362): los pasos en la cabecera, de 32 de alto y radio 7, con conectores de 24 × 1,5. */
+.wg-wallpaper__pasos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+}
+.wg-wallpaper__conector {
+  width: 24px;
+  height: 1.5px;
+  background: var(--wg-borde);
+}
+.wg-wallpaper__paso {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 7px;
+  background: var(--wg-superficie);
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wg-wallpaper__paso[aria-current='step'] {
+  border: 2px solid var(--wg-principal-legible, var(--wg-accion));
+  background: var(--wg-superficie-baja);
+  font-weight: 700;
+}
+.wg-wallpaper__widgets {
+  margin-top: 24px;
+}
+.wg-wallpaper__cuerpo[hidden] {
+  display: none;
+}
+
+/* La vista previa y el panel del paso (300 px) con 24 px entre ellos (PW-01). */
 .wg-wallpaper__cuerpo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 469px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   align-items: start;
-  column-gap: 32px;
+  column-gap: 24px;
   row-gap: 24px;
-  margin-top: 35px;
+  margin-top: 12px;
 }
-@media (width < 1100px) {
+@media (width < 900px) {
   .wg-wallpaper__cuerpo {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 /* 91:1647 «Vista previa de <tema>» (21 px peso 500) en y = 216 y 91:1648 el monitor en y = 257. */
 .wg-wallpaper__previa-titulo {
-  margin: 15px 0 16px 1px;
+  margin: 0;
   color: var(--wg-tinta);
-  font-size: 21px;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 25px;
+  line-height: 22px;
 }
 /* 91:1648 «Monitor · vista previa»: marco de 9 px, radio 18; la pantalla 91:1649 con radio 12 (756 × 404). */
 .wg-wallpaper__monitor {
+  /* La vista previa cabe en la ventana junto con la cabecera y la barra de acciones. */
+  max-width: max(360px, calc((100vh - 270px) * 756 / 404));
+  margin-inline: auto;
   padding: 9px;
   border-radius: 18px;
   background: var(--wgm-monitor);
@@ -108,10 +156,11 @@
 /* 91:1671 «Inspector»: 469 × 524, radio 15; se desplaza por dentro si las secciones abiertas no caben. */
 .wg-wallpaper__inspector {
   box-sizing: border-box;
-  height: 524px;
+  max-height: max(300px, calc(100vh - 230px));
   overflow-y: auto;
   padding: 12px 12px 16px;
-  border-radius: 15px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 12px;
   background: var(--wg-superficie);
 }
 @media (width < 1100px) {
@@ -126,37 +175,18 @@
   margin: 0;
   font-size: inherit;
 }
-/* 91:1672: encabezado de 445 × 39, radio 8, «Plantillas» en 17 px peso 500 y «−» o «+» en 20 px a la derecha. */
-.wg-wallpaper__encabezado-seccion > button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-sizing: border-box;
-  width: 100%;
-  height: 39px;
-  padding: 0 29px 0 12px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--wg-superficie);
+/* PW-01: el encabezado de cada sección del paso, 17 px peso 500. */
+h2.wg-wallpaper__encabezado-seccion {
+  padding: 8px 12px;
   color: var(--wg-tinta);
-  font: inherit;
   font-size: 17px;
   font-weight: 500;
-  cursor: pointer;
 }
-.wg-wallpaper__encabezado-seccion > button[aria-expanded='true'] {
-  background: var(--wgm-seccion-abierta);
-}
-.wg-wallpaper__encabezado-seccion > button > span {
-  color: var(--wg-texto);
-  font-size: 20px;
-  font-weight: 400;
-}
-.wg-wallpaper__encabezado-seccion > button:focus-visible,
 .wg-wallpaper__plantilla:focus-visible,
+.wg-wallpaper__paso:focus-visible,
 .wg-wallpaper__filas button:focus-visible {
-  outline: 2px solid var(--wgm-seleccion-texto);
-  outline-offset: 2px;
+  outline: 2px solid var(--wg-tinta);
+  outline-offset: 3px;
 }
 /* Las filas de una sección abierta (91:1927 a 91:1935): 423 × 34, radio 6, a 11 px del borde del inspector. */
 .wg-wallpaper__filas {
