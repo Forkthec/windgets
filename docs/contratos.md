@@ -214,6 +214,7 @@ Estructura del filtro `ReportFilter = { range: RangeInput, label_ids: Uuid[] }` 
 | IPC-REP-03 | `report_get_completed` | `{ filter: ReportFilter }` | `{ grouping, points: [ { period_start: DateIso, period_end: DateIso, count: number } ], is_empty: boolean }`. Cuenta por `completed_on`; incluye Tarea, Recordatorio y Evento (HE-13-HU02-ET04, ET05). Regla de 0 y de vacío (ET09, ET10): `is_empty=true` si no hay tarjetas que evaluar; el texto «No hay datos para este rango de fechas y estos filtros.» lo pone la vista | los de `report_resolve_range`; `labels.too_many` (`field: label_ids`) → «Puedes elegir hasta 3 etiquetas.» → más de 3 etiquetas en el filtro (`docs/rediseno.md` RD-96) | P | HE-13-HU02 | Lee: card, card_label |
 | IPC-REP-04 | `report_get_compliance` | `{ filter: ReportFilter }` | `{ percent: number\|null, on_time: number, total: number, is_empty }`. Fórmula de HE-13-HU03-ET03 (por fecha límite, solo completadas o vencidas). Textos de la vista: «<cantidad a tiempo> de <cantidad total> tarjetas completadas a tiempo» y «1 de 1 tarjeta completada a tiempo» (D-163) | idem | P | HE-13-HU03 | Lee: card, card_label |
 | IPC-REP-05 | `report_get_status_breakdown` | `{ filter: ReportFilter }` | `{ overdue, pending, completed, total, percent_overdue, percent_pending, percent_completed (1 decimal), is_empty }` (HE-13-HU04-ET04, ET05) | idem | P | HE-13-HU04 | Lee: card, card_label |
+| IPC-REP-06 | `report_get_more` | `{ filter: ReportFilter }` | `{ completed, completed_by_label: [ { id, name, color_hex, count } ], completed_by_type: { task, reminder, event }, overdue_by_priority: { high, medium, low, none }, cards_by_column: [ { id, name, color_hex, count } ], next_days: [ { date: DateIso, count } ], average_days: number\|null }`. Completadas, vencidas y columnas salen de las tarjetas con fecha límite en el rango; `next_days` son las pendientes de hoy y los 6 días siguientes (D-12) | `labels.too_many`, `range.*` | P | HE-13-HU06 | Lee: card, card_label, label, kanban_column, catalog_color |
 
 ### a.6 Personalización y temas (`theme_*`)
 
@@ -891,6 +892,7 @@ Cada fila indica los contratos que usa cada historia de usuario (una HU puede ap
 | HE-13-HU03 | IPC-REP-04 |
 | HE-13-HU04 | IPC-REP-05 |
 | HE-13-HU05 | IPC-LABEL-01, IPC-LABEL-05, IPC-REP-02, EV-08 |
+| HE-13-HU06 | IPC-REP-04, IPC-REP-05, IPC-REP-06 |
 | HE-14-HU01 | IPC-WIN-01, IPC-WIN-02, EF-01, INT-03 |
 | HE-14-HU02 | IPC-WIN-02, EF-01, INT-03 |
 | HE-14-HU03 | IPC-WIN-02, IPC-WIN-03, IPC-WIN-04, EF-01, INT-03 |

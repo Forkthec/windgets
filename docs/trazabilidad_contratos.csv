@@ -66,6 +66,7 @@ IPC-REP-02 report_get_meta,ipc,HE-13-HU05,HE-13-HU05-CA05,"Lee: card, label"
 IPC-REP-03 report_get_completed,ipc,HE-13-HU02,HE-13-HU02-CA01,"Lee: card, card_label"
 IPC-REP-04 report_get_compliance,ipc,HE-13-HU03,HE-13-HU03-CA01;HE-13-HU03-CA02,"Lee: card, card_label"
 IPC-REP-05 report_get_status_breakdown,ipc,HE-13-HU04,HE-13-HU04-CA01,"Lee: card, card_label"
+IPC-REP-06 report_get_more,ipc,HE-13-HU06,HE-13-HU06-CA01;HE-13-HU06-CA02;HE-13-HU06-CA03,"Lee: card, card_label, label, kanban_column, catalog_color"
 IPC-THEME-01 theme_list,ipc,HE-03-HU01,HE-03-HU01-CA02,"Lee: theme, applied_theme"
 IPC-THEME-02 theme_get_applied,ipc,HE-02-HU01,HE-02-HU01-CA01,Lee: applied_theme
 IPC-THEME-02 theme_get_applied,ipc,HE-03-HU06,HE-03-HU06-CA01;HE-03-HU06-CA05;HE-03-HU06-CA07,Lee: applied_theme

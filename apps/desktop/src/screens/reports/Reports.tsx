@@ -16,6 +16,8 @@ import { useVentanasDeTarjeta } from '../tarjeta/useVentanasDeTarjeta';
 import { EstadosTarjetas } from './EstadosTarjetas';
 import { FiltroEtiquetas } from './FiltroEtiquetas';
 import { GraficaCompletadas } from './GraficaCompletadas';
+import { MasReportes } from './MasReportes';
+import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 import { SelectorRango } from './SelectorRango';
 import { TasaCumplimiento } from './TasaCumplimiento';
 import './reportes.css';
@@ -47,6 +49,21 @@ export function Reports() {
   // HE-13-HU05: las etiquetas del filtro y las elegidas (vacío = «Todas las etiquetas», ET05).
   const [etiquetas, setEtiquetas] = useState<Label[]>([]);
   const [elegidas, setElegidas] = useState<string[]>([]);
+  // D-12: «Más reportes» es otra vista de la misma pantalla, así que conserva los filtros al ir y volver.
+  const [masReportes, setMasReportes] = useState(false);
+  const [calculo, setCalculo] = useState(0);
+  const botonVerMas = useRef<HTMLButtonElement>(null);
+  const botonRegresar = useRef<HTMLButtonElement>(null);
+  const cambiada = useRef(false);
+  useEffect(() => {
+    if (!cambiada.current) return;
+    cambiada.current = false;
+    (masReportes ? botonRegresar : botonVerMas).current?.focus();
+  }, [masReportes]);
+  const verMas = (ver: boolean) => {
+    cambiada.current = true;
+    setMasReportes(ver);
+  };
   // El rango y las etiquetas elegidas sin volver a crear `aplicar` (que dispara «Últimos 30 días» al abrir).
   const elegidasRef = useRef<string[]>([]);
   elegidasRef.current = elegidas;
@@ -92,6 +109,7 @@ export function Reports() {
   const aplicar = useCallback(
     (nuevo: ResolvedRange, etiquetasElegidas: string[] = elegidasRef.current) => {
       setRango(nuevo);
+      setCalculo((n) => n + 1);
       for (const seccion of SECCIONES) pedir(seccion, nuevo, etiquetasElegidas);
     },
     [pedir],
@@ -168,7 +186,34 @@ export function Reports() {
           alCambiar={cambiarEtiquetas}
           deshabilitado={meta === null || sinTarjetas}
         />
+        {!masReportes && (
+          <button
+            ref={botonVerMas}
+            type="button"
+            className="wg-reportes__ver-mas"
+            disabled={rango === null || sinTarjetas}
+            onClick={() => verMas(true)}
+          >
+            Ver más reportes <span aria-hidden="true">›</span>
+          </button>
+        )}
       </div>
+      {masReportes && (
+        <div className="wg-fila wg-reportes__titulo">
+          <NombreEmergente texto="Regresar a Reportes">
+            <button
+              ref={botonRegresar}
+              type="button"
+              className="wg-icono-boton"
+              aria-label="Regresar a Reportes"
+              onClick={() => verMas(false)}
+            >
+              ←
+            </button>
+          </NombreEmergente>
+          <h2>Más reportes</h2>
+        </div>
+      )}
       {rango?.clipped_start && (
         // HE-13-HU02-ET14
         <p className="wg-reportes__recorte" data-testid="reportes-aviso-recorte">
@@ -184,6 +229,17 @@ export function Reports() {
           <p role="alert">{textos.REPORTE_NO_CARGA}</p>
           <Boton onClick={() => void (meta ? abrirConElRango() : leerMeta())}>Reintentar</Boton>
         </div>
+      ) : masReportes ? (
+        <>
+          <MasReportes
+            rango={rango}
+            etiquetas={elegidas}
+            calculo={calculo}
+            estados={estados}
+            cumplimiento={cumplimiento}
+          />
+          {tarjetas.ventanas}
+        </>
       ) : (
         meta && (
           // RD-80 (rediseno_final_prototipos.md §6.5): todo de un vistazo, sin scroll de página. PL-07 (huella

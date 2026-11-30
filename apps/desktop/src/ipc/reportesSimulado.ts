@@ -4,6 +4,8 @@ import type {
   CompletedReport,
   RangeInput,
   ReportFilter,
+  MoreReport,
+  Column,
   ReportMeta,
   ResolvedRange,
   StatusBreakdown,
@@ -87,5 +89,36 @@ export function estadosSimulados(tarjetas: Card[], filter: ReportFilter): Status
     percent_pending: parte(pending),
     percent_completed: parte(completed),
     is_empty: delPeriodo.length === 0,
+  };
+}
+
+export function masSimulado(tarjetas: Card[], columnas: Column[], filter: ReportFilter): MoreReport {
+  const delPeriodo = delRango(tarjetas, filter);
+  const completadas = delPeriodo.filter((t) => t.is_completed);
+  const vencidas = delPeriodo.filter((t) => !t.is_completed && t.is_overdue);
+  const deTipo = (tipo: Card['type']) => completadas.filter((t) => t.type === tipo).length;
+  const dePrioridad = (p: Card['priority']) => vencidas.filter((t) => (t.priority ?? null) === p).length;
+  const hoy = new Date();
+  return {
+    completed: completadas.length,
+    completed_by_label: [],
+    completed_by_type: { task: deTipo('task'), reminder: deTipo('reminder'), event: deTipo('event') },
+    overdue_by_priority: {
+      high: dePrioridad('high'),
+      medium: dePrioridad('medium'),
+      low: dePrioridad('low'),
+      none: dePrioridad(null),
+    },
+    cards_by_column: columnas.map((c) => ({
+      id: c.id,
+      name: c.name,
+      color_hex: c.color_hex,
+      count: delPeriodo.filter((t) => t.column_id === c.id).length,
+    })),
+    next_days: Array.from({ length: 7 }, (_, i) => {
+      const date = fechaIso(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i));
+      return { date, count: tarjetas.filter((t) => !t.is_completed && t.due_date === date).length };
+    }),
+    average_days: completadas.length ? 0 : null,
   };
 }

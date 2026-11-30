@@ -188,7 +188,7 @@ export type ColumnRole = "todo" | "in_progress" | "done" | "custom";
 
 export type ColumnUpdateParams = { id: Uuid, name?: string, color_id?: string, };
 
-export type CommandMap = { auth_register_start: CommandMapAuthRegisterStart, auth_register_verify: CommandMapAuthRegisterVerify, auth_register_resend: CommandMapAuthRegisterResend, auth_register_cancel: CommandMapAuthRegisterCancel, auth_sign_in: CommandMapAuthSignIn, auth_google_start: CommandMapAuthGoogleStart, auth_google_cancel: CommandMapAuthGoogleCancel, auth_recovery_request: CommandMapAuthRecoveryRequest, auth_recovery_verify: CommandMapAuthRecoveryVerify, auth_recovery_resend: CommandMapAuthRecoveryResend, auth_recovery_set_password: CommandMapAuthRecoverySetPassword, auth_get_session: CommandMapAuthGetSession, auth_get_sign_out_info: CommandMapAuthGetSignOutInfo, auth_sign_out: CommandMapAuthSignOut, card_create: CommandMapCardCreate, card_update: CommandMapCardUpdate, card_delete: CommandMapCardDelete, card_get: CommandMapCardGet, card_list_board: CommandMapCardListBoard, card_move: CommandMapCardMove, card_set_completed: CommandMapCardSetCompleted, planner_get_today: CommandMapPlannerGetToday, card_list_upcoming: CommandMapCardListUpcoming, agenda_get_day: CommandMapAgendaGetDay, card_assign_time_block: CommandMapCardAssignTimeBlock, card_unassign_time_block: CommandMapCardUnassignTimeBlock, calendar_get_month: CommandMapCalendarGetMonth, calendar_get_week: CommandMapCalendarGetWeek, calendar_get_day: CommandMapCalendarGetDay, kanban_widget_get: CommandMapKanbanWidgetGet, label_list: CommandMapLabelList, label_create: CommandMapLabelCreate, label_update: CommandMapLabelUpdate, label_get_delete_info: CommandMapLabelGetDeleteInfo, label_delete: CommandMapLabelDelete, column_list: CommandMapColumnList, column_create: CommandMapColumnCreate, column_update: CommandMapColumnUpdate, column_reorder: CommandMapColumnReorder, column_get_delete_info: CommandMapColumnGetDeleteInfo, column_delete: CommandMapColumnDelete, report_resolve_range: CommandMapReportResolveRange, report_get_meta: CommandMapReportGetMeta, report_get_completed: CommandMapReportGetCompleted, report_get_compliance: CommandMapReportGetCompliance, report_get_status_breakdown: CommandMapReportGetStatusBreakdown, theme_list: CommandMapThemeList, theme_get_applied: CommandMapThemeGetApplied, theme_draft_open: CommandMapThemeDraftOpen, theme_draft_select: CommandMapThemeDraftSelect, theme_draft_update: CommandMapThemeDraftUpdate, theme_draft_reset: CommandMapThemeDraftReset, theme_draft_save: CommandMapThemeDraftSave, theme_draft_save_as: CommandMapThemeDraftSaveAs, theme_draft_apply: CommandMapThemeDraftApply, theme_draft_get_status: CommandMapThemeDraftGetStatus, theme_draft_discard: CommandMapThemeDraftDiscard, theme_apply: CommandMapThemeApply, theme_rename: CommandMapThemeRename, theme_delete: CommandMapThemeDelete, catalog_list: CommandMapCatalogList, catalog_refresh: CommandMapCatalogRefresh, image_import: CommandMapImageImport, asset_resolve: CommandMapAssetResolve, widget_list: CommandMapWidgetList, widget_catalog_get: CommandMapWidgetCatalogGet, widget_set_active: CommandMapWidgetSetActive, widget_add: CommandMapWidgetAdd, widget_configure: CommandMapWidgetConfigure, weather_city_search: CommandMapWeatherCitySearch, widget_delete: CommandMapWidgetDelete, widget_get_data: CommandMapWidgetGetData, layout_edit_open: CommandMapLayoutEditOpen, layout_edit_move: CommandMapLayoutEditMove, layout_edit_resize: CommandMapLayoutEditResize, layout_edit_get_status: CommandMapLayoutEditGetStatus, layout_edit_save: CommandMapLayoutEditSave, layout_edit_cancel: CommandMapLayoutEditCancel, layer_get_initial_state: CommandMapLayerGetInitialState, wallpaper_get_status: CommandMapWallpaperGetStatus, wallpaper_fit_get: CommandMapWallpaperFitGet, wallpaper_fit_set: CommandMapWallpaperFitSet, app_open_screen: CommandMapAppOpenScreen, app_get_last_screen: CommandMapAppGetLastScreen, app_set_last_screen: CommandMapAppSetLastScreen, app_get_menu_collapsed: CommandMapAppGetMenuCollapsed, app_set_menu_collapsed: CommandMapAppSetMenuCollapsed, app_hide_main_window: CommandMapAppHideMainWindow, app_request_exit: CommandMapAppRequestExit, app_exit: CommandMapAppExit, system_open_url: CommandMapSystemOpenUrl, system_time_format_get: CommandMapSystemTimeFormatGet, autostart_get: CommandMapAutostartGet, autostart_set: CommandMapAutostartSet, preference_get: CommandMapPreferenceGet, preference_set: CommandMapPreferenceSet, connectivity_get: CommandMapConnectivityGet, media_get_session: CommandMapMediaGetSession, media_toggle_play_pause: CommandMapMediaTogglePlayPause, media_skip_next: CommandMapMediaSkipNext, media_skip_previous: CommandMapMediaSkipPrevious, windi_get_conversation: CommandMapWindiGetConversation, windi_send_message: CommandMapWindiSendMessage, windi_confirm_proposal: CommandMapWindiConfirmProposal, windi_reject_proposal: CommandMapWindiRejectProposal, sync_get_status: CommandMapSyncGetStatus, };
+export type CommandMap = { auth_register_start: CommandMapAuthRegisterStart, auth_register_verify: CommandMapAuthRegisterVerify, auth_register_resend: CommandMapAuthRegisterResend, auth_register_cancel: CommandMapAuthRegisterCancel, auth_sign_in: CommandMapAuthSignIn, auth_google_start: CommandMapAuthGoogleStart, auth_google_cancel: CommandMapAuthGoogleCancel, auth_recovery_request: CommandMapAuthRecoveryRequest, auth_recovery_verify: CommandMapAuthRecoveryVerify, auth_recovery_resend: CommandMapAuthRecoveryResend, auth_recovery_set_password: CommandMapAuthRecoverySetPassword, auth_get_session: CommandMapAuthGetSession, auth_get_sign_out_info: CommandMapAuthGetSignOutInfo, auth_sign_out: CommandMapAuthSignOut, card_create: CommandMapCardCreate, card_update: CommandMapCardUpdate, card_delete: CommandMapCardDelete, card_get: CommandMapCardGet, card_list_board: CommandMapCardListBoard, card_move: CommandMapCardMove, card_set_completed: CommandMapCardSetCompleted, planner_get_today: CommandMapPlannerGetToday, card_list_upcoming: CommandMapCardListUpcoming, agenda_get_day: CommandMapAgendaGetDay, card_assign_time_block: CommandMapCardAssignTimeBlock, card_unassign_time_block: CommandMapCardUnassignTimeBlock, calendar_get_month: CommandMapCalendarGetMonth, calendar_get_week: CommandMapCalendarGetWeek, calendar_get_day: CommandMapCalendarGetDay, kanban_widget_get: CommandMapKanbanWidgetGet, label_list: CommandMapLabelList, label_create: CommandMapLabelCreate, label_update: CommandMapLabelUpdate, label_get_delete_info: CommandMapLabelGetDeleteInfo, label_delete: CommandMapLabelDelete, column_list: CommandMapColumnList, column_create: CommandMapColumnCreate, column_update: CommandMapColumnUpdate, column_reorder: CommandMapColumnReorder, column_get_delete_info: CommandMapColumnGetDeleteInfo, column_delete: CommandMapColumnDelete, report_resolve_range: CommandMapReportResolveRange, report_get_meta: CommandMapReportGetMeta, report_get_completed: CommandMapReportGetCompleted, report_get_compliance: CommandMapReportGetCompliance, report_get_status_breakdown: CommandMapReportGetStatusBreakdown, report_get_more: CommandMapReportGetMore, theme_list: CommandMapThemeList, theme_get_applied: CommandMapThemeGetApplied, theme_draft_open: CommandMapThemeDraftOpen, theme_draft_select: CommandMapThemeDraftSelect, theme_draft_update: CommandMapThemeDraftUpdate, theme_draft_reset: CommandMapThemeDraftReset, theme_draft_save: CommandMapThemeDraftSave, theme_draft_save_as: CommandMapThemeDraftSaveAs, theme_draft_apply: CommandMapThemeDraftApply, theme_draft_get_status: CommandMapThemeDraftGetStatus, theme_draft_discard: CommandMapThemeDraftDiscard, theme_apply: CommandMapThemeApply, theme_rename: CommandMapThemeRename, theme_delete: CommandMapThemeDelete, catalog_list: CommandMapCatalogList, catalog_refresh: CommandMapCatalogRefresh, image_import: CommandMapImageImport, asset_resolve: CommandMapAssetResolve, widget_list: CommandMapWidgetList, widget_catalog_get: CommandMapWidgetCatalogGet, widget_set_active: CommandMapWidgetSetActive, widget_add: CommandMapWidgetAdd, widget_configure: CommandMapWidgetConfigure, weather_city_search: CommandMapWeatherCitySearch, widget_delete: CommandMapWidgetDelete, widget_get_data: CommandMapWidgetGetData, layout_edit_open: CommandMapLayoutEditOpen, layout_edit_move: CommandMapLayoutEditMove, layout_edit_resize: CommandMapLayoutEditResize, layout_edit_get_status: CommandMapLayoutEditGetStatus, layout_edit_save: CommandMapLayoutEditSave, layout_edit_cancel: CommandMapLayoutEditCancel, layer_get_initial_state: CommandMapLayerGetInitialState, wallpaper_get_status: CommandMapWallpaperGetStatus, wallpaper_fit_get: CommandMapWallpaperFitGet, wallpaper_fit_set: CommandMapWallpaperFitSet, app_open_screen: CommandMapAppOpenScreen, app_get_last_screen: CommandMapAppGetLastScreen, app_set_last_screen: CommandMapAppSetLastScreen, app_get_menu_collapsed: CommandMapAppGetMenuCollapsed, app_set_menu_collapsed: CommandMapAppSetMenuCollapsed, app_hide_main_window: CommandMapAppHideMainWindow, app_request_exit: CommandMapAppRequestExit, app_exit: CommandMapAppExit, system_open_url: CommandMapSystemOpenUrl, system_time_format_get: CommandMapSystemTimeFormatGet, autostart_get: CommandMapAutostartGet, autostart_set: CommandMapAutostartSet, preference_get: CommandMapPreferenceGet, preference_set: CommandMapPreferenceSet, connectivity_get: CommandMapConnectivityGet, media_get_session: CommandMapMediaGetSession, media_toggle_play_pause: CommandMapMediaTogglePlayPause, media_skip_next: CommandMapMediaSkipNext, media_skip_previous: CommandMapMediaSkipPrevious, windi_get_conversation: CommandMapWindiGetConversation, windi_send_message: CommandMapWindiSendMessage, windi_confirm_proposal: CommandMapWindiConfirmProposal, windi_reject_proposal: CommandMapWindiRejectProposal, sync_get_status: CommandMapSyncGetStatus, };
 
 export type CommandMapAgendaGetDay = { params: AgendaDayParams, result: AgendaDay, };
 
@@ -334,6 +334,8 @@ export type CommandMapReportGetCompliance = { params: ReportFilterParams, result
 
 export type CommandMapReportGetMeta = { params: NoParams, result: ReportMeta, };
 
+export type CommandMapReportGetMore = { params: ReportFilterParams, result: MoreReport, };
+
 export type CommandMapReportGetStatusBreakdown = { params: ReportFilterParams, result: StatusBreakdown, };
 
 export type CommandMapReportResolveRange = { params: ReportResolveRangeParams, result: ResolvedRange, };
@@ -413,6 +415,8 @@ export type ComplianceReport = { percent: number | null, on_time: number, total:
 export type Connectivity = { online: boolean, };
 
 export type DateIso = string;
+
+export type DayCount = { date: DateIso, count: number, };
 
 export type EdgeError = { error: EdgeErrorError, };
 
@@ -625,6 +629,23 @@ export type MenuCollapsed = { collapsed: boolean, };
 
 export type Monitor = { id: string, x: number, y: number, width: number, height: number, scale_factor: number, };
 
+/**
+ * El resultado de IPC-REP-06 `report_get_more` (D-12, HE-13-HU06).
+ */
+export type MoreReport = { 
+/**
+ * Tarjetas completadas con fecha límite en el rango.
+ */
+completed: number, completed_by_label: Array<ReportColorCount>, completed_by_type: TypeCounts, overdue_by_priority: PriorityCounts, cards_by_column: Array<ReportColorCount>, 
+/**
+ * Las pendientes que vencen hoy y en los 6 días siguientes, un elemento por día.
+ */
+next_days: Array<DayCount>, 
+/**
+ * Promedio de días entre la creación y el completado; `None` sin tarjetas completadas.
+ */
+average_days: number | null, };
+
 export type NewsData = { headlines: Array<Headline>, };
 
 export type NewsHeadlinesRequest = { edition?: string, };
@@ -681,6 +702,12 @@ export type PreferenceUpdate = { board_card_view?: PreferenceBoardCardView, app_
 
 export type Priority = "high" | "medium" | "low";
 
+export type PriorityCounts = { high: number, medium: number, low: number, 
+/**
+ * Sin prioridad.
+ */
+none: number, };
+
 export type ProposalAction = "create" | "edit" | "move" | "delete" | "create_label";
 
 export type ProposalState = "active" | "confirmed" | "rejected" | "discarded";
@@ -694,6 +721,11 @@ export type RangeInputVariant1Kind = "last_7" | "last_30" | "last_12_months";
 export type RangeInputVariant2 = { kind: RangeInputVariant2Kind, start: DateIso, end: DateIso, };
 
 export type RangeInputVariant2Kind = "custom";
+
+/**
+ * Cuántas tarjetas tiene una etiqueta o una columna, con su nombre y su color (IPC-REP-06).
+ */
+export type ReportColorCount = { id: Uuid, name: string, color_hex: string, count: number, };
 
 export type ReportFilter = { range: RangeInput, label_ids: Array<Uuid>, };
 
@@ -838,6 +870,8 @@ export type ThemeSummary = { id: Uuid, name: string, last_modified_at: Instant, 
 export type TimeFormat = { hour_cycle: TimeFormatHourCycle, two_digit_hour: boolean, };
 
 export type TimeFormatHourCycle = "h12" | "h23";
+
+export type TypeCounts = { task: number, reminder: number, event: number, };
 
 export type Uuid = string;
 

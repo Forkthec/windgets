@@ -476,6 +476,19 @@ export interface StatusBreakdown {
   percent_completed: number;
   is_empty: boolean;
 }
+export interface ReportColorCount { id: Uuid; name: string; color_hex: string; count: number }
+export interface TypeCounts { task: number; reminder: number; event: number }
+export interface PriorityCounts { high: number; medium: number; low: number; none: number }
+export interface DayCount { date: DateIso; count: number }
+export interface MoreReport {
+  completed: number;
+  completed_by_label: ReportColorCount[];
+  completed_by_type: TypeCounts;
+  overdue_by_priority: PriorityCounts;
+  cards_by_column: ReportColorCount[];
+  next_days: DayCount[];
+  average_days: number | null;
+}
 
 // ---------------------------------------------------------------------------
 // 8. Comandos IPC: personalización y temas (a.6)
@@ -750,6 +763,7 @@ export interface CommandMap {
   report_get_completed: { params: ReportFilterParams; result: CompletedReport };
   report_get_compliance: { params: ReportFilterParams; result: ComplianceReport };
   report_get_status_breakdown: { params: ReportFilterParams; result: StatusBreakdown };
+  report_get_more: { params: ReportFilterParams; result: MoreReport };
   // a.6 personalización y temas
   theme_list: { params: NoParams; result: ThemeSummary[] };
   theme_get_applied: { params: NoParams; result: AppliedThemeView };

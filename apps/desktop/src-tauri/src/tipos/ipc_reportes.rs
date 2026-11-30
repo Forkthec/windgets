@@ -129,3 +129,54 @@ pub struct StatusBreakdown {
     pub percent_completed: f64,
     pub is_empty: bool,
 }
+
+/// Cuántas tarjetas tiene una etiqueta o una columna, con su nombre y su color (IPC-REP-06).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub struct ReportColorCount {
+    pub id: Uuid,
+    pub name: String,
+    pub color_hex: String,
+    pub count: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub struct TypeCounts {
+    pub task: i64,
+    pub reminder: i64,
+    pub event: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub struct PriorityCounts {
+    pub high: i64,
+    pub medium: i64,
+    pub low: i64,
+    /// Sin prioridad.
+    pub none: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub struct DayCount {
+    pub date: DateIso,
+    pub count: i64,
+}
+
+/// El resultado de IPC-REP-06 `report_get_more` (D-12, HE-13-HU06).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
+pub struct MoreReport {
+    /// Tarjetas completadas con fecha límite en el rango.
+    pub completed: i64,
+    pub completed_by_label: Vec<ReportColorCount>,
+    pub completed_by_type: TypeCounts,
+    pub overdue_by_priority: PriorityCounts,
+    pub cards_by_column: Vec<ReportColorCount>,
+    /// Las pendientes que vencen hoy y en los 6 días siguientes, un elemento por día.
+    pub next_days: Vec<DayCount>,
+    /// Promedio de días entre la creación y el completado; `None` sin tarjetas completadas.
+    pub average_days: Option<i64>,
+}

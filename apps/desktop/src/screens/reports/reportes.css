@@ -1,6 +1,12 @@
 /* Reportes del rediseño final (docs/rediseno.md RD-80, que reemplaza la disposición de RD-56;
  * rediseno_final_prototipos.md §6.5): los filtros en una fila compacta arriba y todo de un vistazo, sin scroll de
  * página. Los colores son los tokens del tema y los de estado. */
+/* PL-07 y PL-08 (huellas 204-1005 y 204-1581): las tarjetas empiezan en el borde del área, sin tarjeta del marco. */
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='reports'] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
 .wg-reportes {
   display: flex;
   flex-direction: column;
@@ -236,4 +242,187 @@ body[data-sesion] .wg-reportes .wg-reportes__leyenda button:disabled {
   margin-top: 12px;
   color: var(--wg-texto);
   font-size: 12px;
+}
+
+/* «Más reportes» (PL-08, huella 204-1581): 4 cifras de 64 de alto y 6 tarjetas de hasta 152 en 3 columnas. */
+body[data-sesion] .wg-reportes .wg-reportes__ver-mas {
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 0;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--wg-seleccion, var(--wg-accion));
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+body[data-sesion] .wg-reportes .wg-reportes__ver-mas:disabled {
+  color: var(--wg-texto);
+  cursor: not-allowed;
+}
+.wg-reportes .wg-reportes__titulo {
+  gap: 8px;
+}
+.wg-reportes .wg-reportes__titulo h2 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 35px;
+}
+.wg-mas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.wg-mas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-mas .wg-mas__cifras {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.wg-mas__cifra {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-rows: 33px 16px;
+  column-gap: 8px;
+  height: 64px;
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: var(--wg-superficie-alta);
+}
+.wg-mas__icono {
+  grid-row: 1;
+  align-self: center;
+  width: 20px;
+}
+.wg-mas__cifra strong {
+  color: var(--wg-tinta);
+  font-size: 24px;
+  line-height: 33px;
+}
+.wg-mas__cifra > span:last-child {
+  grid-column: 2;
+  color: var(--wg-texto);
+  font-size: 12px;
+  line-height: 16px;
+}
+.wg-mas__tarjetas {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 152px));
+  gap: 12px;
+  min-height: 0;
+}
+.wg-mas__reparto {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+.wg-mas .wg-mas__leyenda {
+  min-width: 0;
+  max-height: 96px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+.wg-mas__leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+}
+.wg-mas__reparto .wg-cifra {
+  font-size: 20px;
+}
+.wg-mas .wg-mas__barras {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.wg-mas .wg-mas__barras--horizontales {
+  flex-direction: column;
+  overflow-y: auto;
+}
+.wg-mas__barras--horizontales li {
+  display: grid;
+  flex: none;
+  grid-template-columns: 96px minmax(0, 110px) auto;
+  align-items: center;
+  column-gap: 8px;
+  height: 22px;
+}
+.wg-mas__barras--horizontales .wg-mas__nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-mas__barras--horizontales .wg-mas__barra {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+}
+.wg-mas .wg-mas__barras--verticales,
+.wg-mas .wg-mas__barras--dias {
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 2px;
+}
+.wg-mas__barras--verticales li,
+.wg-mas__barras--dias li {
+  display: flex;
+  flex: 0 1 64px;
+  flex-direction: column-reverse;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+.wg-mas__barras--dias li {
+  flex-basis: 36px;
+}
+.wg-mas__barras--verticales .wg-mas__pista,
+.wg-mas__barras--dias .wg-mas__pista {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  width: 36px;
+  max-width: 100%;
+  min-height: 0;
+}
+.wg-mas__barras--verticales .wg-mas__barra,
+.wg-mas__barras--dias .wg-mas__barra {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+}
+.wg-mas__barras--dias .wg-mas__nombre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.wg-mas .wg-seccion {
+  display: flex;
+  flex-direction: column;
+}
+.wg-mas__tiempo {
+  margin: 8px 0 0;
+  color: var(--wg-texto);
+  font-size: 16px;
+}
+.wg-mas__tiempo span {
+  color: var(--wg-tinta);
+  font-size: 56px;
+  font-weight: 700;
 }
