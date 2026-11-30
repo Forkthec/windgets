@@ -85,9 +85,9 @@ test('MB-01 · la tarjeta tiene radio 8 y borde 1 `linea` sobre `superficie`; el
   // El Planificador diario no lleva la tarjeta (PL-01, RD-136): se mide en una pantalla que sí la tiene.
   await page
     .getByRole('navigation', { name: 'Menú principal' })
-    .getByRole('button', { name: 'Etiquetas' })
+    .getByRole('button', { name: 'Temas' })
     .click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Etiquetas');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Temas');
   // En «Windgets claro», que define `fondo` (los temas de tres colores usan el marco).
   await page.evaluate(async () => {
     const rutas = ['/src/ui/tema/derivar.ts', '/src/ui/tema/tokens.ts'];

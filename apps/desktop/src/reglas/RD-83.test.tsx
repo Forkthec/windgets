@@ -124,8 +124,11 @@ describe('RD-83 · Errores sin texto, pantalla por pantalla', () => {
   it('RD-83 · Etiquetas: eliminar', async () => {
     const nucleo = await abrirPantalla('labels', 'Etiquetas', Labels);
     fallar(nucleo, 'label_get_delete_info');
-    await pulsar(await screen.findByRole('button', { name: 'Acciones de Casa' }));
-    await pulsar(screen.getByRole('menuitem', { name: 'Eliminar' }));
+    await pulsar(
+      within(await screen.findByRole('list', { name: 'Lista de etiquetas' })).getAllByRole('button', {
+        name: 'Eliminar',
+      })[0] as HTMLElement,
+    );
     await veElErrorGenerico();
   });
 

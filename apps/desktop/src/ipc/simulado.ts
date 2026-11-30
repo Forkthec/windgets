@@ -5,6 +5,7 @@ import type {
   Column,
   CommandMap,
   CommandName,
+  Label,
   Preference,
   Result,
   ThemeDraftView,
@@ -56,6 +57,8 @@ const COLUMNAS_SIMULADAS: Column[] = [
   is_default: true,
 }));
 const tarjetasSimuladas: Card[] = [];
+// HE-08-HU02: las etiquetas creadas mientras la página está abierta.
+const etiquetasSimuladas: Label[] = [];
 // PL-01 (MB-08): el alias de quien inició sesión en el simulado; el saludo del Planificador diario lo lee.
 let aliasSimulado: string | null = null;
 // HE-14-HU01: la conversación con Windi del Núcleo simulado. Sin Supabase no hay windi-chat: todo mensaje
@@ -233,7 +236,20 @@ const respuestas: Respuestas = {
             : [],
   }),
   column_create: ({ color_id }) => conColorSimulado(color_id),
-  label_create: ({ color_id }) => conColorSimulado(color_id),
+  label_create: ({ name, color_id }) => {
+    const color = coloresSimulados.find((c) => c.id === color_id);
+    // «Morado» se desactiva en el catálogo (RD-87); sin color tampoco se crea.
+    if (color_id === 'purple' || !color) return conColorSimulado(color_id);
+    const etiqueta: Label = {
+      id: crypto.randomUUID(),
+      name,
+      color_id: color.id,
+      color_hex: 'hex' in color && typeof color.hex === 'string' ? color.hex : '#3E63DD',
+      card_count: 0,
+    };
+    etiquetasSimuladas.push(etiqueta);
+    return { ok: true, value: etiqueta };
+  },
   theme_list: () => ({
     ok: true,
     value: [
@@ -465,7 +481,7 @@ const respuestas: Respuestas = {
     result_message: { code: 'auth_recovery_set_password', message: textos.CONTRASENA_ACTUALIZADA },
   }),
   // HE-07-HU01: el simulado no tiene etiquetas y crea la tarjeta tal cual llega, al final de Por hacer.
-  label_list: () => ({ ok: true, value: [] }),
+  label_list: () => ({ ok: true, value: [...etiquetasSimuladas] }),
   card_create: (p) => {
     const tarjeta: Card = {
       id: crypto.randomUUID(),

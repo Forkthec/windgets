@@ -24,9 +24,8 @@ async function abrir(preparar?: (n: NucleoDelPlanificador) => void) {
 
 async function editar(preparar?: (n: NucleoDelPlanificador) => void) {
   const { nucleo, fila } = await abrir(preparar);
-  // HE-08-HU03-ET01: «Editar» en el botón de acciones «⋮» de la etiqueta.
-  fireEvent.click(within(fila).getByRole('button', { name: /^Acciones de / }));
-  fireEvent.click(screen.getByRole('menuitem', { name: 'Editar' }));
+  // HE-08-HU03-ET01: «Editar» en la fila de la etiqueta (PL-09).
+  fireEvent.click(within(fila).getByRole('button', { name: 'Editar' }));
   const ventana = await screen.findByRole('dialog', { name: 'Editar etiqueta' });
   await within(ventana).findByRole('radio', { name: 'Verde' });
   return { nucleo, ventana };
@@ -129,8 +128,7 @@ describe('HE-08-HU04 · Eliminar una etiqueta', () => {
       preparar?.(n);
     });
     // HE-08-HU04-ET01: «Eliminar» en el botón de acciones «⋮» de la etiqueta.
-    fireEvent.click(within(fila).getByRole('button', { name: /^Acciones de / }));
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Eliminar' }));
+    fireEvent.click(within(fila).getByRole('button', { name: 'Eliminar' }));
     const ventana = await screen.findByRole('dialog');
     return { nucleo, ventana };
   }
@@ -199,7 +197,9 @@ describe('RD-92 · La etiqueta ya no existe', () => {
   }
 
   async function loDiceYVuelveALeer(nucleo: NucleoDelPlanificador, lecturas: number) {
-    expect((await screen.findByRole('alert')).textContent).toContain('Esta etiqueta ya no existe.');
+    // PL-09: es un aviso de Información.
+    const aviso = await screen.findByText('Esta etiqueta ya no existe.');
+    expect(aviso.closest('.wg-resultado')?.classList.contains('wg-resultado--info')).toBe(true);
     expect(await screen.findByText(VACIA)).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(llamadasA(nucleo, 'label_list').length).toBeGreaterThan(lecturas);
@@ -218,8 +218,7 @@ describe('RD-92 · La etiqueta ya no existe', () => {
     const { nucleo, fila } = await abrir();
     eliminadaEnOtroComputador(nucleo, 'label_get_delete_info');
     const lecturas = llamadasA(nucleo, 'label_list').length;
-    fireEvent.click(within(fila).getByRole('button', { name: /^Acciones de / }));
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Eliminar' }));
+    fireEvent.click(within(fila).getByRole('button', { name: 'Eliminar' }));
     await loDiceYVuelveALeer(nucleo, lecturas);
     expect(llamadasA(nucleo, 'label_delete')).toEqual([]);
   });
@@ -229,11 +228,44 @@ describe('RD-92 · La etiqueta ya no existe', () => {
       n.responder('label_get_delete_info', () => ({ ok: true, value: { name: 'Estudio', card_count: 0 } })),
     );
     eliminadaEnOtroComputador(nucleo, 'label_delete');
-    fireEvent.click(within(fila).getByRole('button', { name: /^Acciones de / }));
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Eliminar' }));
+    fireEvent.click(within(fila).getByRole('button', { name: 'Eliminar' }));
     const ventana = await screen.findByRole('dialog');
     const lecturas = llamadasA(nucleo, 'label_list').length;
     fireEvent.click(within(ventana).getByRole('button', { name: 'Confirmar' }));
     await loDiceYVuelveALeer(nucleo, lecturas);
+  });
+});
+
+describe('PL-09 · estados de Etiquetas', () => {
+  it('si la eliminación falla lo dice como Error, que se queda hasta cerrarlo', async () => {
+    const { nucleo, fila } = await abrir((n) => {
+      n.responder('label_get_delete_info', () => ({ ok: true, value: { name: 'Estudio', card_count: 0 } }));
+      n.responder('label_delete', () => ({ ok: false, error: { code: 'internal.unexpected', message: '' } }));
+    });
+    fireEvent.click(within(fila).getByRole('button', { name: 'Eliminar' }));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Confirmar' }));
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'No pudimos eliminar la etiqueta. Intenta de nuevo más tarde.',
+    );
+    expect(llamadasA(nucleo, 'label_delete')).toHaveLength(1);
+  });
+
+  it('si la lectura falla lo dice con «Reintentar», que vuelve a leer', async () => {
+    let falla = true;
+    await abrirPantalla('labels', 'Etiquetas', Labels, [], (n) => {
+      n.responder('label_list', () =>
+        falla
+          ? { ok: false, error: { code: 'internal.unexpected', message: '' } }
+          : { ok: true, value: [ESTUDIO] },
+      );
+    });
+    expect((await screen.findByRole('alert')).textContent).toBe(
+      'No pudimos cargar tus etiquetas. Intenta de nuevo más tarde.',
+    );
+    expect(screen.getByRole('main', { name: 'Etiquetas' }).getAttribute('aria-busy')).toBe('false');
+    falla = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    expect(await screen.findByRole('list', { name: 'Lista de etiquetas' })).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 });
