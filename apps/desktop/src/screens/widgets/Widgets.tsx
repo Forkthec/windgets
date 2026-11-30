@@ -6,6 +6,8 @@ import textos from '@/types/messages.es.json';
 import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
+import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
+import { IconoEngranaje, IconoMas, IconoOrganizar, IconoPapelera } from '@/ui/Iconos/Iconos';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
@@ -15,7 +17,7 @@ import './widgets.css';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 
 // P-WID-01 Widgets (Menú principal > Personalización > Widgets; HE-04-HU01). La lista sale del Núcleo ya en
-// orden: primero los widgets por defecto y luego los agregados (IPC-WID-01 widget_list). «Editar escritorio»
+// orden: primero los widgets por defecto y luego los agregados (IPC-WID-01 widget_list). «Organizar widgets»
 // abre la pantalla de edición con HE-05-HU01; «Eliminar» actúa con HE-04-HU13 y «Configurar» con HE-04-HU12
 // (P21) (docs/DUDAS.md).
 
@@ -61,7 +63,7 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
       setWidgets(r.value);
       setErrorAlLeer(null);
     } else {
-      setErrorAlLeer(r.error.message || textos.SERVICIO_NO_DISPONIBLE);
+      setErrorAlLeer(textos.WIDGETS_NO_CARGAN);
     }
   }, [invocar]);
 
@@ -114,26 +116,49 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
     if (!r.ok) mostrarError(r.error);
   };
 
+  const esqueleto = useEsqueleto(widgets === null && errorAlLeer === null);
+
   if (ruta.actual === 'agregar') return <AgregarWidget alRegresar={ruta.regresar} />;
 
   return (
-    <Raiz aria-label="Widgets" aria-busy={widgets === null}>
-      {/* ET01: «Agregar widget» y «Editar escritorio» encima de la lista (81:110, 81:112). */}
-      <div className="wg-fila wg-lista-widgets__acciones">
-        <Boton principal onClick={() => ruta.avanzar('agregar')}>
-          Agregar widget
-        </Boton>
+    <Raiz
+      className="wg-widgets-panel"
+      aria-label="Widgets"
+      aria-busy={widgets === null}
+      data-testid="widgets-panel"
+    >
+      {/* PW-10 (203:6607): el título con «Organizar widgets» y «Agregar widget» como botones de ícono. */}
+      <div className="wg-widgets-panel__titulo">
+        <h2 className="wg-widgets-panel__nombre">Widgets del tema</h2>
         {/* HE-05-HU01-ET05: oculta esta ventana y abre la pantalla de edición (IPC-LAY-01). */}
-        <Boton onClick={() => void editarEscritorio()}>Editar escritorio</Boton>
+        <NombreEmergente texto="Organizar widgets">
+          <Boton variante="icono" data-testid="widgets-organizar" onClick={() => void editarEscritorio()}>
+            <IconoOrganizar />
+          </Boton>
+        </NombreEmergente>
+        <NombreEmergente texto="Agregar widget">
+          <Boton variante="icono" data-testid="widgets-agregar" onClick={() => ruta.avanzar('agregar')}>
+            <IconoMas />
+          </Boton>
+        </NombreEmergente>
       </div>
-      {errorAlLeer && <Aviso texto={errorAlLeer} />}
-      {widgets && (
-        // docs/rediseno.md RD-35 (Figma 81:109 «Contenido»): nombre y descripción a la izquierda; estado,
-        // «Configurar» y «Eliminar» a la derecha.
+      {/* G1j: sin la lista, el motivo y «Reintentar» (D10). */}
+      {errorAlLeer && (
+        <div className="wg-widgets-panel__error" data-testid="widgets-error-carga">
+          <Aviso texto={errorAlLeer} />
+          <Boton onClick={() => void leer()}>Reintentar</Boton>
+        </div>
+      )}
+      {esqueleto && <Esqueleto />}
+      {!esqueleto && widgets && (
         <ul className="wg-lista wg-lista-widgets" aria-label="Lista de widgets">
           {widgets.map((w) => (
-            // ET03: nombre, tipo, dato que lo distingue, interruptor y las opciones que aplican.
-            <li key={w.widget_id} className="wg-lista__elemento wg-lista-widgets__fila">
+            // HE-04-HU01-ET03: nombre, dato que lo distingue, interruptor y las opciones que aplican.
+            <li
+              key={w.widget_id}
+              className="wg-lista__elemento wg-lista-widgets__fila"
+              data-testid={`widget-fila-${w.widget_id}`}
+            >
               <span className="wg-lista__nombre">{w.display_name}</span>
               <span className="wg-lista-widgets__descripcion">
                 {descripcionDeWidget(w)}
@@ -152,21 +177,28 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
                 />
               </span>
               {w.can_configure && (
-                <Boton className="wg-lista-widgets__configurar" onClick={() => setPorConfigurar(w)}>
-                  Configurar
-                </Boton>
+                <NombreEmergente texto="Configurar">
+                  <Boton
+                    variante="icono"
+                    className="wg-lista-widgets__configurar"
+                    onClick={() => setPorConfigurar(w)}
+                  >
+                    <IconoEngranaje />
+                  </Boton>
+                </NombreEmergente>
               )}
               {/* HE-04-HU13-ET04: en los widgets por defecto, deshabilitada con su motivo (RT-04); RD-35: el motivo
                   va al pasar el mouse y como descripción accesible. */}
-              <NombreEmergente texto={w.can_delete ? undefined : textos.WIDGET_POR_DEFECTO_NO_ELIMINABLE}>
+              <NombreEmergente texto={w.can_delete ? 'Eliminar' : textos.WIDGET_POR_DEFECTO_NO_ELIMINABLE}>
                 <button
                   type="button"
-                  className="wg-enlace-texto wg-lista-widgets__eliminar"
+                  className="wg-boton wg-boton--icono wg-lista-widgets__eliminar"
+                  aria-label="Eliminar"
                   disabled={!w.can_delete}
                   aria-describedby={w.can_delete ? undefined : `${w.widget_id}-motivo`}
                   onClick={() => setPorEliminar(w)}
                 >
-                  Eliminar
+                  <IconoPapelera />
                 </button>
               </NombreEmergente>
               {!w.can_delete && (

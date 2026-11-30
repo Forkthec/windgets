@@ -346,6 +346,11 @@ pub const DISTRIBUCION_NO_GUARDADA: &str = "No se guardaron cambios.";
 /// Opción deshabilitada del catálogo de widgets: Noticias o Reproductor de música ya agregados (HE-04-HU04-CA02,
 /// RT-04).
 pub const WIDGET_YA_AGREGADO: &str = "Ya agregaste este widget.";
+/// PW-10 (G1j): la lista de widgets no se pudo leer.
+pub const WIDGETS_NO_CARGAN: &str = "No se pudieron cargar los widgets.";
+/// V-05 (3): activar o agregar un widget sin tema aplicado. Texto PROPUESTA.
+pub const WIDGET_SIN_TEMA_APLICADO: &str =
+    "Aún no hay un tema aplicado. Aplica un tema en Personalización e intenta de nuevo.";
 
 // HE-04-HU05 · Agregar el widget Clima (IPC-WID-04, IPC-WID-07; INT-04).
 /// `city.not_found` (CA04).
@@ -800,6 +805,8 @@ pub const TEXTOS: &[(&str, &str)] = &[
         BLOQUE_DESPUES_DE_FECHA_LIMITE,
     ),
     ("WIDGET_YA_AGREGADO", WIDGET_YA_AGREGADO),
+    ("WIDGETS_NO_CARGAN", WIDGETS_NO_CARGAN),
+    ("WIDGET_SIN_TEMA_APLICADO", WIDGET_SIN_TEMA_APLICADO),
     ("CIUDAD_NO_ENCONTRADA", CIUDAD_NO_ENCONTRADA),
     ("CIUDAD_DUPLICADA", CIUDAD_DUPLICADA),
     ("CIUDAD_MUY_LARGA", CIUDAD_MUY_LARGA),

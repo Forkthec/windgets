@@ -452,6 +452,12 @@ export function Personalization() {
               )}
             </div>
             <div className="wg-wallpaper__inspector" data-testid="personalizacion-panel">
+              {/* PW-01, PW-10: en el paso 4, la lista de widgets encabeza el panel. */}
+              {paso === 4 && (
+                <div className="wg-wallpaper__widgets">
+                  <Widgets incrustado />
+                </div>
+              )}
               {SECCIONES_DEL_PASO[paso].map((nombre) => (
                 <section key={nombre} aria-label={nombre} className="wg-wallpaper__seccion">
                   <h2 className="wg-wallpaper__encabezado-seccion">{nombre}</h2>
@@ -649,12 +655,6 @@ export function Personalization() {
               ))}
             </div>
           </div>
-          {/* PW-01: el paso 4 es la lista de widgets, dentro del mismo contenedor. */}
-          {paso === 4 && (
-            <div className="wg-wallpaper__widgets">
-              <Widgets incrustado />
-            </div>
-          )}
           {/* RD-46 (91:1711 «Acciones del tema»): el estado a la izquierda y las acciones a la derecha. */}
           <div className="wg-wallpaper__acciones">
             <p id="wg-wallpaper-estado" className="wg-wallpaper__estado" aria-live="polite">

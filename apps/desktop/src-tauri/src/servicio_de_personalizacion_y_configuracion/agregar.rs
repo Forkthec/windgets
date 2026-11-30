@@ -78,9 +78,10 @@ impl ServicioDePersonalizacion {
         datos: &[(&str, Value)],
         ahora_ms: i64,
     ) -> Result<WidgetItem, AppError> {
+        // V-05, previsible (3): sin tema aplicado, el motivo en vez del genérico.
         let tema = Self::id_del_tema_aplicado(base, user_id)
             .await?
-            .ok_or_else(inesperado)?;
+            .ok_or_else(super::widgets::sin_tema_aplicado)?;
         let pool = base.pool().await.map_err(de_sqlx)?;
         let ocupados: Vec<(i64, i64, i64, i64)> = sqlx::query_as(
             "SELECT x, y, width, height FROM theme_widget WHERE user_id = ? AND theme_id = ? AND is_active = 1",

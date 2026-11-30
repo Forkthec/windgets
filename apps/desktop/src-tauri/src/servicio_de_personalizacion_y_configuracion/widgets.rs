@@ -376,9 +376,10 @@ impl ServicioDePersonalizacion {
         activo: bool,
         ahora_ms: i64,
     ) -> Result<WidgetItem, AppError> {
+        // V-05 (3), PW-10: sin tema aplicado (todavía no llegó la primera descarga) no es que el widget no exista.
         let tema = Self::id_del_tema_aplicado(base, user_id)
             .await?
-            .ok_or_else(widget_no_existe)?;
+            .ok_or_else(sin_tema_aplicado)?;
         let pool = base.pool().await.map_err(de_sqlx)?;
         let id_del_widget_del_tema: String = sqlx::query_scalar(
             "SELECT id FROM theme_widget WHERE user_id = ? AND theme_id = ? AND widget_id = ?",
@@ -528,4 +529,13 @@ impl ServicioDePersonalizacion {
             local: entradas(&CATALOGO_LOCAL),
         })
     }
+}
+
+/// V-05 (3): la acción necesita un tema aplicado y no lo hay.
+pub(super) fn sin_tema_aplicado() -> AppError {
+    error(
+        ErrorCode::ThemeNotFound,
+        messages::WIDGET_SIN_TEMA_APLICADO,
+        None,
+    )
 }
