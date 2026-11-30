@@ -239,8 +239,8 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
 | [ ] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
 | [ ] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
-| [ ] | WE-01a | Landing: páginas principales | L | `:79` (diff `:160-172`) | `apps/landing` | — | V-02 | Playwright de la landing |
-| [ ] | WE-01b | Landing: resto de WE-01; ruta R30 | M | `:79`; `ERRORES_Y_PRUEBAS.md` R30 (`descarga.ts:19-29`) | `apps/landing` | WE-01a | V-02 | Red caída da `DESCARGA_SIN_CONEXION`; `!respuesta.ok`, `DESCARGA_NO_DISPONIBLE` |
+| [x] | WE-01a | Landing: páginas principales | L | `:79` (diff `:160-172`) | `apps/landing` | — | V-02 | Playwright de la landing |
+| [x] | WE-01b | Landing: resto de WE-01; ruta R30 | M | `:79`; `ERRORES_Y_PRUEBAS.md` R30 (`descarga.ts:19-29`) | `apps/landing` | WE-01a | V-02 | Red caída da `DESCARGA_SIN_CONEXION`; `!respuesta.ok`, `DESCARGA_NO_DISPONIBLE` |
 | [ ] | IN-01 | Instalador NSIS | L | `:180` | NSIS | IN-00 | — | Build; prueba por CA |
 | [ ] | IN-02 | IN-02; rutas R27, R28, R29 | M | `:277`; `ERRORES_Y_PRUEBAS.md` R27 (`installer.nsi:473-518`), R28 (`:452-457`), R29 (`:266-268`) | `installer.nsi` | IN-01 | — | `pruebas/instalador.ps1`: archivo bloqueado → `REVERSION_FALLIDA`; ejecutable ausente → `ABRIR_APLICACION_FALLIDO`; unidad de red → `ESPACIO_NO_MEDIBLE` |
 | [ ] | IN-03 | IN-03 | S | `:335` | NSIS | IN-02 | — | Prueba por CA |
