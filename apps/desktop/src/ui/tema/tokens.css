@@ -884,45 +884,107 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
 .wg-columna__cantidad {
   margin-left: auto;
 }
-/* Widget Kanban de la capa (HE-06-HU05): columnas que se reparten el ancho del widget. */
+/* Widget Kanban de la capa (HE-06-HU05; RD-206, 204:22938): título «Kanban», columnas teñidas que se reparten el ancho,
+   encabezado en una línea y tarjetas blancas que bajan de línea; cada columna mide lo que sus tarjetas. */
+.wg-widget-kanban {
+  box-sizing: border-box;
+  padding: 9.5px;
+}
+.wg-widget__rotulo--kanban {
+  margin-bottom: 8px;
+}
 .wg-tablero--widget {
+  align-items: flex-start;
   overflow-y: visible; /* como antes de HE-09-HU02-ET14: el widget Kanban no cambia */
   padding-block: 0;
-  gap: calc(var(--wg-unidad) * 2);
+  gap: 4px;
 }
 .wg-columna--widget {
   flex: 1 1 0;
   min-width: 0;
-  padding: calc(var(--wg-unidad) * 2);
+  padding: 5px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--wg-superficie-baja, var(--wg-superficie));
 }
-.wg-columna--widget .wg-tarjeta__titulo {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.wg-columna--widget .wg-columna__encabezado {
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 0 0 4px;
+  font-size: 13px;
   white-space: nowrap;
 }
+.wg-columna--widget .wg-columna__encabezado > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-columna--widget .wg-muestra-color {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: 0;
+}
+.wg-columna--widget .wg-columna__cantidad {
+  flex: none;
+  color: var(--wg-texto);
+  font-size: 12px;
+  font-weight: 400;
+}
+.wg-columna--widget .wg-columna__tarjetas {
+  gap: 4px;
+}
+.wg-columna--widget .wg-tarjeta__titulo {
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border: 1px solid var(--wg-linea, var(--wg-borde));
+  border-radius: 5px;
+  background: var(--wg-superficie);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  overflow-wrap: anywhere;
+}
 .wg-columna__mas {
-  margin: calc(var(--wg-unidad) * 2) 0 0;
+  margin: 4px 0 0;
+  padding: 0 2px;
+  color: var(--wg-texto);
+  font-size: 12px;
 }
 /* Widget Calendario de la capa (HE-06-HU07): el mes actual; el día actual va resaltado (ET01). */
 .wg-calendario-widget {
+  box-sizing: border-box;
   width: 100%;
-  border-collapse: collapse;
+  padding: 9.5px;
+  border-collapse: separate;
+  border-spacing: 0 2px;
+  font-size: 13px;
   text-align: center;
 }
 .wg-calendario-widget caption {
-  margin-bottom: calc(var(--wg-unidad) * 2);
-  font-weight: 600;
+  padding: 9.5px 9.5px 4px;
+  font-weight: 500;
+  text-align: left;
 }
-.wg-calendario-widget td,
 .wg-calendario-widget th {
-  padding: var(--wg-unidad);
+  padding: 0 0 2px;
+  font-weight: 700;
 }
-.wg-calendario-widget__hoy {
-  border-radius: 50%;
-  /* §8.2 (TK-05): el día actual va en `detalle`; en los temas que no lo definen, en la acción. */
+.wg-calendario-widget td {
+  padding: 0;
+  line-height: 18px;
+}
+/* RD-206 (204:22938): el día actual es un cuadro redondeado del tamaño del número, no un óvalo del ancho de la celda.
+   §8.2 (TK-05): en `detalle`; en los temas que no lo definen, en la acción. */
+.wg-calendario-widget__hoy .wg-calendario-widget__dia {
   background: var(--wg-detalle, var(--wg-accion));
   color: var(--wg-sobre-detalle, var(--wg-sobre-accion));
   font-weight: 700;
+}
+.wg-calendario-widget__dia {
+  min-width: 22px;
+  height: 20px;
+  border-radius: 6px;
+  line-height: 20px;
 }
 .wg-columna__tarjetas {
   display: flex;
