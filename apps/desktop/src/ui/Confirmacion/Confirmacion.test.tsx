@@ -59,8 +59,8 @@ describe('Confirmación', () => {
         alCancelar={() => {}}
       />,
     );
-    expect(screen.getByRole('button', { name: 'Confirmar' }).classList.contains('wg-boton--peligro')).toBe(
-      true,
-    );
+    expect(
+      screen.getByRole('button', { name: 'Confirmar' }).classList.contains('wg-boton--destructivo'),
+    ).toBe(true);
   });
 });

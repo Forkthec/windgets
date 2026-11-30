@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useAvisoDeLectura } from '@/ui/MensajeResultado/useAvisoDeLectura';
 import type { Escuchar } from '@/ipc/eventos';
 import type { Invoke, WallpaperFit, WallpaperFitSettings } from '@/types';
 import { Selector } from '@/ui/Selector/Selector';
@@ -27,10 +28,12 @@ export function AjusteDelFondo({ invocar, escuchar }: AjusteDelFondoProps) {
   const [ajustes, setAjustes] = useState<WallpaperFitSettings | null>(null);
   const [mensaje, setMensaje] = useState<{ monitor: string; texto: string } | null>(null);
 
+  const avisarLectura = useAvisoDeLectura();
   const leer = useCallback(async () => {
     const r = await invocar('wallpaper_fit_get', {});
     if (r.ok) setAjustes(r.value);
-  }, [invocar]);
+    else avisarLectura(r.error);
+  }, [avisarLectura, invocar]);
 
   useEffect(() => {
     void leer();

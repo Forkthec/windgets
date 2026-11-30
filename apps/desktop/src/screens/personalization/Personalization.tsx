@@ -18,6 +18,7 @@ import { Boton } from '@/ui/Boton/Boton';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
+import { useAvisoDeLectura } from '@/ui/MensajeResultado/useAvisoDeLectura';
 import { Segmentado } from '@/ui/Segmentado/Segmentado';
 import { Selector } from '@/ui/Selector/Selector';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
@@ -106,10 +107,12 @@ export function Personalization() {
     Partial<Record<CampoDeColor, { code: string; message: string }>>
   >({});
 
+  const avisarLectura = useAvisoDeLectura();
   const leerTemas = useCallback(async () => {
     const r = await invocar('theme_list', {});
     if (r.ok) setTemas(r.value);
-  }, [invocar]);
+    else avisarLectura(r.error);
+  }, [avisarLectura, invocar]);
 
   /** El error de una acción sobre un tema; si ya no existe (RD-86), la lista se vuelve a leer. */
   const fallar = useCallback(
@@ -123,19 +126,26 @@ export function Personalization() {
   const leerPaletas = useCallback(async () => {
     const r = await invocar('catalog_list', { kind: 'palette' });
     if (r.ok) setPaletas(r.value);
-  }, [invocar]);
+    else avisarLectura(r.error);
+  }, [avisarLectura, invocar]);
 
   useEffect(() => {
     let vigente = true;
     void invocar('theme_draft_open', {}).then((r) => {
-      if (vigente && r.ok) setBorrador(r.value);
+      if (!vigente) return;
+      if (r.ok) setBorrador(r.value);
+      else avisarLectura(r.error);
     });
     void leerTemas();
     void invocar('catalog_list', { kind: 'template' }).then((r) => {
-      if (vigente && r.ok) setPlantillas(r.value);
+      if (!vigente) return;
+      if (r.ok) setPlantillas(r.value);
+      else avisarLectura(r.error);
     });
     void invocar('catalog_list', { kind: 'font' }).then((r) => {
-      if (vigente && r.ok) setFuentes(r.value);
+      if (!vigente) return;
+      if (r.ok) setFuentes(r.value);
+      else avisarLectura(r.error);
     });
     void leerPaletas();
     void invocar('layer_get_initial_state', {}).then((r) => {
@@ -147,7 +157,7 @@ export function Personalization() {
     return () => {
       vigente = false;
     };
-  }, [invocar, leerPaletas, leerTemas]);
+  }, [avisarLectura, invocar, leerPaletas, leerTemas]);
 
   // Los temas guardados cambian al guardar, crear o eliminar uno (EV-12 `themes_changed`).
   useEffect(() => escuchar('themes_changed', () => void leerTemas()), [escuchar, leerTemas]);

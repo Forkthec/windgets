@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ComponentType } from 'react';
+import { ATRIBUTO_SIN_INERTE } from '@/ui/MensajeResultado/MensajeResultado';
+import { createContext, useContext, useEffect, useRef, useState, type ComponentType } from 'react';
 import { DibujoDeWindi } from '@/ui/OjosDeWindi/DibujoDeWindi';
 import { IconoCerrar } from '@/ui/Iconos/Iconos';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
@@ -21,6 +22,23 @@ export function useAvisarEscribiendo(escribiendo: boolean) {
   }, [avisar, escribiendo]);
 }
 
+/**
+ * Pone `inert` a los hermanos del panel y de cada contenedor suyo hasta `body`, menos el velo y los avisos, y
+ * devuelve cómo deshacerlo. Lo que ya estaba inerte se deja como estaba.
+ */
+function volverInerteLoDemas(panel: Element): () => void {
+  const tocados: Element[] = [];
+  for (let nodo = panel; nodo.parentElement && nodo !== document.body; nodo = nodo.parentElement) {
+    for (const el of Array.from(nodo.parentElement.children)) {
+      if (el === nodo || el.hasAttribute('inert') || el.hasAttribute(ATRIBUTO_SIN_INERTE)) continue;
+      if (el.classList.contains('wg-panel-windi__velo')) continue;
+      el.setAttribute('inert', '');
+      tocados.push(el);
+    }
+  }
+  return () => tocados.forEach((el) => el.removeAttribute('inert'));
+}
+
 export interface PanelDeWindiProps {
   abierto: boolean;
   alAbrir: () => void;
@@ -36,6 +54,14 @@ export function PanelDeWindi({ abierto, alAbrir, alCerrar, Conversacion }: Panel
   useEffect(() => {
     if (abierto) setMontado(true);
   }, [abierto]);
+
+  // MB-05 (C3-03): abierto es modal; lo que no es el panel queda inerte, menos los mensajes emergentes. El velo
+  // cierra al seleccionarlo.
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!abierto || !panel.current) return;
+    return volverInerteLoDemas(panel.current);
+  }, [abierto, montado]);
 
   // Esc cierra el panel, salvo que haya una ventana emergente encima (la cierra ella).
   useEffect(() => {
@@ -68,8 +94,22 @@ export function PanelDeWindi({ abierto, alAbrir, alCerrar, Conversacion }: Panel
           </button>
         </NombreEmergente>
       )}
+      {abierto && (
+        <div
+          className="wg-panel-windi__velo"
+          data-testid="windi-velo"
+          aria-hidden="true"
+          onClick={alCerrar}
+        />
+      )}
       {montado && (
-        <aside className="wg-panel-windi" aria-label="Windi" hidden={!abierto} data-testid="windi-panel">
+        <aside
+          ref={panel}
+          className="wg-panel-windi"
+          aria-label="Windi"
+          hidden={!abierto}
+          data-testid="windi-panel"
+        >
           {/* MB-05: el título y «Cerrar»; los ojos viven en el botón flotante. */}
           <header className="wg-panel-windi__cabecera">
             <h2 className="wg-panel-windi__titulo">Windi</h2>

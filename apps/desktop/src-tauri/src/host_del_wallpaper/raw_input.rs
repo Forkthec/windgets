@@ -22,6 +22,7 @@ use std::ffi::c_void;
 use std::mem::size_of;
 use std::sync::atomic::{AtomicIsize, AtomicUsize, Ordering};
 use std::sync::{Mutex, OnceLock};
+use std::time::Instant;
 
 use tauri::{AppHandle, Emitter, Manager};
 use windows::Win32::Foundation::{CloseHandle, HANDLE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
@@ -175,6 +176,10 @@ unsafe extern "system" fn procedimiento(
         if banderas & (RUEDA_VERTICAL | RUEDA_HORIZONTAL) != 0 {
             al_girar(banderas, giro);
         }
+        // EV-31: sin botones ni rueda, es un movimiento.
+        if banderas == 0 {
+            al_mover();
+        }
         if seleccion::es_el_boton_principal(banderas, intercambiados) {
             al_seleccionar();
         } else {
@@ -276,6 +281,53 @@ fn al_arrastrar(soltado: bool) {
     // EV-27 (HE-06-HU08-ET08): soltar sin mover el puntero más de 4 píxeles es la selección que abre una pantalla.
     if let Some(soltada) = arrastre.tomar_soltada() {
         let _ = app.emit("pointer_released", soltada);
+    }
+}
+
+/// El «puntero encima» de los widgets (EV-31).
+static MOVIMIENTO: Mutex<seleccion::Movimiento> = Mutex::new(seleccion::Movimiento::nuevo());
+
+/// Cada movimiento del mouse: si está sobre un widget interactivo, con el escritorio debajo y sin ícono, la capa lo
+/// recibe como `pointer_moved`; al salir, una sola vez con `inside: false`.
+fn al_mover() {
+    let Some(app) = APLICACION.get() else {
+        return;
+    };
+    let nucleo = app.state::<Nucleo>();
+    if nucleo.host.anclaje_fallido() {
+        return;
+    }
+    let mut punto = POINT::default();
+    // SAFETY: `punto` es local.
+    if unsafe { GetCursorPos(&mut punto) }.is_err() {
+        return;
+    }
+    let Ok(mut movimiento) = MOVIMIENTO.lock() else {
+        return;
+    };
+    static INICIO: OnceLock<Instant> = OnceLock::new();
+    let ahora = INICIO.get_or_init(Instant::now).elapsed().as_millis() as u64;
+    let capa = nucleo.host.capa();
+    let dentro = if seleccion::sobre_un_widget(&capa, (punto.x, punto.y)) {
+        if !movimiento.toca(ahora) {
+            return;
+        }
+        // SAFETY: WindowFromPoint no recibe punteros.
+        let bajo_el_cursor = unsafe { WindowFromPoint(punto) };
+        recordar_la_capa(app);
+        let que_hay = que_hay_en(bajo_el_cursor);
+        seleccion::decidir(
+            &capa,
+            &nucleo.host.monitores(),
+            (punto.x, punto.y),
+            que_hay,
+            || hay_icono(bajo_el_cursor, punto),
+        )
+    } else {
+        None
+    };
+    if let Some(evento) = movimiento.seguir(ahora, dentro.as_ref()) {
+        let _ = app.emit("pointer_moved", evento);
     }
 }
 

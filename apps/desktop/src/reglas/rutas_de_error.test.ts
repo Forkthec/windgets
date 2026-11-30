@@ -9,8 +9,8 @@ import ERRORES from '../../../../docs/implementacion/ERRORES_Y_PRUEBAS.md?raw';
 /** Las rutas R01…R32 de la tabla de ERRORES_Y_PRUEBAS.md. */
 const RUTAS = [...new Set([...ERRORES.matchAll(/^\| (R\d{2}) \|/gm)].map((m) => m[1] ?? ''))];
 
-/** Los ids de pieza de las tablas de COLA.md (`| [ ] | ID |` o `| [x] | ID |`). */
-const PIEZAS = new Set([...COLA.matchAll(/^\| \[[ x]\] \| ([A-Z0-9-]+[a-z]*) \|/gm)].map((m) => m[1] ?? ''));
+/** Los ids de pieza de las tablas de COLA.md (`| [ ] | ID |`, `| [x] | ID |` o `| [-] | ID |`, fuera de la v1). */
+const PIEZAS = new Set([...COLA.matchAll(/^\| \[[ x-]\] \| ([A-Z0-9-]+[a-z]*) \|/gm)].map((m) => m[1] ?? ''));
 
 /** «R05», «R27-R29» o «R09 y R13» → la lista de rutas. */
 function rutasDe(texto: string): string[] {

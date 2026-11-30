@@ -1,18 +1,19 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 09:00 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64, P65 y P67 en adelante (del 29 al 30-nov). La anterior (P60 a P63) anotó las 16:45 del 29.
+Actualizado el lunes 30-nov-2026, 10:10 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P122 (del 29 al 30-nov). La anterior (P60 a P63) anotó las
+16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
 cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `6798160`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
-  ese permiso a la sesión del 29-nov y el 30-nov pidió fusionar todo sin preguntar (ver §4).
-- En curso: rama `paso-118-distribucion` con PW-13, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 128 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
-- Piezas cerradas en esta sesión, una por PR (fusionados con squash):
+- **Todo está en `main`** (#113 a #121, #136 a #142 y #146; #122 a #135 y #143 a #145 se cerraron porque otro PR traía
+  sus ramas apiladas). Si #146 sigue abierto, es lo primero: fusiónalo con la CI en verde.
+- Sin trabajo en curso.
+- `COLA.md`: 147 piezas marcadas, 8 fuera de la v1 (`[-]`) y 1 pendiente (F8-02, la prueba manual).
+- La persona dio permiso de fusionar al estar la CI en verde y el 30-nov pidió no preguntar y decidir lo pendiente.
 
 | PR | Pieza | Qué dejó | RD |
 |---|---|---|---|
@@ -73,6 +74,10 @@ cualquier apunte**.
 | P116 | PW-08, PW-09, PW-11 | Paletas en dos columnas, fuente elegida con «✓», ajuste por monitor con su nota, aviso si falla el selector de archivos y contador del Texto en error | RD-179 |
 | P117 | PW-12r, PW-12 | Ventana «Configurar widget», orden `widget_settings_set` y ajustes pintados en el escritorio | RD-180 |
 | P118 | PW-13 | «Original», «Reloj a la derecha» y «Kanban centrado» desde la lista de widgets | RD-181 |
+| P119 | ER-04 | Aviso de error en las lecturas silenciosas de Personalización, Temas y mini calendario, y en el Reproductor y Noticias del escritorio | RD-182 |
+| P120 | C3-02, C3-03, L4-07, L4-08, L4-09, CF-05 | Windi con velo y fondo inerte, variante Destructivo en las confirmaciones y cierre de las piezas del marco que ya estaban | RD-183 |
+| P121 | EV-31, EC-01, EC-04, EC-08r, EC-08 | Evento `pointer_moved`, día y titular marcados, aviso si la capa no carga y errores de Noticias | RD-184 |
+| P122 | EC-15, HU-01, HU-02, HU-03, F8-01, F9-02 | Manual de uso, pruebas y cierre, decisiones delegadas sobre lo que queda fuera de la v1 | RD-185 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -126,55 +131,39 @@ cualquier apunte**.
 
 ## 4. Qué sigue
 
-La persona pidió el 29 y 30-nov: terminar todo lo que se pueda, **primero el diseño** y luego la funcionalidad;
-fusionar en `main` cada PR con la CI en verde sin preguntar; **decidir por ella y por Paula** lo que haga falta,
-eligiendo lo más conveniente y anotándolo en `DUDAS.md` como «decisión delegada»; y dejar este archivo al día.
-
 ### 4.1 Antes de publicar la versión (urgente)
 
 1. **Aplicar en Supabase las migraciones que faltan** (`supabase db push`, cada una en su transacción). `DUDAS.md`
    (P43b) dice que `0011` y `0012` no se aplicaron, y no hay nota de que `0013_personalizacion_y_densidad.sql` se haya
-   aplicado. La aplicación ya escribe las columnas de la 0013 (densidad, forma, sombra, Oscurecer, Desenfocar): sin
-   ella la sincronización de temas y preferencias puede fallar. Estas sesiones no tocaron la nube.
-2. **Instalador:** el 30-nov se lanzó el flujo `instalador` sobre `main` (corrida 46367584972): compila en Windows,
-   prueba la instalación y deja `Windgets-Setup.exe` como artefacto. Revisa que esté en verde.
-3. **Publicar:** el flujo `release` (botón «Run workflow» sobre `main`) publica la versión y despliega las funciones.
+   aplicado. La aplicación escribe sus columnas (densidad, forma, sombra, Oscurecer, Desenfocar y los ajustes de cada
+   widget): sin ella la sincronización puede fallar. Estas sesiones no tocaron la nube.
+2. **Instalador:** corre el flujo `instalador` sobre `main` y comprueba que queda en verde; deja `Windgets-Setup.exe`
+   como artefacto.
+3. **Prueba manual:** [`PRUEBAS_Y_CIERRE.md`](PRUEBAS_Y_CIERRE.md) §3 (es F8-02).
+4. **Publicar:** el flujo `release` (botón «Run workflow» sobre `main`) publica la versión y despliega las funciones.
    Ninguna de estas sesiones lo lanzó.
 
-### 4.2 Piezas sin cerrar (calcular sobre `COLA.md`)
+### 4.2 Fuera de la primera versión (decisión delegada, `DUDAS.md` P122)
 
-| Piezas | Qué falta o por qué no se hizo |
+| Piezas | Qué falta |
 |---|---|
-| PW-08, PW-09, PW-10 | Composición del panel de 300; lo funcional ya existe |
-| PW-11, PW-12r, PW-12 | Subpantallas de «Agregar widget» y «Configurar widget» (`WidgetPatch` en Rust) |
-| PW-13 | Hecho forma y sombra; falta «Distribución predefinida» (`layout_preset` en el Núcleo) |
-| C3-02, C3-03, L4-06, L4-07, L4-09 | Ranura de acciones, panel modal con velo e `inert`, ventanas |
-| L4-08, AC-05, CF-05 | Selector de colores, `data-testid` de cuenta, «Reintentar» del indicador (sin orden en el contrato) |
-| EV-31, EC-01, EC-04, EC-08r, EC-08 | Piden Rust de Windows (Raw Input): no se puede comprobar en Docker ni en la CI de Linux |
-| S10-SP, EC-15r, EC-15 | Notificación de Windows: necesita Windows con Rust |
-| IN-00 a IN-04, AN-08 | Instalador NSIS: necesita compilarlo y probarlo en Windows |
-| ER-04, ER-05 | Fallos de tareas de fondo (sin superficie donde mostrarlos) y pendientes de documentos |
-| HU-01 a HU-03, F8-01, F8-02, F9-01, F9-02 | Piezas sin marco, comparación con el Figma, prueba manual, HU y manual |
+| S10-SP, EC-15r | Recordatorio como notificación de Windows; hoy avisa dentro de la aplicación abierta |
+| IN-00 a IN-04, AN-08 | Pantallas del instalador según el Figma y rutas de error R27 a R29; el instalador actual instala y pasa sus pruebas |
+| V-08 | Elegir «Rosa pastel» y «Enfoque rojo y negro»: faltan plantillas, paletas y archivos en el catálogo de Supabase |
 
-### 4.3 Probar a mano en Windows antes de entregar
+### 4.3 Pendiente del equipo
 
-1. Instalar y abrir la aplicación; iniciar sesión con correo y con Google.
-2. Escritorio: widgets de Tareas del día (casilla), Kanban (arrastrar), Clima, Texto, Imagen, Carrusel y Animación.
-3. Personalización: los cuatro pasos; «Oscurecer» y «Desenfocar» **sobre el escritorio real**; forma y sombra; aplicar.
-4. Organizar widgets («Listo» y «Cancelar»), y el panel de Windi abierto sobre cada pantalla.
-5. Recordatorio: una tarjeta con bloque horario muestra «Es la hora de «…».» al empezar la hora.
-
-### 4.4 Pendiente de la persona (Paula o el equipo)
-
-- Aprobar **HE-13-HU06** (`docs/hu_v13.md`) y revisar en `DUDAS.md` las decisiones delegadas y los textos PROPUESTA.
-- Rosa pastel y Enfoque existen como colores de la app; para elegirlos falta una migración del catálogo en Supabase.
+- Paula: revisar las decisiones delegadas de `DUDAS.md` y las filas «Pendiente» de `TRAZABILIDAD.md`.
 - C3-01 se rehízo sin los cambios que un compañero no subió: que no los suba encima.
-- GitHub avisa de una vulnerabilidad moderada en las dependencias (Dependabot, alerta 2): sin revisar.
+- Dependabot, alerta 2 (`glib`): dependencia solo de Linux, no entra en el instalador de Windows.
+- Newman contra Supabase no se corrió (necesita los secretos).
 
-### 4.5 Ojo
+### 4.4 Ojo
 
 - No pases Prettier sobre `apps/desktop/e2e` entero: reformatea las huellas de `e2e/figma` y rompe F6-05.
 - Si cambias `messages.rs`, corre `cargo fmt`, clippy y `cargo test` en Docker y revisa su salida.
+- `host_del_wallpaper/raw_input.rs` solo compila en Windows: compruébalo con el flujo `instalador`.
+
 ## 5. Lo que aprendí
 
 - **Contratos con campos opcionales:** para guardar un campo sin pisar otro (`preference_set`) o para responder un
@@ -193,9 +182,6 @@ eligiendo lo más conveniente y anotándolo en `DUDAS.md` como «decisión deleg
   generación por sesión descarta las respuestas viejas; no llames a `auth_sign_out` al vencer (el Núcleo ya borró el
   token).
 
-## 6. Dudas abiertas de esta sesión (en `docs/DUDAS.md`)
+## 6. Dudas
 
-EC-02 (`capa-velo`), EC-14 (píldora), AC-10 (dónde va la píldora; renovación del token), CF-02 (lectura fallida,
-«Reintentar», pedido vacío), CF-01 (posición de los textos, «Preferencias de la cuenta» visible, `data-testid` del
-encabezado, Rosa y Enfoque) y MG-06 (textos de R19, `layout_preset`, forma sin tipo cerrado, copia al aplicar). Para
-Paula: los textos de R19 y de AC-10, y si «Preferencias de la cuenta» se ve como título.
+No quedan dudas abiertas para la primera versión: `DUDAS.md`, P122, aprueba por delegación los valores usados.

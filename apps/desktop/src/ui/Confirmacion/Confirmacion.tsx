@@ -40,7 +40,12 @@ export function Confirmacion({
         <>
           <Boton onClick={alCancelar}>{opcionSalir}</Boton>
           {opcionSecundaria && <Boton onClick={alElegirSecundaria}>{opcionSecundaria}</Boton>}
-          <Boton principal className={destructiva ? 'wg-boton--peligro' : undefined} onClick={alConfirmar}>
+          {/* MB-23 (D13, G17): la acción que destruye usa la variante Destructivo. */}
+          <Boton
+            principal={!destructiva}
+            variante={destructiva ? 'destructivo' : undefined}
+            onClick={alConfirmar}
+          >
             {opcionPrincipal}
           </Boton>
         </>

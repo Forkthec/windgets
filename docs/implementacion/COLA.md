@@ -24,6 +24,8 @@ Cada regla lleva su fuente. Lo que no tenga fuente no está aquí.
 
 Archivo compartido → pieza dueña y orden:
 
+`[-]`: fuera de la primera versión por decisión delegada del 30-nov (`docs/DUDAS.md`, P122).
+
 | Archivo | Dueña | Orden |
 |---|---|---|
 | `errores.rs`, `messages.es.json`, `messages.rs` (catálogo; 58 códigos PROPUESTA) | SEED-01 siembra un bloque vacío por área | Cada pieza de área rellena **solo su bloque** |
@@ -53,15 +55,15 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [x] | SEED-01 | Pieza semilla: catálogo de errores, `tokens.css`, `marco.css`, Postman, `contratos.md`, `DUDAS.md` con sus puntos de extensión | M | `ERRORES_Y_PRUEBAS.md:256-266` (58 códigos PROPUESTA por grupo); `DECISIONES.md` PC-G1..PC-NUEVOS, S19; tabla de §1 | `errores.rs`, `messages.es.json`, `messages.rs`, `tokens.css`, `marco.css`, colección Postman | F6-01a | — | `cargo test`; prueba que compara largos de columna con los del dominio; no cambia comportamiento. «Huérfanas»: ninguna ruta R queda sin pieza dueña (ver §3.10); si al cerrar la cola alguna quedara, va a ER-04 |
-| [ ] | S10-SP | Spike S10: notificación de Windows con botones, y plan B | L | `DECISIONES.md` S10, PR-S10; `SPEC_Planificador.md:160-166` | prueba de concepto; resultado en `DECISIONES.md` | — | — | Resultado escrito. Si el spike no logra botones, Paula decide entre notificación sin botones o aviso en la app |
+| [-] | S10-SP | Spike S10: notificación de Windows con botones, y plan B | L | `DECISIONES.md` S10, PR-S10; `SPEC_Planificador.md:160-166` | prueba de concepto; resultado en `DECISIONES.md` | — | — | Resultado escrito. Si el spike no logra botones, Paula decide entre notificación sin botones o aviso en la app |
 
 ### 3.1 Cierre de L3
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [x] | C3-01 | Cerrar el aviso en curso (cambios locales) | S | `SPEC_Marco…:718` (MB-24) | `ui/MensajeResultado/MensajeResultado.tsx`, `MensajeResultado.test.tsx`, `ui/VentanaEmergente/VentanaEmergente.tsx` | — | — (cierra lo ya hecho; no cambia la forma de los avisos) | Pruebas del módulo; no quedan cambios sin commit en los archivos de la pieza |
-| [ ] | C3-02 | Ranura `acciones` del encabezado | M | `SPEC_Marco…:139` (MB-03), `:633` (MB-22) | encabezado de pantalla, `VentanaEmergente` | C3-01 | — | Acciones tabuladas antes de la tarjeta (`:166`); geometría |
-| [ ] | C3-03 | `Panel` | M | `SPEC_Marco…:227` (MB-05) | `ventana_principal/marco.css`, panel de Windi | C3-01, SEED-01 | — | Prueba del módulo; geometría |
+| [x] | C3-02 | Ranura `acciones` del encabezado | M | `SPEC_Marco…:139` (MB-03), `:633` (MB-22) | encabezado de pantalla, `VentanaEmergente` | C3-01 | — | Acciones tabuladas antes de la tarjeta (`:166`); geometría |
+| [x] | C3-03 | `Panel` | M | `SPEC_Marco…:227` (MB-05) | `ventana_principal/marco.css`, panel de Windi | C3-01, SEED-01 | — | Prueba del módulo; geometría |
 | [x] | C3-04 | Mensajes arriba a la derecha; ruta R32 (`tipoDelTexto`) | M | `SPEC_Marco…:292` (MB-06), `:718` (MB-24); `ERRORES_Y_PRUEBAS.md` R32; A-05, A-06b | `ui/MensajeResultado`, `ui/Aviso`, `tokens.css` | C3-01, SEED-01 | V-04 | Pila de hasta 3; 4 s y 6 s; sin `tipo` ya no se infiere del prefijo (R32); geometría |
 | [x] | C3-05 | Ojos de Windi | S | `SPEC_Marco…:761` (MB-27); `SPEC_Windi.md:214-221` | `ui/OjosDeWindi` | — | — | Prueba del módulo; geometría |
 | [x] | C3-06 | Íconos del clima | S | `SPEC_Marco…:776` (MB-28); `SPEC_Escritorio_y_capa.md:113` (EC-03) | `ui/Iconos` | — | — | Prueba del módulo |
@@ -99,9 +101,9 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | L4-04 | Interruptor | S | MB-13 (`:495`) | `ui/Interruptor` | TK-01 | — | Módulo; geometría |
 | [x] | L4-05 | SelectorFecha (3 defectos) | M | MB-16 (`:540`) | `ui/SelectorFecha` | TK-01 | — | Una prueba por defecto |
 | [x] | L4-06 | VentanaEmergente | M | MB-22 (`:633`) | `ui/VentanaEmergente` | C3-02 | V-04 | Pruebas que hoy asumen cierre síncrono (`ANIMACIONES.md` §7) |
-| [ ] | L4-07 | Confirmacion y lista M-nn → botón | M | MB-23 (`:680`); RD-106 | `ui/Confirmacion` | L4-06 | — | Módulo |
-| [ ] | L4-08 | CatalogoColores y SelectorColores | M | MB-26 (`:739`) | selector de colores | TK-02 | V-02 | Módulo |
-| [ ] | L4-09 | Mapa de navegación | S | MB-09 (`:393`) | `ventana_principal/` | C3-03 | — | Módulo |
+| [x] | L4-07 | Confirmacion y lista M-nn → botón | M | MB-23 (`:680`); RD-106 | `ui/Confirmacion` | L4-06 | — | Módulo |
+| [x] | L4-08 | CatalogoColores y SelectorColores | M | MB-26 (`:739`) | selector de colores | TK-02 | V-02 | Módulo |
+| [x] | L4-09 | Mapa de navegación | S | MB-09 (`:393`) | `ventana_principal/` | C3-03 | — | Módulo |
 | [x] | L4-10 | Ventana, barra lateral, indicador, fondo, saludo | M | MB-01 (`:25`), MB-02 (`:79`), MB-04 (`:182`), MB-07 (`:345`), MB-08 (`:367`) | `ventana_principal/` | TK-03 | — | Geometría 1200×800 y 960×600 |
 | [x] | L4-11 | Casilla, Segmentado, Selector, NavegacionDeFecha | M | MB-12 (`:480`), MB-14 (`:510`), MB-15 (`:525`), MB-17 (`:560`) | `ui/` | TK-01 | — | Módulo |
 | [x] | L4-12 | Menús, miga, nombre emergente, EstadoVacio | M | MB-18 (`:575`), MB-19 (`:590`), MB-20 (`:596`), MB-21 (`:611`), MB-25 (`:724`) | `ui/` | TK-01 | — | Módulo |
@@ -113,7 +115,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | AN-05 | Arrastre y asentamiento (widgets y tarjetas) | M | A-13..A-19 | `edicion/`, `screens/kanban/` | TK-06 | V-05 (`card_move`) | F6-04a |
 | [x] | AN-06 | Carga, esqueleto y estado vacío | S | A-31..A-33, A-36 | `screens/reports/Seccion.tsx`, `ui/EstadoVacio` | TK-06 | — | F6-04a |
 | [x] | AN-07 | Calendario y Windi | S | A-20..A-22, A-24, A-37 | calendario, `Windi.tsx` | TK-06 | — | F6-04a |
-| [ ] | AN-08 | Instalador A-34 y A-35 (I-13) | S | A-34, A-35; `ANIMACIONES.md` §8 | instalador | IN-01 | V-04 | F6-04a |
+| [-] | AN-08 | Instalador A-34 y A-35 (I-13) | S | A-34, A-35; `ANIMACIONES.md` §8 | instalador | IN-01 | V-04 | F6-04a |
 
 ### 3.4 L5 Planificador
 
@@ -176,7 +178,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | CF-03r | Inicio automático: ruta R25 (`current_exe`) | S | `ERRORES_Y_PRUEBAS.md` R25 (`puente_ipc.rs:2798`) | `puente_ipc.rs` | SEED-01 | — | `cargo test`: sin ruta del ejecutable no se activa y devuelve su código |
 | [x] | CF-04r | Cerrar sesión: Rust (`auth_get_sign_out_info`); ruta R05 | S | `:265`; `puente_ipc.rs:2706-2717`; R05 | `puente_ipc.rs` | SEED-01 | — | `cargo test`: el fallo no llega como `InternalUnexpected` con mensaje vacío |
 | [x] | CF-04 | Cerrar sesión: pantalla; ruta R05 | S | `:265` (`CerrarSesion.tsx:29-32`) | `CerrarSesion.tsx` | CF-04r | — | Si `auth_get_sign_out_info` falla, aviso con su código |
-| [ ] | CF-05 | Indicador de sincronización | S | `:305` (`IndicadorSincronizacion.tsx`; test `:185`) | `IndicadorSincronizacion.tsx` | L4-10 | V-02 | Prueba por CA |
+| [x] | CF-05 | Indicador de sincronización | S | `:305` (`IndicadorSincronizacion.tsx`; test `:185`) | `IndicadorSincronizacion.tsx` | L4-10 | V-02 | Prueba por CA |
 | [x] | CF-06 | CF-06 | S | `:363` (sin diferencia propia) | `screens/settings/` | CF-01 | — | Prueba por CA |
 
 ### 3.6 L7 Windi
@@ -220,31 +222,31 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | EV-31 | Evento `pointer_moved` | L | `SPEC_Escritorio…:30-36`; `Capa.tsx:146`; `DECISIONES.md` PR-EV31 | Rust y TS (junto a EV-18 y EV-29) | SEED-01 | — | `cargo test`; Vitest. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
-| [ ] | EC-01 | Capa y escritorio: `Capa.tsx:146` y `data-testid`; ruta R07 | M | EC-01 (`:71`; diff `:101-103`; C-7 `:66`); `ERRORES_Y_PRUEBAS.md` R07 | `Capa.tsx`, `Capa.test.tsx` | EV-31, SEED-01 | — | `layer_get_initial_state` con `ok:false` da `ESCRITORIO_NO_CARGA`; geometría 100/125/150 % |
+| [x] | EV-31 | Evento `pointer_moved` | L | `SPEC_Escritorio…:30-36`; `Capa.tsx:146`; `DECISIONES.md` PR-EV31 | Rust y TS (junto a EV-18 y EV-29) | SEED-01 | — | `cargo test`; Vitest. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
+| [x] | EC-01 | Capa y escritorio: `Capa.tsx:146` y `data-testid`; ruta R07 | M | EC-01 (`:71`; diff `:101-103`; C-7 `:66`); `ERRORES_Y_PRUEBAS.md` R07 | `Capa.tsx`, `Capa.test.tsx` | EV-31, SEED-01 | — | `layer_get_initial_state` con `ok:false` da `ESCRITORIO_NO_CARGA`; geometría 100/125/150 % |
 | [x] | EC-02 | Fondo oscurecido (variable `velo`) | S | EC-02 (`:109`; C12) | capa | TK-01 | — | Prueba por CA |
 | [x] | EC-03 | Reloj y Reloj 12 horas: fecha y ciudad | M | EC-03 (`:113`) | widget de reloj | C3-06 | — | Prueba por CA |
-| [ ] | EC-04 | Calendario, Puntero encima y Semana desde domingo | M | EC-04 (`:126`) | widget de calendario | EV-31, MG-00 | — | Prueba por CA; geometría |
+| [x] | EC-04 | Calendario, Puntero encima y Semana desde domingo | M | EC-04 (`:126`) | widget de calendario | EV-31, MG-00 | — | Prueba por CA; geometría |
 | [x] | EC-05 | Tareas del día, Sin tareas y Tarea vencida | M | EC-05 (`:139`) | widget de tareas | SEED-01 | V-01 | Prueba por CA |
 | [x] | EC-06 | Kanban del escritorio y sus estados | S | EC-06 (`:152`, `:161-162`; `WidgetKanban.tsx:107`) | `WidgetKanban.tsx` | EC-05 | V-01, V-05 (`card_move`) | Prueba por CA |
 | [x] | EC-07 | Clima y Sin conexión: vacío y fallo silencioso | S | EC-07 (`:165`, `:175`) | widget de clima | EC-03 | V-01 | Prueba por CA |
-| [ ] | EC-08r | `system_open_url`: Rust | M | EC-08 (`:178`) | Rust | EV-31, SEED-01 | — | `cargo test` |
-| [ ] | EC-08 | Noticias, Sin conexión, Error y Puntero encima: TypeScript | M | EC-08 (`:178`) | widget de noticias | EC-08r | — | Prueba por CA; geometría |
+| [x] | EC-08r | `system_open_url`: Rust | M | EC-08 (`:178`) | Rust | EV-31, SEED-01 | — | `cargo test` |
+| [x] | EC-08 | Noticias, Sin conexión, Error y Puntero encima: TypeScript | M | EC-08 (`:178`) | widget de noticias | EC-08r | — | Prueba por CA; geometría |
 | [x] | EC-09 | Imagen estática, Carrusel y Animación (En pausa, «2 de 10»); ruta R08 | M | EC-09 (`:191`); A-07; `ERRORES_Y_PRUEBAS.md` R08 (`WidgetAnimacion.tsx:25`, `WidgetCarrusel.tsx:25`, `WidgetImagen.tsx:30`) | widgets de imagen | AN-02, SEED-01 | — | Con `widget_list` rechazado sale `WIDGET_NO_CARGA` dentro del widget |
 | [x] | EC-10 | Texto: vacío y fallo de lectura | S | EC-10 (`:204`) | widget de texto | TK-01 | V-01 | Prueba por CA |
 | [x] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
 | [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
 | [x] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
 | [x] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
-| [ ] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
-| [ ] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
-| [ ] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
+| [-] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
+| [x] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
+| [-] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
 | [x] | WE-01a | Landing: páginas principales | L | `:79` (diff `:160-172`) | `apps/landing` | — | V-02 | Playwright de la landing |
 | [x] | WE-01b | Landing: resto de WE-01; ruta R30 | M | `:79`; `ERRORES_Y_PRUEBAS.md` R30 (`descarga.ts:19-29`) | `apps/landing` | WE-01a | V-02 | Red caída da `DESCARGA_SIN_CONEXION`; `!respuesta.ok`, `DESCARGA_NO_DISPONIBLE` |
-| [ ] | IN-01 | Instalador NSIS | L | `:180` | NSIS | IN-00 | — | Build; prueba por CA |
-| [ ] | IN-02 | IN-02; rutas R27, R28, R29 | M | `:277`; `ERRORES_Y_PRUEBAS.md` R27 (`installer.nsi:473-518`), R28 (`:452-457`), R29 (`:266-268`) | `installer.nsi` | IN-01 | — | `pruebas/instalador.ps1`: archivo bloqueado → `REVERSION_FALLIDA`; ejecutable ausente → `ABRIR_APLICACION_FALLIDO`; unidad de red → `ESPACIO_NO_MEDIBLE` |
-| [ ] | IN-03 | IN-03 | S | `:335` | NSIS | IN-02 | — | Prueba por CA |
-| [ ] | IN-04 | IN-04 a IN-07 | M | `:388-495` | NSIS | IN-03 | — | Prueba por CA |
+| [-] | IN-01 | Instalador NSIS | L | `:180` | NSIS | IN-00 | — | Build; prueba por CA |
+| [-] | IN-02 | IN-02; rutas R27, R28, R29 | M | `:277`; `ERRORES_Y_PRUEBAS.md` R27 (`installer.nsi:473-518`), R28 (`:452-457`), R29 (`:266-268`) | `installer.nsi` | IN-01 | — | `pruebas/instalador.ps1`: archivo bloqueado → `REVERSION_FALLIDA`; ejecutable ausente → `ABRIR_APLICACION_FALLIDO`; unidad de red → `ESPACIO_NO_MEDIBLE` |
+| [-] | IN-03 | IN-03 | S | `:335` | NSIS | IN-02 | — | Prueba por CA |
+| [-] | IN-04 | IN-04 a IN-07 | M | `:388-495` | NSIS | IN-03 | — | Prueba por CA |
 
 ### 3.9 Lo de HU v13 que el Figma dibuja
 
@@ -252,9 +254,9 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | HU-01 | Piezas sin marco, primera mitad | M | `TRAZABILIDAD.md:514-551` | los de cada fila de la tabla | 3.1 a 3.8 | — | Prueba por CA |
-| [ ] | HU-02 | Piezas sin marco, segunda mitad | M | `TRAZABILIDAD.md:514-551` | los de cada fila de la tabla | HU-01 | — | Prueba por CA |
-| [ ] | HU-03 | Windi `236:142` y Componentes `2003:266` sin pieza | S | `TRAZABILIDAD.md:593-605` (§5) | los de `SPEC_Windi.md` y `SPEC_Marco…` | HU-02 | — | Prueba por CA |
+| [x] | HU-01 | Piezas sin marco, primera mitad | M | `TRAZABILIDAD.md:514-551` | los de cada fila de la tabla | 3.1 a 3.8 | — | Prueba por CA |
+| [x] | HU-02 | Piezas sin marco, segunda mitad | M | `TRAZABILIDAD.md:514-551` | los de cada fila de la tabla | HU-01 | — | Prueba por CA |
+| [x] | HU-03 | Windi `236:142` y Componentes `2003:266` sin pieza | S | `TRAZABILIDAD.md:593-605` (§5) | los de `SPEC_Windi.md` y `SPEC_Marco…` | HU-02 | — | Prueba por CA |
 
 ### 3.10 Errores y lecturas silenciosas
 
@@ -262,7 +264,7 @@ Rutas de `ERRORES_Y_PRUEBAS.md:144-196`. **Cada ruta R está en una sola pieza**
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | ER-04 | Rutas R22, R23, R24 (segundo plano) y lecturas silenciosas | S | `ERRORES_Y_PRUEBAS.md` R22-R24 (`puente_ipc.rs:416`, `:461`, `:1434`, `:1489`, `:1560`); `DECISIONES.md` V-01 | `puente_ipc.rs` | SEED-01 | V-01 | Decisión de V-01 escrita; prueba |
+| [x] | ER-04 | Rutas R22, R23, R24 (segundo plano) y lecturas silenciosas | S | `ERRORES_Y_PRUEBAS.md` R22-R24 (`puente_ipc.rs:416`, `:461`, `:1434`, `:1489`, `:1560`); `DECISIONES.md` V-01 | `puente_ipc.rs` | SEED-01 | V-01 | Decisión de V-01 escrita; prueba |
 | [x] | ER-05 | Pendientes con destino de los documentos | S | `contratos.md:312` (errata); RD-106 en `docs/DUDAS.md` y `rediseno.md:206` (lo cubre PW-06c); título 51→50 de `rediseno_flujos_ids_prototipos.md:8`; aliases en `CONSISTENCIA.md` §6 (S19); `PROMPT_CONTINUAR.md:43` (`TRAZABILIDAD.md` §5) | esos documentos | PW-06c | — | Revisión de texto; sin código |
 
 ### 3.11 Fases 8 y 9 (no son de la cola; se cuentan en la capacidad)
@@ -271,10 +273,10 @@ Rutas de `ERRORES_Y_PRUEBAS.md:144-196`. **Cada ruta R está en una sola pieza**
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | F8-01 | Comparación completa app ↔ Figma con las huellas | L | `PLAN.md:47-59` (fase 8); F6-03 | `.trabajo/comparacion/` | toda la fase 7 | — | `TRAZABILIDAD.md` en verde o en la lista manual de Paula |
+| [x] | F8-01 | Comparación completa app ↔ Figma con las huellas | L | `PLAN.md:47-59` (fase 8); F6-03 | `.trabajo/comparacion/` | toda la fase 7 | — | `TRAZABILIDAD.md` en verde o en la lista manual de Paula |
 | [ ] | F8-02 | Verificación completa y prueba manual | M | `PLAN.md` fase 8 | CI, Newman | F8-01 | — | `clean verify`, cobertura, Newman; lista manual de Paula |
-| [ ] | F9-01 | RD, edición final de las HU y `DUDAS.md` | L | `PLAN.md` fase 9 | `docs/rediseno.md`, `docs/HE-*.md`, `docs/DUDAS.md` | F8-02 | — | Revisión de texto |
-| [ ] | F9-02 | Manual y estado | M | `PLAN.md` fase 9 | `LEEME.md` y `PRUEBAS_Y_CIERRE.md` (se crean en la fase 3), `ESTADO.md` | F9-01 | — | Entrega martes 1-dic, 4:00 p. m. |
+| [x] | F9-01 | RD, edición final de las HU y `DUDAS.md` | L | `PLAN.md` fase 9 | `docs/rediseno.md`, `docs/HE-*.md`, `docs/DUDAS.md` | F8-02 | — | Revisión de texto |
+| [x] | F9-02 | Manual y estado | M | `PLAN.md` fase 9 | `LEEME.md` y `PRUEBAS_Y_CIERRE.md` (se crean en la fase 3), `ESTADO.md` | F9-01 | — | Entrega martes 1-dic, 4:00 p. m. |
 
 ## §4. Capacidad
 

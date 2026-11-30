@@ -5,6 +5,7 @@ import { Boton } from '@/ui/Boton/Boton';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import { MenuDeAcciones } from '@/ui/MenuDeAcciones/MenuDeAcciones';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
+import { useAvisoDeLectura } from '@/ui/MensajeResultado/useAvisoDeLectura';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { escribirFecha } from '../tarjeta/fechas';
 import { RenombrarTema } from './RenombrarTema';
@@ -44,10 +45,12 @@ export function Themes({ enEdicion }: ThemesProps = {}) {
   // HE-03-HU05: el tema que se va a eliminar (M-06).
   const [porEliminar, setPorEliminar] = useState<ThemeSummary | null>(null);
 
+  const avisarLectura = useAvisoDeLectura();
   const leer = useCallback(async () => {
     const r = await invocar('theme_list', {});
     if (r.ok) setTemas(r.value);
-  }, [invocar]);
+    else avisarLectura(r.error);
+  }, [avisarLectura, invocar]);
 
   /** El error de una acción; si el tema ya no existe (RD-86), la lista se vuelve a leer. */
   const fallar = (error: AppError) => {

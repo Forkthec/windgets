@@ -608,3 +608,35 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **PW-13 · posiciones** · Los documentos nombran las distribuciones pero no sus medidas. Valor usado: sobre la referencia 1920 × 1080, «Reloj a la derecha» deja Tareas y Kanban a la izquierda y Reloj y Calendario en x = 1080; «Kanban centrado» deja el Kanban en x = 380 y Tareas a su derecha. Destino: Paula.
 - **PW-13 · widgets agregados** · No se mueven; si la persona puso uno dentro del rectángulo de los cuatro por defecto, puede quedar debajo. Destino: edición final.
 - **Dependabot, alerta 2 (`glib` < 0.20)** · Llega por GTK, que solo se compila en Linux (la CI); el instalador de Windows no lo incluye y subirlo exige cambiar la versión de Tauri. Valor usado: sin cambio antes de la entrega. Destino: equipo.
+
+## P119 · Errores en segundo plano (decisiones delegadas)
+
+- **ER-04 · R22 a R24** · Son tareas de fondo sin pantalla (avisos sin sesión, refresco de clima y noticias, vigilancia de carga). Valor usado: sin aviso, como propuso `ERRORES_Y_PRUEBAS.md`; la persona sigue viendo el último dato y el widget muestra su propio error si no carga. Destino: edición final.
+- **ER-04 · `app_exit`, `app_set_menu_collapsed` y `app_set_last_screen`** · Valor usado: sin cambio; un aviso por no recordar el menú o la última pantalla distrae más de lo que informa. Destino: Paula.
+
+## P120 · Marco, colores y sincronización (decisiones delegadas)
+
+- **L4-08 · rellenos de estado en temas propios (Q1)** · Las cuatro tablas de los temas de Windgets ya usan los valores del Figma. Para los demás, la fórmula propuesta (30 % del estado) deja el relleno «completada» del tema por defecto sin verde reconocible. Valor usado: sin cambio en la fórmula (70 % del estado). Destino: Paula.
+- **CF-05 · «Reintentar» del indicador** · No hay orden en el contrato para forzar la sincronización, y el Núcleo reintenta solo. Valor usado: el indicador sin «Reintentar». Destino: edición final.
+
+## P121 · Escritorio (decisiones delegadas)
+
+- **EV-31 · prueba en Windows** · La decisión de qué se avisa tiene prueba; la parte de Raw Input solo se compila en Windows y falta verla en un equipo real. Destino: prueba manual.
+- **EC-01 · texto de `ESCRITORIO_NO_CARGA`** · PROPUESTA: «No pudimos cargar tus widgets. Intenta de nuevo más tarde.». Destino: Paula.
+
+## P122 · Cierre de dudas de la primera versión (decisión delegada, 30-nov-2026)
+
+La persona pidió el 30-nov decidir lo que quedara abierto, suyo o de Paula, y dejar todo listo.
+
+**Regla general.** Toda duda de este archivo sin respuesta escrita queda **aprobada con el «Valor usado»** que
+indica, y todos los textos marcados PROPUESTA quedan aprobados como están. Paula puede cambiar cualquiera después.
+
+| Tema | Decisión |
+|---|---|
+| HE-13-HU06 («Más reportes», `docs/hu_v13.md`) | Aprobada tal como está construida |
+| V-08 · temas «Rosa pastel» y «Enfoque rojo y negro» | Fuera de la v1: elegirlos exige plantillas, paletas y archivos nuevos en el catálogo de Supabase. Los colores ya están en la aplicación |
+| S10 · recordatorio como notificación de Windows (S10-SP, EC-15r) | Fuera de la v1. Rige el plan B de V-03: aviso dentro de la aplicación abierta (EC-15, ya construido con EV-32) |
+| Instalador según el Figma (IN-00 a IN-04, AN-08) | Fuera de la v1: el instalador actual instala y pasa sus pruebas; rehacer sus pantallas la víspera de la entrega arriesga la instalación. La diferencia visual queda aceptada, y las rutas de error R27 a R29 del instalador quedan sin corregir |
+| Edición final de las HU (F9-01) | Cada épica gana la sección «Cambios del rediseño» con las decisiones RD que la citan; el texto de los CA no se reescribe |
+| Filas «Pendiente» de `TRAZABILIDAD.md` | Pasan a la revisión visual de Paula (`PRUEBAS_Y_CIERRE.md` §4) |
+| Textos de `ESCRITORIO_NO_CARGA`, R19, AC-10 y «Preferencias de la cuenta» | Aprobados como se ven hoy |
