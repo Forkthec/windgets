@@ -12,6 +12,7 @@ import { useInicioConGoogle } from '../cuenta/google';
 import { Hipervinculo } from '../cuenta/Hipervinculo';
 import { Divisor } from '../cuenta/IndicadorDePasos';
 import { MarcoDeCuenta } from '../cuenta/MarcoDeCuenta';
+import { PildoraDeError } from '../cuenta/PildoraDeError';
 import { TEXTOS } from '../cuenta/textos';
 import { PANTALLAS, ERROR_INESPERADO } from '../cuenta/textosDelRediseno';
 import { validarCorreo } from '../cuenta/validaciones';
@@ -75,7 +76,7 @@ export function SignIn() {
       >
         {/* ET09: sin conexión, el aviso va en la parte superior de la pantalla. */}
         {!enLinea && <Aviso texto={TEXTOS.SIN_CONEXION_INICIO} testId="login-franja" />}
-        {aviso && enLinea && <Aviso texto={aviso} testId="login-franja" />}
+        {aviso && enLinea && <PildoraDeError alCerrar={() => setAviso(null)}>{aviso}</PildoraDeError>}
         {enLinea && google.aviso}
         <CampoTexto
           id={campos.ids.email}

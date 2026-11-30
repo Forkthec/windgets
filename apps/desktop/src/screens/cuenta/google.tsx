@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useEnvioUnico } from '@/reglas/envio';
-import { Aviso } from '@/ui/Aviso/Aviso';
 import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
 import { useNavegacion, useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { useApariencia } from './apariencia';
 import { Hipervinculo } from './Hipervinculo';
+import { PildoraDeError } from './PildoraDeError';
 import { TEXTOS } from './textos';
 import { ERROR_INESPERADO } from './textosDelRediseno';
 
@@ -16,11 +16,11 @@ import { ERROR_INESPERADO } from './textosDelRediseno';
 function CorreoMuyLargo({ alRegistrarse }: { alRegistrarse: () => void }) {
   const [antes, despues] = TEXTOS.GOOGLE_CORREO_MUY_LARGO.split('Regístrate');
   return (
-    <div className="wg-aviso" role="alert">
+    <>
       {antes}
       <Hipervinculo alSeleccionar={alRegistrarse}>Regístrate</Hipervinculo>
       {despues}
-    </div>
+    </>
   );
 }
 
@@ -28,7 +28,7 @@ export interface InicioConGoogle {
   /** Abre la página de Google en el navegador predeterminado (RNF-36). */
   continuar: () => Promise<void>;
   enCurso: boolean;
-  /** El aviso del resultado (CA05, CA06, CA08), para la parte superior de la pantalla (RT-04). */
+  /** La píldora del resultado (CA05, CA06, CA08; AC-03). */
   aviso: ReactNode;
 }
 
@@ -69,6 +69,6 @@ export function useInicioConGoogle(sinConexion: () => void): InicioConGoogle {
   return {
     continuar: ejecutar,
     enCurso,
-    aviso: typeof aviso === 'string' ? <Aviso texto={aviso} /> : aviso,
+    aviso: aviso ? <PildoraDeError alCerrar={() => setAviso(null)}>{aviso}</PildoraDeError> : null,
   };
 }

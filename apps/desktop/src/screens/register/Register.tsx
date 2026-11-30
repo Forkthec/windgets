@@ -13,6 +13,7 @@ import { useInicioConGoogle } from '../cuenta/google';
 import { Hipervinculo } from '../cuenta/Hipervinculo';
 import { Divisor } from '../cuenta/IndicadorDePasos';
 import { MarcoDeCuenta } from '../cuenta/MarcoDeCuenta';
+import { PildoraDeError } from '../cuenta/PildoraDeError';
 import {
   AYUDA_CONTRASENA,
   ERROR_INESPERADO,
@@ -113,22 +114,23 @@ export function Register() {
         }}
       >
         {/* ET11: sin conexión, el aviso va en la parte superior del formulario. */}
-        {!enLinea && <Aviso texto={TEXTOS.SIN_CONEXION_REGISTRO} />}
-        {aviso && enLinea && <Aviso texto={aviso} />}
+        {!enLinea && <Aviso texto={TEXTOS.SIN_CONEXION_REGISTRO} testId="registro-franja" />}
+        {aviso && enLinea && <PildoraDeError alCerrar={() => setAviso(null)}>{aviso}</PildoraDeError>}
         {enLinea && google.aviso}
         {registrado && (
-          <div className="wg-aviso" role="alert">
+          <PildoraDeError alCerrar={() => setRegistrado(false)}>
             {TEXTOS.CORREO_YA_REGISTRADO}{' '}
             <Hipervinculo alSeleccionar={() => abrirCuenta('sign_in', correo)}>Iniciar sesión</Hipervinculo>{' '}
             <Hipervinculo alSeleccionar={() => abrirCuenta('recovery', correo)}>
               Recuperar contraseña
             </Hipervinculo>
-          </div>
+          </PildoraDeError>
         )}
         {/* docs/rediseno.md RD-10, RD-11: contadores, ayuda fija de la contraseña y marca de obligatorio. */}
         <CampoTexto
           id={campos.ids.alias}
           etiqueta="Alias"
+          testId="registro-alias"
           obligatorio
           maximo={ALIAS_MAX}
           valor={valores.alias}
@@ -138,6 +140,7 @@ export function Register() {
         <CampoTexto
           id={campos.ids.email}
           etiqueta="Correo electrónico"
+          testId="registro-correo"
           type="email"
           obligatorio
           maximo={CORREO_MAX}
@@ -148,6 +151,7 @@ export function Register() {
         <CampoTexto
           id={campos.ids.password}
           etiqueta="Contraseña"
+          testId="registro-contrasena"
           type="password"
           obligatorio
           maximo={CONTRASENA_MAX}
@@ -159,6 +163,7 @@ export function Register() {
         <CampoTexto
           id={campos.ids.password_confirmation}
           etiqueta="Confirmar contraseña"
+          testId="registro-confirmacion"
           type="password"
           obligatorio
           valor={valores.password_confirmation}
@@ -169,14 +174,18 @@ export function Register() {
             «¿Ya tienes cuenta? Inicia sesión» centrado.
             ET12: sin conexión, los botones se ven deshabilitados en vez de mostrar un error al seleccionarlos.
             HE-01-HU05-CA07: «Continuar con Google» también. */}
-        <Boton principal type="submit" disabled={!enLinea || enCurso}>
+        <Boton principal type="submit" disabled={!enLinea || enCurso} data-testid="registro-crear">
           Crear cuenta
         </Boton>
         <Divisor />
-        <Boton disabled={!enLinea || google.enCurso} onClick={() => void google.continuar()}>
+        <Boton
+          disabled={!enLinea || google.enCurso}
+          onClick={() => void google.continuar()}
+          data-testid="registro-google"
+        >
           Continuar con Google
         </Boton>
-        <p className="wg-cuenta__centro">
+        <p className="wg-cuenta__centro" data-testid="registro-ingresar">
           ¿Ya tienes cuenta?{' '}
           <Hipervinculo alSeleccionar={() => abrirCuenta('sign_in')}>Inicia sesión</Hipervinculo>
         </p>
