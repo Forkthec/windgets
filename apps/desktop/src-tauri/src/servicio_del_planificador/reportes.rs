@@ -5,9 +5,10 @@ use chrono::{Datelike, Duration, Months, NaiveDate};
 
 use super::*;
 use crate::tipos::{
-    CompletedPoint, CompletedReport, ComplianceReport, RangeInput, RangeInputVariant1Kind,
-    ReportFilter, ReportFilterParams, ReportGrouping, ReportMeta, ReportResolveRangeParams,
-    ResolvedRange, StatusBreakdown,
+    CompletedPoint, CompletedReport, ComplianceReport, DayCount, MoreReport, PriorityCounts,
+    RangeInput, RangeInputVariant1Kind, ReportColorCount, ReportFilter, ReportFilterParams,
+    ReportGrouping, ReportMeta, ReportResolveRangeParams, ResolvedRange, StatusBreakdown,
+    TypeCounts,
 };
 
 /// Máximo del rango personalizado: 366 días contados ambos extremos (HE-13-HU01-ET08, D-170).
@@ -193,8 +194,9 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
             ));
         }
         let pool = self.base.pool().await.map_err(de_sqlx)?;
-        let filas: Vec<(String, String, Option<String>, String)> = sqlx::query_as(
-            "SELECT id, substr(created_at, 1, 10), completed_on, due_date FROM card WHERE user_id = ?",
+        let filas: Vec<FilaDeTarjeta> = sqlx::query_as(
+            "SELECT id, substr(created_at, 1, 10), completed_on, due_date, type, priority, column_id \
+             FROM card WHERE user_id = ?",
         )
         .bind(user_id)
         .fetch_all(pool)
@@ -216,19 +218,25 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
         };
         Ok(filas
             .into_iter()
-            .filter(|(id, _, _, _)| {
+            .filter(|(id, ..)| {
                 elegidas.is_empty()
                     || uniones
                         .iter()
                         .any(|(tarjeta, etiqueta)| tarjeta == id && elegidas.contains(etiqueta))
             })
-            .filter_map(|(_, creada, completada, limite)| {
-                Some(TarjetaDelReporte {
-                    creada: fecha(&creada)?,
-                    completada: completada.as_deref().and_then(fecha),
-                    limite: fecha(&limite)?,
-                })
-            })
+            .filter_map(
+                |(id, creada, completada, limite, tipo, prioridad, columna)| {
+                    Some(TarjetaDelReporte {
+                        id,
+                        creada: fecha(&creada)?,
+                        completada: completada.as_deref().and_then(fecha),
+                        limite: fecha(&limite)?,
+                        tipo,
+                        prioridad,
+                        columna,
+                    })
+                },
+            )
             .collect())
     }
 
@@ -356,11 +364,154 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
     }
 }
 
+impl<C: Calendario> ServicioDelPlanificador<C> {
+    /// IPC-REP-06 `report_get_more` (D-12, HE-13-HU06): el desglose de «Más reportes» con los mismos filtros. Las
+    /// completadas, las vencidas y las columnas salen de las tarjetas con fecha límite en el rango, como
+    /// IPC-REP-05, para que las cifras coincidan (E-19). Los próximos días no dependen del rango: son las
+    /// pendientes que vencen desde hoy. DUDA: lo que las HU v13 no definen está en docs/DUDAS.md (PL-08).
+    pub async fn mas_del_reporte(
+        &self,
+        user_id: &str,
+        params: &ReportFilterParams,
+    ) -> Result<MoreReport, AppError> {
+        let hoy = self.calendario.hoy();
+        let rango = resolver_rango(&params.filter.range, hoy)?;
+        let (inicio, fin) = (dia_de(&rango.start), dia_de(&rango.end));
+        let tarjetas = self.tarjetas_del_filtro(user_id, &params.filter).await?;
+        let del_rango: Vec<&TarjetaDelReporte> = tarjetas
+            .iter()
+            .filter(|t| t.limite >= inicio && t.limite <= fin)
+            .collect();
+        let completadas: Vec<&&TarjetaDelReporte> = del_rango
+            .iter()
+            .filter(|t| t.completada.is_some())
+            .collect();
+        let de_tipo = |tipo: &str| completadas.iter().filter(|t| t.tipo == tipo).count() as i64;
+        let vencidas: Vec<&&TarjetaDelReporte> = del_rango
+            .iter()
+            .filter(|t| t.completada.is_none() && t.limite < hoy)
+            .collect();
+        let de_prioridad = |prioridad: Option<&str>| {
+            vencidas
+                .iter()
+                .filter(|t| t.prioridad.as_deref() == prioridad)
+                .count() as i64
+        };
+
+        let pool = self.base.pool().await.map_err(de_sqlx)?;
+        let uniones: Vec<(String, String, String, String)> = sqlx::query_as(
+            "SELECT cl.card_id, l.id, l.name, c.hex FROM card_label cl JOIN label l ON l.id = cl.label_id \
+             JOIN catalog_color c ON c.id = l.color_id WHERE cl.user_id = ?",
+        )
+        .bind(user_id)
+        .fetch_all(pool)
+        .await
+        .map_err(de_sqlx)?;
+        let mut por_etiqueta: Vec<ReportColorCount> = Vec::new();
+        for (tarjeta, id, nombre, hex) in uniones {
+            if !completadas.iter().any(|t| t.id == tarjeta) {
+                continue;
+            }
+            match por_etiqueta.iter_mut().find(|e| e.id.0 == id) {
+                Some(e) => e.count += 1,
+                None => por_etiqueta.push(ReportColorCount {
+                    id: Uuid(id),
+                    name: nombre,
+                    color_hex: hex,
+                    count: 1,
+                }),
+            }
+        }
+        // De la que más tiene a la que menos; con la misma cantidad, por nombre.
+        por_etiqueta.sort_by(|a, b| {
+            b.count
+                .cmp(&a.count)
+                .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+        });
+
+        let columnas: Vec<(String, String, String)> = sqlx::query_as(
+            "SELECT k.id, k.name, c.hex FROM kanban_column k JOIN catalog_color c ON c.id = k.color_id \
+             WHERE k.user_id = ? ORDER BY k.position",
+        )
+        .bind(user_id)
+        .fetch_all(pool)
+        .await
+        .map_err(de_sqlx)?;
+        let por_columna = columnas
+            .into_iter()
+            .map(|(id, nombre, hex)| ReportColorCount {
+                count: del_rango.iter().filter(|t| t.columna == id).count() as i64,
+                id: Uuid(id),
+                name: nombre,
+                color_hex: hex,
+            })
+            .collect();
+
+        let proximos = (0..DIAS_PROXIMOS)
+            .map(|n| {
+                let dia = hoy + Duration::days(n);
+                DayCount {
+                    date: iso(dia),
+                    count: tarjetas
+                        .iter()
+                        .filter(|t| t.completada.is_none() && t.limite == dia)
+                        .count() as i64,
+                }
+            })
+            .collect();
+
+        // Una tarjeta completada antes de su fecha de creación (reloj movido) cuenta 0 días.
+        let dias: Vec<i64> = completadas
+            .iter()
+            .filter_map(|t| t.completada.map(|d| (d - t.creada).num_days().max(0)))
+            .collect();
+        let promedio = (!dias.is_empty())
+            .then(|| (dias.iter().sum::<i64>() as f64 / dias.len() as f64).round() as i64);
+
+        Ok(MoreReport {
+            completed: completadas.len() as i64,
+            completed_by_label: por_etiqueta,
+            completed_by_type: TypeCounts {
+                task: de_tipo("task"),
+                reminder: de_tipo("reminder"),
+                event: de_tipo("event"),
+            },
+            overdue_by_priority: PriorityCounts {
+                high: de_prioridad(Some("high")),
+                medium: de_prioridad(Some("medium")),
+                low: de_prioridad(Some("low")),
+                none: de_prioridad(None),
+            },
+            cards_by_column: por_columna,
+            next_days: proximos,
+            average_days: promedio,
+        })
+    }
+}
+
+/// Los días que muestra «Próximos 7 días», contando hoy.
+const DIAS_PROXIMOS: i64 = 7;
+
+/// id, fecha de creación, fecha de completado, fecha límite, tipo, prioridad y columna.
+type FilaDeTarjeta = (
+    String,
+    String,
+    Option<String>,
+    String,
+    String,
+    Option<String>,
+    String,
+);
+
 /// Lo que los reportes necesitan de cada tarjeta.
 pub(super) struct TarjetaDelReporte {
+    pub id: String,
     pub creada: NaiveDate,
     pub completada: Option<NaiveDate>,
     pub limite: NaiveDate,
+    pub tipo: String,
+    pub prioridad: Option<String>,
+    pub columna: String,
 }
 
 #[cfg(test)]

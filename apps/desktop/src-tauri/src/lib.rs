@@ -77,6 +77,7 @@ pub fn run() {
             puente_ipc::report_get_completed,
             puente_ipc::report_get_compliance,
             puente_ipc::report_get_status_breakdown,
+            puente_ipc::report_get_more,
             puente_ipc::card_list_board,
             puente_ipc::kanban_widget_get,
             puente_ipc::calendar_get_month,

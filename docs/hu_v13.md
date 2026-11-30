@@ -74,3 +74,28 @@ CA nuevos de HU existentes (`docs/rediseno_final_backend.md` §4.5). No es una f
 | ET-a | «Bloque horario» es opcional: fecha (DD/MM/AAAA con calendario flotante, sin días pasados ni posteriores a la fecha límite) y hora en punto de 00:00 a 23:00 con «Sin bloque horario» primero; las horas que ya pasaron hoy quedan deshabilitadas. |
 | ET-b | Con fecha y sin hora, o con hora y sin fecha, el campo vacío muestra «Este campo es obligatorio.». |
 | ET-c | Al guardar, primero `card_create` o `card_update` y, si el bloque cambió, `card_assign_time_block` o `card_unassign_time_block`. Si el bloque falla (`time_block.past`, `time_block.after_due_date`), la tarjeta queda guardada y se muestra el error del bloque como mensaje de error. |
+
+---
+
+## HE-13-HU06 · Consultar más reportes (D-12) · P80
+
+**Como** persona que usa Windgets, **quiero** ver el detalle del reporte **para** saber en qué etiquetas, tipos,
+prioridades y columnas se reparte mi trabajo y cuánto tardo en completarlo.
+
+| CA | Dado | Cuando | Entonces |
+|---|---|---|---|
+| CA01 | que estoy en Reportes con tarjetas | selecciono «Ver más reportes» | veo «Más reportes» con las cifras «Vencidas», «Pendientes», «Completadas» y «A tiempo», y las secciones «Completadas por etiqueta», «Completadas por tipo», «Vencidas por prioridad», «Tarjetas por columna», «Próximos 7 días» y «Tiempo medio de completado» |
+| CA02 | que tengo tarjetas con fecha límite en el rango | reviso las secciones | las completadas se cuentan por etiqueta y por tipo, las vencidas por prioridad (con «Sin prioridad»), las tarjetas por columna, las pendientes de hoy y los 6 días siguientes por día, y el tiempo medio en días |
+| CA03 | que elegí un rango y etiquetas | abro «Más reportes» y regreso con «Regresar a Reportes» | las secciones usan esos filtros y al volver siguen igual |
+| CA04 | que una sección no tiene tarjetas que contar | la reviso | veo «No hay datos para este rango de fechas y estos filtros.» |
+| CA05 | que la lectura falla | reviso «Más reportes» | veo «No se pudo cargar el reporte.» (⚠ texto a confirmar) con «Reintentar» |
+
+| ET | Especificación |
+|---|---|
+| ET01 | IPC-REP-06 `report_get_more` calcula las seis secciones en el Núcleo con la base local, sin conexión, con los filtros de IPC-REP-03 a 05 (hasta 3 etiquetas). «Cumplimiento por estado» sale de IPC-REP-04 y 05. |
+| ET02 | Completadas, vencidas y columnas salen de las tarjetas con fecha límite en el rango, para que las cifras coincidan. |
+| ET03 | «Próximos 7 días» no depende del rango. Hoy y mañana van en el color de las pendientes (D-03). |
+| ET04 | Tiempo medio: promedio de los días entre la creación y el completado de las completadas del rango, redondeado. |
+| ET05 | Cifras de 64 de alto y tarjetas en 3 columnas, sin desplazar la pantalla a 960 × 600 (huella `204-1581`). |
+
+Reemplaza en la edición final: `HE-13.md` (HU nueva) e IPC nuevo en `contratos.md`.

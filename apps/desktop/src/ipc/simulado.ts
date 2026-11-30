@@ -17,6 +17,7 @@ import {
   completadasSimuladas,
   cumplimientoSimulado,
   estadosSimulados,
+  masSimulado,
   metaDeReportes,
   rangoResuelto,
 } from './reportesSimulado';
@@ -529,6 +530,10 @@ const respuestas: Respuestas = {
   report_get_status_breakdown: ({ filter }) => ({
     ok: true,
     value: estadosSimulados(tarjetasSimuladas, filter),
+  }),
+  report_get_more: ({ filter }) => ({
+    ok: true,
+    value: masSimulado(tarjetasSimuladas, COLUMNAS_SIMULADAS, filter),
   }),
   calendar_get_day: ({ date }) => ({
     ok: true,

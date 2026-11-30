@@ -178,6 +178,26 @@ export function crearNucleo(tarjetas: Card[] = []): {
         },
       }),
     ],
+    // D-12: «Más reportes», con dos completadas y una vencida; las pruebas de PL-08 responden lo suyo.
+    [
+      'report_get_more',
+      () => ({
+        ok: true,
+        value: {
+          completed: 2,
+          completed_by_label: [{ id: 'e1', name: 'Proyecto', color_hex: '#2196F3', count: 2 }],
+          completed_by_type: { task: 1, reminder: 0, event: 1 },
+          overdue_by_priority: { high: 1, medium: 0, low: 0, none: 0 },
+          cards_by_column: [{ id: 'c1', name: 'Por hacer', color_hex: '#9E9E9E', count: 3 }],
+          next_days: [
+            { date: '2026-11-14', count: 1 },
+            { date: '2026-11-15', count: 0 },
+            { date: '2026-11-16', count: 2 },
+          ],
+          average_days: 3,
+        },
+      }),
+    ],
     [
       'report_get_compliance',
       () => ({ ok: true, value: { percent: 200 / 3, on_time: 2, total: 3, is_empty: false } }),

@@ -332,6 +332,13 @@ pub struct CommandMapReportGetStatusBreakdown {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export, export_to = "index.ts")]
+pub struct CommandMapReportGetMore {
+    pub params: ReportFilterParams,
+    pub result: MoreReport,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
 pub struct CommandMapThemeList {
     pub params: NoParams,
     pub result: Vec<ThemeSummary>,
@@ -799,6 +806,7 @@ pub struct CommandMap {
     pub report_get_completed: CommandMapReportGetCompleted,
     pub report_get_compliance: CommandMapReportGetCompliance,
     pub report_get_status_breakdown: CommandMapReportGetStatusBreakdown,
+    pub report_get_more: CommandMapReportGetMore,
     pub theme_list: CommandMapThemeList,
     pub theme_get_applied: CommandMapThemeGetApplied,
     pub theme_draft_open: CommandMapThemeDraftOpen,

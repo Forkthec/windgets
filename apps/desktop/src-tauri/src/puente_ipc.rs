@@ -2353,6 +2353,18 @@ pub async fn report_get_status_breakdown(
     }))
 }
 
+/// IPC-REP-06 `report_get_more` (D-12, HE-13-HU06): el desglose de «Más reportes».
+#[tauri::command]
+pub async fn report_get_more(
+    nucleo: State<'_, Nucleo>,
+    params: crate::tipos::ReportFilterParams,
+) -> Result<IpcResult<crate::tipos::MoreReport>, ()> {
+    Ok(leido(match usuario(&nucleo) {
+        Ok(user_id) => nucleo.planificador.mas_del_reporte(&user_id, &params).await,
+        Err(e) => Err(e),
+    }))
+}
+
 /// IPC-REP-04 `report_get_compliance` (HE-13-HU03): la tasa de cumplimiento.
 #[tauri::command]
 pub async fn report_get_compliance(

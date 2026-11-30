@@ -646,3 +646,181 @@ fn ca_he_13_hu05_ca05() {
             .has_labels
     );
 }
+
+// HE-13-HU06 · Consultar más reportes (D-12, docs/hu_v13.md). Hoy es 14/11/2026.
+
+fn mas(
+    servicio: &ServicioDelPlanificador<CalendarioDePrueba>,
+    params: ReportFilterParams,
+) -> crate::tipos::MoreReport {
+    bloquear(servicio.mas_del_reporte(USUARIO, &params)).unwrap()
+}
+
+fn de_los_ultimos_30() -> ReportFilterParams {
+    filtro(predefinido(RangeInputVariant1Kind::Last30))
+}
+
+#[test]
+fn ca_he_13_hu06_ca01() {
+    // CA01 · Completadas con fecha límite en el rango, por tipo y por etiqueta; las cifras coinciden con IPC-REP-05.
+    let servicio = con_semilla();
+    let trabajo = etiqueta(&servicio, "Trabajo");
+    let casa = etiqueta(&servicio, "Casa");
+    for (tipo, etiquetas) in [
+        ("task", vec![&trabajo, &casa]),
+        ("task", vec![&trabajo]),
+        ("event", vec![]),
+    ] {
+        let t = tarjeta_del_reporte(
+            &servicio,
+            tipo,
+            "2026-11-01",
+            "2026-11-10",
+            Some("2026-11-04"),
+        );
+        for e in etiquetas {
+            con_etiqueta(&servicio, &t, e);
+        }
+    }
+    // Completada con fecha límite fuera del rango: no cuenta.
+    tarjeta_del_reporte(
+        &servicio,
+        "reminder",
+        "2026-08-01",
+        "2026-09-01",
+        Some("2026-08-02"),
+    );
+    let r = mas(&servicio, de_los_ultimos_30());
+    assert_eq!(r.completed, 3);
+    assert_eq!(r.completed, estados_con(&servicio, &[]).completed);
+    assert_eq!(
+        (
+            r.completed_by_type.task,
+            r.completed_by_type.reminder,
+            r.completed_by_type.event
+        ),
+        (2, 0, 1)
+    );
+    let etiquetas: Vec<(&str, i64)> = r
+        .completed_by_label
+        .iter()
+        .map(|e| (e.name.as_str(), e.count))
+        .collect();
+    assert_eq!(etiquetas, [("Trabajo", 2), ("Casa", 1)]);
+    assert!(r.completed_by_label[0].color_hex.starts_with('#'));
+}
+
+#[test]
+fn ca_he_13_hu06_ca02() {
+    // CA02 · Vencidas del rango por prioridad, con «Sin prioridad», y las tarjetas del rango por columna.
+    let servicio = con_semilla();
+    let alta = tarjeta_del_reporte(&servicio, "task", "2026-10-20", "2026-11-01", None);
+    bloquear(async {
+        sqlx::query("UPDATE card SET priority = 'high' WHERE id = ?")
+            .bind(&alta)
+            .execute(servicio.base().pool().await.unwrap())
+            .await
+            .unwrap();
+    });
+    tarjeta_del_reporte(&servicio, "task", "2026-10-20", "2026-11-13", None);
+    // Vence hoy: pendiente, no vencida.
+    tarjeta_del_reporte(&servicio, "task", "2026-10-20", "2026-11-14", None);
+    tarjeta_del_reporte(
+        &servicio,
+        "task",
+        "2026-10-20",
+        "2026-11-05",
+        Some("2026-11-05"),
+    );
+    let r = mas(&servicio, de_los_ultimos_30());
+    let p = &r.overdue_by_priority;
+    assert_eq!((p.high, p.medium, p.low, p.none), (1, 0, 0, 1));
+    let columnas: Vec<(&str, i64)> = r
+        .cards_by_column
+        .iter()
+        .map(|c| (c.name.as_str(), c.count))
+        .collect();
+    assert_eq!(
+        columnas,
+        [("Por hacer", 3), ("En progreso", 0), ("Hecho", 1)]
+    );
+}
+
+#[test]
+fn ca_he_13_hu06_ca03() {
+    // CA03 · Próximos 7 días: hoy y los 6 siguientes, solo pendientes, aunque queden fuera del rango.
+    let servicio = con_semilla();
+    for limite in [
+        "2026-11-14",
+        "2026-11-14",
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-13",
+    ] {
+        tarjeta_del_reporte(&servicio, "task", "2026-11-01", limite, None);
+    }
+    tarjeta_del_reporte(
+        &servicio,
+        "task",
+        "2026-11-01",
+        "2026-11-15",
+        Some("2026-11-02"),
+    );
+    let r = mas(&servicio, de_los_ultimos_30());
+    let dias: Vec<(&str, i64)> = r
+        .next_days
+        .iter()
+        .map(|d| (d.date.0.as_str(), d.count))
+        .collect();
+    assert_eq!(
+        dias,
+        [
+            ("2026-11-14", 2),
+            ("2026-11-15", 0),
+            ("2026-11-16", 0),
+            ("2026-11-17", 0),
+            ("2026-11-18", 0),
+            ("2026-11-19", 0),
+            ("2026-11-20", 1),
+        ]
+    );
+}
+
+#[test]
+fn ca_he_13_hu06_ca04() {
+    // CA04 · Tiempo medio: días entre la creación y el completado, redondeado; sin completadas no hay promedio.
+    let servicio = con_semilla();
+    assert_eq!(mas(&servicio, de_los_ultimos_30()).average_days, None);
+    for completada in ["2026-11-03", "2026-11-04", "2026-11-04"] {
+        tarjeta_del_reporte(
+            &servicio,
+            "task",
+            "2026-11-01",
+            "2026-11-10",
+            Some(completada),
+        );
+    }
+    // (2 + 3 + 3) / 3 = 2,67.
+    assert_eq!(mas(&servicio, de_los_ultimos_30()).average_days, Some(3));
+}
+
+#[test]
+fn ca_he_13_hu06_ca05() {
+    // CA05 · El filtro de etiquetas aplica a todas las secciones, y admite hasta 3 (RD-96).
+    let (servicio, trabajo, casa, estudio) = con_tres_etiquetas();
+    let mut f = de_los_ultimos_30();
+    f.filter.label_ids = vec![Uuid(casa.clone())];
+    let r = mas(&servicio, f);
+    assert_eq!((r.completed, r.completed_by_label.len()), (1, 1));
+    assert_eq!(r.cards_by_column.iter().map(|c| c.count).sum::<i64>(), 1);
+    assert_eq!(r.next_days.iter().map(|d| d.count).sum::<i64>(), 0);
+    let otra = etiqueta(&servicio, "Otra");
+    let mut f = de_los_ultimos_30();
+    f.filter.label_ids = [trabajo, casa, estudio, otra].map(Uuid).to_vec();
+    assert_eq!(
+        bloquear(servicio.mas_del_reporte(USUARIO, &f))
+            .unwrap_err()
+            .code,
+        ErrorCode::LabelsTooMany
+    );
+}
