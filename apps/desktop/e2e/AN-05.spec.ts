@@ -84,6 +84,9 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 
   test(`AN-05 · A-17 a A-19 en el Tablero Kanban (${reducedMotion})`, async ({ page }) => {
     await page.setViewportSize({ width: 1200, height: 800 });
+    await page.addInitScript(() => {
+      (window as unknown as Record<string, boolean>).__WG_SIN_ESCALA__ = true; // RD-198
+    });
     await page.emulateMedia({ reducedMotion });
     await abrirTableroConTarjetas(page, ['Entregar informe', 'Pagar factura']);
     const tarjeta = page.getByRole('listitem').filter({ hasText: 'Entregar informe' });

@@ -54,7 +54,10 @@ body[data-sesion] .wg-ventana-principal {
   display: grid;
   grid-template-columns: var(--wgm-menu) minmax(0, 1fr);
   gap: 0;
-  height: 100vh;
+  /* RD-198: el marco mide la ventana dividida entre la escala y se amplía con `zoom` (escalaDelMarco.ts). */
+  zoom: var(--wgm-escala, 1);
+  width: var(--wgm-ancho, 100vw);
+  height: var(--wgm-alto, 100vh);
   padding: 0;
   overflow: hidden;
   background: var(--wg-marco);
