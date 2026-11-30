@@ -661,3 +661,7 @@ indica, y todos los textos marcados PROPUESTA quedan aprobados como están. Paul
 ## P127 · Publicar antes de actualizar la nube (decisión delegada)
 
 - **Sin las migraciones** · La persona no administra el proyecto de Supabase. Valor usado: la aplicación funciona contra el esquema anterior; las tarjetas, columnas, etiquetas y temas se sincronizan, y los campos de la 0013 quedan en cada computador hasta que se aplique (los ya enviados sin ellos no se reenvían solos: se sincronizan al volver a cambiarlos). Sin las 0011 y 0012 la nube sigue admitiendo 5 etiquetas por tarjeta y la aplicación 3. No se probó contra un proyecto real. Destino: quien administre Supabase.
+
+## P129 · Reloj de la nube
+
+- **HE-15-HU03-ET05** · `server_time` llega con microsegundos y «+00:00», que la base local rechazaba: el reloj no se calibraba y el primer ciclo de sincronización al abrir se perdía. Se guarda con el formato local. Las pruebas usaban la hora ya formateada y por eso no lo veían.
