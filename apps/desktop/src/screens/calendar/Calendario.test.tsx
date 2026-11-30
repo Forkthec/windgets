@@ -306,7 +306,7 @@ describe('HE-10-HU03 · Tarjetas de un día desde el calendario', () => {
     await seleccionarDia('20');
     expect(llamadasA(nucleo, 'calendar_get_day')).toEqual([{ date: '2026-11-20' }]);
     // ET02: la fecha del día y las opciones «Nueva tarjeta» y «Cerrar».
-    expect(within(panel()).getByRole('heading', { name: '20/11/2026' })).toBeTruthy();
+    expect(within(panel()).getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeTruthy();
     expect(within(panel()).getByRole('button', { name: 'Nueva tarjeta' })).toBeTruthy();
     expect(within(panel()).getByRole('button', { name: 'Cerrar' })).toBeTruthy();
     // ET03: las 2 tarjetas, con tipo, título, prioridad y columna.
@@ -329,7 +329,7 @@ describe('HE-10-HU03 · Tarjetas de un día desde el calendario', () => {
     // ET08: también desde la vista semanal.
     await seleccionarDia('Viernes 20/11/2026');
     expect(llamadasA(nucleo, 'calendar_get_day')).toEqual([{ date: '2026-11-20' }]);
-    expect(within(panel()).getByRole('heading', { name: '20/11/2026' })).toBeTruthy();
+    expect(within(panel()).getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeTruthy();
     expect(tarjetasDelPanel()).toHaveLength(2);
     expect(within(panel()).getByRole('button', { name: 'Nueva tarjeta' })).toBeTruthy();
     expect(within(panel()).getByRole('button', { name: 'Cerrar' })).toBeTruthy();
@@ -358,7 +358,7 @@ describe('HE-10-HU03 · Tarjetas de un día desde el calendario', () => {
       fireEvent.click(dia(20));
     });
     expect(llamadasA(nucleo, 'calendar_get_day')).toEqual([{ date: '2026-11-20' }]);
-    expect(within(panel()).getByRole('heading', { name: '20/11/2026' })).toBeTruthy();
+    expect(within(panel()).getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeTruthy();
     expect(tarjetasDelPanel()).toHaveLength(2);
     expect(within(panel()).getByRole('button', { name: 'Nueva tarjeta' })).toBeTruthy();
     expect(within(panel()).getByRole('button', { name: 'Cerrar' })).toBeTruthy();
@@ -369,7 +369,7 @@ describe('HE-10-HU03 · Tarjetas de un día desde el calendario', () => {
     await act(async () => {
       fireEvent.click(within(dia(20)).getByText('Pagar la luz'));
     });
-    expect(within(panel()).getByRole('heading', { name: '20/11/2026' })).toBeTruthy();
+    expect(within(panel()).getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeTruthy();
   });
 
   it('HE-10-HU03-CA04 · Abrir una tarjeta desde el día', async () => {
@@ -386,7 +386,7 @@ describe('HE-10-HU03 · Tarjetas de un día desde el calendario', () => {
       fireEvent.click(within(detalle).getByRole('button', { name: 'Cerrar' }));
     });
     expect(screen.queryByRole('dialog', { name: 'Detalle de tarjeta' })).toBeNull();
-    expect(within(panel()).getByRole('heading', { name: '20/11/2026' })).toBeTruthy();
+    expect(within(panel()).getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeTruthy();
     expect(tarjetasDelPanel()).toHaveLength(2);
   });
 });
@@ -481,7 +481,7 @@ describe('HE-10-HU04 · Crear una tarjeta desde un día del calendario', () => {
     expect(screen.queryByRole('dialog', { name: 'Formulario de tarjeta' })).toBeNull();
     expect(llamadasA(nucleo, 'card_create')).toEqual([]);
     expect(screen.getByRole('main', { name: 'Calendario' })).toBeTruthy();
-    expect(within(panel()).getByRole('heading', { name: '20/11/2026' })).toBeTruthy();
+    expect(within(panel()).getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeTruthy();
   });
 });
 
