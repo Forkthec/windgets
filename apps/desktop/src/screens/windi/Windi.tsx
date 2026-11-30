@@ -1,13 +1,12 @@
 import { WINDI_MENSAJE_MAX } from '@/reglas/limites';
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import type { Label, WindiMessage, WindiProposal } from '@/types';
+import type { AppError, Label, WindiMessage, WindiProposal } from '@/types';
 import textos from '@/types/messages.es.json';
 import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import windiSaludo from '../cuenta/activos/windi-saludo.svg';
 import { Propuesta } from './Propuesta';
-import { textoDelError } from '@/ipc/textoDelError';
 import './windi.css';
 import { useAvisarEscribiendo } from '@/ventana_principal/PanelDeWindi';
 
@@ -42,6 +41,18 @@ function conEstado(lista: PropuestaEnElChat[], id: string, state: WindiProposal[
   return lista.map((p) => (p.propuesta.id === id ? { ...p, propuesta: { ...p.propuesta, state } } : p));
 }
 
+/**
+ * Un fallo de Windi (WI-04): un mensaje y un código por causa. Se muestra como mensaje de Windi al final de la
+ * conversación (huellas 204-2787 y 204-2698).
+ */
+interface FalloDeWindi {
+  testid: 'windi-mensaje-sin-conexion' | 'windi-mensaje-no-respondio';
+  texto: string;
+  reintentar?: () => void;
+  /** G1d: sin conexión al confirmar o rechazar; bloquea las propuestas hasta que vuelva. */
+  alResponder?: boolean;
+}
+
 export function Windi() {
   const { invocar, escuchar } = useNucleo();
   const [mensajes, setMensajes] = useState<WindiMessage[] | null>(null);
@@ -51,14 +62,11 @@ export function Windi() {
   const [escribiendo, setEscribiendo] = useState(false);
   // RD-70: los ojos del botón y del panel parpadean mientras Windi responde.
   useAvisarEscribiendo(escribiendo);
-  // CA08: el mensaje que falló, para «Reintentar».
-  const [fallido, setFallido] = useState<string | null>(null);
-  // HE-14-HU03-CA02: se perdió la conexión al confirmar.
-  const [sinConexionAlConfirmar, setSinConexionAlConfirmar] = useState(false);
-  // HE-14-HU03-CA07, ET12: «Confirmar» falló; la propuesta sigue con «Confirmar» y «Rechazar» habilitadas.
-  const [avisoAlConfirmar, setAvisoAlConfirmar] = useState<string | null>(null);
-  // HE-14-HU05-ET11: la propuesta muestra las etiquetas por su nombre.
-  const [etiquetas, setEtiquetas] = useState<Label[]>([]);
+  // CA08; HE-14-HU03-CA02, CA07: el último fallo, hasta el siguiente intento.
+  const [fallo, setFallo] = useState<FalloDeWindi | null>(null);
+  // HE-14-HU05-ET11: la propuesta muestra las etiquetas por su nombre; `null` si no se pudieron leer.
+  const [etiquetas, setEtiquetas] = useState<Label[] | null>([]);
+  const campoDeTexto = useRef<HTMLTextAreaElement>(null);
   const idCampo = useId();
   // docs/rediseno.md RD-57: la conversación se desplaza dentro de la tarjeta (RD-36); con cada mensaje, propuesta,
   // «Escribiendo…» o falla nueva, baja hasta el final para que se vea lo último.
@@ -66,14 +74,26 @@ export function Windi() {
   useEffect(() => {
     const lista = conversacion.current;
     if (lista) lista.scrollTop = lista.scrollHeight;
-  }, [mensajes, propuestas, escribiendo, fallido]);
+  }, [mensajes, propuestas, escribiendo, fallo]);
 
   const leer = useCallback(async () => {
-    void invocar('label_list', {}).then((e) => {
-      if (e.ok) setEtiquetas(e.value);
-    });
+    void invocar('label_list', {}).then((e) => setEtiquetas(e.ok ? e.value : null));
     const r = await invocar('windi_get_conversation', {});
-    if (!r.ok) return;
+    if (!r.ok) {
+      // El panel deja de estar ocupado y dice la causa; «Reintentar» vuelve a leer.
+      setMensajes((m) => m ?? []);
+      if (r.error.code === 'net.offline') setEnLinea(false);
+      else
+        setFallo({
+          testid: 'windi-mensaje-no-respondio',
+          texto: textos.WINDI_ERROR_INTERNO,
+          reintentar: () => {
+            setFallo(null);
+            void leerDeNuevo.current();
+          },
+        });
+      return;
+    }
     setMensajes(r.value.messages);
     setEnLinea(r.value.online);
     const actual = r.value.proposal;
@@ -87,18 +107,20 @@ export function Windi() {
     }
   }, [invocar]);
 
+  const leerDeNuevo = useRef(leer);
   useEffect(() => {
+    leerDeNuevo.current = leer;
     void leer();
     // ET12, ET13: al perder o recuperar la conexión se habilita o deshabilita el chat.
     return escuchar('connectivity_changed', (carga) => {
       setEnLinea(carga.online);
-      if (carga.online) setSinConexionAlConfirmar(false);
+      if (carga.online) setFallo((f) => (f?.alResponder ? null : f));
     });
   }, [escuchar, leer]);
 
   const enviar = async (mensaje: string) => {
     setEscribiendo(true);
-    setFallido(null);
+    setFallo(null);
     // ET06: el mensaje enviado se ve de inmediato, con «Escribiendo…» hasta que llega la respuesta.
     setMensajes((m) => {
       const lista = m ?? [];
@@ -119,14 +141,43 @@ export function Windi() {
     } else if (r.error.code === 'net.offline') {
       setEnLinea(false);
     } else {
-      setFallido(mensaje);
+      // G1b si no respondió a tiempo; cualquier otra causa, G1a. «Reintentar» reenvía el mismo mensaje.
+      setFallo({
+        testid: 'windi-mensaje-no-respondio',
+        texto: r.error.code === 'windi.unavailable' ? textos.WINDI_NO_DISPONIBLE : textos.WINDI_ERROR_INTERNO,
+        reintentar: () => {
+          campoDeTexto.current?.focus();
+          void enviar(mensaje);
+        },
+      });
     }
     await leer();
   };
 
+  /** Los fallos de «Confirmar» y «Rechazar» (WI-04); la propuesta sigue pendiente salvo que esté descartada. */
+  const alFallarLaRespuesta = (error: AppError, propuesta: WindiProposal, repetir: () => void) => {
+    if (error.code === 'proposal.discarded') {
+      setPropuestas((lista) => conEstado(lista, propuesta.id, 'discarded'));
+    } else if (error.code === 'net.offline') {
+      // ET07: no aplica, deshabilita «Confirmar» y «Rechazar» y lo dice.
+      setFallo({
+        testid: 'windi-mensaje-sin-conexion',
+        texto: textos.WINDI_SIN_CONEXION_AL_CONFIRMAR,
+        reintentar: repetir,
+        alResponder: true,
+      });
+    } else {
+      setFallo({
+        testid: 'windi-mensaje-no-respondio',
+        texto:
+          error.code === 'windi.apply_failed' ? textos.WINDI_NO_PUDE_APLICAR : textos.WINDI_ERROR_INTERNO,
+      });
+    }
+  };
+
   const confirmar = async (propuesta: WindiProposal) => {
     setEscribiendo(true);
-    setAvisoAlConfirmar(null);
+    setFallo(null);
     const r = await invocar('windi_confirm_proposal', { proposal_id: propuesta.id });
     setEscribiendo(false);
     if (r.ok) {
@@ -137,29 +188,17 @@ export function Windi() {
           ? conNueva(actualizada, { despuesDe: reply.id, propuesta: new_proposal })
           : actualizada;
       });
-    } else if (r.error.code === 'net.offline') {
-      // ET07: no aplica, deshabilita «Confirmar» y «Rechazar» y muestra el aviso.
-      setSinConexionAlConfirmar(true);
-    } else if (r.error.code === 'proposal.discarded') {
-      setPropuestas((lista) => conEstado(lista, propuesta.id, 'discarded'));
-    } else {
-      setAvisoAlConfirmar(r.error.message || textos.WINDI_NO_PUDE_APLICAR);
-    }
+    } else alFallarLaRespuesta(r.error, propuesta, () => void confirmar(propuesta));
     await leer();
   };
 
   const rechazar = async (propuesta: WindiProposal) => {
-    setAvisoAlConfirmar(null);
+    setFallo(null);
     const r = await invocar('windi_reject_proposal', { proposal_id: propuesta.id });
     if (r.ok) setPropuestas((lista) => conEstado(lista, propuesta.id, 'rejected'));
-    else if (r.error.code === 'proposal.discarded')
-      setPropuestas((lista) => conEstado(lista, propuesta.id, 'discarded'));
-    else if (r.error.code === 'net.offline') setSinConexionAlConfirmar(true);
-    // RD-83: con cualquier otro error la propuesta sigue pendiente y se ve el motivo.
-    else setAvisoAlConfirmar(textoDelError(r.error));
+    else alFallarLaRespuesta(r.error, propuesta, () => void rechazar(propuesta));
     await leer();
   };
-
   const largo = [...texto].length;
   const muyLargo = largo > WINDI_MENSAJE_MAX;
   // ET02, ET04, ET12: «Enviar» deshabilitado vacío, con más de 2000 caracteres, sin conexión o mientras responde.
@@ -183,10 +222,8 @@ export function Windi() {
   return (
     // RD-70: la conversación va dentro del panel lateral de Windi (`ventana_principal/PanelDeWindi`), no como pantalla.
     <section className="wg-windi" aria-label="Conversación con Windi" aria-busy={mensajes === null}>
-      {/* ET13: sin conexión, el aviso (RT-04); el historial sigue visible. */}
-      {!enLinea && <Aviso texto={textos.WINDI_SIN_CONEXION} />}
-      {sinConexionAlConfirmar && <Aviso texto={textos.WINDI_SIN_CONEXION_AL_CONFIRMAR} />}
-      {avisoAlConfirmar !== null && <Aviso texto={avisoAlConfirmar} />}
+      {/* WI-04: sin los nombres de las etiquetas se avisa; las propuestas no muestran ids. */}
+      {etiquetas === null && <Aviso texto={textos.SERVICIO_NO_DISPONIBLE} />}
       {/* ET01: el área de conversación. */}
       <ol ref={conversacion} className="wg-windi__conversacion" aria-label="Conversación" aria-live="polite">
         {(mensajes ?? []).map((m) => (
@@ -204,7 +241,7 @@ export function Windi() {
                 <Propuesta
                   key={propuesta.id}
                   propuesta={propuesta}
-                  habilitada={enLinea && !escribiendo && !sinConexionAlConfirmar}
+                  habilitada={enLinea && !escribiendo && !fallo?.alResponder}
                   alConfirmar={() => void confirmar(propuesta)}
                   alRechazar={() => void rechazar(propuesta)}
                   etiquetas={etiquetas}
@@ -213,16 +250,33 @@ export function Windi() {
           </li>
         ))}
         {escribiendo && <li className="wg-windi__escribiendo">Escribiendo…</li>}
+        {/* ET16 y WI-04: el fallo, como mensaje de Windi. */}
+        {fallo && !escribiendo && (
+          <li className="wg-windi__mensaje wg-windi__mensaje--assistant" data-testid={fallo.testid}>
+            <span className="wg-windi__autor">Windi</span>
+            <p className="wg-windi__texto" role="alert">
+              {fallo.texto}
+            </p>
+            {fallo.reintentar && (
+              <Boton data-testid="windi-reintentar" disabled={!enLinea} onClick={fallo.reintentar}>
+                Reintentar
+              </Boton>
+            )}
+          </li>
+        )}
+        {/* ET13: sin conexión, el historial sigue visible y Windi lo dice al final (G1c). */}
+        {!enLinea && !fallo?.alResponder && (
+          <li
+            className="wg-windi__mensaje wg-windi__mensaje--assistant"
+            data-testid="windi-mensaje-sin-conexion"
+          >
+            <span className="wg-windi__autor">Windi</span>
+            <p className="wg-windi__texto" role="status">
+              {textos.WINDI_SIN_CONEXION}
+            </p>
+          </li>
+        )}
       </ol>
-      {/* ET16: si el servicio no responde, el mensaje y «Reintentar», que vuelve a enviar el mismo mensaje. */}
-      {fallido !== null && !escribiendo && (
-        <div className="wg-fila wg-windi__falla" role="alert">
-          <span>{textos.WINDI_NO_DISPONIBLE}</span>
-          <Boton disabled={!enLinea} onClick={() => void enviar(fallido)}>
-            Reintentar
-          </Boton>
-        </div>
-      )}
       {/* RD-36 (Figma 76:52 «Redactar mensaje»): el campo, el contador y «Enviar» en una caja. */}
       <div className="wg-windi__escribir">
         <label className="wg-oculto" htmlFor={idCampo}>
@@ -230,6 +284,7 @@ export function Windi() {
         </label>
         <textarea
           id={idCampo}
+          ref={campoDeTexto}
           className="wg-campo__entrada"
           placeholder="Escribe un mensaje"
           value={texto}

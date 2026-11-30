@@ -1,4 +1,5 @@
 import type { Label, WindiProposal } from '@/types';
+import textos from '@/types/messages.es.json';
 import { Boton } from '@/ui/Boton/Boton';
 import { fechaVisible } from '../tarjeta/fechas';
 
@@ -45,20 +46,23 @@ export function bloqueVisible(valor: unknown, conFecha: boolean): string | null 
 }
 
 /** Un valor de la tarjeta como se lee en la propuesta; las etiquetas por su nombre (HE-14-HU05-ET11). */
-function valorVisible(dato: string, valor: unknown, etiquetas: Label[], nuevo: boolean): string {
+function valorVisible(dato: string, valor: unknown, etiquetas: Label[] | null, nuevo: boolean): string {
   const vacio =
     valor === null || valor === undefined || valor === '' || (Array.isArray(valor) && !valor.length);
   if (vacio) return SIN_VALOR[dato] ?? 'Sin valor';
   if (dato === 'due_date' && typeof valor === 'string') return fechaVisible(valor);
   if (dato === 'time_block') return bloqueVisible(valor, nuevo) ?? 'Sin bloque horario';
-  if (Array.isArray(valor))
+  if (Array.isArray(valor)) {
+    // WI-04: sin la lista de etiquetas no se muestran sus ids.
+    if (etiquetas === null) return textos.WINDI_ETIQUETAS_NO_DISPONIBLES;
     return valor.map((id) => etiquetas.find((e) => e.id === id)?.name ?? String(id)).join(', ');
+  }
   if (typeof valor === 'string') return VALORES[valor] ?? valor;
   return String(valor);
 }
 
 // Una propuesta de Windi en el chat (HE-14-HU03): lo que se va a cambiar y las opciones «Confirmar» y «Rechazar»
-// (ET02). Una propuesta «Descartada» las muestra deshabilitadas (ET04); sin conexión también (ET07).
+// (ET02). Una propuesta «Descartada» no las muestra (WI-05, decisión E6); sin conexión quedan deshabilitadas (ET07).
 // DUDA: HE-14-HU03 solo «Descartada» tiene texto; una propuesta confirmada o rechazada no muestra estado. Valor
 // usado: sus opciones quedan deshabilitadas (docs/DUDAS.md).
 
@@ -69,7 +73,8 @@ export interface PropuestaProps {
   alConfirmar: () => void;
   alRechazar: () => void;
   /** Las etiquetas del usuario, para mostrarlas por su nombre (HE-14-HU05-ET11). */
-  etiquetas?: Label[];
+  /** `null` si no se pudieron leer. */
+  etiquetas?: Label[] | null;
 }
 
 export function Propuesta({
@@ -82,15 +87,21 @@ export function Propuesta({
   const activa = propuesta.state === 'active';
   return (
     // docs/rediseno.md RD-36 (Figma 76:43 «Propuesta de movimiento»): «PROPUESTA», el título de la tarjeta y los datos.
-    <section className="wg-windi__propuesta" aria-label="Propuesta">
+    <section className="wg-windi__propuesta" aria-label="Propuesta" data-testid="windi-propuesta">
       <p className="wg-windi__propuesta-etiqueta" aria-hidden="true">
         PROPUESTA
       </p>
-      {propuesta.state === 'discarded' && <p className="wg-indicador">Descartada</p>}
+      {propuesta.state === 'discarded' && (
+        <p className="wg-indicador" data-testid="windi-propuesta-descartada">
+          Descartada
+        </p>
+      )}
       <ul className="wg-windi__propuesta-tarjetas">
         {propuesta.items.map((item, i) => (
           <li key={item.card_id ?? `nueva-${i}`}>
-            <p className="wg-windi__propuesta-titulo">{item.title}</p>
+            <p className="wg-windi__propuesta-titulo" data-testid="windi-propuesta-titulo">
+              {item.title}
+            </p>
             {propuesta.action === 'edit' && item.changes && (
               <ul aria-label="Cambios">
                 {Object.entries(item.changes).map(([dato, nuevo]) => (
@@ -146,18 +157,29 @@ export function Propuesta({
         <p>{`${propuesta.items.length} tarjetas`}</p>
       )}
       {propuesta.warnings.map((w) => (
-        <p key={w} className="wg-motivo">
+        <p key={w} className="wg-motivo" data-testid="windi-propuesta-aviso">
           {w}
         </p>
       ))}
-      <div className="wg-fila wg-windi__propuesta-acciones">
-        <Boton principal disabled={!activa || !habilitada} onClick={alConfirmar}>
-          Confirmar
-        </Boton>
-        <Boton disabled={!activa || !habilitada} onClick={alRechazar}>
-          Rechazar
-        </Boton>
-      </div>
+      {propuesta.state !== 'discarded' && (
+        <div className="wg-fila wg-windi__propuesta-acciones">
+          <Boton
+            principal
+            data-testid="windi-propuesta-confirmar"
+            disabled={!activa || !habilitada}
+            onClick={alConfirmar}
+          >
+            Confirmar
+          </Boton>
+          <Boton
+            data-testid="windi-propuesta-rechazar"
+            disabled={!activa || !habilitada}
+            onClick={alRechazar}
+          >
+            Rechazar
+          </Boton>
+        </div>
+      )}
     </section>
   );
 }
