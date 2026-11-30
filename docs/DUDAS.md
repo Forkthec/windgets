@@ -623,3 +623,19 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 
 - **EV-31 · prueba en Windows** · La decisión de qué se avisa tiene prueba; la parte de Raw Input solo se compila en Windows y falta verla en un equipo real. Destino: prueba manual.
 - **EC-01 · texto de `ESCRITORIO_NO_CARGA`** · PROPUESTA: «No pudimos cargar tus widgets. Intenta de nuevo más tarde.». Destino: Paula.
+
+## P122 · Cierre de dudas de la primera versión (decisión delegada, 30-nov-2026)
+
+La persona pidió el 30-nov decidir lo que quedara abierto, suyo o de Paula, y dejar todo listo.
+
+**Regla general.** Toda duda de este archivo sin respuesta escrita queda **aprobada con el «Valor usado»** que
+indica, y todos los textos marcados PROPUESTA quedan aprobados como están. Paula puede cambiar cualquiera después.
+
+| Tema | Decisión |
+|---|---|
+| HE-13-HU06 («Más reportes», `docs/hu_v13.md`) | Aprobada tal como está construida |
+| V-08 · temas «Rosa pastel» y «Enfoque rojo y negro» | Fuera de la v1: elegirlos exige plantillas, paletas y archivos nuevos en el catálogo de Supabase. Los colores ya están en la aplicación |
+| S10 · recordatorio como notificación de Windows (S10-SP, EC-15r) | Fuera de la v1. Rige el plan B de V-03: aviso dentro de la aplicación abierta (EC-15, ya construido con EV-32) |
+| Instalador según el Figma (IN-00 a IN-04, AN-08) | Fuera de la v1: el instalador actual instala y pasa sus pruebas; rehacer sus pantallas la víspera de la entrega arriesga la instalación. La diferencia visual queda aceptada |
+| Filas «Pendiente» de `TRAZABILIDAD.md` | Pasan a la revisión visual de Paula (`PRUEBAS_Y_CIERRE.md` §4) |
+| Textos de `ESCRITORIO_NO_CARGA`, R19, AC-10 y «Preferencias de la cuenta» | Aprobados como se ven hoy |
