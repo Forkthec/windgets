@@ -116,6 +116,68 @@ impl VigiaDelDia {
     }
 }
 
+/// EV-32 `card_reminder_due` (docs/implementacion/SPEC_Planificador.md PL-01, S10; PL-EV32r): recuerda la hora
+/// local y dice cuándo empieza un bloque, para avisar una vez por tarjeta y bloque. No recupera las horas que ya
+/// habían empezado al abrir la aplicación; lo avisado vive en memoria.
+#[derive(Debug, Clone)]
+pub struct VigiaDeRecordatorios {
+    ultima: (NaiveDate, u8),
+    avisadas: std::collections::HashSet<(String, NaiveDate, u8)>,
+}
+
+impl VigiaDeRecordatorios {
+    pub fn nuevo(hoy: NaiveDate, hora: u8) -> Self {
+        Self {
+            ultima: (hoy, hora),
+            avisadas: Default::default(),
+        }
+    }
+
+    /// El bloque que acaba de empezar desde la última revisión; `None` si sigue siendo la misma hora.
+    pub fn revisar(&mut self, hoy: NaiveDate, hora: u8) -> Option<(NaiveDate, u8)> {
+        if self.ultima == (hoy, hora) {
+            return None;
+        }
+        self.ultima = (hoy, hora);
+        Some(self.ultima)
+    }
+
+    /// Deja las tarjetas del bloque que no se habían avisado: si el reloj retrocede, no se repite el aviso.
+    pub fn por_avisar(
+        &mut self,
+        bloque: (NaiveDate, u8),
+        tarjetas: Vec<(String, String)>,
+    ) -> Vec<(String, String)> {
+        tarjetas
+            .into_iter()
+            .filter(|(id, _)| self.avisadas.insert((id.clone(), bloque.0, bloque.1)))
+            .collect()
+    }
+}
+
+impl<C: Calendario> ServicioDelPlanificador<C> {
+    /// EV-32: el id y el título de las tarjetas no completadas programadas en el bloque que empieza en `hora` el
+    /// día `dia`. Una tarjeta completada, eliminada o reprogramada antes de la hora ya no sale.
+    pub async fn tarjetas_por_recordar(
+        &self,
+        user_id: &str,
+        dia: NaiveDate,
+        hora: u8,
+    ) -> Result<Vec<(String, String)>, AppError> {
+        let pool = self.base.pool().await.map_err(de_sqlx)?;
+        sqlx::query_as(
+            "SELECT id, title FROM card WHERE user_id = ? AND scheduled_date = ? AND scheduled_hour = ? \
+             AND completed_on IS NULL ORDER BY position, created_at",
+        )
+        .bind(user_id)
+        .bind(dia.format("%Y-%m-%d").to_string())
+        .bind(i64::from(hora))
+        .fetch_all(pool)
+        .await
+        .map_err(de_sqlx)
+    }
+}
+
 pub(crate) fn error(code: ErrorCode, message: &str, field: Option<&str>) -> AppError {
     AppError {
         code,

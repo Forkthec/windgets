@@ -18,7 +18,7 @@ use crate::servicio_de_personalizacion_y_configuracion::ServicioDePersonalizacio
 use crate::servicio_de_personalizacion_y_configuracion::escritorio::Carpetas;
 use crate::servicio_de_sesion::{ConMensaje, Reloj, RelojDelSistema, ServicioDeSesion};
 use crate::servicio_del_planificador::{
-    Calendario, CalendarioDelSistema, ServicioDelPlanificador, VigiaDelDia,
+    Calendario, CalendarioDelSistema, ServicioDelPlanificador, VigiaDeRecordatorios, VigiaDelDia,
 };
 use crate::tipos::{
     AgendaDay, AgendaDayParams, AppError, AuthGoogleStartResult, AuthRecoveryRequestParams,
@@ -37,8 +37,8 @@ use crate::tipos::{
 };
 use crate::tipos::{
     AppliedThemeView, ApplyMode, AssetResolveParams, AssetResolveResult,
-    EventMapAppliedThemeChanged, EventMapCatalogUpdated, EventMapDayChanged,
-    EventMapWallpaperStatusChanged, EventMapWidgetsChanged, LayerInitialState,
+    EventMapAppliedThemeChanged, EventMapCardReminderDue, EventMapCatalogUpdated,
+    EventMapDayChanged, EventMapWallpaperStatusChanged, EventMapWidgetsChanged, LayerInitialState,
     ThemeDraftApplyParams, ThemeDraftSaveAsParams, ThemeDraftSaveResult, ThemeIdResult,
     WallpaperState, WallpaperStatus, WidgetCatalog, WidgetDeleteParams, WidgetItem,
     WidgetSetActiveParams,
@@ -2534,6 +2534,45 @@ pub fn vigilar_dia(app: AppHandle) {
             std::thread::sleep(REVISION_DEL_DIA);
             if let Some(date) = vigia.revisar(CalendarioDelSistema.hoy()) {
                 let _ = app.emit("day_changed", EventMapDayChanged { date });
+            }
+        }
+    });
+}
+
+/// Cada cuánto se revisa si empezó un bloque horario (EV-32).
+const REVISION_DE_RECORDATORIOS: Duration = Duration::from_secs(60);
+
+/// EV-32 `card_reminder_due` (PL-EV32r): al empezar cada hora, avisa a las vistas de las tarjetas programadas en
+/// ese bloque. Sin sesión no hay a quién avisar.
+pub fn vigilar_recordatorios(app: AppHandle) {
+    std::thread::spawn(move || {
+        let calendario = CalendarioDelSistema;
+        let mut vigia = VigiaDeRecordatorios::nuevo(calendario.hoy(), calendario.hora());
+        loop {
+            std::thread::sleep(REVISION_DE_RECORDATORIOS);
+            let Some((dia, hora)) = vigia.revisar(calendario.hoy(), calendario.hora()) else {
+                continue;
+            };
+            let nucleo = app.state::<Nucleo>();
+            let Ok(user_id) = usuario(&nucleo) else {
+                continue;
+            };
+            let Ok(tarjetas) = tauri::async_runtime::block_on(
+                nucleo
+                    .planificador
+                    .tarjetas_por_recordar(&user_id, dia, hora),
+            ) else {
+                continue;
+            };
+            for (id, title) in vigia.por_avisar((dia, hora), tarjetas) {
+                let _ = app.emit(
+                    "card_reminder_due",
+                    EventMapCardReminderDue {
+                        card_id: crate::tipos::Uuid(id),
+                        title,
+                        hour: i64::from(hora),
+                    },
+                );
             }
         }
     });

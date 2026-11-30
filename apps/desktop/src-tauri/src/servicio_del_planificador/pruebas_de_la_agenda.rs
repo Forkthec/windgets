@@ -313,3 +313,73 @@ fn ca_he_11_hu03_ca02() {
     quitar(&servicio, &id).unwrap();
     assert!(titulos(&servicio).is_empty());
 }
+
+// EV-32 `card_reminder_due` (PL-01, S10; PL-EV32r).
+
+/// Una tarjeta programada el 14/11/2026 a la hora dada; si `completada`, ya está en Hecho.
+fn programada(
+    servicio: &ServicioDelPlanificador<CalendarioDePrueba>,
+    hora: i64,
+    completada: bool,
+) -> String {
+    let id = super::pruebas_de_reportes::tarjeta_del_reporte(
+        servicio,
+        "task",
+        "2026-11-01",
+        "2026-11-20",
+        completada.then_some("2026-11-14"),
+    );
+    bloquear(async {
+        sqlx::query(
+            "UPDATE card SET scheduled_date = '2026-11-14', scheduled_hour = ? WHERE id = ?",
+        )
+        .bind(hora)
+        .bind(&id)
+        .execute(servicio.base().pool().await.unwrap())
+        .await
+        .unwrap();
+    });
+    id
+}
+
+fn dia(texto: &str) -> chrono::NaiveDate {
+    chrono::NaiveDate::parse_from_str(texto, "%Y-%m-%d").unwrap()
+}
+
+#[test]
+fn ev_32_avisa_al_empezar_la_hora_y_una_sola_vez() {
+    let hoy = dia("2026-11-14");
+    let mut vigia = VigiaDeRecordatorios::nuevo(hoy, 14);
+    // La hora que ya había empezado al abrir no se avisa.
+    assert_eq!(vigia.revisar(hoy, 14), None);
+    assert_eq!(vigia.revisar(hoy, 15), Some((hoy, 15)));
+    assert_eq!(vigia.revisar(hoy, 15), None);
+    let tarjetas = vec![("a".to_string(), "Estudiar".to_string())];
+    assert_eq!(vigia.por_avisar((hoy, 15), tarjetas.clone()), tarjetas);
+    // El reloj retrocede y vuelve: no se repite el aviso de esa tarjeta en ese bloque.
+    assert_eq!(vigia.revisar(hoy, 14), Some((hoy, 14)));
+    assert_eq!(vigia.revisar(hoy, 15), Some((hoy, 15)));
+    assert!(vigia.por_avisar((hoy, 15), tarjetas.clone()).is_empty());
+    // Reprogramada a otro bloque, sí se avisa.
+    assert_eq!(vigia.por_avisar((hoy, 16), tarjetas.clone()), tarjetas);
+    // Al día siguiente a la misma hora es otro bloque.
+    let manana = dia("2026-11-15");
+    assert_eq!(vigia.revisar(manana, 15), Some((manana, 15)));
+}
+
+#[test]
+fn ev_32_solo_las_tarjetas_no_completadas_de_ese_bloque() {
+    let servicio = con_semilla();
+    let a = programada(&servicio, 15, false);
+    programada(&servicio, 15, true);
+    programada(&servicio, 16, false);
+    let del_bloque =
+        bloquear(servicio.tarjetas_por_recordar(USUARIO, dia("2026-11-14"), 15)).unwrap();
+    assert_eq!(del_bloque, vec![(a, "T".to_string())]);
+    let otro_dia =
+        bloquear(servicio.tarjetas_por_recordar(USUARIO, dia("2026-11-15"), 15)).unwrap();
+    assert!(otro_dia.is_empty());
+    let otra_cuenta =
+        bloquear(servicio.tarjetas_por_recordar("otra-cuenta", dia("2026-11-14"), 15)).unwrap();
+    assert!(otra_cuenta.is_empty());
+}
