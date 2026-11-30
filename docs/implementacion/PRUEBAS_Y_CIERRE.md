@@ -51,6 +51,18 @@ Pendiente de correr por quien tenga los secretos: Newman contra Supabase (`docs/
 
 Si hay otro programa de fondo animado (por ejemplo Lively Wallpaper), ciérralo antes de las filas 5 a 11.
 
+### Núcleo contra un Supabase local (30-nov)
+
+Una prueba temporal (no versionada) usó el Núcleo real contra `supabase start`: registro, catálogo, primera descarga,
+ajustes de un widget, distribución, «Guardar como tema», envío y segunda descarga.
+
+| Esquema | Resultado |
+|---|---|
+| Hasta `0010` (sin las nuevas) | Los 9 cambios llegan en dos envíos; el tema y sus 4 widgets quedan en la nube; oscurecer y transparencia se conservan en el computador |
+| `0011` a `0013` aplicadas sobre esos datos | Aplican sin errores; los 9 cambios llegan en un envío, con sus campos nuevos |
+
+La prueba halló que el ajuste del reloj fallaba siempre contra un servidor real (P129, corregido).
+
 ## 4. Comparación con el Figma
 
 Las huellas de `apps/desktop/e2e/figma/` se comprueban en la CI. Las filas «Pendiente» de
