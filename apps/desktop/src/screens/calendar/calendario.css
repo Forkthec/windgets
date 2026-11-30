@@ -184,3 +184,13 @@ body[data-sesion] .wg-panel-del-dia .wg-tarjeta {
   background: var(--wgm-columna);
   font-size: 12px;
 }
+
+/* PL-03: fallo de lectura y mes sin tarjetas. */
+.wg-calendario__aviso {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 8px;
+}
+.wg-fila.wg-calendario__aviso > p {
+  margin: 0;
+}

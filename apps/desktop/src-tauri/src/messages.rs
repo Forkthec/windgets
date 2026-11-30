@@ -552,6 +552,11 @@ pub const PLANIFICADOR_NO_CARGA: &str = "No pudimos cargar tu día. Intenta de n
 pub const TABLERO_NO_CARGA: &str = "No pudimos cargar tu tablero. Intenta de nuevo más tarde.";
 /// `column.order_invalid` (PL-02, V-05): el orden pedido ya no es el de las columnas del tablero. Texto PROPUESTA.
 pub const ORDEN_DE_COLUMNAS_INVALIDO: &str = "No pudimos reordenar las columnas. Intenta de nuevo.";
+/// `CALENDARIO_NO_CARGA` (PL-03, parte 8): no se pudieron leer los días. Texto PROPUESTA.
+pub const CALENDARIO_NO_CARGA: &str =
+    "No pudimos cargar el calendario. Intenta de nuevo más tarde.";
+/// Un mes sin tarjetas en el Calendario (PL-03, E9). Texto PROPUESTA.
+pub const MES_SIN_TARJETAS: &str = "No tienes tarjetas este mes.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -842,6 +847,8 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("PLANIFICADOR_NO_CARGA", PLANIFICADOR_NO_CARGA),
     ("TABLERO_NO_CARGA", TABLERO_NO_CARGA),
     ("ORDEN_DE_COLUMNAS_INVALIDO", ORDEN_DE_COLUMNAS_INVALIDO),
+    ("CALENDARIO_NO_CARGA", CALENDARIO_NO_CARGA),
+    ("MES_SIN_TARJETAS", MES_SIN_TARJETAS),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),
