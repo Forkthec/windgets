@@ -66,6 +66,8 @@ export function AgregarCarrusel({ alRegresar, alIrAWidgets }: AgregarCarruselPro
       });
       rutas = Array.isArray(r) ? r : r ? [r] : [];
     } catch {
+      // R11: si el selector de archivos falla, se dice; cancelarlo no es un error.
+      setRechazo(textos.OPERACION_FALLIDA);
       return;
     }
     setRechazo('');
