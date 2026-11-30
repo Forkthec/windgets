@@ -548,6 +548,10 @@ pub const PROXIMAS_NO_CARGAN: &str =
 pub const PROXIMAS_VACIAS: &str = "No tienes tarjetas próximas a vencer.";
 /// `PLANIFICADOR_NO_CARGA` (PL-01, parte 8): no se pudo leer el día. Texto PROPUESTA.
 pub const PLANIFICADOR_NO_CARGA: &str = "No pudimos cargar tu día. Intenta de nuevo más tarde.";
+/// `TABLERO_NO_CARGA` (PL-02, parte 8): no se pudo leer el tablero. Texto PROPUESTA.
+pub const TABLERO_NO_CARGA: &str = "No pudimos cargar tu tablero. Intenta de nuevo más tarde.";
+/// `column.order_invalid` (PL-02, V-05): el orden pedido ya no es el de las columnas del tablero. Texto PROPUESTA.
+pub const ORDEN_DE_COLUMNAS_INVALIDO: &str = "No pudimos reordenar las columnas. Intenta de nuevo.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -836,6 +840,8 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("PROXIMAS_NO_CARGAN", PROXIMAS_NO_CARGAN),
     ("PROXIMAS_VACIAS", PROXIMAS_VACIAS),
     ("PLANIFICADOR_NO_CARGA", PLANIFICADOR_NO_CARGA),
+    ("TABLERO_NO_CARGA", TABLERO_NO_CARGA),
+    ("ORDEN_DE_COLUMNAS_INVALIDO", ORDEN_DE_COLUMNAS_INVALIDO),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),

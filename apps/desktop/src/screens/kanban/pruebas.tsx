@@ -1,8 +1,8 @@
 // Ayudas de las pruebas de las pantallas del planificador: la ventana principal con sesión iniciada y un Núcleo
 // de prueba con la semilla de la cuenta (las 3 columnas por defecto) y las tarjetas en memoria.
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import type { ComponentType } from 'react';
-import { vi } from 'vitest';
+import { vi, expect } from 'vitest';
 import type { Escuchar } from '@/ipc/eventos';
 import { diaDelCalendario, mesDelCalendario, semanaDelCalendario } from '@/ipc/calendarioSimulado';
 import type {
@@ -574,6 +574,9 @@ export async function abrirPantalla(
   fireEvent.click(within(menu).getByRole('button', { name: opcion }));
   await screen.findByRole('main', { name: nombre });
   await act(async () => {});
+  // A-32: en una máquina cargada la lectura puede pasar de 200 ms y el esqueleto del tablero se queda 300.
+  if (pantalla === 'kanban')
+    await waitFor(() => expect(screen.queryByTestId('kanban-esqueleto')).toBeNull(), { timeout: 3000 });
   return nucleo;
 }
 

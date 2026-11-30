@@ -1,60 +1,103 @@
-/* Tablero Kanban del rediseño final (docs/rediseno.md RD-74, que reemplaza las medidas de RD-47 a RD-49;
- * docs/rediseno_final_prototipos.md §3.1 y §6.2). Escala compacta; los colores son los tokens del tema. Va dentro de
- * `.wg-kanban` para no tocar el widget Kanban del escritorio. */
-
+/* Tablero Kanban (docs/implementacion/SPEC_Planificador.md PL-02; docs/rediseno.md RD-140, que reemplaza las medidas
+ * de RD-74; Figma 204:704, huella 204-704). Coordenadas del marco 1093 × 560 con barra de 176: las columnas empiezan en
+ * (200, 104), sin tarjeta del marco. Va dentro de `.wg-kanban` para no tocar el widget Kanban del escritorio. */
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='kanban'] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible; /* el selector de vista sube a la altura del encabezado */
+}
 .wg-kanban {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   min-height: 0;
 }
-/* El interruptor de vista a la derecha. */
+/* El selector de vista, de 75 × 36, a la derecha y en y = 48. DUDA: PL-02 la acción del encabezado espera C3-02. */
 .wg-kanban__barra-superior {
-  flex: none;
-  justify-content: flex-end;
+  position: absolute;
+  top: -56px;
+  right: 0;
+  z-index: 1;
+}
+body[data-sesion] .wg-kanban .wg-kanban__barra-superior .wg-segmentado {
+  display: flex;
+  box-sizing: border-box;
+  width: 75px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 9px;
+  background: var(--wg-superficie);
+}
+body[data-sesion] .wg-kanban .wg-kanban__barra-superior .wg-segmentado__opcion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 0;
+  height: 33px;
+  min-height: 0;
+  padding: 0;
 }
 
-/* D-10: las columnas usan todo el alto, con scroll interno; se estrechan hasta 200 px y recién ahí el tablero (no la
- * página) hace scroll horizontal. */
+/* D-10: las columnas miden 259 y usan todo el alto, con scroll interno; si no caben se estrechan hasta 200 y recién
+ * ahí el tablero (no la página) se desplaza a lo ancho. Con más de 5 columnas miden 201 (Figma 217:13190). */
 .wg-kanban .wg-tablero {
   position: relative; /* A-19: referencia de la línea de inserción */
   display: flex;
   flex: 1;
   gap: 12px;
   min-height: 0;
-  padding-block: 12px 4px;
+  padding: 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
 .wg-kanban .wg-columna {
   display: flex;
-  flex: 1 1 260px;
+  flex: 0 1 259px;
   flex-direction: column;
   min-width: 200px;
-  max-width: 320px;
   min-height: 0;
   box-sizing: border-box;
-  padding: 10px 8px 8px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--wgm-columna);
+  padding: 7px 8px 8px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 12px;
+  background: var(--wg-superficie);
+}
+.wg-kanban .wg-tablero--muchas .wg-columna {
+  flex: 0 0 201px;
 }
 .wg-kanban .wg-columna__encabezado {
   display: flex;
   flex: none;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
-  min-height: 28px;
-  margin: 0 0 8px 4px;
-  font-size: 14px;
+  gap: 4px;
+  height: 32px;
+  margin: 0 4px 8px 4px;
+  color: var(--wg-tinta);
+  font-size: calc(var(--wg-tamano-fuente) * 16 / 14);
   font-weight: 500;
   cursor: grab;
+}
+.wg-kanban .wg-columna__encabezado > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .wg-kanban .wg-columna__cantidad {
   margin-left: auto;
   color: var(--wg-texto);
-  font-size: 12px;
+  font-size: calc(var(--wg-tamano-fuente) * 13 / 14);
   font-weight: 400;
+}
+/* PL-02 (S7): el foco del encabezado y de la tarjeta. */
+.wg-kanban .wg-columna__encabezado:focus-visible {
+  outline: var(--wg-trazo-foco) solid var(--wg-trazo-foco-color);
+  border-radius: 6px;
 }
 .wg-kanban .wg-columna__tarjetas,
 .wg-kanban .wg-columna > .wg-vacio {
@@ -71,12 +114,12 @@
   list-style: none;
 }
 
-/* D-09: la columna fantasma estrecha (40 px) con el «+» gris. */
+/* D-09: la columna fantasma, de 56, con el «+» (Figma 204:704). */
 .wg-columna-fantasma {
-  flex: 0 0 40px;
+  flex: 0 0 56px;
   min-height: 80px;
-  border: 1px dashed var(--wg-linea);
-  border-radius: 10px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 12px;
   background: transparent;
   color: var(--wg-texto);
   font: inherit;
@@ -84,7 +127,7 @@
   cursor: pointer;
 }
 .wg-columna-fantasma:hover:not(:disabled) {
-  background: var(--wgm-columna);
+  background: var(--wg-superficie-baja);
   color: var(--wg-tinta);
 }
 .wg-columna-fantasma:disabled {
@@ -92,27 +135,31 @@
   opacity: 0.6;
 }
 
-/* La tarjeta: toda ella abre el detalle; el estado tiene su borde izquierdo de 3 px (§3.4). */
+/* La tarjeta, de 241 × 70 como mínimo con paso 78: toda ella abre el detalle; el estado tiene su borde izquierdo de
+ * 4 (Figma 204:704). */
 .wg-kanban .wg-tarjeta.wg-kanban__tarjeta {
   position: relative;
   display: flex;
+  flex: none;
   flex-direction: column;
+  justify-content: center;
   gap: 4px;
   box-sizing: border-box;
-  padding: 8px 36px 8px 10px;
-  border: 0;
-  border-left: 3px solid transparent;
-  border-radius: 8px;
-  background: var(--wg-superficie);
+  min-height: 70px;
+  padding: 6px 36px 6px 9px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 6px;
+  background: var(--wg-superficie-alta, var(--wg-superficie));
   cursor: pointer;
 }
 .wg-kanban .wg-tarjeta.wg-kanban__tarjeta--vencida {
-  border-left-color: var(--wg-estado-vencida);
+  border-left: 4px solid var(--wg-estado-vencida);
+  padding-left: 6px;
 }
 .wg-kanban .wg-tarjeta.wg-kanban__tarjeta--proxima {
-  border-left-color: var(--wg-estado-pendiente);
-}
-/* A-25 (AN-03): el contorno del hover aparece con fundido de color. A-17 (AN-05): la sombra al levantar, también;
+  border-left: 4px solid var(--wg-estado-pendiente);
+  padding-left: 6px;
+} /* A-25 (AN-03): el contorno del hover aparece con fundido de color. A-17 (AN-05): la sombra al levantar, también;
    el contorno del destino aparece en `--dur-instante`. Sin `transform`: la tarjeta sigue al puntero (A-13). */
 .wg-kanban__tarjeta {
   outline: 1px solid transparent;
@@ -182,7 +229,7 @@
 }
 .wg-kanban__barra {
   display: block;
-  width: 28px;
+  width: 24px;
   height: 4px;
   border-radius: 2px;
 }
@@ -195,8 +242,9 @@
   background: none;
   color: var(--wg-tinta);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--wg-tamano-fuente);
   font-weight: 500;
+  line-height: 19px;
   text-align: left;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -212,9 +260,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  column-gap: 6px;
   color: var(--wg-texto);
-  font-size: 12px;
+  font-size: calc(var(--wg-tamano-fuente) * 12 / 14);
+  line-height: 16px;
+}
+/* En la tarjeta, la prioridad y el estado son texto en la misma línea. */
+.wg-kanban .wg-kanban__detalle .wg-chip,
+.wg-kanban .wg-kanban__detalle .wg-estado {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
 }
 .wg-kanban__fecha--vencida {
   color: var(--wg-estado-vencida);
@@ -261,4 +319,17 @@ body[data-sesion] .wg-kanban .wg-columna__encabezado .wg-menu-acciones .wg-boton
   border: 0;
   background: transparent;
   justify-content: center;
+}
+
+/* PL-02: carga, fallo de lectura y tablero sin descargar. */
+.wg-kanban__esqueleto {
+  padding: 24px 0 0 8px;
+}
+.wg-kanban__aviso {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+.wg-fila.wg-kanban__aviso > p {
+  margin: 0;
 }
