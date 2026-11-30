@@ -16,7 +16,7 @@ export function Paletas({ paletas, actual, alElegir, mensaje }: PaletasProps) {
   return (
     <>
       {actual === null && <p>Personalizada</p>}
-      <ul className="wg-lista" aria-label="Catálogo de paletas">
+      <ul className="wg-lista wg-paletas" aria-label="Catálogo de paletas">
         {paletas.map((p) => (
           <li key={p.id}>
             <button
@@ -25,15 +25,16 @@ export function Paletas({ paletas, actual, alElegir, mensaje }: PaletasProps) {
               aria-pressed={p.id === actual}
               onClick={() => alElegir(p.id)}
             >
-              <span>{p.name}</span>
-              {[p.color_primary, p.color_secondary, p.color_text].map((color, i) => (
-                <span
-                  key={i}
-                  className="wg-muestra-color"
-                  aria-hidden="true"
-                  style={{ background: color ?? '' }}
-                />
-              ))}
+              <span className="wg-paletas__nombre">
+                {/* PW-09: la elegida lleva «✓»; el lector de pantalla ya la oye como presionada. */}
+                {p.id === actual && <span aria-hidden="true">✓ </span>}
+                {p.name}
+              </span>
+              <span className="wg-paletas__muestras" aria-hidden="true">
+                {[p.color_primary, p.color_secondary, p.color_text].map((color, i) => (
+                  <span key={i} className="wg-muestra-color" style={{ background: color ?? '' }} />
+                ))}
+              </span>
             </button>
           </li>
         ))}

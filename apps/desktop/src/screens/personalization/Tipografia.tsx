@@ -33,19 +33,23 @@ export function Tipografia({
     <>
       {/* ET03: solo el catálogo de tipografías. */}
       <ul className="wg-lista" aria-label="Catálogo de tipografías">
-        {fuentes.map((f) => (
-          <li key={f.id}>
-            <button
-              type="button"
-              className="wg-fila"
-              aria-pressed={f.id === tipografia.id}
-              style={{ fontFamily: familia(f.name) }}
-              onClick={() => alElegirFuente(f.id)}
-            >
-              {f.name}
-            </button>
-          </li>
-        ))}
+        {/* PW-09 (T13): Rubik sale de la lista; si es la del tema en edición, sigue para verla elegida. */}
+        {fuentes
+          .filter((f) => f.name !== 'Rubik' || f.id === tipografia.id)
+          .map((f) => (
+            <li key={f.id}>
+              <button
+                type="button"
+                className="wg-fila"
+                aria-pressed={f.id === tipografia.id}
+                style={{ fontFamily: familia(f.name) }}
+                onClick={() => alElegirFuente(f.id)}
+              >
+                {f.id === tipografia.id && <span aria-hidden="true">✓ </span>}
+                {f.name}
+              </button>
+            </li>
+          ))}
       </ul>
       <div className="wg-fila" role="group" aria-label="Tamaño">
         {TAMANOS.map(([tamano, nombre]) => (

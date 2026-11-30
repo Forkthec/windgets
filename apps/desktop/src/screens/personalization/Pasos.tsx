@@ -12,7 +12,7 @@ const PASOS: Paso[] = [1, 2, 3, 4];
 export const SECCIONES_DEL_PASO = {
   1: ['Mis temas', 'Plantillas'],
   2: ['Imagen de fondo'],
-  3: ['Colores', 'Tipografía', 'Paletas'],
+  3: ['Paletas', 'Colores', 'Tipografía'],
   4: ['Forma de los widgets'],
 } as const;
 
