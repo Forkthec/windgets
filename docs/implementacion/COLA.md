@@ -60,8 +60,8 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [x] | C3-01 | Cerrar el aviso en curso (cambios locales) | S | `SPEC_Marco…:718` (MB-24) | `ui/MensajeResultado/MensajeResultado.tsx`, `MensajeResultado.test.tsx`, `ui/VentanaEmergente/VentanaEmergente.tsx` | — | — (cierra lo ya hecho; no cambia la forma de los avisos) | Pruebas del módulo; no quedan cambios sin commit en los archivos de la pieza |
-| [ ] | C3-02 | Ranura `acciones` del encabezado | M | `SPEC_Marco…:139` (MB-03), `:633` (MB-22) | encabezado de pantalla, `VentanaEmergente` | C3-01 | — | Acciones tabuladas antes de la tarjeta (`:166`); geometría |
-| [ ] | C3-03 | `Panel` | M | `SPEC_Marco…:227` (MB-05) | `ventana_principal/marco.css`, panel de Windi | C3-01, SEED-01 | — | Prueba del módulo; geometría |
+| [x] | C3-02 | Ranura `acciones` del encabezado | M | `SPEC_Marco…:139` (MB-03), `:633` (MB-22) | encabezado de pantalla, `VentanaEmergente` | C3-01 | — | Acciones tabuladas antes de la tarjeta (`:166`); geometría |
+| [x] | C3-03 | `Panel` | M | `SPEC_Marco…:227` (MB-05) | `ventana_principal/marco.css`, panel de Windi | C3-01, SEED-01 | — | Prueba del módulo; geometría |
 | [x] | C3-04 | Mensajes arriba a la derecha; ruta R32 (`tipoDelTexto`) | M | `SPEC_Marco…:292` (MB-06), `:718` (MB-24); `ERRORES_Y_PRUEBAS.md` R32; A-05, A-06b | `ui/MensajeResultado`, `ui/Aviso`, `tokens.css` | C3-01, SEED-01 | V-04 | Pila de hasta 3; 4 s y 6 s; sin `tipo` ya no se infiere del prefijo (R32); geometría |
 | [x] | C3-05 | Ojos de Windi | S | `SPEC_Marco…:761` (MB-27); `SPEC_Windi.md:214-221` | `ui/OjosDeWindi` | — | — | Prueba del módulo; geometría |
 | [x] | C3-06 | Íconos del clima | S | `SPEC_Marco…:776` (MB-28); `SPEC_Escritorio_y_capa.md:113` (EC-03) | `ui/Iconos` | — | — | Prueba del módulo |
@@ -99,9 +99,9 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | L4-04 | Interruptor | S | MB-13 (`:495`) | `ui/Interruptor` | TK-01 | — | Módulo; geometría |
 | [x] | L4-05 | SelectorFecha (3 defectos) | M | MB-16 (`:540`) | `ui/SelectorFecha` | TK-01 | — | Una prueba por defecto |
 | [x] | L4-06 | VentanaEmergente | M | MB-22 (`:633`) | `ui/VentanaEmergente` | C3-02 | V-04 | Pruebas que hoy asumen cierre síncrono (`ANIMACIONES.md` §7) |
-| [ ] | L4-07 | Confirmacion y lista M-nn → botón | M | MB-23 (`:680`); RD-106 | `ui/Confirmacion` | L4-06 | — | Módulo |
-| [ ] | L4-08 | CatalogoColores y SelectorColores | M | MB-26 (`:739`) | selector de colores | TK-02 | V-02 | Módulo |
-| [ ] | L4-09 | Mapa de navegación | S | MB-09 (`:393`) | `ventana_principal/` | C3-03 | — | Módulo |
+| [x] | L4-07 | Confirmacion y lista M-nn → botón | M | MB-23 (`:680`); RD-106 | `ui/Confirmacion` | L4-06 | — | Módulo |
+| [x] | L4-08 | CatalogoColores y SelectorColores | M | MB-26 (`:739`) | selector de colores | TK-02 | V-02 | Módulo |
+| [x] | L4-09 | Mapa de navegación | S | MB-09 (`:393`) | `ventana_principal/` | C3-03 | — | Módulo |
 | [x] | L4-10 | Ventana, barra lateral, indicador, fondo, saludo | M | MB-01 (`:25`), MB-02 (`:79`), MB-04 (`:182`), MB-07 (`:345`), MB-08 (`:367`) | `ventana_principal/` | TK-03 | — | Geometría 1200×800 y 960×600 |
 | [x] | L4-11 | Casilla, Segmentado, Selector, NavegacionDeFecha | M | MB-12 (`:480`), MB-14 (`:510`), MB-15 (`:525`), MB-17 (`:560`) | `ui/` | TK-01 | — | Módulo |
 | [x] | L4-12 | Menús, miga, nombre emergente, EstadoVacio | M | MB-18 (`:575`), MB-19 (`:590`), MB-20 (`:596`), MB-21 (`:611`), MB-25 (`:724`) | `ui/` | TK-01 | — | Módulo |
@@ -176,7 +176,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | CF-03r | Inicio automático: ruta R25 (`current_exe`) | S | `ERRORES_Y_PRUEBAS.md` R25 (`puente_ipc.rs:2798`) | `puente_ipc.rs` | SEED-01 | — | `cargo test`: sin ruta del ejecutable no se activa y devuelve su código |
 | [x] | CF-04r | Cerrar sesión: Rust (`auth_get_sign_out_info`); ruta R05 | S | `:265`; `puente_ipc.rs:2706-2717`; R05 | `puente_ipc.rs` | SEED-01 | — | `cargo test`: el fallo no llega como `InternalUnexpected` con mensaje vacío |
 | [x] | CF-04 | Cerrar sesión: pantalla; ruta R05 | S | `:265` (`CerrarSesion.tsx:29-32`) | `CerrarSesion.tsx` | CF-04r | — | Si `auth_get_sign_out_info` falla, aviso con su código |
-| [ ] | CF-05 | Indicador de sincronización | S | `:305` (`IndicadorSincronizacion.tsx`; test `:185`) | `IndicadorSincronizacion.tsx` | L4-10 | V-02 | Prueba por CA |
+| [x] | CF-05 | Indicador de sincronización | S | `:305` (`IndicadorSincronizacion.tsx`; test `:185`) | `IndicadorSincronizacion.tsx` | L4-10 | V-02 | Prueba por CA |
 | [x] | CF-06 | CF-06 | S | `:363` (sin diferencia propia) | `screens/settings/` | CF-01 | — | Prueba por CA |
 
 ### 3.6 L7 Windi
