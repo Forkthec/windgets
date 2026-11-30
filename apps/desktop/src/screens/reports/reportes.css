@@ -15,43 +15,225 @@
   align-items: flex-end;
   gap: 8px 16px;
 }
+/* PL-07 (huella 204-1005): gráfica (530) y cumplimiento (327) en una fila de 180; debajo, los estados (192) y la lista
+ * del estado elegido, que ocupa el alto que queda. A 960 × 600 las tarjetas se encogen sin scroll de página. */
 .wg-reportes__tarjetas {
   display: grid;
   flex: 1;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 530fr) minmax(0, 327fr);
+  grid-template-rows: minmax(0, 180px) minmax(0, 1fr);
   gap: 12px;
   min-height: 0;
 }
-.wg-reportes__grafica {
-  grid-row: 1 / span 2;
+.wg-reportes__estados {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  gap: 12px;
   min-height: 0;
 }
 .wg-reportes .wg-seccion {
   box-sizing: border-box;
   height: 100%;
+  min-height: 0;
   margin: 0;
-  padding: 12px 14px;
+  padding: 13px 16px;
+  gap: 0;
   overflow: auto;
-  border-radius: 10px;
-  background: var(--wgm-columna);
+  border-radius: 12px;
+  background: var(--wg-superficie-alta);
+}
+.wg-reportes__estados > .wg-seccion {
+  flex: 0 1 192px;
+  height: 192px;
 }
 .wg-reportes .wg-seccion > h2 {
-  margin: 0 0 8px;
-  font-size: 14px;
+  margin: 0;
+  color: var(--wg-tinta);
+  font-size: 15px;
   font-weight: 500;
+  line-height: 21px;
+}
+.wg-reportes__lienzo {
+  position: relative;
+  margin-top: 4px;
+}
+.wg-reportes__punto {
+  fill: var(--wg-superficie);
+  stroke: var(--wgm-seleccion-texto, var(--wg-accion));
+  stroke-width: 2;
+}
+.wg-reportes__punto:focus-visible {
+  outline: 2px solid var(--wg-tinta);
+  outline-offset: 2px;
+}
+.wg-reportes__globo {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--wg-tinta);
+  color: var(--wg-superficie);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
 }
 .wg-reportes .wg-cifra {
   margin: 0;
   color: var(--wg-tinta);
-  font-size: 28px;
+  fill: var(--wg-tinta);
+  font-size: 26px;
   font-weight: 700;
 }
-@media (width < 1000px) {
-  .wg-reportes__tarjetas {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .wg-reportes__grafica {
-    grid-row: auto;
-  }
+.wg-reportes [data-testid='reportes-cumplimiento'] .wg-cifra {
+  margin: 21px 0 14px;
+  font-size: 46px;
+  line-height: 63px;
+}
+.wg-reportes [data-testid='reportes-cumplimiento'] .wg-cifra + p {
+  margin: 0;
+  font-size: 14px;
+}
+.wg-reportes__subtitulo {
+  margin: 2px 0 10px;
+  color: var(--wg-texto);
+  font-size: 13px;
+  line-height: 18px;
+}
+.wg-reportes__reparto {
+  display: flex;
+  gap: 32px;
+}
+.wg-reportes__anillo {
+  flex: none;
+  width: 120px;
+  height: 120px;
+}
+.wg-reportes__unidad {
+  fill: var(--wg-texto);
+  font-size: 13px;
+}
+.wg-reportes__leyenda {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 22px;
+}
+body[data-sesion] .wg-reportes .wg-reportes__leyenda button {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  min-height: 0;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--wg-tinta);
+  font-size: 13px;
+}
+body[data-sesion] .wg-reportes .wg-reportes__leyenda button[aria-pressed='true'] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+body[data-sesion] .wg-reportes .wg-reportes__leyenda button:disabled {
+  color: var(--wg-texto);
+  cursor: not-allowed;
+}
+.wg-reportes__punto-estado {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.wg-reportes__lista-estado {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 16px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: var(--wg-superficie-alta);
+  list-style: none;
+}
+.wg-reportes__recorte {
+  margin: 0;
+}
+.wg-reportes__sin-tarjetas {
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--wg-superficie-alta);
+}
+.wg-reportes__fallo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.wg-reportes__fallo > p {
+  margin: 8px 0 0;
+}
+/* Filtro de etiquetas (huella 204-1766): botón, elegidas y desplegable de 298 con opciones de 36. */
+.wg-filtro-etiquetas {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.wg-filtro-etiquetas__elegidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  list-style: none;
+}
+.wg-filtro-etiquetas__elegidas li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.wg-filtro-etiquetas__panel {
+  box-sizing: border-box;
+  width: 298px;
+  padding: 11px;
+}
+.wg-filtro-etiquetas__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 156px;
+  overflow-y: auto;
+}
+.wg-filtro-etiquetas__lista label {
+  display: flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wg-filtro-etiquetas__nombre {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-filtro-etiquetas__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--wg-texto);
+  font-size: 12px;
 }

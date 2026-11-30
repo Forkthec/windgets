@@ -7,6 +7,8 @@ import type {
   ResolvedRange,
   StatusBreakdown,
 } from '@/types';
+import textos from '@/types/messages.es.json';
+import { Boton } from '@/ui/Boton/Boton';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { fechaVisible } from '../tarjeta/fechas';
@@ -24,6 +26,11 @@ import './reportes.css';
 
 const SIN_TARJETAS = 'Aún no tienes tarjetas. Tus reportes aparecerán cuando crees la primera.';
 
+const SECCIONES = ['completadas', 'cumplimiento', 'estados'] as const;
+type SeccionDelReporte = (typeof SECCIONES)[number];
+/** Lo que se puede leer: una sección o lo que se necesita para abrir la pantalla. */
+type Parte = SeccionDelReporte | 'inicio';
+
 export function Reports() {
   const { invocar, escuchar } = useNucleo();
   const [meta, setMeta] = useState<ReportMeta | null>(null);
@@ -31,6 +38,12 @@ export function Reports() {
   const [completadas, setCompletadas] = useState<CompletedReport | null>(null);
   const [cumplimiento, setCumplimiento] = useState<ComplianceReport | null>(null);
   const [estados, setEstados] = useState<StatusBreakdown | null>(null);
+  // PL-07, parte 8: las lecturas que fallaron, para decirlo con «Reintentar» donde van sus datos.
+  const [fallos, setFallos] = useState<Partial<Record<Parte, boolean>>>({});
+  const fallar = useCallback(
+    (parte: Parte, fallo: boolean) => setFallos((antes) => ({ ...antes, [parte]: fallo })),
+    [],
+  );
   // HE-13-HU05: las etiquetas del filtro y las elegidas (vacío = «Todas las etiquetas», ET05).
   const [etiquetas, setEtiquetas] = useState<Label[]>([]);
   const [elegidas, setElegidas] = useState<string[]>([]);
@@ -38,42 +51,54 @@ export function Reports() {
   const elegidasRef = useRef<string[]>([]);
   elegidasRef.current = elegidas;
 
-  useEffect(() => {
-    let vigente = true;
-    void invocar('report_get_meta', {}).then((r) => {
-      if (vigente && r.ok) setMeta(r.value);
-    });
-    return () => {
-      vigente = false;
-    };
-  }, [invocar]);
+  const leerMeta = useCallback(async () => {
+    fallar('inicio', false);
+    const r = await invocar('report_get_meta', {});
+    if (r.ok) setMeta(r.value);
+    else fallar('inicio', true);
+  }, [fallar, invocar]);
+  useEffect(() => void leerMeta(), [leerMeta]);
+
+  /** El cálculo de una sección con el rango y las etiquetas dados (HE-13-HU03-ET05, HE-13-HU04-ET06). */
+  const pedir = useCallback(
+    (seccion: SeccionDelReporte, nuevo: ResolvedRange, etiquetasElegidas: string[]) => {
+      const filter = {
+        range: { kind: 'custom' as const, start: nuevo.start, end: nuevo.end },
+        label_ids: etiquetasElegidas,
+      };
+      fallar(seccion, false);
+      if (seccion === 'completadas') {
+        setCompletadas(null);
+        void invocar('report_get_completed', { filter }).then((r) =>
+          r.ok ? setCompletadas(r.value) : fallar(seccion, true),
+        );
+      } else if (seccion === 'cumplimiento') {
+        setCumplimiento(null);
+        void invocar('report_get_compliance', { filter }).then((r) =>
+          r.ok ? setCumplimiento(r.value) : fallar(seccion, true),
+        );
+      } else {
+        setEstados(null);
+        void invocar('report_get_status_breakdown', { filter }).then((r) =>
+          r.ok ? setEstados(r.value) : fallar(seccion, true),
+        );
+      }
+    },
+    [fallar, invocar],
+  );
 
   // HE-13-HU01-ET09: cada rango aplicado recalcula las secciones; mientras, su indicador de carga (ET15).
   // HE-13-HU05-ET04: el filtro de etiquetas aplica a todas las secciones.
   const aplicar = useCallback(
     (nuevo: ResolvedRange, etiquetasElegidas: string[] = elegidasRef.current) => {
       setRango(nuevo);
-      setCompletadas(null);
-      setCumplimiento(null);
-      setEstados(null);
-      const filter = {
-        range: { kind: 'custom' as const, start: nuevo.start, end: nuevo.end },
-        label_ids: etiquetasElegidas,
-      };
-      void invocar('report_get_completed', { filter }).then((r) => {
-        if (r.ok) setCompletadas(r.value);
-      });
-      // HE-13-HU03-ET05: la tasa de cumplimiento con los mismos filtros.
-      void invocar('report_get_compliance', { filter }).then((r) => {
-        if (r.ok) setCumplimiento(r.value);
-      });
-      // HE-13-HU04-ET06: vencidas, pendientes y completadas con los mismos filtros.
-      void invocar('report_get_status_breakdown', { filter }).then((r) => {
-        if (r.ok) setEstados(r.value);
-      });
+      for (const seccion of SECCIONES) pedir(seccion, nuevo, etiquetasElegidas);
     },
-    [invocar],
+    [pedir],
   );
+  const reintentar = (seccion: SeccionDelReporte) => () => {
+    if (rango) pedir(seccion, rango, elegidas);
+  };
 
   const cambiarEtiquetas = (nuevas: string[]) => setElegidas(nuevas);
 
@@ -107,16 +132,15 @@ export function Reports() {
   }, [aplicar, elegidas, rango]);
 
   // HE-13-HU01-ET16: al abrir, «Últimos 30 días».
+  const abrirConElRango = useCallback(async () => {
+    fallar('inicio', false);
+    const r = await invocar('report_resolve_range', { range: { kind: 'last_30' } });
+    if (r.ok) aplicar(r.value);
+    else fallar('inicio', true);
+  }, [aplicar, fallar, invocar]);
   useEffect(() => {
-    if (!meta?.has_cards) return;
-    let vigente = true;
-    void invocar('report_resolve_range', { range: { kind: 'last_30' } }).then((r) => {
-      if (vigente && r.ok) aplicar(r.value);
-    });
-    return () => {
-      vigente = false;
-    };
-  }, [aplicar, invocar, meta?.has_cards]);
+    if (meta?.has_cards) void abrirConElRango();
+  }, [abrirConElRango, meta?.has_cards]);
 
   // HE-13-HU04-ET09: el Detalle de tarjeta sobre Reportes (RT-02); al cambiar una tarjeta, se recalcula.
   const tarjetas = useVentanasDeTarjeta(
@@ -126,8 +150,14 @@ export function Reports() {
   );
 
   const sinTarjetas = meta !== null && !meta.has_cards;
+  const falloAlAbrir = fallos.inicio === true && rango === null;
   return (
-    <main className="wg-reportes" aria-label="Reportes" aria-busy={meta === null}>
+    <main
+      className="wg-reportes"
+      data-testid="reportes"
+      aria-label="Reportes"
+      aria-busy={meta === null && !falloAlAbrir}
+    >
       {/* HE-13-HU02-ET12: sin tarjetas, la barra de filtros deshabilitada y el mensaje en lugar de las secciones.
           docs/rediseno.md RD-56 (Figma 84:397): los filtros arriba, en una fila. */}
       <div className="wg-reportes__filtros">
@@ -141,22 +171,41 @@ export function Reports() {
       </div>
       {rango?.clipped_start && (
         // HE-13-HU02-ET14
-        <p>
+        <p className="wg-reportes__recorte" data-testid="reportes-aviso-recorte">
           Mostrando datos desde el {fechaVisible(rango.clipped_start)}, cuando creaste tu primera tarjeta.
         </p>
       )}
       {sinTarjetas ? (
-        <EstadoVacio texto={SIN_TARJETAS} />
+        <div className="wg-reportes__sin-tarjetas">
+          <EstadoVacio texto={SIN_TARJETAS} />
+        </div>
+      ) : falloAlAbrir ? (
+        <div className="wg-reportes__sin-tarjetas wg-reportes__fallo">
+          <p role="alert">{textos.REPORTE_NO_CARGA}</p>
+          <Boton onClick={() => void (meta ? abrirConElRango() : leerMeta())}>Reintentar</Boton>
+        </div>
       ) : (
         meta && (
-          // RD-80 (rediseno_final_prototipos.md §6.5): todo de un vistazo, sin scroll de página: la gráfica de
-          // completadas a la izquierda (2 columnas) y la tasa de cumplimiento y el anillo a la derecha.
+          // RD-80 (rediseno_final_prototipos.md §6.5): todo de un vistazo, sin scroll de página. PL-07 (huella
+          // 204-1005): la gráfica y la tasa de cumplimiento en una fila y los estados debajo.
           <div className="wg-reportes__tarjetas">
-            <div className="wg-reportes__grafica">
-              <GraficaCompletadas reporte={completadas} />
-            </div>
-            <TasaCumplimiento reporte={cumplimiento} />
-            <EstadosTarjetas reporte={estados} rango={rango} alAbrir={tarjetas.abrirDetalle} />
+            <GraficaCompletadas
+              reporte={completadas}
+              fallo={fallos.completadas}
+              alReintentar={reintentar('completadas')}
+            />
+            <TasaCumplimiento
+              reporte={cumplimiento}
+              fallo={fallos.cumplimiento}
+              alReintentar={reintentar('cumplimiento')}
+            />
+            <EstadosTarjetas
+              reporte={estados}
+              rango={rango}
+              alAbrir={tarjetas.abrirDetalle}
+              fallo={fallos.estados}
+              alReintentar={reintentar('estados')}
+            />
           </div>
         )
       )}
