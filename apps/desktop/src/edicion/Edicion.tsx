@@ -52,6 +52,21 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
   const [avisoRemoto, setAvisoRemoto] = useState(false);
   // HE-05-HU04-ET06: el mensaje de un cambio que no se pudo aplicar; la pantalla de edición no se cierra.
   const [rechazo, setRechazo] = useState('');
+  // PW-14: sin conexión se puede organizar, y se avisa.
+  const [sinConexion, setSinConexion] = useState(false);
+  const [choqueCerrado, setChoqueCerrado] = useState(false);
+  const [guardando, setGuardando] = useState(false);
+  useEffect(() => {
+    let vigente = true;
+    void invocar('sync_get_status', {}).then((r) => {
+      if (vigente && r.ok) setSinConexion(r.value?.status === 'offline');
+    });
+    const dejar = escuchar('connectivity_changed', (carga) => setSinConexion(!carga.online));
+    return () => {
+      vigente = false;
+      dejar();
+    };
+  }, [escuchar, invocar]);
   useEffect(
     () =>
       escuchar('layout_changed', (carga) => {
@@ -128,6 +143,7 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
   const empezar = (w: WidgetRect, modo: Arrastre['modo']) => (e: EventoDePuntero<HTMLElement>) => {
     e.stopPropagation();
     e.currentTarget.setPointerCapture?.(e.pointerId);
+    setChoqueCerrado(false);
     arrastre.current = { widgetId: w.widget_id, modo, inicioX: e.clientX, inicioY: e.clientY, rect: w };
     setArrastrado(w.widget_id);
   };
@@ -206,8 +222,10 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
   const guardar = async () => {
     arrastre.current = null;
     setArrastrado(null);
+    setGuardando(true);
     await cola.current;
     const r = await invocar('layout_edit_save', {});
+    setGuardando(false);
     if (!r.ok) setRechazo(textoDelError(r.error));
   };
 
@@ -225,6 +243,7 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
       ref={raiz}
       aria-label="Pantalla de edición"
       className="wg-edicion"
+      data-testid="organizar"
       style={{
         position: 'fixed',
         inset: 0,
@@ -240,23 +259,52 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
       onPointerMove={seguir}
       onPointerUp={soltar}
     >
-      {rechazo && (
-        <p role="alert" className="wg-edicion__aviso">
+      <header className="wg-edicion__encabezado">
+        <h1 data-testid="organizar-titulo">Organizar widgets</h1>
+        <p data-testid="organizar-instruccion">{textos.INSTRUCCION_DE_EDICION}</p>
+      </header>
+      {/* PW-14: un aviso a la vez, arriba; el error manda sobre los demás. */}
+      {rechazo ? (
+        <p role="alert" className="wg-edicion__aviso wg-edicion__aviso--error" data-testid="organizar-aviso">
           {rechazo}
         </p>
-      )}
-      {avisoRemoto && (
-        <p role="status" className="wg-edicion__aviso">
+      ) : choques.length > 0 && !choqueCerrado ? (
+        <p role="status" className="wg-edicion__aviso wg-edicion__aviso--error" data-testid="organizar-aviso">
+          {textos.WIDGETS_SUPERPUESTOS}
+          <button type="button" onClick={() => setChoqueCerrado(true)}>
+            Cerrar
+          </button>
+        </p>
+      ) : avisoRemoto ? (
+        <p role="status" className="wg-edicion__aviso" data-testid="organizar-aviso">
           {textos.PERSONALIZACION_REMOTA_CON_CAMBIOS}
         </p>
+      ) : sinConexion ? (
+        <p
+          role="status"
+          className="wg-edicion__aviso wg-edicion__aviso--advertencia"
+          data-testid="organizar-aviso"
+        >
+          {textos.ORGANIZAR_SIN_CONEXION}
+        </p>
+      ) : null}
+      {widgets.length === 0 && (
+        <div className="wg-edicion__vacio" data-testid="organizar-vacio">
+          <h2>{textos.SIN_WIDGETS_ACTIVOS}</h2>
+          <p>{textos.SIN_WIDGETS_ACTIVOS_AYUDA}</p>
+        </div>
       )}
-      {/* ET04: la barra superior con el texto y las opciones «Guardar» y «Cancelar». */}
-      <div className="wg-edicion__barra wg-fila" role="toolbar" aria-label="Barra de edición">
-        <span>{textos.INSTRUCCION_DE_EDICION}</span>
-        <Boton principal onClick={() => void guardar()}>
-          Guardar
-        </Boton>
+      {/* PW-14 (S14): la barra flotante; «Listo» guarda y sale. */}
+      <div
+        className="wg-edicion__barra wg-fila"
+        role="toolbar"
+        aria-label="Barra de edición"
+        data-testid="organizar-barra"
+      >
         <Boton onClick={() => void cancelar()}>Cancelar</Boton>
+        <Boton principal disabled={guardando} aria-busy={guardando} onClick={() => void guardar()}>
+          Listo
+        </Boton>
       </div>
       {widgets.map((w) => (
         // ET02, ET03: en su posición y tamaño reales, con el borde que indica que se puede mover y redimensionar.
@@ -264,6 +312,7 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
           key={w.widget_id}
           aria-label={NOMBRE_DEL_WIDGET[w.type]}
           data-widget-id={w.widget_id}
+          data-testid={`organizar-widget-${w.widget_id}`}
           className={[
             'wg-edicion__widget',
             choques.includes(w.widget_id) && 'wg-edicion__widget--choque',
@@ -291,6 +340,7 @@ export function Edicion({ invocar = invocarNucleo, escuchar = escucharNucleo }: 
           texto={textos.SALIR_SIN_GUARDAR}
           opcionPrincipal="Salir sin guardar"
           opcionSalir="Seguir editando"
+          destructiva
           // CA03: cada widget vuelve a su posición y tamaño anteriores y se abre la pantalla Widgets.
           alConfirmar={() => void descartar()}
           // CA04: se cierra el mensaje y se conservan los cambios.

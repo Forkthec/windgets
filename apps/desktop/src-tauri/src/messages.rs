@@ -578,6 +578,16 @@ pub const TARJETA_NO_ELIMINADA: &str =
     "No pudimos eliminar la tarjeta. Intenta de nuevo más tarde.";
 
 // ── Personalización y widgets (PW, MG) ──
+/// `ORGANIZAR_SIN_CONEXION` (PW-14): aviso de Organizar widgets sin conexión.
+pub const ORGANIZAR_SIN_CONEXION: &str =
+    "Sin conexión · Puedes organizar los widgets de este tema.";
+/// `SIN_WIDGETS_ACTIVOS` (PW-14): título de Organizar widgets sin widgets. Texto PROPUESTA.
+pub const SIN_WIDGETS_ACTIVOS: &str = "Sin widgets activos";
+/// `SIN_WIDGETS_ACTIVOS_AYUDA` (PW-14): ayuda de ese estado. Texto PROPUESTA.
+pub const SIN_WIDGETS_ACTIVOS_AYUDA: &str =
+    "Activa o agrega un widget desde Widgets para organizarlo aquí.";
+/// `WIDGETS_SUPERPUESTOS` (PW-14): aviso de colisión al organizar.
+pub const WIDGETS_SUPERPUESTOS: &str = "Los widgets se superponen.";
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
 /// `DECISIONES.md` PC-NUEVOS.
 pub const IMAGEN_NO_GUARDADA: &str = "No pudimos guardar la imagen. Intenta de nuevo.";
@@ -887,6 +897,10 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("COLUMNA_NO_ELIMINADA", COLUMNA_NO_ELIMINADA),
     ("TARJETA_NO_ELIMINADA", TARJETA_NO_ELIMINADA),
     // ── Personalización y widgets (PW, MG) ──
+    ("ORGANIZAR_SIN_CONEXION", ORGANIZAR_SIN_CONEXION),
+    ("SIN_WIDGETS_ACTIVOS", SIN_WIDGETS_ACTIVOS),
+    ("SIN_WIDGETS_ACTIVOS_AYUDA", SIN_WIDGETS_ACTIVOS_AYUDA),
+    ("WIDGETS_SUPERPUESTOS", WIDGETS_SUPERPUESTOS),
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),
     (

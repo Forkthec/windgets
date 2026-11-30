@@ -1248,16 +1248,91 @@ button.wg-tarjeta__titulo:focus-visible {
   overflow: hidden;
   user-select: none;
 }
-.wg-edicion__barra {
+/* PW-14 (203:9957): título e instrucción arriba a la izquierda, avisos en píldora arriba a la derecha y la barra
+   flotante abajo al centro (478 × 60, radio 16). */
+.wg-edicion__encabezado {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 15px;
+  left: 20px;
   z-index: 2;
-  justify-content: center;
-  padding: calc(var(--wg-unidad) * 2);
+  box-sizing: border-box;
+  max-width: 480px;
+  padding: 8px 12px;
+  border-radius: 16px;
   background: var(--wg-superficie);
   color: var(--wg-tinta);
+}
+.wg-edicion__encabezado h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 30px;
+}
+.wg-edicion__encabezado p {
+  margin: 0;
+  font-size: 12px;
+}
+.wg-edicion__barra {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  z-index: 2;
+  box-sizing: border-box;
+  justify-content: flex-end;
+  gap: 8px;
+  width: min(478px, calc(100% - 32px));
+  height: 60px;
+  padding: 12px;
+  transform: translateX(-50%);
+  border: var(--wg-borde-ancho) solid var(--wg-linea, var(--wg-borde));
+  border-radius: 16px;
+  background: var(--wg-superficie);
+  color: var(--wg-tinta);
+}
+.wg-edicion__aviso {
+  position: absolute;
+  top: 4px;
+  right: 127px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: 480px;
+  min-height: 42px;
+  margin: 0;
+  padding: 6px 16px;
+  border: var(--wg-trazo-seleccion) solid var(--wg-accion);
+  border-radius: 21px;
+  background: var(--wg-superficie);
+  color: var(--wg-tinta);
+  font-size: 13px;
+}
+.wg-edicion__aviso--error {
+  border-color: var(--wg-estado-vencida);
+}
+.wg-edicion__aviso--advertencia {
+  border-color: var(--wg-estado-pendiente);
+}
+.wg-edicion__vacio {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  padding: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 16px;
+  background: var(--wg-superficie);
+  color: var(--wg-tinta);
+  text-align: center;
+}
+.wg-edicion__vacio h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.wg-edicion__vacio p {
+  margin: 0;
+  font-size: 13px;
 }
 .wg-edicion__widget {
   box-sizing: border-box;
