@@ -125,7 +125,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | PL-01ar | Arrastre: Rust, `card_assign_time_block` y ruta R17 (`due_date.invalid`, `time_block.*`) | S | PL-01 S6 (`:152-167`); `ERRORES_Y_PRUEBAS.md` R17 (`servicio_del_planificador.rs:1312-1317`); código `ARRASTRE_SIN_HORA` | `servicio_del_planificador.rs`, bloque Planificador del catálogo | SEED-01, PL-01 | — | `cargo test`: fecha inválida y hora > 23 devuelven su código, no el genérico |
 | [x] | PL-01a | Arrastre sobre la lista (S6): TypeScript | M | PL-01 S6 (IPC-CARD-10) | vista del Planificador | PL-01ar | — | Vitest; geometría |
 | [x] | PL-01br | `planner_get_today` con `date?` (S11): Rust y contrato | M | PL-01 S11 (`DECISIONES.md` PR-TODAY); `contratos.md` IPC-CARD-08 | Rust, `docs/contratos.md` | SEED-01, PL-01 | — | `cargo test`. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
-| [ ] | PL-01b | Mini calendario con `diaElegido` (S11): TypeScript | M | PL-01 S11 | vista | PL-01br | — | Vitest; geometría |
+| [x] | PL-01b | Mini calendario con `diaElegido` (S11): TypeScript | M | PL-01 S11 | vista | PL-01br | — | Vitest; geometría |
 | [x] | PL-01c | Próximas a vencer (S12; `PROXIMAS_NO_CARGAN`) | S | PL-01 S12 (IPC-CARD-16) | vista | PL-01 | — | Vitest |
 | [ ] | PL-02 | Tablero Kanban, compacta y expandida | M | PL-02 (`:175`; `column.order_invalid` `:278`) | `screens/kanban/` | L4-02 | V-05 (`column_reorder`) | Prueba por CA; geometría |
 | [ ] | PL-03 | Calendario (mes y semana) | M | PL-03 (`:294`) | `screens/calendar/` | PL-02 | — | Prueba por CA |
