@@ -29,6 +29,7 @@ import { GuardarComoTema } from './GuardarComoTema';
 import { NOMBRES, PasosDePersonalizacion, SECCIONES_DEL_PASO, type Paso } from './Pasos';
 import { Paletas } from './Paletas';
 import { VistaPrevia } from './VistaPrevia';
+import { AHI_HAY_OTRO_WIDGET, AYUDA_PARA_MOVER } from './textosDeLaVista';
 import { familia, PIXELES_DEL_TAMANO } from '@/ui/tema/temaAplicado';
 import { Tipografia } from './Tipografia';
 import { Themes } from '../themes/Themes';
@@ -149,16 +150,34 @@ export function Personalization() {
       else avisarLectura(r.error);
     });
     void leerPaletas();
-    void invocar('layer_get_initial_state', {}).then((r) => {
-      if (!vigente || !r.ok) return;
-      const { monitors, widgets } = r.value;
-      const principal = monitors.find((m) => m.x === 0 && m.y === 0) ?? monitors[0] ?? null;
-      setEscritorio({ widgets, monitor: principal });
-    });
     return () => {
       vigente = false;
     };
   }, [avisarLectura, invocar, leerPaletas, leerTemas]);
+
+  // HE-02-HU09-ET03: los widgets de la vista previa; se vuelven a leer al activarlos, moverlos o cambiar de tema.
+  const leerEscritorio = useCallback(async () => {
+    const r = await invocar('layer_get_initial_state', {});
+    if (!r.ok) return;
+    const { monitors, widgets } = r.value;
+    const principal = monitors.find((m) => m.x === 0 && m.y === 0) ?? monitors[0] ?? null;
+    setEscritorio({ widgets, monitor: principal });
+  }, [invocar]);
+  useEffect(() => {
+    void leerEscritorio();
+    const dejar = (['widgets_changed', 'applied_theme_changed', 'layout_changed'] as const).map((evento) =>
+      escuchar(evento, () => void leerEscritorio()),
+    );
+    return () => dejar.forEach((d) => d());
+  }, [escuchar, leerEscritorio]);
+
+  // RD-196: soltar un widget en la vista previa lo mueve en el escritorio.
+  const moverWidget = async (widget_id: string, x: number, y: number) => {
+    const r = await invocar('layout_widget_move', { widget_id, x, y });
+    if (!r.ok) mostrarError(r.error);
+    else if (r.value.collided) mostrarResultado(AHI_HAY_OTRO_WIDGET, 'advertencia');
+    await leerEscritorio();
+  };
 
   // Los temas guardados cambian al guardar, crear o eliminar uno (EV-12 `themes_changed`).
   useEffect(
@@ -493,9 +512,11 @@ export function Personalization() {
                   tamano={PIXELES_DEL_TAMANO[borrador.content.font.size]}
                   widgets={escritorio?.widgets ?? []}
                   monitor={escritorio?.monitor ?? null}
+                  alMover={paso === 4 ? moverWidget : undefined}
                 />
               </div>
               <div className="wg-wallpaper__pie" aria-hidden="true" />
+              {paso === 4 && <p className="wg-wallpaper__ayuda">{AYUDA_PARA_MOVER}</p>}
               {/* HE-02-HU05-ET17: el aviso de contraste va debajo de la vista previa. */}
               {aviso && (
                 <p className="wg-aviso" aria-live="polite">

@@ -1,6 +1,6 @@
+import windiCompleto from '@/screens/cuenta/activos/windi-saludo.svg';
 import { ATRIBUTO_SIN_INERTE } from '@/ui/MensajeResultado/MensajeResultado';
 import { createContext, useContext, useEffect, useRef, useState, type ComponentType } from 'react';
-import { DibujoDeWindi } from '@/ui/OjosDeWindi/DibujoDeWindi';
 import { IconoCerrar } from '@/ui/Iconos/Iconos';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 
@@ -86,10 +86,14 @@ export function PanelDeWindi({ abierto, alAbrir, alCerrar, Conversacion }: Panel
             aria-expanded="false"
             onClick={alAbrir}
           >
-            <DibujoDeWindi
-              tamano={44}
-              estado={escribiendo ? 'escribiendo' : 'reposo'}
-              parpadeando={escribiendo}
+            {/* RD-195: Windi completo, como en las pantallas de cuenta. */}
+            <img
+              className="wg-windi-flotante__figura"
+              data-escribiendo={escribiendo || undefined}
+              src={windiCompleto}
+              alt=""
+              width={78}
+              height={49}
             />
           </button>
         </NombreEmergente>

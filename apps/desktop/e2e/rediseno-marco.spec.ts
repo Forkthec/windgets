@@ -269,8 +269,9 @@ test('RD-70 · El botón flotante abre el panel de Windi de 351 px sin cambiar l
   await abrir(page, 'Tablero Kanban');
   const flotante = page.getByRole('button', { name: 'Windi', exact: true });
   const b = await caja(flotante);
-  cerca(b.width, 48);
-  cerca(b.x + b.width, REFERENCIA.width - 16);
+  // RD-195: Windi completo, 84 de ancho a 8 del borde.
+  cerca(b.width, 84);
+  cerca(b.x + b.width, REFERENCIA.width - 8);
   await flotante.click();
   const panel = page.getByRole('complementary', { name: 'Windi' });
   await expect(panel).toBeVisible();

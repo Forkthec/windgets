@@ -821,3 +821,14 @@ body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'] {
 body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'][aria-checked='true'] {
   border-color: var(--wg-detalle, var(--wg-accion));
 }
+/* RD-195: el botón de Windi muestra la figura completa. */
+.wg-windi-flotante {
+  right: 8px;
+  bottom: 8px;
+  width: 84px;
+  height: 56px;
+}
+/* La barra de acciones de Personalización deja libre la esquina del botón. */
+body[data-sesion] .wg-wallpaper__acciones {
+  padding-right: 100px;
+}

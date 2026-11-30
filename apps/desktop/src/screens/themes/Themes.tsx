@@ -49,7 +49,8 @@ function Muestra({ nombre }: { nombre: string }) {
 const fechaCorta = (instante: string) =>
   new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short' })
     .format(new Date(instante))
-    .replace('.', '');
+    .replace('.', '')
+    .replace(' de ', ' ');
 
 export function Themes({ enEdicion }: ThemesProps = {}) {
   const Raiz = enEdicion ? 'div' : 'main';

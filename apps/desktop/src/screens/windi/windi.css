@@ -243,3 +243,32 @@ body[data-sesion] .wg-windi__mensaje--assistant .wg-boton[data-testid='windi-rei
   font-size: 13px;
   font-weight: 500;
 }
+/* RD-195: el avatar de Windi a la izquierda de sus mensajes, de «Escribiendo…» y de sus avisos. */
+.wg-windi .wg-windi__mensaje--assistant {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 8px;
+}
+.wg-windi .wg-windi__mensaje--assistant > * {
+  grid-column: 2;
+  justify-self: start;
+}
+.wg-windi .wg-windi__mensaje--assistant > .wg-windi__avatar {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.wg-windi__avatar {
+  display: flex;
+  flex: none;
+}
+.wg-windi__escribiendo > .wg-windi__avatar {
+  position: absolute;
+  top: 0;
+  left: -50px;
+}
+.wg-windi .wg-windi__escribiendo {
+  position: relative;
+  margin-left: 50px;
+}

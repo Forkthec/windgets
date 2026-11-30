@@ -705,7 +705,7 @@ describe('HE-14-HU06 · Mover tarjetas con el agente de IA', () => {
     await abrir(proponer(mover([])));
     const conversacion = screen.getByRole('list', { name: 'Conversación' });
     const deWindi = conversacion.querySelector('.wg-windi__mensaje--assistant') as HTMLElement;
-    expect(deWindi.querySelector('img.wg-windi__ilustracion')?.getAttribute('alt')).toBe('');
+    expect(deWindi.querySelector('.wg-windi__avatar img')).toBeTruthy();
     await pedir('Mueve el informe a Hecho');
     const p = propuestas()[0] as HTMLElement;
     expect(within(p).getByText('PROPUESTA').getAttribute('aria-hidden')).toBe('true');

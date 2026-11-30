@@ -3148,6 +3148,45 @@ pub async fn layout_edit_move(
     Ok(leido(r))
 }
 
+/// IPC-LAY-08 `layout_widget_move` (RD-196): mueve un widget del tema aplicado desde la vista previa. Avisa con
+/// EV-12 `widgets_changed` para que la capa y la vista previa lo pinten.
+#[tauri::command]
+pub async fn layout_widget_move(
+    app: AppHandle,
+    nucleo: State<'_, Nucleo>,
+    params: LayoutEditMoveParams,
+) -> Result<IpcResult<LayoutEditRectResult>, ()> {
+    let ahora = RelojDelSistema.ahora_ms();
+    let r = match usuario(&nucleo) {
+        Ok(user_id) => {
+            nucleo
+                .personalizacion
+                .mover_widget(
+                    nucleo.planificador.base(),
+                    &user_id,
+                    (&params.widget_id.0, params.x, params.y),
+                    &nucleo.host.monitores(),
+                    ahora,
+                )
+                .await
+        }
+        Err(e) => Err(e),
+    };
+    if let Ok(movido) = &r
+        && !movido.collided
+    {
+        let _ = app.emit(
+            "widgets_changed",
+            EventMapWidgetsChanged {
+                widget_ids: vec![movido.rect.widget_id.clone()],
+                op: ChangeOp::Upsert,
+                origin: OriginKind::Local,
+            },
+        );
+    }
+    Ok(leido(r))
+}
+
 /// IPC-LAY-03 `layout_edit_resize` (HE-05-HU03): redimensiona un widget en la distribución en edición. Avisa con
 /// EV-15.
 #[tauri::command]

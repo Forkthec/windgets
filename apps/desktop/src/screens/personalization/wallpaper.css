@@ -559,3 +559,22 @@ body[data-sesion] .wg-wallpaper__filas > .wg-boton:not(.wg-boton--principal) {
 .wg-wallpaper__widgets .wg-lista-widgets__descripcion {
   white-space: nowrap;
 }
+/* RD-196: los widgets de la vista previa se arrastran en el paso 4. */
+.wg-vista-previa__widget--movible {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.wg-vista-previa__widget--movible:active {
+  z-index: 1;
+  cursor: grabbing;
+}
+.wg-vista-previa__widget--movible:focus-visible {
+  outline: 2px solid var(--wg-tinta);
+  outline-offset: 2px;
+}
+.wg-wallpaper__ayuda {
+  margin: 6px 0 0;
+  color: var(--wg-texto);
+  font-size: 12px;
+}

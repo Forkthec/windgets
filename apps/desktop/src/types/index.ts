@@ -436,6 +436,7 @@ export type CommandMap = {
   widget_set_active: CommandMapWidgetSetActive;
   widget_settings_set: CommandMapWidgetSettingsSet;
   layout_preset_apply: CommandMapLayoutPresetApply;
+  layout_widget_move: CommandMapLayoutWidgetMove;
   widget_add: CommandMapWidgetAdd;
   widget_configure: CommandMapWidgetConfigure;
   weather_city_search: CommandMapWeatherCitySearch;
@@ -608,6 +609,8 @@ export type CommandMapLayoutEditResize = { params: LayoutEditResizeParams; resul
 export type CommandMapLayoutEditSave = { params: NoParams; result: null };
 
 export type CommandMapLayoutPresetApply = { params: LayoutPresetApplyParams; result: null };
+
+export type CommandMapLayoutWidgetMove = { params: LayoutEditMoveParams; result: LayoutEditRectResult };
 
 export type CommandMapMediaGetSession = { params: NoParams; result: MediaSession };
 

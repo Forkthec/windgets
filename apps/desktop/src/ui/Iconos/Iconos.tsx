@@ -191,7 +191,13 @@ export function IconoProhibido(props: IconoProps) {
 
 /** Los tres puntos del botón de acciones. */
 export function IconoOpcionesVerticales(props: IconoProps) {
-  return <IconoDeTrazo trazo="M9 3.6h.01M9 9h.01M9 14.4h.01" {...props} />;
+  // Tres puntos gruesos: con trazo se veían como motas.
+  return (
+    <IconoDeTrazo
+      trazo="M9 3a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8M9 8.1a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8M9 13.2a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8"
+      {...props}
+    />
+  );
 }
 
 /** Reproducir. */
