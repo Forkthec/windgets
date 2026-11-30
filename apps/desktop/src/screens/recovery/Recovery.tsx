@@ -2,7 +2,7 @@ import { useCallback, useState, type FormEvent } from 'react';
 import { useEnvioUnico } from '@/reglas/envio';
 import { useMensajesDeCampo } from '@/reglas/formulario';
 import type { AppError } from '@/types';
-import { Aviso } from '@/ui/Aviso/Aviso';
+import { PildoraDeError } from '../cuenta/PildoraDeError';
 import { Boton } from '@/ui/Boton/Boton';
 import { CampoTexto } from '@/ui/CampoTexto/CampoTexto';
 import { useNavegacion, useNucleo } from '@/ventana_principal/VentanaPrincipal';
@@ -37,6 +37,7 @@ export function Recovery() {
   // Desde Inicio de sesión, «¿Olvidaste tu contraseña?» llega con el correo diligenciado (HE-01-HU04-CA11).
   const [correo, setCorreo] = useState(correoDeCuenta);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [reenvioDisponible, setReenvioDisponible] = useState('');
   const campos = useMensajesDeCampo(CAMPOS, VALIDADORES);
 
@@ -44,13 +45,14 @@ export function Recovery() {
     (error: AppError) => {
       if (error.field) campos.mostrarDelNucleo([error]);
       else if (error.code === 'net.offline') sinConexion();
-      else setAviso(error.message || ERROR_INESPERADO);
+      else setError(error.message || ERROR_INESPERADO);
     },
     [campos, sinConexion],
   );
 
   const enviar = useCallback(async () => {
     setAviso(null);
+    setError(null);
     if (!campos.validarTodo({ email: correo })) return;
     const r = await invocar('auth_recovery_request', { email: correo });
     if (!r.ok) return fallo(r.error);
@@ -114,10 +116,11 @@ export function Recovery() {
             void envio.ejecutar();
           }}
         >
-          {aviso && enLinea && <Aviso texto={aviso} />}
+          {error && enLinea && <PildoraDeError alCerrar={() => setError(null)}>{error}</PildoraDeError>}
           <CampoTexto
             id={campos.ids.email}
             etiqueta="Correo electrónico"
+            testId="recuperar-correo"
             type="email"
             placeholder="nombre@ejemplo.com"
             valor={correo}

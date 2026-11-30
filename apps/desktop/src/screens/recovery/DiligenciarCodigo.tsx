@@ -3,6 +3,7 @@ import { useEnvioUnico } from '@/reglas/envio';
 import { estaVacio, useMensajesDeCampo } from '@/reglas/formulario';
 import type { AppError } from '@/types';
 import { Aviso } from '@/ui/Aviso/Aviso';
+import { PildoraDeError } from '../cuenta/PildoraDeError';
 import { Boton } from '@/ui/Boton/Boton';
 import { CampoTexto } from '@/ui/CampoTexto/CampoTexto';
 import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
@@ -45,6 +46,7 @@ export function DiligenciarCodigo({
   const { enLinea, sinConexion } = useConexion();
   const [codigo, setCodigo] = useState('');
   const [aviso, setAviso] = useState<string | null>(avisoInicial);
+  const [error, setError] = useState<string | null>(null);
   const [disponibleEn, setDisponibleEn] = useState(() => Date.parse(reenvioDisponible));
   const [ahora, setAhora] = useState(() => Date.now());
   const campos = useMensajesDeCampo(CAMPOS, VALIDADORES);
@@ -66,13 +68,14 @@ export function DiligenciarCodigo({
         const faltan = Number(error.params?.seconds ?? 0);
         setAhora(Date.now());
         setDisponibleEn(Date.now() + faltan * 1000);
-      } else setAviso(error.message || ERROR_INESPERADO);
+      } else setError(error.message || ERROR_INESPERADO);
     },
     [campos, sinConexion],
   );
 
   const verificar = useCallback(async () => {
     setAviso(null);
+    setError(null);
     if (!campos.validarTodo({ code: codigo })) return;
     const r = await invocar('auth_recovery_verify', { code: codigo });
     if (!r.ok) return fallo(r.error);
@@ -82,6 +85,7 @@ export function DiligenciarCodigo({
 
   const reenviar = useCallback(async () => {
     setAviso(null);
+    setError(null);
     const r = await invocar('auth_recovery_resend', {});
     if (!r.ok) return fallo(r.error);
     setAhora(Date.now());
@@ -102,6 +106,7 @@ export function DiligenciarCodigo({
       alRegresar={alRegresar}
     >
       {aviso && enLinea && <Aviso texto={aviso} />}
+      {error && enLinea && <PildoraDeError alCerrar={() => setError(null)}>{error}</PildoraDeError>}
       <form
         className="wg-formulario"
         aria-label="Formulario"
@@ -114,6 +119,7 @@ export function DiligenciarCodigo({
         <CampoTexto
           id={campos.ids.code}
           etiqueta="Código de verificación"
+          testId="codigo-codigo"
           inputMode="numeric"
           autoComplete="one-time-code"
           valor={codigo}
@@ -125,7 +131,12 @@ export function DiligenciarCodigo({
         />
         {/* docs/rediseno.md RD-17, RD-18: «Regresar» junto a «Verificar»; debajo, «Reenviar código». */}
         <AccionesDelPaso motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Verificar')}>
-          <Boton principal type="submit" disabled={!enLinea || envioVerificar.enCurso}>
+          <Boton
+            principal
+            type="submit"
+            disabled={!enLinea || envioVerificar.enCurso}
+            data-testid="codigo-verificar"
+          >
             Verificar
           </Boton>
         </AccionesDelPaso>

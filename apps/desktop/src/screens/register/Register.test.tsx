@@ -553,10 +553,7 @@ describe('Rediseño · Error sin texto', () => {
     }));
     escribirCodigo('482913');
     await seleccionar('Verificar');
-    const paso = screen.getByRole('region', { name: 'Verificar correo' });
-    expect(within(paso).getByRole('alert').textContent).toBe(
-      'Ocurrió un error inesperado. Intenta de nuevo.',
-    );
+    expect(screen.getByRole('alert').textContent).toBe('Ocurrió un error inesperado. Intenta de nuevo.');
   });
 });
 

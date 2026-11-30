@@ -65,6 +65,7 @@ export function CerrarSesion({ disparador, alFallar }: CerrarSesionProps) {
               : textos.DESEAS_CERRAR_SESION
           }
           opcionPrincipal={confirmar === 'M-12' ? 'Confirmar' : 'Cerrar sesión'}
+          destructiva
           alConfirmar={() => void ejecutar()}
           // CA02: «Cancelar» cierra el mensaje y la sesión sigue iniciada.
           alCancelar={() => setConfirmar(null)}

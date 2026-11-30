@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState, type FormEvent } from 'react';
 import { useEnvioUnico } from '@/reglas/envio';
 import { useMensajesDeCampo } from '@/reglas/formulario';
 import type { AppError } from '@/types';
-import { Aviso } from '@/ui/Aviso/Aviso';
+import { PildoraDeError } from '../cuenta/PildoraDeError';
 import { Boton } from '@/ui/Boton/Boton';
 import { CampoTexto } from '@/ui/CampoTexto/CampoTexto';
 import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
@@ -82,7 +82,7 @@ export function NuevaContrasena({ alRegresar }: NuevaContrasenaProps) {
       enLinea={enLinea}
       alRegresar={alRegresar}
     >
-      {aviso && enLinea && <Aviso texto={aviso} />}
+      {aviso && enLinea && <PildoraDeError alCerrar={() => setAviso(null)}>{aviso}</PildoraDeError>}
       <form
         className="wg-formulario"
         aria-label="Formulario"
@@ -95,6 +95,7 @@ export function NuevaContrasena({ alRegresar }: NuevaContrasenaProps) {
         <CampoTexto
           id={campos.ids.password}
           etiqueta="Nueva contraseña"
+          testId="nueva-contrasena"
           type="password"
           ayuda={AYUDA_NUEVA_CONTRASENA}
           autoComplete="new-password"
@@ -105,6 +106,7 @@ export function NuevaContrasena({ alRegresar }: NuevaContrasenaProps) {
         <CampoTexto
           id={campos.ids.password_confirmation}
           etiqueta="Confirmar contraseña"
+          testId="nueva-confirmacion"
           type="password"
           autoComplete="new-password"
           valor={valores.password_confirmation}
