@@ -2,11 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { createPortal } from 'react-dom';
 import { textoDelError } from '@/ipc/textoDelError';
 import type { AppError } from '@/types';
+import { duracionDeLaTransicion, salirConCopia } from '../movimiento/useSalidaAnimada';
 import { NombreEmergente } from '../NombreEmergente/NombreEmergente';
 
 // Mensajes emergentes (rediseno_final_prototipos.md §3.5; rediseno_final_backend.md §4.3; docs/rediseno.md RD-63).
-// Una cola global montada en la raíz, encima de las ventanas emergentes y del panel de Windi, en la esquina inferior
-// derecha: máximo 3 visibles, el más nuevo arriba (el cuarto reemplaza al más antiguo). Éxito e información duran 4 s
+// Una cola global montada en la raíz, encima de las ventanas emergentes y del panel de Windi, arriba a la derecha
+// (D7): máximo 3 visibles, el más nuevo arriba (el cuarto reemplaza al más antiguo que no sea un error). Éxito e información duran 4 s
 // (RNF-27); advertencia, 6 s; el error no se cierra solo: se queda hasta «×» (RD-104, IM-07). Se pausan al pasar el
 // mouse y mientras tienen el foco; «×» los cierra antes. No bloquean clics ni teclado (RT-04-ET01 a ET03).
 // RD-104: el contenedor se dibuja en `body` con `ATRIBUTO_SIN_INERTE`, que `VentanaEmergente` respeta, para que con una
@@ -61,11 +62,22 @@ export interface MensajeResultadoProps {
 }
 
 export function MensajeResultado({ texto, tipo = 'exito', alOcultar }: MensajeResultadoProps) {
-  // El temporizador no se reinicia si la pantalla vuelve a dibujarse con otra función `alOcultar`.
-  const ocultar = useRef(alOcultar);
-  useEffect(() => {
-    ocultar.current = alOcultar;
+  const caja = useRef<HTMLDivElement>(null);
+  // A-06: al cerrarse, una copia inerte se funde en su sitio; sin transición, desaparece en el acto.
+  const cerrar = useCallback(() => {
+    if (duracionDeLaTransicion(caja.current) > 0)
+      salirConCopia(
+        caja.current,
+        [{ selector: '.wg-resultado', abierta: 'wg-resultado--abierto', saliendo: 'wg-resultado--saliendo' }],
+        '.wg-resultado',
+      );
+    alOcultar();
   }, [alOcultar]);
+  // El temporizador no se reinicia si la pantalla vuelve a dibujarse con otra función `alOcultar`.
+  const ocultar = useRef(cerrar);
+  useEffect(() => {
+    ocultar.current = cerrar;
+  }, [cerrar]);
   // Pausa por el puntero o por el foco dentro del mensaje (RD-104).
   const [conPuntero, setConPuntero] = useState(false);
   const [conFoco, setConFoco] = useState(false);
@@ -82,7 +94,9 @@ export function MensajeResultado({ texto, tipo = 'exito', alOcultar }: MensajeRe
   }, [pausado]);
   return (
     <div
-      className={`wg-resultado wg-resultado--${tipo} wg-fila`}
+      ref={caja}
+      className={`wg-resultado wg-resultado--${tipo} wg-resultado--abierto wg-fila`}
+      data-testid={`aviso-${tipo}`}
       role={tipo === 'error' ? 'alert' : 'status'}
       onMouseEnter={() => setConPuntero(true)}
       onMouseLeave={() => setConPuntero(false)}
@@ -97,12 +111,7 @@ export function MensajeResultado({ texto, tipo = 'exito', alOcultar }: MensajeRe
       </span>
       <span className="wg-resultado__texto">{texto}</span>
       <NombreEmergente texto="Cerrar">
-        <button
-          type="button"
-          className="wg-resultado__cerrar"
-          aria-label="Cerrar mensaje"
-          onClick={alOcultar}
-        >
+        <button type="button" className="wg-resultado__cerrar" aria-label="Cerrar mensaje" onClick={cerrar}>
           ×
         </button>
       </NombreEmergente>
@@ -120,6 +129,17 @@ interface Mensaje {
   tipo: TipoDeMensaje;
 }
 
+/** Como máximo 3: sale el más antiguo que no sea un error (D7: un error no se reemplaza); si todos lo son, el más antiguo. */
+function recortar(lista: Mensaje[]): Mensaje[] {
+  const resto = [...lista];
+  while (resto.length > MAXIMO_VISIBLES) {
+    let sale = resto.length - 1;
+    while (sale > 0 && resto[sale]?.tipo === 'error') sale -= 1;
+    resto.splice(sale > 0 ? sale : resto.length - 1, 1);
+  }
+  return resto;
+}
+
 /**
  * Aloja la cola de mensajes de la ventana principal (C-01). El texto lo define cada HU; los comandos lo traen en
  * `Ok.result_message` (contratos.md, 1.3). Un texto vacío no se muestra.
@@ -132,21 +152,21 @@ export function ProveedorDeResultado({ children }: { children: ReactNode }) {
     siguiente.current += 1;
     const nuevo = { id: siguiente.current, texto, tipo: tipo ?? tipoDelTexto(texto) };
     // El mismo texto que ya se ve no se repite: se reemplaza por el nuevo, arriba.
-    setMensajes((antes) => [nuevo, ...antes.filter((m) => m.texto !== texto)].slice(0, MAXIMO_VISIBLES));
+    setMensajes((antes) => recortar([nuevo, ...antes.filter((m) => m.texto !== texto)]));
   }, []);
   const ocultar = useCallback((id: number) => setMensajes((antes) => antes.filter((m) => m.id !== id)), []);
   return (
     <ContextoDeResultado.Provider value={mostrar}>
       {children}
-      {mensajes.length > 0 &&
-        createPortal(
-          <div className="wg-resultados" {...{ [ATRIBUTO_SIN_INERTE]: '' }}>
-            {mensajes.map((m) => (
-              <MensajeResultado key={m.id} texto={m.texto} tipo={m.tipo} alOcultar={() => ocultar(m.id)} />
-            ))}
-          </div>,
-          document.body,
-        )}
+      {createPortal(
+        // Siempre montada: el último aviso necesita su contenedor mientras sale.
+        <div className="wg-resultados" data-testid="area-avisos" {...{ [ATRIBUTO_SIN_INERTE]: '' }}>
+          {mensajes.map((m) => (
+            <MensajeResultado key={m.id} texto={m.texto} tipo={m.tipo} alOcultar={() => ocultar(m.id)} />
+          ))}
+        </div>,
+        document.body,
+      )}
     </ContextoDeResultado.Provider>
   );
 }

@@ -195,3 +195,17 @@ describe('RD-63 · Mensajes de resultado', () => {
     expect(tipoDelTexto('Sin conexión. Los cambios se guardarán en este computador.')).toBe('advertencia');
   });
 });
+
+describe('MB-06 · D7: pila de avisos', () => {
+  it('el cuarto aviso saca al más antiguo que no sea un error', () => {
+    abrir([
+      ['No pudimos completar la operación. Intenta de nuevo más tarde.', 'error'],
+      ['Tarjeta creada.', 'exito'],
+      ['Tarjeta eliminada.', 'exito'],
+      ['Tema aplicado.', 'exito'],
+    ]);
+    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(screen.queryByText('Tarjeta creada.')).toBeNull();
+    expect(screen.getByTestId('area-avisos').children).toHaveLength(3);
+  });
+});
