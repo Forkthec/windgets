@@ -209,7 +209,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | AC-02 | AC-02 | M | `:200` | `screens/` de cuenta | AC-01 | V-06 | Prueba por CA |
 | [x] | AC-03 | AC-03 | M | `:300` | idem | AC-02 | V-06 | Prueba por CA |
 | [x] | AC-04 | AC-04 | M | `:383` | idem | AC-03 | V-06 | Prueba por CA |
-| [ ] | AC-05 | AC-05 a AC-08 (`data-testid` y píldora) | M | `:481`, `:573`, `:647`, `:707` | idem | AC-04 | — | Prueba por CA |
+| [x] | AC-05 | AC-05 a AC-08 (`data-testid` y píldora) | M | `:481`, `:573`, `:647`, `:707` | idem | AC-04 | — | Prueba por CA |
 | [x] | AC-09 | AC-09 | S | `:783` | idem | AC-05 | — | Prueba por CA |
 | [x] | AC-10r | Sesión no guardada; ruta R14 | S | `ERRORES_Y_PRUEBAS.md` R14 (`servicio_de_sesion.rs:370`); `SESION_NO_GUARDADA` | `servicio_de_sesion.rs` | SEED-01 | — | `cargo test`: si no se persiste el token, devuelve `SESION_NO_GUARDADA` |
 | [x] | AC-10 | Manejador único de `session.expired` | M | `:845`; `VentanaPrincipal.tsx:174-180` | invocador IPC, `VentanaPrincipal.tsx` | AC-10r | — | Prueba por CA; petición real |
