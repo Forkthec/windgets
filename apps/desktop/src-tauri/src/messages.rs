@@ -905,11 +905,6 @@ pub const TEXTOS: &[(&str, &str)] = &[
         "WINDI_ETIQUETAS_NO_DISPONIBLES",
         WINDI_ETIQUETAS_NO_DISPONIBLES,
     ),
-/// `WINDI_ERROR_INTERNO` (WI-04, G1a): cualquier fallo de Windi sin causa propia. Texto de CONSISTENCIA.
-pub const WINDI_ERROR_INTERNO: &str =
-    "Windi tuvo un problema. Tus tarjetas no cambiaron. Intenta de nuevo.";
-/// `WINDI_ETIQUETAS_NO_DISPONIBLES` (WI-04): la propuesta no pudo leer los nombres de las etiquetas. PROPUESTA.
-pub const WINDI_ETIQUETAS_NO_DISPONIBLES: &str = "Etiquetas no disponibles";
     // ── Cuenta y acceso (AC) ──
     ("SESION_NO_GUARDADA", SESION_NO_GUARDADA),
     // ── Escritorio y capa (EC) ──
