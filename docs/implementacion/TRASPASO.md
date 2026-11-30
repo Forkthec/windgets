@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 00:01 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el lunes 30-nov-2026, 00:04 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P88. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -10,8 +10,8 @@ cualquier apunte**.
 
 - `main` en `8f0e7ef`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-97-avisos` con C3-01, C3-04, L4-01, AN-02, TK-06v, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 99 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- En curso: rama `paso-98-temas` con TK-02, TK-01v, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 101 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -53,6 +53,7 @@ cualquier apunte**.
 | P95 | PL-DENS | La densidad «Cómoda» agranda las filas del Planificador diario y las tarjetas del Kanban | RD-162 |
 | P96 | WI-06, WI-08r, WI-08, WI-10r, WI-10 | Windi: comillas « », celebración sin emoji y chip de color en la propuesta de crear etiqueta | RD-163 |
 | P97 | C3-01, C3-04, L4-01, AN-02, TK-06v | Mensajes emergentes: píldora arriba a la derecha, máximo 3, entrada y salida animadas; prueba de animaciones sin pendientes | RD-164 |
+| P98 | TK-02, TK-01v | Temas Rosa pastel y Enfoque en la interfaz; la prueba de tokens de los cuatro temas queda sin pendientes | RD-165 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
