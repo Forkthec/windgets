@@ -229,12 +229,14 @@
     transition: border-color var(--dur-corto) var(--ease-salida);
   }
   :root .wg-kanban__tarjeta.wg-asentando,
+  :root .wg-planificador__fila.wg-asentando,
   :root .wg-columna.wg-asentando {
     transition:
       box-shadow var(--dur-corto) var(--ease-salida),
       outline-color var(--dur-instante) var(--ease-salida);
   }
-  :root .wg-kanban__insercion {
+  :root .wg-kanban__insercion,
+  :root .wg-planificador__insercion {
     transition: opacity var(--dur-corto) var(--ease-salida);
   }
 }
