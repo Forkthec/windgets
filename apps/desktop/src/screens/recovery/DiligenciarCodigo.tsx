@@ -100,6 +100,7 @@ export function DiligenciarCodigo({
 
   return (
     <PasoDeRecuperacion
+      prefijo="codigo"
       nombre="Diligenciar código"
       {...PASOS_CENTRADOS.codigo}
       enLinea={enLinea}
@@ -141,9 +142,11 @@ export function DiligenciarCodigo({
           </Boton>
         </AccionesDelPaso>
         <p className="wg-fila">
-          <Hipervinculo deshabilitado={!puedeReenviar} alSeleccionar={() => void envioReenviar.ejecutar()}>
-            Reenviar código
-          </Hipervinculo>
+          <span data-testid="codigo-reenviar">
+            <Hipervinculo deshabilitado={!puedeReenviar} alSeleccionar={() => void envioReenviar.ejecutar()}>
+              Reenviar código
+            </Hipervinculo>
+          </span>
           {/* CA07, ET11: antes de los 60 segundos, el motivo con los segundos restantes. */}
           {segundos > 0 && (
             <span className="wg-motivo">

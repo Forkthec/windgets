@@ -101,6 +101,7 @@ export function Recovery() {
     <MarcoDeCuenta nombre="Recuperar contraseña">
       {/* docs/rediseno.md RD-16 a RD-18: nota centrada, «Regresar» junto a «Enviar código» y el aviso del Figma. */}
       <PasoDeRecuperacion
+        prefijo="recuperar"
         nombre="Correo electrónico"
         {...PASOS_CENTRADOS.recuperar}
         enLinea={enLinea}
@@ -132,7 +133,12 @@ export function Recovery() {
           />
           {/* ET12: sin conexión, «Enviar código» se ve deshabilitado hasta que vuelva la conexión. */}
           <AccionesDelPaso motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Enviar código')}>
-            <Boton principal type="submit" disabled={!enLinea || envio.enCurso}>
+            <Boton
+              principal
+              type="submit"
+              disabled={!enLinea || envio.enCurso}
+              data-testid="recuperar-enviar"
+            >
               Enviar código
             </Boton>
           </AccionesDelPaso>

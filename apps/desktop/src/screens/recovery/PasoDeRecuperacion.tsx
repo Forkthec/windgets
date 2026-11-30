@@ -14,6 +14,7 @@ export function PasoDeRecuperacion({
   enLinea,
   avisoSinConexion = TEXTOS.SIN_CONEXION_RECUPERAR,
   alRegresar,
+  prefijo,
   children,
 }: {
   nombre: string;
@@ -22,6 +23,7 @@ export function PasoDeRecuperacion({
   enLinea: boolean;
   avisoSinConexion?: string;
   alRegresar: () => void;
+  prefijo: 'recuperar' | 'codigo' | 'nueva';
   children: ReactNode;
 }) {
   const { abrirCuenta } = useNavegacion();
@@ -37,6 +39,7 @@ export function PasoDeRecuperacion({
       titulo={titulo}
       subtitulo={subtitulo}
       alRegresar={alRegresar}
+      prefijo={prefijo}
     >
       {/* HE-01-HU06-ET11, HE-01-HU07-ET13: sin conexión, el aviso va en la parte superior del paso. */}
       {!enLinea && <Aviso texto={avisoSinConexion} />}

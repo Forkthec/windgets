@@ -89,6 +89,7 @@ export function VerificarCorreo({ reenvioDisponible, alRegresar }: VerificarCorr
 
   return (
     <PasoCentrado
+      prefijo="verificar"
       nombre="Verificar correo"
       // «Registro» en la miga de pan hace lo mismo que «Regresar» (CA08): vuelve al formulario con lo diligenciado.
       niveles={[{ texto: 'Registro', alElegir: alRegresar }, { texto: 'Verificar correo' }]}
@@ -131,9 +132,11 @@ export function VerificarCorreo({ reenvioDisponible, alRegresar }: VerificarCorr
           </Boton>
         </AccionesDelPaso>
         <p className="wg-fila">
-          <Hipervinculo deshabilitado={!puedeReenviar} alSeleccionar={() => void envioReenviar.ejecutar()}>
-            Reenviar código
-          </Hipervinculo>
+          <span data-testid="verificar-reenviar">
+            <Hipervinculo deshabilitado={!puedeReenviar} alSeleccionar={() => void envioReenviar.ejecutar()}>
+              Reenviar código
+            </Hipervinculo>
+          </span>
           {/* ET12: antes de los 60 segundos, el motivo con los segundos restantes. */}
           {segundos > 0 && (
             <span className="wg-motivo">
