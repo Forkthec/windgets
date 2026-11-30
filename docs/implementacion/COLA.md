@@ -230,7 +230,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | EC-07 | Clima y Sin conexión: vacío y fallo silencioso | S | EC-07 (`:165`, `:175`) | widget de clima | EC-03 | V-01 | Prueba por CA |
 | [ ] | EC-08r | `system_open_url`: Rust | M | EC-08 (`:178`) | Rust | EV-31, SEED-01 | — | `cargo test` |
 | [ ] | EC-08 | Noticias, Sin conexión, Error y Puntero encima: TypeScript | M | EC-08 (`:178`) | widget de noticias | EC-08r | — | Prueba por CA; geometría |
-| [ ] | EC-09 | Imagen estática, Carrusel y Animación (En pausa, «2 de 10»); ruta R08 | M | EC-09 (`:191`); A-07; `ERRORES_Y_PRUEBAS.md` R08 (`WidgetAnimacion.tsx:25`, `WidgetCarrusel.tsx:25`, `WidgetImagen.tsx:30`) | widgets de imagen | AN-02, SEED-01 | — | Con `widget_list` rechazado sale `WIDGET_NO_CARGA` dentro del widget |
+| [x] | EC-09 | Imagen estática, Carrusel y Animación (En pausa, «2 de 10»); ruta R08 | M | EC-09 (`:191`); A-07; `ERRORES_Y_PRUEBAS.md` R08 (`WidgetAnimacion.tsx:25`, `WidgetCarrusel.tsx:25`, `WidgetImagen.tsx:30`) | widgets de imagen | AN-02, SEED-01 | — | Con `widget_list` rechazado sale `WIDGET_NO_CARGA` dentro del widget |
 | [x] | EC-10 | Texto: vacío y fallo de lectura | S | EC-10 (`:204`) | widget de texto | TK-01 | V-01 | Prueba por CA |
 | [x] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
 | [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
