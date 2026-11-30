@@ -636,6 +636,6 @@ indica, y todos los textos marcados PROPUESTA quedan aprobados como están. Paul
 | HE-13-HU06 («Más reportes», `docs/hu_v13.md`) | Aprobada tal como está construida |
 | V-08 · temas «Rosa pastel» y «Enfoque rojo y negro» | Fuera de la v1: elegirlos exige plantillas, paletas y archivos nuevos en el catálogo de Supabase. Los colores ya están en la aplicación |
 | S10 · recordatorio como notificación de Windows (S10-SP, EC-15r) | Fuera de la v1. Rige el plan B de V-03: aviso dentro de la aplicación abierta (EC-15, ya construido con EV-32) |
-| Instalador según el Figma (IN-00 a IN-04, AN-08) | Fuera de la v1: el instalador actual instala y pasa sus pruebas; rehacer sus pantallas la víspera de la entrega arriesga la instalación. La diferencia visual queda aceptada |
+| Instalador según el Figma (IN-00 a IN-04, AN-08) | Fuera de la v1: el instalador actual instala y pasa sus pruebas; rehacer sus pantallas la víspera de la entrega arriesga la instalación. La diferencia visual queda aceptada, y las rutas de error R27 a R29 del instalador quedan sin corregir |
 | Filas «Pendiente» de `TRAZABILIDAD.md` | Pasan a la revisión visual de Paula (`PRUEBAS_Y_CIERRE.md` §4) |
 | Textos de `ESCRITORIO_NO_CARGA`, R19, AC-10 y «Preferencias de la cuenta» | Aprobados como se ven hoy |

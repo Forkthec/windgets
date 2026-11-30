@@ -1,5 +1,5 @@
 // PL-EV32 · El aviso del recordatorio de una tarjeta en la aplicación.
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { Escuchar } from '@/ipc/eventos';
 import type { AuthSessionState, Invoke, Result } from '@/types';
@@ -29,10 +29,12 @@ describe('PL-EV32 · Recordatorio de una tarjeta', () => {
       />,
     );
     await screen.findByRole('main', { name: 'Planificador diario' });
+    // La pantalla puede verse antes de que el aviso se suscriba.
+    await waitFor(() => expect(oyentes.get('card_reminder_due')).toBeTruthy());
     act(() => {
       for (const o of oyentes.get('card_reminder_due') ?? [])
         o({ card_id: 'c-1', title: 'Entregar el informe', hour: 10 });
     });
-    expect(screen.getByText('Es la hora de «Entregar el informe».')).toBeTruthy();
+    expect(await screen.findByText('Es la hora de «Entregar el informe».')).toBeTruthy();
   });
 });
