@@ -573,5 +573,6 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **EC-11 · medidas del Reproductor** · La spec mide 228 × 91 y los iconos de 24; el tamaño del widget lo fija la distribución (HE-05) y su letra la escala. Valor usado: sin cambio de medidas; solo la opacidad, los `data-testid` y el fallo de lectura. Destino: Paula.
 
 ### Instalador y web (IN, WE)
+- **WE-01 · lo que no se tomó de la lámina 84:1050** · El título va a 20 px y no a 40 para no competir con el titular aprobado ni sacar el botón de la pantalla en móvil; no se cambia el fondo lila de la lámina; quedan sin construir el tema oscuro (84:1059), el botón para cerrar el aviso (G5) y el ajuste de las duraciones a `ANIMACIONES.md`. El texto de la red caída es PROPUESTA: «No pudimos conectar para iniciar la descarga. Revisa tu conexión e intenta de nuevo.». Destino: Paula.
 
 ### Errores y lecturas silenciosas (ER)

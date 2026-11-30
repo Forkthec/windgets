@@ -1,6 +1,6 @@
 // Landing page (CD-01, C-04): descripción, funciones, requisitos y descarga del instalador.
 import './estilos.css';
-import { enlaceDeDescarga, instaladorDisponible, repositorioValido } from './descarga';
+import { enlaceDeDescarga, estadoDelInstalador, repositorioValido } from './descarga';
 import { ICONO_DESCARGA, ICONO_VERIFICACION, MINIATURAS } from './iconos';
 import logo from './marca/logo_horizontal.png';
 import { activarPanel } from './interaccion';
@@ -10,12 +10,14 @@ import { detectarCompatibilidad, type Navegador } from './sistema';
 import {
   AVISO_ARQUITECTURA,
   AVISO_DESCARGA,
+  AVISO_SIN_CONEXION,
   AVISO_SIN_WINDOWS,
   BOTON_DESCARGA,
   DESCRIPCION,
   FUNCIONES,
   NOMBRE,
   REQUISITOS,
+  TITULO,
 } from './textos';
 
 // Textos nuevos del rediseño visual, aprobados por Paula el 14-nov-2026. No se agrega ningún otro.
@@ -40,6 +42,7 @@ function crear<K extends keyof HTMLElementTagNameMap>(
 export function mostrarAviso(contenedor: HTMLElement, texto: string) {
   const aviso = crear('p', 'aviso', texto);
   aviso.setAttribute('role', 'alert');
+  aviso.dataset.testid = 'descarga-aviso';
   contenedor.append(aviso);
   return aviso;
 }
@@ -62,10 +65,13 @@ function zonaDeDescarga() {
   descarga.setAttribute('aria-label', 'Descarga');
   const boton = crear('button', 'boton');
   boton.type = 'button';
+  boton.dataset.testid = 'descarga-boton';
   boton.innerHTML = ICONO_DESCARGA;
   boton.append(crear('span', 'boton__texto', BOTON_DESCARGA));
   const avisos = crear('div', 'avisos');
-  descarga.append(boton, crear('p', 'requisitos', REQUISITOS), avisos);
+  const requisitos = crear('p', 'requisitos', REQUISITOS);
+  requisitos.dataset.testid = 'landing-requisitos';
+  descarga.append(boton, requisitos, avisos);
   return { descarga, boton, avisos };
 }
 
@@ -119,6 +125,8 @@ function cierre() {
 
 function dibujar(raiz: HTMLElement) {
   const { h1, imagen } = identificador();
+  const titulo = crear('p', 'titulo', TITULO);
+  titulo.dataset.testid = 'landing-titulo';
   const titular = crear('p', 'titular', TITULAR);
   const descripcion = crear('p', 'descripcion', DESCRIPCION);
   const { descarga, boton, avisos } = zonaDeDescarga();
@@ -128,10 +136,10 @@ function dibujar(raiz: HTMLElement) {
   const pie = cierre();
 
   // El orden del DOM es el orden de lectura; el panel va al final y se coloca con CSS.
-  raiz.append(h1, titular, descripcion, descarga, selector, lista, pie, panel.raiz);
+  raiz.append(h1, titulo, titular, descripcion, descarga, selector, lista, pie, panel.raiz);
   const cambiarTema = iniciarMovimiento({
     logo: imagen,
-    texto: [titular, descripcion, descarga, selector, lista, pie],
+    texto: [titulo, titular, descripcion, descarga, selector, lista, pie],
     funciones: elementos,
     panel,
   });
@@ -158,16 +166,22 @@ function prepararDescarga(boton: HTMLButtonElement, avisos: HTMLElement) {
     enCurso = true;
     // Solo mientras se comprueba el instalador, el ícono del botón baja en bucle.
     boton.classList.add('boton--comprobando');
-    const comprobacion = repositorioValido(repo) ? instaladorDisponible(repo) : Promise.resolve(false);
+    const comprobacion = repositorioValido(repo)
+      ? estadoDelInstalador(repo)
+      : Promise.resolve('DESCARGA_NO_DISPONIBLE' as const);
     void comprobacion
-      .then((disponible) => {
-        if (disponible && repositorioValido(repo)) {
+      .then((estado) => {
+        if (estado === 'disponible' && repositorioValido(repo)) {
           aviso?.remove();
           aviso = null;
           window.location.assign(enlaceDeDescarga(repo));
-        } else if (!aviso) {
-          aviso = mostrarAviso(avisos, AVISO_DESCARGA);
+          return;
         }
+        const texto = estado === 'DESCARGA_SIN_CONEXION' ? AVISO_SIN_CONEXION : AVISO_DESCARGA;
+        // El mismo fallo no repite el aviso; otra causa lo reemplaza.
+        if (aviso?.textContent === texto) return;
+        aviso?.remove();
+        aviso = mostrarAviso(avisos, texto);
       })
       .finally(() => {
         enCurso = false;
