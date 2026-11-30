@@ -22,8 +22,8 @@ pub mod catalogo;
 
 use crate::tipos::{
     CatalogPullParams, CatalogPullResultVariant2, Instant, SyncChange, SyncChangeStatus,
-    SyncPullParams, SyncPullResult, SyncPushParams, SyncPushResult, SyncRow, SyncState, SyncStatus,
-    Uuid,
+    SyncPullParams, SyncPullResult, SyncPushParams, SyncPushResult, SyncRejectReason, SyncRow,
+    SyncState, SyncStatus, Uuid,
 };
 
 /// Los cambios se envían 2 s después de guardar (datos.md, Modelo · 6; D-030).
@@ -37,6 +37,36 @@ pub const CAMBIOS_POR_ENVIO: i64 = 200;
 /// la cola se envía en el orden en que se hicieron los cambios (HE-15-HU03-ET06) y los que vienen después pueden
 /// usar esa imagen (un tema, un widget), se envían solo los anteriores al primer cambio que espera.
 const ENVIABLE: &str = "id < coalesce((SELECT min(id) FROM pending_change WHERE depends_on_upload_id IS NOT NULL),      9223372036854775807)";
+
+/// Los campos que agregó la migración 0013. Un proyecto de Supabase que aún no la tiene rechaza el cambio entero.
+const CAMPOS_DE_LA_0013: [&str; 14] = [
+    "widget_shape",
+    "widget_shadow",
+    "background_dim",
+    "background_blur_px",
+    "appearance_mode",
+    "appearance_palette_id",
+    "appearance_color_primary",
+    "appearance_color_secondary",
+    "appearance_color_text",
+    "opacity_pct",
+    "font_size_override",
+    "clock_hour_cycle",
+    "calendar_week_start",
+    "app_density",
+];
+
+/// Los campos de un cambio sin los de la 0013, si tenía alguno y queda algo que enviar.
+fn sin_campos_nuevos(campos: &str) -> Option<String> {
+    let mut objeto: serde_json::Map<String, serde_json::Value> =
+        serde_json::from_str(campos).ok()?;
+    let antes = objeto.len();
+    objeto.retain(|campo, _| !CAMPOS_DE_LA_0013.contains(&campo.as_str()));
+    if objeto.len() == antes || objeto.is_empty() {
+        return None;
+    }
+    serde_json::to_string(&objeto).ok()
+}
 
 /// La cuenta y el JWT de la sesión iniciada.
 pub struct Credenciales<'a> {
@@ -250,12 +280,42 @@ pub async fn enviar<N: NubeDeSincronizacion>(
         Ok(respuesta) => {
             ciclo.cantidad = respuesta.results.len() as i64;
             let mut tx = pool.begin().await?;
+            // Compatibilidad con un proyecto sin la 0013: lo rechazado por sus campos nuevos se queda en la cola sin
+            // ellos, para que el resto sí se sincronice; en este computador esos campos se conservan.
+            let recortados: Vec<(i64, String)> = respuesta
+                .results
+                .iter()
+                .filter(|r| r.reason == Some(SyncRejectReason::InvalidField))
+                .filter_map(|r| {
+                    let fila = filas.iter().find(|f| f.0 == r.change_id)?;
+                    Some((fila.0, sin_campos_nuevos(&fila.4)?))
+                })
+                .collect();
             // Se quita de la cola lo enviado, salvo que se haya vuelto a modificar mientras tanto.
             // DUDA: HE-15-HU01 un cambio `rejected` no se acepta nunca; se quita de la cola para no bloquearla.
             for resultado in &respuesta.results {
                 if let Some((_, _, _, _, _, modificado)) =
                     filas.iter().find(|f| f.0 == resultado.change_id)
                 {
+                    if let Some((_, campos)) =
+                        recortados.iter().find(|r| r.0 == resultado.change_id)
+                    {
+                        sqlx::query(
+                            "UPDATE pending_change SET fields = ? WHERE id = ? AND modified_at = ?",
+                        )
+                        .bind(campos)
+                        .bind(resultado.change_id)
+                        .bind(modificado)
+                        .execute(&mut *tx)
+                        .await?;
+                        continue;
+                    }
+                    // Lo que dependía de un cambio recortado (un widget de un tema aún sin crear) va después de él.
+                    if !recortados.is_empty()
+                        && resultado.reason == Some(SyncRejectReason::ParentDeleted)
+                    {
+                        continue;
+                    }
                     sqlx::query("DELETE FROM pending_change WHERE id = ? AND modified_at = ?")
                         .bind(resultado.change_id)
                         .bind(modificado)
@@ -671,7 +731,7 @@ async fn dar_sitio_a_la_asignacion(
 mod pruebas {
     use super::*;
     use crate::repositorios_y_archivos_locales::encolar_cambio;
-    use crate::tipos::{SyncChangeResult, SyncChangeStatus};
+    use crate::tipos::{SyncChangeResult, SyncChangeStatus, SyncRejectReason};
     use std::sync::Mutex;
 
     const USUARIO: &str = "00000000-0000-4000-8000-000000000001";
@@ -855,6 +915,63 @@ mod pruebas {
         assert_eq!(estado.status, SyncState::Synced);
         assert_eq!(estado.pending_count, 0);
         assert_eq!(estado.last_sync_at, Some(Instant(instante(AHORA + 500))));
+    }
+
+    #[test]
+    fn p127_sin_la_0013_el_cambio_se_reenvia_sin_los_campos_nuevos() {
+        let base = BaseLocal::en_memoria();
+        let hora = instante(AHORA - 5_000);
+        bloquear(async {
+            let mut c = base.pool().await.unwrap().acquire().await.unwrap();
+            for (tipo, campos) in [
+                (
+                    "theme",
+                    serde_json::json!({ "name": { "value": "Mar", "modified_at": hora },
+                        "widget_shape": { "value": "rectas", "modified_at": hora } }),
+                ),
+                (
+                    "theme_widget",
+                    serde_json::json!({ "theme_id": { "value": TARJETA, "modified_at": hora } }),
+                ),
+            ] {
+                encolar_cambio(&mut c, tipo, TARJETA, "upsert", &campos, &hora)
+                    .await
+                    .unwrap();
+            }
+        });
+        let ids: Vec<i64> = bloquear(async {
+            sqlx::query_scalar("SELECT id FROM pending_change ORDER BY id")
+                .fetch_all(base.pool().await.unwrap())
+                .await
+                .unwrap()
+        });
+        let rechazo = |change_id, reason| SyncChangeResult {
+            change_id,
+            status: SyncChangeStatus::Rejected,
+            conflict: false,
+            reason: Some(reason),
+            row: None,
+        };
+        let nube = NubeDePrueba::default();
+        *nube.respuestas.lock().unwrap() = vec![
+            rechazo(ids[0], SyncRejectReason::InvalidField),
+            rechazo(ids[1], SyncRejectReason::ParentDeleted),
+        ];
+        assert!(ciclo(&base, &nube, AHORA));
+        assert_eq!(bloquear(estado(&base)).unwrap().pending_count, 2);
+        assert!(ciclo(&base, &nube, AHORA + 1_000));
+        let enviados = nube.recibidos.lock().unwrap();
+        let reenviado = &enviados[1].p_changes;
+        assert_eq!(reenviado.len(), 2);
+        assert!(reenviado[0].fields.contains_key("name"));
+        assert!(!reenviado[0].fields.contains_key("widget_shape"));
+        assert_eq!(bloquear(estado(&base)).unwrap().pending_count, 0);
+    }
+
+    #[test]
+    fn p127_un_rechazo_sin_campos_nuevos_sale_de_la_cola() {
+        assert_eq!(sin_campos_nuevos(r#"{"name":{"value":"x"}}"#), None);
+        assert_eq!(sin_campos_nuevos(r#"{"app_density":{"value":"x"}}"#), None);
     }
 
     #[test]
