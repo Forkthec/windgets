@@ -239,7 +239,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
 | [x] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
 | [-] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
-| [ ] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
+| [x] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
 | [-] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
 | [x] | WE-01a | Landing: páginas principales | L | `:79` (diff `:160-172`) | `apps/landing` | — | V-02 | Playwright de la landing |
 | [x] | WE-01b | Landing: resto de WE-01; ruta R30 | M | `:79`; `ERRORES_Y_PRUEBAS.md` R30 (`descarga.ts:19-29`) | `apps/landing` | WE-01a | V-02 | Red caída da `DESCARGA_SIN_CONEXION`; `!respuesta.ok`, `DESCARGA_NO_DISPONIBLE` |
@@ -254,9 +254,9 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | HU-01 | Piezas sin marco, primera mitad | M | `TRAZABILIDAD.md:514-551` | los de cada fila de la tabla | 3.1 a 3.8 | — | Prueba por CA |
-| [ ] | HU-02 | Piezas sin marco, segunda mitad | M | `TRAZABILIDAD.md:514-551` | los de cada fila de la tabla | HU-01 | — | Prueba por CA |
-| [ ] | HU-03 | Windi `236:142` y Componentes `2003:266` sin pieza | S | `TRAZABILIDAD.md:593-605` (§5) | los de `SPEC_Windi.md` y `SPEC_Marco…` | HU-02 | — | Prueba por CA |
+| [x] | HU-01 | Piezas sin marco, primera mitad | M | `TRAZABILIDAD.md:514-551` | los de cada fila de la tabla | 3.1 a 3.8 | — | Prueba por CA |
+| [x] | HU-02 | Piezas sin marco, segunda mitad | M | `TRAZABILIDAD.md:514-551` | los de cada fila de la tabla | HU-01 | — | Prueba por CA |
+| [x] | HU-03 | Windi `236:142` y Componentes `2003:266` sin pieza | S | `TRAZABILIDAD.md:593-605` (§5) | los de `SPEC_Windi.md` y `SPEC_Marco…` | HU-02 | — | Prueba por CA |
 
 ### 3.10 Errores y lecturas silenciosas
 
@@ -273,10 +273,10 @@ Rutas de `ERRORES_Y_PRUEBAS.md:144-196`. **Cada ruta R está en una sola pieza**
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | F8-01 | Comparación completa app ↔ Figma con las huellas | L | `PLAN.md:47-59` (fase 8); F6-03 | `.trabajo/comparacion/` | toda la fase 7 | — | `TRAZABILIDAD.md` en verde o en la lista manual de Paula |
+| [x] | F8-01 | Comparación completa app ↔ Figma con las huellas | L | `PLAN.md:47-59` (fase 8); F6-03 | `.trabajo/comparacion/` | toda la fase 7 | — | `TRAZABILIDAD.md` en verde o en la lista manual de Paula |
 | [ ] | F8-02 | Verificación completa y prueba manual | M | `PLAN.md` fase 8 | CI, Newman | F8-01 | — | `clean verify`, cobertura, Newman; lista manual de Paula |
 | [ ] | F9-01 | RD, edición final de las HU y `DUDAS.md` | L | `PLAN.md` fase 9 | `docs/rediseno.md`, `docs/HE-*.md`, `docs/DUDAS.md` | F8-02 | — | Revisión de texto |
-| [ ] | F9-02 | Manual y estado | M | `PLAN.md` fase 9 | `LEEME.md` y `PRUEBAS_Y_CIERRE.md` (se crean en la fase 3), `ESTADO.md` | F9-01 | — | Entrega martes 1-dic, 4:00 p. m. |
+| [x] | F9-02 | Manual y estado | M | `PLAN.md` fase 9 | `LEEME.md` y `PRUEBAS_Y_CIERRE.md` (se crean en la fase 3), `ESTADO.md` | F9-01 | — | Entrega martes 1-dic, 4:00 p. m. |
 
 ## §4. Capacidad
 
