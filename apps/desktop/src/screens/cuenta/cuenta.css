@@ -63,7 +63,7 @@
 .wg-cuenta__logo {
   display: inline-flex;
   align-items: center;
-  gap: 6.5px;
+  gap: 7px;
   margin-top: 4.5px;
   color: var(--wgc-logo);
   font-size: 22px;
@@ -434,7 +434,25 @@
   margin-top: 8.5px;
 }
 .wg-cuenta__cuerpo--registro .wg-formulario {
-  gap: 8px;
+  gap: 7px;
+}
+/* RD-205 (66:162): en el registro los campos y botones miden 27 y 28, no 36, para que la nota entre en 432 de alto. */
+.wg-cuenta__cuerpo--registro .wg-nota .wg-campo__entrada {
+  height: 27px;
+  min-height: 27px;
+  font-size: 11px;
+}
+.wg-cuenta__cuerpo--registro .wg-nota .wg-boton,
+.wg-cuenta__cuerpo--registro .wg-nota .wg-boton--principal {
+  min-height: 28px;
+  height: 28px;
+}
+.wg-cuenta__cuerpo--registro .wg-nota .wg-campo__contador {
+  font-size: 9px;
+  line-height: 11px;
+}
+.wg-cuenta__cuerpo--registro .wg-nota .wg-campo__etiqueta {
+  line-height: 11px;
 }
 .wg-cuenta__cuerpo--registro .wg-campo__ayuda {
   margin: 0;

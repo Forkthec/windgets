@@ -56,7 +56,7 @@ for (const registro of [false, true]) {
         const abajo = viewport.height - 24 - (cuerpo.y + cuerpo.height);
         expect(Math.abs(arriba - abajo)).toBeLessThanOrEqual(2);
       }
-      expect((await medir(page, '.wg-nota .wg-campo__entrada')).height).toBe(36);
+      expect((await medir(page, '.wg-nota .wg-campo__entrada')).height).toBe(registro ? 27 : 36);
       await page.locator('.wg-nota .wg-boton--principal').scrollIntoViewIfNeeded();
       await expect(page.locator('.wg-nota .wg-boton--principal')).toBeInViewport();
     }
