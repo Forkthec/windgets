@@ -59,10 +59,10 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | C3-01 | Cerrar el aviso en curso (cambios locales) | S | `SPEC_Marco…:718` (MB-24) | `ui/MensajeResultado/MensajeResultado.tsx`, `MensajeResultado.test.tsx`, `ui/VentanaEmergente/VentanaEmergente.tsx` | — | — (cierra lo ya hecho; no cambia la forma de los avisos) | Pruebas del módulo; no quedan cambios sin commit en los archivos de la pieza |
+| [x] | C3-01 | Cerrar el aviso en curso (cambios locales) | S | `SPEC_Marco…:718` (MB-24) | `ui/MensajeResultado/MensajeResultado.tsx`, `MensajeResultado.test.tsx`, `ui/VentanaEmergente/VentanaEmergente.tsx` | — | — (cierra lo ya hecho; no cambia la forma de los avisos) | Pruebas del módulo; no quedan cambios sin commit en los archivos de la pieza |
 | [ ] | C3-02 | Ranura `acciones` del encabezado | M | `SPEC_Marco…:139` (MB-03), `:633` (MB-22) | encabezado de pantalla, `VentanaEmergente` | C3-01 | — | Acciones tabuladas antes de la tarjeta (`:166`); geometría |
 | [ ] | C3-03 | `Panel` | M | `SPEC_Marco…:227` (MB-05) | `ventana_principal/marco.css`, panel de Windi | C3-01, SEED-01 | — | Prueba del módulo; geometría |
-| [ ] | C3-04 | Mensajes arriba a la derecha; ruta R32 (`tipoDelTexto`) | M | `SPEC_Marco…:292` (MB-06), `:718` (MB-24); `ERRORES_Y_PRUEBAS.md` R32; A-05, A-06b | `ui/MensajeResultado`, `ui/Aviso`, `tokens.css` | C3-01, SEED-01 | V-04 | Pila de hasta 3; 4 s y 6 s; sin `tipo` ya no se infiere del prefijo (R32); geometría |
+| [x] | C3-04 | Mensajes arriba a la derecha; ruta R32 (`tipoDelTexto`) | M | `SPEC_Marco…:292` (MB-06), `:718` (MB-24); `ERRORES_Y_PRUEBAS.md` R32; A-05, A-06b | `ui/MensajeResultado`, `ui/Aviso`, `tokens.css` | C3-01, SEED-01 | V-04 | Pila de hasta 3; 4 s y 6 s; sin `tipo` ya no se infiere del prefijo (R32); geometría |
 | [x] | C3-05 | Ojos de Windi | S | `SPEC_Marco…:761` (MB-27); `SPEC_Windi.md:214-221` | `ui/OjosDeWindi` | — | — | Prueba del módulo; geometría |
 | [x] | C3-06 | Íconos del clima | S | `SPEC_Marco…:776` (MB-28); `SPEC_Escritorio_y_capa.md:113` (EC-03) | `ui/Iconos` | — | — | Prueba del módulo |
 
@@ -77,7 +77,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | TK-04 | Fuentes Quicksand y Space Grotesk; pesos Nunito 500/600/700 | S | `TEMAS_Y_TOKENS.md` §8 | `tokens.css`, fuentes | SEED-01 | — | Prueba de tokens |
 | [x] | TK-05 | Nombres y valores distintos (Q1, P3, P4: base 14, radio 9, trazo 1,5, foco 2 px `tinta`, avisos D1) | M | `TEMAS_Y_TOKENS.md` §8.2 y §8.3 | `tokens.css`, usos de `relleno_*` y `sobre_accion` | TK-01 | V-07 (Q1-Q3), V-04 (avisos) | Prueba de tokens; módulos tocados |
 | [x] | TK-06 | Tokens de movimiento `--dur-*`, `--ease-*` y bloque reduced-motion | M | `ANIMACIONES.md` §3, §4 regla 10 | `tokens.css` | SEED-01 | V-04 | Prueba del módulo |
-| [ ] | TK-06v | Prueba de animaciones en verde (cierra F6-04a) | S | `ANIMACIONES.md` §7 | prueba de F6-04a | TK-06, AN-03 | V-04 | La prueba de F6-04a pasa |
+| [x] | TK-06v | Prueba de animaciones en verde (cierra F6-04a) | S | `ANIMACIONES.md` §7 | prueba de F6-04a | TK-06, AN-03 | V-04 | La prueba de F6-04a pasa |
 | [x] | MG-00 | **Crear** la migración 0013 (nueva; nunca editar 0001-0012 aplicadas) | L | `SPEC_Personalizacion…:1117-1131` (columnas de `WidgetPatch`) y `:1232-1239` (S13 y `app_density`); `SPEC_Configuracion.md:178-187`; `DECISIONES.md` PR-0013, PR-DENS | `supabase/migrations/0013_*.sql`; `_sync_fields` de `theme`, `applied_theme` y `theme_widget` (redefinida en la 0013 desde `0003_funciones.sql:266-285`); `docs/local/sqlite_esquema.sql` y `apps/desktop/src-tauri/sqlite_esquema.sql` | SEED-01 | — | Prueba SQL de la CI: columnas, valores por defecto de la tabla de `:1117-1131`, `_sync_fields` incluye las columnas nuevas; ningún archivo 0001-0012 cambia. Anota en `docs/DUDAS.md` lo NO DEFINIDO |
 | [x] | MG-02 | `_sync_fields('user_preference')` con `app_density` | M | `SPEC_Configuracion.md` CF-02 (`0003_funciones.sql:266`) | SQL de la 0013 (no se edita la 0003) | MG-00 | — | Prueba SQL |
 | [x] | MG-03 | IPC-DESK-12/13 `app_density`: Rust | M | `SPEC_Configuracion.md` CF-02 (`contratos.md:291-292`) | `puente_ipc.rs`, `contratos.md` | MG-00 | — | `cargo test` |
@@ -93,7 +93,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | L4-01 | Área de avisos y los cuatro avisos (conflicto D7) | M (L si gana D7) | MB-06 (`:292`); `CONSISTENCIA.md:245-264` | `ui/Aviso`, `tokens.css` | C3-04, TK-05 | V-04 | Módulo; geometría |
+| [x] | L4-01 | Área de avisos y los cuatro avisos (conflicto D7) | M (L si gana D7) | MB-06 (`:292`); `CONSISTENCIA.md:245-264` | `ui/Aviso`, `tokens.css` | C3-04, TK-05 | V-04 | Módulo; geometría |
 | [x] | L4-02 | Botón | M | MB-10 (`:407`) | `ui/Boton/Boton.tsx` | TK-01 | — | Módulo; geometría |
 | [x] | L4-03 | CampoTexto | M | MB-11 (`:448`) | `ui/CampoTexto` | TK-01 | — | Módulo; geometría |
 | [x] | L4-04 | Interruptor | S | MB-13 (`:495`) | `ui/Interruptor` | TK-01 | — | Módulo; geometría |
@@ -107,7 +107,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | L4-12 | Menús, miga, nombre emergente, EstadoVacio | M | MB-18 (`:575`), MB-19 (`:590`), MB-20 (`:596`), MB-21 (`:611`), MB-25 (`:724`) | `ui/` | TK-01 | — | Módulo |
 | [x] | L4-13 | Revisar «No se construye» y la tabla de geometría | S | `SPEC_Marco…:791`, `:803` | solo lectura; anota en `DECISIONES.md` | F6-02 | — | Confirma que no se construye nada fuera de CA/ET/RD/Figma |
 | [x] | AN-01 | Hook `useSalidaAnimada`, ventanas y menús | M | `ANIMACIONES.md` A-01..A-04, regla 13 | `ui/movimiento/useSalidaAnimada.ts` (nuevo) | TK-06 | V-04 | F6-04a; pruebas ajustadas de VentanaEmergente, MenuDeAcciones, Confirmacion |
-| [ ] | AN-02 | Avisos: entra, sale, pausa | M | A-05..A-07 | `ui/MensajeResultado` | AN-01, C3-04 | V-04 | F6-04a; MensajeResultado |
+| [x] | AN-02 | Avisos: entra, sale, pausa | M | A-05..A-07 | `ui/MensajeResultado` | AN-01, C3-04 | V-04 | F6-04a; MensajeResultado |
 | [x] | AN-03 | Hover, foco y pulsado de controles | M | A-05b, A-05c, A-23, A-25..A-29 | `tokens.css`, `marco.css`, `kanban.css` | TK-06 | — | F6-04a |
 | [ ] | AN-04 | Pantallas, panel de Windi, barra lateral | M | A-08..A-12 | `ventana_principal/` | AN-01 | V-06 | F6-04a; geometría |
 | [x] | AN-05 | Arrastre y asentamiento (widgets y tarjetas) | M | A-13..A-19 | `edicion/`, `screens/kanban/` | TK-06 | V-05 (`card_move`) | F6-04a |
