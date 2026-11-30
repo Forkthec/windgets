@@ -169,9 +169,9 @@ export function Labels() {
         />
       )}
       {porEliminar && (
-        // M-10 o M-14. DUDA: HE-08-HU04 las ventanas no definen título. Valor usado: «Eliminar».
+        // M-10 o M-14 (PL-14).
         <Confirmacion
-          titulo="Eliminar"
+          titulo="Eliminar etiqueta"
           destructiva
           texto={porEliminar.texto}
           opcionPrincipal="Confirmar"

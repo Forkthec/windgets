@@ -55,7 +55,7 @@ describe('HE-09-HU06 · Eliminar las columnas creadas', () => {
   it('HE-09-HU06-CA01 · Confirmar la eliminación de una columna sin tarjetas', async () => {
     const { nucleo, ventana } = await pedirEliminar(await abrirTablero(0));
     expect(
-      within(ventana).getByText('¿Deseas eliminar la columna “Revisión”? Esta acción no se puede deshacer.'),
+      within(ventana).getByText('¿Deseas eliminar la columna «Revisión»? Esta acción no se puede deshacer.'),
     ).toBeTruthy();
     expect(within(ventana).getByRole('button', { name: 'Cancelar' })).toBeTruthy();
     expect(llamadasA(nucleo, 'column_delete')).toEqual([]);
@@ -72,7 +72,7 @@ describe('HE-09-HU06 · Eliminar las columnas creadas', () => {
     const { ventana } = await pedirEliminar(await abrirTablero(3));
     expect(
       within(ventana).getByText(
-        'La columna “Revisión” tiene 3 tarjetas. Se moverán a “Por hacer”. ¿Deseas continuar?',
+        'La columna «Revisión» tiene 3 tarjetas. Se moverán a «Por hacer». ¿Deseas continuar?',
       ),
     ).toBeTruthy();
   });
@@ -118,7 +118,7 @@ describe('HE-09-HU06 · Eliminar las columnas creadas', () => {
     const { ventana } = await pedirEliminar(await abrirTablero(3, 'Prioridades'));
     expect(
       within(ventana).getByText(
-        'La columna “Revisión” tiene 3 tarjetas. Se moverán a “Prioridades”. ¿Deseas continuar?',
+        'La columna «Revisión» tiene 3 tarjetas. Se moverán a «Prioridades». ¿Deseas continuar?',
       ),
     ).toBeTruthy();
   });

@@ -4,7 +4,7 @@ import type { CardDetail } from '@/types';
 import textos from '@/types/messages.es.json';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
-import { useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
+import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
 import { textoDelError } from '@/ipc/textoDelError';
 
 // M-08 Confirmación de eliminar una tarjeta (HE-07-HU05-ET01, ET02): ventana emergente sobre el Detalle de
@@ -27,21 +27,22 @@ export function ConfirmarEliminacion({
   alNoExistir,
 }: ConfirmarEliminacionProps) {
   const { invocar } = useNucleo();
-  const mostrarError = useMostrarError();
+  const mostrar = useMensajeDeResultado();
   const eliminar = useCallback(async () => {
     const r = await invocar('card_delete', { id: tarjeta.id });
     if (r.ok) alEliminar(r.result_message?.message ?? textos.TARJETA_ELIMINADA);
     else if (r.error.code === 'card.not_found') alNoExistir(textoDelError(r.error));
-    else mostrarError(r.error);
-  }, [alEliminar, alNoExistir, invocar, mostrarError, tarjeta.id]);
+    // PL-14: otro fallo dice que la tarjeta no se eliminó.
+    else if (r.error.code !== 'session.expired') mostrar(textos.TARJETA_NO_ELIMINADA, 'error');
+  }, [alEliminar, alNoExistir, invocar, mostrar, tarjeta.id]);
   const { ejecutar } = useEnvioUnico(eliminar);
   return (
-    // DUDA: HE-07-HU05 el título de la ventana de confirmación no está definido; se usa «Eliminar».
+    // PL-14 (M-08): título, comillas « » (G8) y botón de la huella 204-25533.
     <Confirmacion
-      titulo="Eliminar"
+      titulo="Eliminar tarjeta"
       destructiva
-      texto={`¿Deseas eliminar la tarjeta “${tarjeta.title}”? Esta acción no se puede deshacer.`}
-      opcionPrincipal="Confirmar"
+      texto={`¿Deseas eliminar la tarjeta «${tarjeta.title}»? Esta acción no se puede deshacer.`}
+      opcionPrincipal="Eliminar tarjeta"
       alConfirmar={() => void ejecutar()}
       alCancelar={alCancelar}
     />
