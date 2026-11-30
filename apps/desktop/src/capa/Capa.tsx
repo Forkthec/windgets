@@ -4,7 +4,7 @@ import { escuchar as escucharNucleo, type Escuchar } from '@/ipc/eventos';
 import { escucharArrastreReenviado, type EscucharArrastre } from '@/ipc/arrastreReenviado';
 import { desplazarConLaRueda, escucharRuedaReenviada, type EscucharRueda } from '@/ipc/ruedaReenviada';
 import { urlDeArchivo } from '@/ipc/archivos';
-import { desenfoque, velo } from './ajustesDeImagen';
+import { desenfoque, formaDelWidget, velo } from './ajustesDeImagen';
 import { Reloj } from './Reloj';
 import { TareasDelDia } from './TareasDelDia';
 import { WidgetCalendario } from './WidgetCalendario';
@@ -263,7 +263,11 @@ export function Capa({
           className="wg-widget"
           data-widget-id={w.widget_id}
           data-interactivo={INTERACTIVOS.includes(w.type)}
-          style={{ position: 'absolute', ...aEscala(w, monitorPrincipal(pintado.estado.monitors)) }}
+          style={{
+            position: 'absolute',
+            ...aEscala(w, monitorPrincipal(pintado.estado.monitors)),
+            ...formaDelWidget(pintado.estado.applied.widget_shape, pintado.estado.applied.widget_shadow),
+          }}
         >
           {w.type === 'clock' && <Reloj invocar={invocar} escuchar={escuchar} />}
           {w.type === 'daily_tasks' && <TareasDelDia invocar={invocar} escuchar={escuchar} />}

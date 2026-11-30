@@ -20,6 +20,7 @@ import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { Segmentado } from '@/ui/Segmentado/Segmentado';
 import { Selector } from '@/ui/Selector/Selector';
+import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useGuardiaDeSalida, useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { AjusteDelFondo } from './AjusteDelFondo';
 import { Colores, type CampoDeColor } from './Colores';
@@ -59,6 +60,12 @@ const miniaturaDelCatalogo = (ruta: string | undefined) => (ruta ? urlDeArchivo(
 /** PW-07: los pasos decididos de «Oscurecer» (tope 60 %) y de «Desenfocar». */
 const PASOS_DE_OSCURECER = [0, 15, 30, 45, 60].map((n) => ({ valor: String(n), texto: `${n} %` }));
 const PASOS_DE_DESENFOCAR = [0, 2, 4].map((n) => ({ valor: String(n), texto: `${n} px` }));
+
+const FORMAS = [
+  { valor: 'rectas', texto: 'Rectas' },
+  { valor: 'suaves', texto: 'Suaves' },
+  { valor: 'redondas', texto: 'Redondas' },
+] as const;
 
 export function Personalization() {
   const { invocar, escuchar } = useNucleo();
@@ -407,13 +414,7 @@ export function Personalization() {
             </div>
             <PasosDePersonalizacion actual={paso} alElegir={setPaso} />
           </div>
-          {/* PW-01: el paso 4 es la lista de widgets, dentro del mismo contenedor. */}
-          {paso === 4 && (
-            <div className="wg-wallpaper__widgets">
-              <Widgets incrustado />
-            </div>
-          )}
-          <div className="wg-wallpaper__cuerpo" hidden={paso === 4}>
+          <div className="wg-wallpaper__cuerpo">
             {/* RD-44 (91:1647, 91:1648, 91:1670): «Vista previa de <tema>» y el monitor con su pie. */}
             <div className="wg-wallpaper__previa">
               <div className="wg-wallpaper__previa-cabecera">
@@ -617,6 +618,24 @@ export function Personalization() {
                         }
                       />
                     )}
+                    {nombre === 'Forma de los widgets' && (
+                      // PW-13 (203:10717): se guarda con el tema (IPC-THEME-05, S13); la vista previa cambia en vivo.
+                      <>
+                        <Segmentado
+                          etiqueta="Esquinas"
+                          testId="forma-esquinas"
+                          opciones={FORMAS}
+                          valor={borrador.content.widget_shape}
+                          alCambiar={(forma) => void cambiar({ widget_shape: forma })}
+                        />
+                        <Interruptor
+                          etiqueta="Sombra"
+                          testId="forma-sombra"
+                          activo={borrador.content.widget_shadow}
+                          alCambiar={(sombra) => void cambiar({ widget_shadow: sombra })}
+                        />
+                      </>
+                    )}
                     {nombre === 'Paletas' && (
                       <Paletas
                         paletas={paletas}
@@ -630,6 +649,12 @@ export function Personalization() {
               ))}
             </div>
           </div>
+          {/* PW-01: el paso 4 es la lista de widgets, dentro del mismo contenedor. */}
+          {paso === 4 && (
+            <div className="wg-wallpaper__widgets">
+              <Widgets incrustado />
+            </div>
+          )}
           {/* RD-46 (91:1711 «Acciones del tema»): el estado a la izquierda y las acciones a la derecha. */}
           <div className="wg-wallpaper__acciones">
             <p id="wg-wallpaper-estado" className="wg-wallpaper__estado" aria-live="polite">

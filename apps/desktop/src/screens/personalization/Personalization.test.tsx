@@ -1455,7 +1455,9 @@ describe('Rediseño · Personalización del wallpaper (P32)', () => {
       fireEvent.click(screen.getByRole('button', { name: '4 Widgets' }));
     });
     expect(screen.getByRole('button', { name: 'Aplicar' })).toBeTruthy();
-    expect(screen.queryByRole('region', { name: 'Vista previa del escritorio' })).toBeNull();
+    // PW-13: el paso 4 conserva la vista previa, con la forma de los widgets y su lista.
+    expect(screen.getByRole('region', { name: 'Vista previa del escritorio' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Forma de los widgets' })).toBeTruthy();
   });
   it('RD-46 · La barra dice si hay cambios y el motivo de «Aplicar»', async () => {
     await abrir();
@@ -1579,5 +1581,23 @@ describe('PW-03 · El campo del nombre de un tema', () => {
     fireEvent.keyDown(within(ventana).getByRole('textbox', { name: 'Nombre' }), { key: 'Enter' });
     expect(within(ventana).getByText('Escribe un nombre para el tema.')).toBeTruthy();
     expect(within(ventana).queryByText('Escribe de 1 a 40 caracteres.')).toBeNull();
+  });
+});
+
+describe('PW-13 · Forma y sombra de los widgets', () => {
+  it('elegir las esquinas y la sombra las guarda en el tema en edición', async () => {
+    const nucleo = await abrir();
+    fireEvent.click(screen.getByTestId('personalizacion-paso-4'));
+    const seccion = screen.getByRole('region', { name: 'Forma de los widgets' });
+    await act(async () => {
+      fireEvent.click(within(seccion).getByRole('radio', { name: 'Redondas' }));
+    });
+    await act(async () => {
+      fireEvent.click(within(seccion).getByRole('switch'));
+    });
+    expect(llamadasA(nucleo, 'theme_draft_update')).toEqual([
+      { patch: { widget_shape: 'redondas' } },
+      { patch: { widget_shadow: true } },
+    ]);
   });
 });

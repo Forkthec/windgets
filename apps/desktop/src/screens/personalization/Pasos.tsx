@@ -8,12 +8,12 @@ export type Paso = 1 | 2 | 3 | 4;
 const NOMBRES: Record<Paso, string> = { 1: 'Tema', 2: 'Fondo', 3: 'Colores y tipografía', 4: 'Widgets' };
 const PASOS: Paso[] = [1, 2, 3, 4];
 
-/** Las secciones que muestra el panel de cada paso; el 4 muestra la lista de widgets. */
+/** Las secciones que muestra el panel de cada paso; el 4 lleva además la lista de widgets. */
 export const SECCIONES_DEL_PASO = {
   1: ['Mis temas', 'Plantillas'],
   2: ['Imagen de fondo'],
   3: ['Colores', 'Tipografía', 'Paletas'],
-  4: [],
+  4: ['Forma de los widgets'],
 } as const;
 
 export interface PasosDePersonalizacionProps {

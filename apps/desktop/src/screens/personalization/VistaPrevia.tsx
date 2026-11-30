@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { desenfoque, velo } from '@/capa/ajustesDeImagen';
+import { desenfoque, formaDelWidget, velo } from '@/capa/ajustesDeImagen';
 import { NOMBRE_DEL_WIDGET } from '@/capa/Capa';
 import type { Monitor, ThemeContent, WidgetRect } from '@/types';
 import { tokensDeLosColores } from '@/ui/tema/derivar';
@@ -80,6 +80,7 @@ export function VistaPrevia({ contenido, imagen, fuente, tamano, widgets, monito
                 background: tokens.superficie,
                 color: tokens.tinta,
                 borderColor: tokens.borde,
+                ...formaDelWidget(contenido.widget_shape, contenido.widget_shadow),
               }}
             >
               {NOMBRE_DEL_WIDGET[w.type]}
