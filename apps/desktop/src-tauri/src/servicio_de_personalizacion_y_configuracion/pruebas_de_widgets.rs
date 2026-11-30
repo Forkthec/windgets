@@ -295,6 +295,23 @@ fn widget_set_active_de_un_widget_fuera_del_tema_aplicado_es_widget_not_found() 
     }
 }
 
+#[test]
+fn v05_sin_tema_aplicado_activar_un_widget_dice_el_motivo() {
+    let (base, servicio) = con_widgets_agregados();
+    bloquear(async {
+        sqlx::query("DELETE FROM applied_theme")
+            .execute(base.pool().await.unwrap())
+            .await
+            .unwrap();
+    });
+    let error = activar(&base, &servicio, TEXTO, false).unwrap_err();
+    assert_eq!(error.code, ErrorCode::ThemeNotFound);
+    assert_eq!(
+        error.message,
+        "Aún no hay un tema aplicado. Aplica un tema en Personalización e intenta de nuevo."
+    );
+}
+
 fn catalogo(base: &BaseLocal, servicio: &ServicioDePersonalizacion) -> crate::tipos::WidgetCatalog {
     bloquear(servicio.catalogo_de_widgets(base, USUARIO)).unwrap()
 }

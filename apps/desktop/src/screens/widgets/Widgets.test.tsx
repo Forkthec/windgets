@@ -199,7 +199,7 @@ describe('HE-04-HU01 · Widgets', () => {
   it('HE-04-HU01-CA02 · Consultar la lista de widgets', async () => {
     await abrir([...POR_DEFECTO, ...AGREGADOS]);
     expect(screen.getByRole('button', { name: 'Agregar widget' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Editar escritorio' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Organizar widgets' })).toBeTruthy();
     const [reloj, clima, texto, noticias] = [fila(0), fila(4), fila(5), fila(6)];
     // ET02: primero los por defecto y luego los agregados; ET03: nombre, tipo, dato, interruptor y opciones.
     // docs/rediseno.md RD-35 (Figma 81:115, 81:127): debajo del nombre, «Widget por defecto» o el dato que lo
@@ -223,10 +223,10 @@ describe('HE-04-HU01 · Widgets', () => {
     expect(within(noticias).queryByRole('button', { name: 'Configurar' })).toBeNull();
   });
 
-  it('RD-35 · «Eliminar» como texto y el motivo como descripción accesible', async () => {
+  it('PW-10 · «Eliminar» como papelera y el motivo como descripción accesible', async () => {
     await abrir([...POR_DEFECTO, ...AGREGADOS]);
     const eliminar = within(fila(0)).getByRole('button', { name: 'Eliminar' });
-    expect(eliminar.classList.contains('wg-enlace-texto')).toBe(true);
+    expect(eliminar.classList.contains('wg-boton--icono')).toBe(true);
     const motivo = 'Los widgets por defecto no se pueden eliminar. Puedes desactivarlos.';
     expect(document.getElementById(eliminar.getAttribute('aria-describedby') ?? '')?.textContent).toBe(
       motivo,
@@ -493,10 +493,10 @@ describe('HE-05 · Pantalla de edición desde Widgets', () => {
       for (const alRecibir of resultados) alRecibir({ code: 'layout_edit_save', message: mensaje });
     });
 
-  it('HE-05-HU01-CA01 · «Editar escritorio» abre la pantalla de edición', async () => {
+  it('HE-05-HU01-CA01 · «Organizar widgets» abre la pantalla de edición', async () => {
     const nucleo = await abrir(POR_DEFECTO);
     // ET05: la opción está en la pantalla Widgets; el Núcleo oculta esta ventana y abre la de edición.
-    fireEvent.click(screen.getByRole('button', { name: 'Editar escritorio' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Organizar widgets' }));
     await waitFor(() => expect(llamadasA(nucleo, 'layout_edit_open')).toEqual([{}]));
   });
 
@@ -924,9 +924,9 @@ describe('rediseno_final_backend.md §3.2 · Lista de widgets', () => {
     await abrirPantalla('widgets', 'Widgets', Widgets, [], (n) => {
       n.responder('widget_list', () => ({ ok: false, error: { code: 'internal.unexpected', message: '' } }));
     });
-    expect((await screen.findByRole('alert')).textContent).toBe(
-      'No pudimos completar la operación. Intenta de nuevo más tarde.',
-    );
+    expect((await screen.findByRole('alert')).textContent).toBe('No se pudieron cargar los widgets.');
+    // G1j: con «Reintentar» se vuelve a leer la lista.
+    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeTruthy();
   });
 });
 
@@ -934,11 +934,11 @@ describe('RD-83 · Widgets: ninguna acción falla en silencio', () => {
   const falla = () => ({ ok: false as const, error: { code: 'internal.unexpected' as const, message: '' } });
   const GENERICO = 'Ocurrió un error inesperado. Intenta de nuevo.';
 
-  it('RD-83 · «Editar escritorio» sin texto muestra el genérico', async () => {
+  it('RD-83 · «Organizar widgets» sin texto muestra el genérico', async () => {
     const nucleo = await abrir(POR_DEFECTO);
     nucleo.responder('layout_edit_open', falla);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Editar escritorio' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Organizar widgets' }));
     });
     expect(screen.getByRole('alert').textContent).toContain(GENERICO);
   });
