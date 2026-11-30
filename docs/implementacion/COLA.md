@@ -136,7 +136,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | PL-07 | Reportes con estados, rango y filtro de etiquetas | L | PL-07 (`:550`) | `Reports.tsx`, `SelectorRango.tsx`, `FiltroEtiquetas.tsx`, `EstadosTarjetas.tsx` | PL-03 | — | Prueba por CA; geometría |
 | [x] | PL-08 | Más reportes | L | PL-08 (`:676`) | `reports/` | PL-07 | — | Prueba por CA |
 | [x] | PL-09 | Etiquetas: esqueleto, avisos, globo y catálogo de 9 colores (D3, Q2) | M | PL-09 (`:726`); `label.limit_reached` | `Labels.tsx`, `etiquetas.css` | PL-08 | — | Aviso de máximo; aviso al editar una etiqueta borrada |
-| [ ] | PL-10 | Formularios de etiqueta y de columna | S | PL-10 (`:768`) | formularios | PL-09 | — | Prueba por CA |
+| [x] | PL-10 | Formularios de etiqueta y de columna | S | PL-10 (`:768`) | formularios | PL-09 | — | Prueba por CA |
 | [ ] | PL-11 | Formulario de tarjeta; rutas R09 y R13 | M | PL-11 (`:839`); `ERRORES_Y_PRUEBAS.md` R09 (`FormularioTarjeta.tsx:183-190`, `:200`), R13 (`FormularioTarjeta.tsx:285`; incluye `Widgets.tsx:58`) | `FormularioTarjeta.tsx` | PL-10, SEED-01 | — | Si `label_list` falla, aviso con código; sin texto de servicio, `service.unavailable`; petición real |
 | [ ] | PL-12 | Detalle de tarjeta y su estado sin datos | S | PL-12 (`:938`) | `screens/tarjeta/` | PL-11 | — | Prueba por CA |
 | [ ] | PL-13 | Mover a | M | PL-13 (`:975`; `card_move` `:1001`) | `MoverTarjeta` | PL-12 | V-05 (`card_move`) | Prueba por CA |
