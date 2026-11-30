@@ -391,3 +391,9 @@ body[data-sesion] .wg-wallpaper__acciones .wg-boton:not(.wg-boton--principal):no
   border-radius: 8px;
   font-size: 13px;
 }
+/* P131: la barra con «Cancelar cambios», «Guardar» y «Aplicar» queda a la vista aunque la pantalla se desplace. */
+.wg-wallpaper__acciones {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}

@@ -264,6 +264,38 @@ fn ca_he_02_hu12_ca11() {
 }
 
 #[test]
+fn p131_si_el_tema_llega_despues_de_abrir_la_vista_previa_aplicar_usa_el_real() {
+    for con_cambios in [false, true] {
+        let (base, servicio) = verano_con(|_| {});
+        // La vista previa quedó abierta en el tema provisional, de antes de la primera descarga.
+        let mut provisional = servicio.con_borrador(|b| b.clone()).unwrap();
+        provisional.theme_id = TEMA_INICIAL_VIRTUAL.to_string();
+        provisional.name = "Mi tema".into();
+        if con_cambios {
+            provisional.contenido.colors.primary = Hex("#123456".into());
+        } else {
+            provisional.guardado = provisional.contenido.clone();
+        }
+        servicio.con_borrador(|b| *b = Some(provisional));
+        aplicar_sin_guardar_lleva_directo(&base, &servicio);
+        let vista = bloquear(servicio.abrir_borrador(&base, USUARIO, None)).unwrap();
+        assert_ne!(vista.theme_id.0, TEMA_INICIAL_VIRTUAL);
+        assert_eq!(
+            vista.content.colors.primary.0 == "#123456",
+            con_cambios,
+            "{:?}",
+            vista.content.colors
+        );
+    }
+}
+
+/// Aplica la vista previa sin guardar y exige que no falle.
+fn aplicar_sin_guardar_lleva_directo(base: &BaseLocal, servicio: &ServicioDePersonalizacion) {
+    let r = aplicar(servicio, base, ApplyMode::ApplyWithoutSaving).unwrap();
+    assert_ne!(r.valor.theme_id.0, TEMA_INICIAL_VIRTUAL);
+}
+
+#[test]
 fn el_tema_inicial_virtual_se_crea_al_aplicar_sin_guardar_sus_cambios() {
     // DUDA HE-02-HU12: sin temas locales, el tema inicial se crea con lo guardado y la copia lleva la vista previa.
     let base = BaseLocal::en_memoria();

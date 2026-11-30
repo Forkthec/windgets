@@ -342,12 +342,6 @@ export function VentanaPrincipal({
     },
     [invocar],
   );
-  // docs/rediseno.md RD-42: Personalización del wallpaper ocupa la ventana sin el menú lateral (Figma 91:1638);
-  // «Personalización» en su encabezado vuelve al marco con el menú. Se reinicia al cambiar de pantalla.
-  const [marcoEnWallpaper, setMarcoEnWallpaper] = useState(false);
-  useEffect(() => setMarcoEnWallpaper(false), [pantalla]);
-  const pantallaCompleta = pantalla === 'personalization' && !marcoEnWallpaper;
-
   // HE-17-HU02-ET05 (D-156): cada pantalla que se abre queda como la última visitada en este computador.
   useEffect(() => {
     if (sesion === 'con_sesion') void invocar('app_set_last_screen', { screen: pantalla });
@@ -383,29 +377,7 @@ export function VentanaPrincipal({
   );
 
   let contenido = null;
-  if (sesion === 'con_sesion' && pantallaCompleta) {
-    const Pantalla = pantallas[pantalla];
-    contenido = (
-      // Figma 91:1639 «windgets», 91:1640 «Personalización» y 91:1641 «Sincronizado».
-      <div ref={fondo} className="wg-ventana-principal wg-ventana-principal--completa">
-        <header className="wg-cabecera-completa">
-          <span className="wg-cabecera-completa__marca">windgets</span>
-          <button
-            type="button"
-            className="wg-cabecera-completa__seccion"
-            aria-expanded="false"
-            onClick={() => setMarcoEnWallpaper(true)}
-          >
-            Personalización
-          </button>
-          <IndicadorSincronizacion />
-        </header>
-        <div className="wg-ventana-principal__completa">
-          {Pantalla ? <Pantalla /> : <PantallaSinConstruir nombre={TITULO_DE_PANTALLA[pantalla]} />}
-        </div>
-      </div>
-    );
-  } else if (sesion === 'con_sesion') {
+  if (sesion === 'con_sesion') {
     const Pantalla = pantallas[pantalla];
     contenido = (
       <div
@@ -436,8 +408,14 @@ export function VentanaPrincipal({
           />
         </div>
         <div className="wg-ventana-principal__principal" data-testid="marco-principal">
-          {/* RD-43: Personalización del wallpaper lleva su propio título y «Tema en edición». */}
-          {pantalla !== 'personalization' && <EncabezadoDePantalla pantalla={pantalla} />}
+          {/* RD-43: Personalización lleva su propio título; del encabezado solo le queda el indicador. */}
+          {pantalla === 'personalization' ? (
+            <div className="wg-solo-sincronizacion">
+              <IndicadorSincronizacion />
+            </div>
+          ) : (
+            <EncabezadoDePantalla pantalla={pantalla} />
+          )}
           {/* A-08 (AN-04): la clave cambia con la pantalla, así el contenido nuevo entra con su fundido. */}
           <div
             key={pantalla}
