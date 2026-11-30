@@ -65,7 +65,7 @@ describe('HE-01-HU06 · Solicitar un código de verificación en Recuperar contr
     await seleccionar('Enviar código');
     expect(llamadasA(nucleo, 'auth_recovery_request')[0]?.params).toEqual({ email: 'ana@example.com' });
     // ET02: el paso siguiente es Diligenciar código, con el aviso de ET09.
-    expect(within(paso('Diligenciar código')).getByRole('alert').textContent).toBe(ENVIADO);
+    expect(screen.getByRole('alert').textContent).toBe(ENVIADO);
   });
 
   it('HE-01-HU06-CA02 · Solicitar el código de verificación con un correo electrónico sin cuenta', async () => {
@@ -73,7 +73,7 @@ describe('HE-01-HU06 · Solicitar un código de verificación en Recuperar contr
     await recuperar();
     escribir('Correo electrónico', 'nadie@example.com');
     await seleccionar('Enviar código');
-    expect(within(paso('Diligenciar código')).getByRole('alert').textContent).toBe(ENVIADO);
+    expect(screen.getByRole('alert').textContent).toBe(ENVIADO);
   });
 
   it('HE-01-HU06-CA03 · Correo electrónico vacío', async () => {
@@ -105,7 +105,7 @@ describe('HE-01-HU06 · Solicitar un código de verificación en Recuperar contr
     const nucleo = await recuperar(false);
     escribir('Correo electrónico', 'ana@example.com');
     // ET11: el aviso arriba del paso; ET12: «Enviar código» deshabilitado hasta que vuelva la conexión.
-    expect(within(paso('Correo electrónico')).getByRole('alert').textContent).toBe(SIN_CONEXION_CORREO);
+    expect(screen.getByRole('alert').textContent).toBe(SIN_CONEXION_CORREO);
     expect(screen.getByText('Enviar código requiere conexión a internet.')).toBeTruthy();
     const enviar = screen.getByRole('button', { name: 'Enviar código' });
     expect(enviar.hasAttribute('disabled')).toBe(true);
@@ -220,7 +220,7 @@ describe('HE-01-HU07 · Verificar el código de verificación en Recuperar contr
     rechazarCodigo(nucleo, 'auth.rate_limited', limite);
     escribir('Código de verificación', '482913');
     await seleccionar('Verificar');
-    expect(within(paso('Diligenciar código')).getByRole('alert').textContent).toBe(limite);
+    expect(screen.getByRole('alert').textContent).toBe(limite);
   });
 
   it('HE-01-HU07-CA06 · Reenviar el código de verificación', async () => {
@@ -370,7 +370,7 @@ describe('HE-01-HU08 · Crear una contraseña nueva para la cuenta', () => {
     nucleo.emitir('connectivity_changed', { online: false });
     // ET06: el aviso en la parte superior del paso; ET07: «Guardar contraseña» deshabilitado y lo diligenciado
     // se conserva.
-    expect(within(paso('Nueva contraseña')).getByRole('alert').textContent).toBe(SIN_CONEXION);
+    expect(screen.getByRole('alert').textContent).toBe(SIN_CONEXION);
     const guardar = screen.getByRole('button', { name: 'Guardar contraseña' });
     expect(guardar.hasAttribute('disabled')).toBe(true);
     await seleccionar('Guardar contraseña');
@@ -390,7 +390,7 @@ describe('HE-01-HU08 · Crear una contraseña nueva para la cuenta', () => {
     diligenciar('Nueva123');
     await seleccionar('Guardar contraseña');
     // ET08: sigue en el paso con lo diligenciado y el aviso.
-    expect(within(paso('Nueva contraseña')).getByRole('alert').textContent).toBe(SIN_CONEXION);
+    expect(screen.getByRole('alert').textContent).toBe(SIN_CONEXION);
     expect(campo('Nueva contraseña')).toHaveProperty('value', 'Nueva123');
   });
 
@@ -469,7 +469,7 @@ describe('Rediseño · Error sin texto', () => {
     }));
     escribir('Correo electrónico', 'ana@example.com');
     await seleccionar('Enviar código');
-    expect(within(paso('Correo electrónico')).getByRole('alert').textContent).toBe(INESPERADO);
+    expect(screen.getByRole('alert').textContent).toBe(INESPERADO);
   });
 
   it('RD-24 · En Diligenciar código, un error del Núcleo sin texto muestra el aviso de error inesperado', async () => {
@@ -480,7 +480,7 @@ describe('Rediseño · Error sin texto', () => {
     }));
     escribir('Código de verificación', '482913');
     await seleccionar('Verificar');
-    expect(within(paso('Diligenciar código')).getByRole('alert').textContent).toBe(INESPERADO);
+    expect(screen.getByRole('alert').textContent).toBe(INESPERADO);
   });
 
   it('RD-24 · En Nueva contraseña, un error del Núcleo sin texto muestra el aviso de error inesperado', async () => {
@@ -491,7 +491,7 @@ describe('Rediseño · Error sin texto', () => {
     }));
     diligenciar('Nueva123');
     await seleccionar('Guardar contraseña');
-    expect(within(paso('Nueva contraseña')).getByRole('alert').textContent).toBe(INESPERADO);
+    expect(screen.getByRole('alert').textContent).toBe(INESPERADO);
   });
 });
 

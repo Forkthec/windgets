@@ -3,6 +3,7 @@ import { useEnvioUnico } from '@/reglas/envio';
 import { estaVacio, useMensajesDeCampo } from '@/reglas/formulario';
 import type { AppError } from '@/types';
 import { Aviso } from '@/ui/Aviso/Aviso';
+import { PildoraDeError } from '../cuenta/PildoraDeError';
 import { Boton } from '@/ui/Boton/Boton';
 import { CampoTexto } from '@/ui/CampoTexto/CampoTexto';
 import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
@@ -96,7 +97,7 @@ export function VerificarCorreo({ reenvioDisponible, alRegresar }: VerificarCorr
     >
       {/* ET14: sin conexión, el aviso va en la parte superior del paso. */}
       {!enLinea && <Aviso texto={TEXTOS.SIN_CONEXION_REGISTRO} />}
-      {aviso && enLinea && <Aviso texto={aviso} />}
+      {aviso && enLinea && <PildoraDeError alCerrar={() => setAviso(null)}>{aviso}</PildoraDeError>}
       <form
         className="wg-formulario"
         noValidate
@@ -108,6 +109,7 @@ export function VerificarCorreo({ reenvioDisponible, alRegresar }: VerificarCorr
         <CampoTexto
           id={campos.ids.code}
           etiqueta="Código de verificación"
+          testId="verificar-codigo"
           inputMode="numeric"
           autoComplete="one-time-code"
           valor={codigo}
@@ -119,7 +121,12 @@ export function VerificarCorreo({ reenvioDisponible, alRegresar }: VerificarCorr
         />
         {/* docs/rediseno.md RD-17, RD-18: «Regresar» junto a «Verificar»; debajo, «Reenviar código». */}
         <AccionesDelPaso motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Verificar')}>
-          <Boton principal type="submit" disabled={!enLinea || envioVerificar.enCurso}>
+          <Boton
+            principal
+            type="submit"
+            disabled={!enLinea || envioVerificar.enCurso}
+            data-testid="verificar-confirmar"
+          >
             Verificar
           </Boton>
         </AccionesDelPaso>
