@@ -77,7 +77,9 @@ describe('RD-83 · Errores sin texto, pantalla por pantalla', () => {
     fallar(nucleo, 'card_move');
     await pulsar(await screen.findByRole('button', { name: 'Acciones de Informe' }));
     await pulsar(screen.getByRole('menuitem', { name: 'Mover a' }));
-    await pulsar(screen.getByRole('menuitemradio', { name: 'Hecho' }));
+    const columna = screen.getByRole('combobox', { name: 'Columna' }) as HTMLSelectElement;
+    fireEvent.change(columna, { target: { value: columna.options[2]?.value } });
+    await pulsar(boton('Guardar'));
     await veElErrorGenerico();
   });
 

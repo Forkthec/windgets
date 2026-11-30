@@ -508,7 +508,7 @@ textarea.wg-campo__entrada {
   width: 420px;
   padding-inline: 23px;
 }
-.wg-emergente.wg-formulario-catalogo input.wg-campo__entrada:not([type='radio']) {
+.wg-emergente.wg-formulario-catalogo :is(input, select).wg-campo__entrada:not([type='radio']) {
   width: 100%;
   height: 34px;
   min-height: 34px;

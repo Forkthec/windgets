@@ -37,7 +37,7 @@ import { FormularioColumna } from './FormularioColumna';
 import { useNucleo, useParametrosDeNavegacion } from '@/ventana_principal/VentanaPrincipal';
 import { IndicadorDeEstado, estadoDeTarjeta } from '../tarjeta/EstadoDeTarjeta';
 import { fechaCorta, fechaIso, hoy } from '../tarjeta/fechas';
-import { opcionesDeMoverA } from '../tarjeta/MoverA';
+import { VentanaMoverA } from '../tarjeta/VentanaMoverA';
 import { NOMBRE_DE_PRIORIDAD, NOMBRE_DE_TIPO } from '../tarjeta/nombres';
 import './kanban.css';
 import { Boton } from '@/ui/Boton/Boton';
@@ -54,12 +54,12 @@ import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 
 /** Acciones del tablero que usan las tarjetas y las columnas. */
 interface AccionesDelTablero {
-  columnas: readonly Column[];
   alAbrir: (id: string) => void;
   /** «Editar» y «Eliminar» del botón de acciones «⋮» de una tarjeta (HE-07-HU04-ET22). */
   alEditarTarjeta: (id: string) => void;
   alEliminarTarjeta: (id: string) => void;
-  alMover: (movimiento: CardMoveParams) => void;
+  /** «Mover a» del «⋮» de una tarjeta (PL-13). */
+  alMoverA: (tarjeta: Card) => void;
   /** HE-09-HU07: la vista de las tarjetas y las etiquetas para mostrar sus nombres en la vista expandida. */
   vista: PreferenceBoardCardView;
   etiquetas: readonly Label[];
@@ -244,7 +244,7 @@ function CopiaDeTarjeta({
 
 /** Lo que muestra una tarjeta, en su lista y en su copia. */
 function ContenidoDeTarjeta({ tarjeta }: { tarjeta: Card }) {
-  const { columnas, alAbrir, alEditarTarjeta, alEliminarTarjeta, alMover, vista, etiquetas } = useTablero();
+  const { alAbrir, alEditarTarjeta, alEliminarTarjeta, alMoverA, vista, etiquetas } = useTablero();
   const expandida = vista === 'expanded';
   const suyas = tarjeta.label_ids.flatMap((id) => etiquetas.find((e) => e.id === id) ?? []);
   const estado = estadoDeTarjeta(tarjeta);
@@ -297,17 +297,12 @@ function ContenidoDeTarjeta({ tarjeta }: { tarjeta: Card }) {
       )}
       {bloque && <span className="wg-kanban__bloque">{bloque}</span>}
       {/* HE-07-HU04-ET22 (RT-02-ET10): Editar, Mover a y Eliminar en el «⋮» de la tarjeta. «Mover a» es la
-          alternativa sin drag-and-drop (HE-09-HU02-ET10). */}
+          alternativa sin drag-and-drop (HE-09-HU02-ET10) y abre su ventana (PL-13). */}
       <MenuDeAcciones
         nombre={tarjeta.title}
         opciones={[
           { etiqueta: 'Editar', alElegir: () => alEditarTarjeta(tarjeta.id) },
-          {
-            etiqueta: 'Mover a',
-            submenu: opcionesDeMoverA(columnas, tarjeta.column_id, (columna) =>
-              alMover({ card_id: tarjeta.id, column_id: columna, placement: { kind: 'end' } }),
-            ),
-          },
+          { etiqueta: 'Mover a', alElegir: () => alMoverA(tarjeta) },
           // HE-07-HU03-CA05: el detalle también se abre desde el menú.
           { etiqueta: 'Vista detallada', alElegir: () => alAbrir(tarjeta.id) },
           { etiqueta: 'Eliminar', alElegir: () => alEliminarTarjeta(tarjeta.id) },
@@ -414,6 +409,8 @@ export function Kanban() {
   const [formularioColumna, setFormularioColumna] = useState<{ columna: Column | null } | null>(null);
   // HE-09-HU06: la columna que se va a eliminar con el texto de su confirmación (M-09 o M-13).
   const [porEliminar, setPorEliminar] = useState<{ columna: Column; texto: string } | null>(null);
+  // PL-13: la tarjeta que se va a mover desde «Mover a».
+  const [moviendo, setMoviendo] = useState<Card | null>(null);
 
   // La última lectura falló (parte 8): se queda lo que se veía y se ofrece «Reintentar».
   const [fallo, setFallo] = useState(false);
@@ -643,11 +640,10 @@ export function Kanban() {
   const { abrirNueva } = tarjetas;
   const acciones = useMemo<AccionesDelTablero>(
     () => ({
-      columnas: columnas?.map((c) => c.column) ?? [],
       alAbrir: abrirDetalle,
       alEditarTarjeta: abrirEdicion,
       alEliminarTarjeta: abrirEliminacion,
-      alMover: (m) => void mover(m),
+      alMoverA: setMoviendo,
       vista,
       etiquetas,
       recienArrastrada,
@@ -660,10 +656,8 @@ export function Kanban() {
       abrirEdicion,
       abrirEliminacion,
       abrirNueva,
-      columnas,
       enElAire,
       etiquetas,
-      mover,
       recienArrastrada,
       retenida,
       vista,
@@ -826,6 +820,17 @@ export function Kanban() {
             )}
           </DndContext>
         </ContextoDelTablero.Provider>
+      )}
+      {moviendo && (
+        <VentanaMoverA
+          columnas={columnas?.map((c) => c.column) ?? []}
+          actual={moviendo.column_id}
+          alCancelar={() => setMoviendo(null)}
+          alGuardar={(columna) => {
+            setMoviendo(null);
+            void mover({ card_id: moviendo.id, column_id: columna, placement: { kind: 'end' } });
+          }}
+        />
       )}
       {tarjetas.ventanas}
       {porEliminar && (
