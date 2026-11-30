@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 00:32 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el lunes 30-nov-2026, 00:42 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P88. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -10,7 +10,7 @@ cualquier apunte**.
 
 - `main` en `f65e560`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-102-nombres` con PW-03, PW-04, PR contra `main`. Si sigue abierto, su CI manda.
+- En curso: rama `paso-103-paneles` con , PR contra `main`. Si sigue abierto, su CI manda.
 - `COLA.md`: 107 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
@@ -58,6 +58,7 @@ cualquier apunte**.
 | P100 | PW-07 | Fondo con «Oscurecer» y «Desenfocar», pintados en la vista previa y en el escritorio | RD-167 |
 | P101 | PW-02, PW-05 | «Mis temas» dentro del paso 1 y barra «Cancelar cambios», «Guardar» y «Aplicar» con su estado | RD-168 |
 | P102 | PW-03, PW-04 | Ayuda y errores del nombre de un tema, y los avisos de máximo y de mismas propiedades como advertencia | RD-169 |
+| P103 |  | Esquinas y sombra de los widgets en Personalización, en la vista previa y en el escritorio (PW-13 sigue abierta) | RD-170 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
