@@ -286,6 +286,14 @@ Aprobadas por Paula el 2026-11-22. Valen para toda pantalla que se construya o c
 | RD-186 | 2026-11-30 | P123 | Recordatorio de Windows | S10 y EC-15r (reemplaza el alcance de RD-185 en la notificación). Con la ventana oculta o sin foco, al empezar el bloque de una tarjeta sale una notificación de Windows con «Abrir» (muestra el detalle) y «Marcar como completada»; con la ventana a la vista, el aviso de la aplicación. Si Windows las tiene desactivadas, aviso `NOTIFICACIONES_BLOQUEADAS` una vez por sesión. Con la aplicación cerrada con «Salir» no hay recordatorio | RD-174 (solo aviso en la aplicación) | `cargo test` `ec15_*` y `s10_*`; Vitest `AvisoDeRecordatorio.test.tsx` |
 | RD-187 | 2026-11-30 | P124 | Instalador | IN-00 a IN-04 y AN-08 (reemplaza el alcance de RD-185 en el instalador). «Opciones de instalación» muestra la carpeta y el espacio disponible y requerido en una línea; la instalación se titula «Instalando Windgets» con «Instalando… N %» por etapas; avisos para espacio no medible (R29), aplicación que no abre (R28) y reversión incompleta (R27). Se mantienen la casilla, los diálogos de Windows y la barra nativa sin transiciones (S17, D-194, I-13) | CD-02-HU01-ET01 (título y líneas de espacio) y CA03 (título del paso en curso) | `installer/pruebas` en el flujo `instalador` |
 
+## RD-189 · Centrado de Inicio de sesión y Registro
+
+2026-11-30 · P128 · Solicitud del usuario sobre las capturas de pantalla completa.
+
+Inicio de sesión y Registro centran horizontalmente el conjunto de Windi y la nota. La cabecera se alinea con el ancho de esa composición. El espacio vertical disponible se reparte por encima y por debajo del cuerpo, con separación mínima de 40 px respecto de la cabecera y márgenes exteriores de 24 px. Cuando el contenido supera la altura disponible, la página permite desplazarse hasta todos los controles.
+
+La regla se limita a los dos nombres de pantalla en cuenta.css. Las medidas internas de los controles conservan su escala. Por debajo de 1000 px, la nota utiliza la disposición existente de una columna. Esta decisión sustituye las posiciones absolutas de la composición de los marcos 66-4 y 66-162 usadas por AC-ESC. Las pruebas comprueban centrado y accesibilidad del formulario a distintas alturas.
+
 ## Pendiente para la edición final
 
 Al cerrar el rediseño, reescribir con las decisiones de arriba:

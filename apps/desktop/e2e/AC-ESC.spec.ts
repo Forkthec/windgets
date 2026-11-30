@@ -36,29 +36,32 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('AC-ESC · Inicio de sesión (66-4)', async ({ page }) => {
-  await comparar(page, [
-    ['.wg-selector-modo', 739, 23, 150, 28],
-    ['.wg-globo', 196, 183.5, 239, 49],
-    ['.wg-cuenta__ilustracion', 139, 246, 356],
-    ['.wg-nota', 512.5, 92, 377],
-    ['.wg-nota__titulo', 544, 121, 313],
-    ['.wg-nota .wg-campo__entrada', 544.5, 218.5, 313, 36],
-    ['.wg-nota .wg-boton--principal', 544.5, 375.5, 313, 36],
-  ]);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(640);
-});
-
-test('AC-ESC · Registro (66-162)', async ({ page }) => {
-  await page.getByRole('link', { name: 'Regístrate' }).click();
-  await expect(page.getByRole('main', { name: 'Registro' })).toBeVisible();
-  await comparar(page, [
-    ['.wg-selector-modo', 716.5, 20.5, 132.5, 24],
-    ['.wg-globo', 240, 171.5, 160],
-    ['.wg-nota', 516.5, 64, 332.5],
-    ['.wg-nota .wg-campo__entrada', 544.5, 165, 276, 36],
-  ]);
-});
+for (const registro of [false, true]) {
+  test('RD-189 · composición centrada ' + (registro ? 'Registro' : 'Inicio'), async ({ page }) => {
+    if (registro) await page.getByRole('link', { name: 'Regístrate' }).click();
+    for (const viewport of [
+      { width: 1093, height: 640 },
+      { width: 1920, height: 1080 },
+      { width: 960, height: 600 },
+    ]) {
+      await page.setViewportSize(viewport);
+      const cuerpo = await medir(page, '.wg-cuenta__cuerpo');
+      const nota = await medir(page, '.wg-nota');
+      const cabecera = await medir(page, '.wg-cuenta__cabecera');
+      const izquierda = viewport.width < 1000 ? nota.x : (await medir(page, '.wg-cuenta__windi')).x;
+      expect(Math.abs((izquierda + nota.x + nota.width) / 2 - viewport.width / 2)).toBeLessThanOrEqual(2);
+      expect(nota.y).toBeGreaterThanOrEqual(cabecera.y + cabecera.height + 39);
+      if (viewport.height === 1080) {
+        const arriba = cuerpo.y - (cabecera.y + cabecera.height + 40);
+        const abajo = viewport.height - 24 - (cuerpo.y + cuerpo.height);
+        expect(Math.abs(arriba - abajo)).toBeLessThanOrEqual(2);
+      }
+      expect((await medir(page, '.wg-nota .wg-campo__entrada')).height).toBe(36);
+      await page.locator('.wg-nota .wg-boton--principal').scrollIntoViewIfNeeded();
+      await expect(page.locator('.wg-nota .wg-boton--principal')).toBeInViewport();
+    }
+  });
+}
 
 test('AC-ESC · Recuperar contraseña (84-22)', async ({ page }) => {
   await page.getByRole('link', { name: '¿Olvidaste tu contraseña?' }).click();
