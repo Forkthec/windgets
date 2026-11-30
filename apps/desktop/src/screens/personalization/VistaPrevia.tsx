@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { desenfoque, formaDelWidget, velo } from '@/capa/ajustesDeImagen';
 import { NOMBRE_DEL_WIDGET } from '@/capa/Capa';
 import type { Monitor, ThemeContent, WidgetRect } from '@/types';
 import { tokensDeLosColores } from '@/ui/tema/derivar';
@@ -31,18 +32,36 @@ export function VistaPrevia({ contenido, imagen, fuente, tamano, widgets, monito
     fuente: fuente ?? '',
     tamano,
   });
+  // PW-07: con desenfoque, la imagen va en su propia capa bajo los widgets.
+  const imagenAparte = !!imagen && contenido.background_blur_px > 0;
+  const velado = imagen ? velo(contenido.background_dim) : null;
   const estilo: CSSProperties = {
     background: colors.primary,
     color: colors.text,
     fontFamily: fuente,
     fontSize: tamano,
     // HE-02-HU03-ET05: la imagen se ajusta al escritorio sin deformarse.
-    ...(imagen
+    ...(imagen && !imagenAparte
       ? { backgroundImage: `url("${imagen}")`, backgroundSize: 'cover', backgroundPosition: 'center' }
       : {}),
   };
   return (
     <section aria-label="Vista previa del escritorio" className="wg-vista-previa" style={estilo}>
+      {imagenAparte && (
+        <div
+          data-testid="previa-imagen"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: `url("${imagen}")`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            ...desenfoque(contenido.background_blur_px),
+          }}
+        />
+      )}
+      {velado && <div data-testid="previa-oscurecer" aria-hidden="true" style={velado} />}
       {monitor &&
         widgets
           .filter((w) => w.is_active)
@@ -61,6 +80,7 @@ export function VistaPrevia({ contenido, imagen, fuente, tamano, widgets, monito
                 background: tokens.superficie,
                 color: tokens.tinta,
                 borderColor: tokens.borde,
+                ...formaDelWidget(contenido.widget_shape, contenido.widget_shadow),
               }}
             >
               {NOMBRE_DEL_WIDGET[w.type]}

@@ -40,7 +40,7 @@ las fases que faltan del plan hasta las pruebas finales contra los prototipos. L
      af1a38a (RD-106: pedir el descarte con datos escritos, en 6 formularios) y 50a7616 (RD-103: e2e del fondo bloqueado).
      Verificación verde, salvo windows, que falla por lib.exe ausente en el contenedor (problema del entorno). Revisa su CI
      y sus comentarios antes de nada.
-   - Inventario del Figma (fase 2): hechos F0 (variables, componentes y radios), F1, F2a, F2b, F3, F4a (con F4a2), F4b, F5, F6, F7 y F8: inventario COMPLETO,
+   - Inventario del Figma (fase 2): hechos F0 (variables, componentes y radios), F1, F2a, F2b, F3, F4a, F4b, F5, F6, F7 y F8: inventario COMPLETO,
      con 443 huellas JSON válidas en .trabajo/figma/huellas/.
    - Fase 3, documentos en docs/implementacion/, en este orden: CONSISTENCIA → TEMAS_Y_TOKENS → ANIMACIONES → 8 SPEC_<área>
      (Marco y componentes base, Planificador, Personalización y widgets, Windi, Cuenta y Acceso, Configuración, Escritorio y

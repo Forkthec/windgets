@@ -533,6 +533,8 @@ pub const NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU: &str =
     "No pudimos guardar la preferencia del menú. Intenta de nuevo.";
 
 // ── Planificador (PL) ──
+/// `RECORDATORIO_DE_TARJETA` (PL-EV32): empezó el bloque horario de una tarjeta y se avisa en la aplicación.
+pub const RECORDATORIO_DE_TARJETA: &str = "Es la hora de «<título>».";
 /// `PERFIL_NO_DISPONIBLE` (PL-01, MB-08): no se pudo leer el alias para el saludo. Texto PROPUESTA.
 pub const PERFIL_NO_DISPONIBLE: &str =
     "No pudimos cargar tu perfil. Mostramos el saludo sin tu nombre.";
@@ -578,6 +580,10 @@ pub const TARJETA_NO_ELIMINADA: &str =
     "No pudimos eliminar la tarjeta. Intenta de nuevo más tarde.";
 
 // ── Personalización y widgets (PW, MG) ──
+/// `AYUDA_NOMBRE_DE_TEMA` (PW-03): ayuda del campo del nombre de un tema.
+pub const AYUDA_NOMBRE_DE_TEMA: &str = "Escribe de 1 a 40 caracteres.";
+/// `TEMA_NOMBRE_VACIO` (PW-03): se pide guardar un tema sin nombre (G2). Texto PROPUESTA.
+pub const TEMA_NOMBRE_VACIO: &str = "Escribe un nombre para el tema.";
 /// `ORGANIZAR_SIN_CONEXION` (PW-14): aviso de Organizar widgets sin conexión.
 pub const ORGANIZAR_SIN_CONEXION: &str =
     "Sin conexión · Puedes organizar los widgets de este tema.";
@@ -879,6 +885,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
         NO_PUDIMOS_GUARDAR_LA_PREFERENCIA_DEL_MENU,
     ),
     // ── Planificador (PL) ──
+    ("RECORDATORIO_DE_TARJETA", RECORDATORIO_DE_TARJETA),
     ("PERFIL_NO_DISPONIBLE", PERFIL_NO_DISPONIBLE),
     ("BLOQUE_INVALIDO", BLOQUE_INVALIDO),
     ("ARRASTRE_SIN_HORA", ARRASTRE_SIN_HORA),
@@ -897,6 +904,8 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("COLUMNA_NO_ELIMINADA", COLUMNA_NO_ELIMINADA),
     ("TARJETA_NO_ELIMINADA", TARJETA_NO_ELIMINADA),
     // ── Personalización y widgets (PW, MG) ──
+    ("AYUDA_NOMBRE_DE_TEMA", AYUDA_NOMBRE_DE_TEMA),
+    ("TEMA_NOMBRE_VACIO", TEMA_NOMBRE_VACIO),
     ("ORGANIZAR_SIN_CONEXION", ORGANIZAR_SIN_CONEXION),
     ("SIN_WIDGETS_ACTIVOS", SIN_WIDGETS_ACTIVOS),
     ("SIN_WIDGETS_ACTIVOS_AYUDA", SIN_WIDGETS_ACTIVOS_AYUDA),

@@ -28,6 +28,7 @@ import {
 } from '@/ui/MenuPrincipal/IconosDelMenu';
 import { MenuPrincipal } from '@/ui/MenuPrincipal/MenuPrincipal';
 import { useTemaAplicado } from '@/ui/tema/temaAplicado';
+import { AvisoDeRecordatorio } from './AvisoDeRecordatorio';
 import { AvisoDelWallpaper } from './AvisoDelWallpaper';
 import { bloquearZoom } from './bloquearZoom';
 import { EncabezadoDePantalla } from './EncabezadoDePantalla';
@@ -480,6 +481,7 @@ export function VentanaPrincipal({
                   />
                 )}
                 {sesion === 'con_sesion' && <AvisoDelWallpaper />}
+                {sesion === 'con_sesion' && <AvisoDeRecordatorio />}
                 {sesion === 'con_sesion' && (
                   <PanelDeWindi
                     abierto={windiAbierto}

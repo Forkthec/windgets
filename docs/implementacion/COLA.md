@@ -71,8 +71,8 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [x] | TK-01 | 11 variables de color nuevas | M | `TEMAS_Y_TOKENS.md:411-470` (§8) | `tokens.css`, `tokens_por_defecto.ts` | SEED-01 | — | Pruebas del módulo |
-| [ ] | TK-01v | Prueba de tokens en verde (cierra F6-01a) | S | `TEMAS_Y_TOKENS.md:420`, `:538` | prueba de F6-01a | TK-01, TK-02, TK-05 | V-07 (contrastes) | La prueba de F6-01a pasa: 4 temas = tabla, contrastes, regla de morado y cian |
-| [ ] | TK-02 | Temas Rosa y Enfoque (32 colores por tema) | L | `TEMAS_Y_TOKENS.md` §8.1.1; `tokens_por_defecto.ts:42-82` | `apps/desktop/src/ui/tema/` | TK-01 | V-07, V-08 (abierta: cómo existen Rosa y Enfoque en el catálogo) | Prueba de tokens (F6-01a) |
+| [x] | TK-01v | Prueba de tokens en verde (cierra F6-01a) | S | `TEMAS_Y_TOKENS.md:420`, `:538` | prueba de F6-01a | TK-01, TK-02, TK-05 | V-07 (contrastes) | La prueba de F6-01a pasa: 4 temas = tabla, contrastes, regla de morado y cian |
+| [x] | TK-02 | Temas Rosa y Enfoque (32 colores por tema) | L | `TEMAS_Y_TOKENS.md` §8.1.1; `tokens_por_defecto.ts:42-82` | `apps/desktop/src/ui/tema/` | TK-01 | V-07, V-08 (abierta: cómo existen Rosa y Enfoque en el catálogo) | Prueba de tokens (F6-01a) |
 | [x] | TK-03 | Radios, trazos, sombras y radio FLOAT de widgets | M | `TEMAS_Y_TOKENS.md` sección 4 | `tokens.css` | TK-01 | — | Prueba de tokens; geometría |
 | [x] | TK-04 | Fuentes Quicksand y Space Grotesk; pesos Nunito 500/600/700 | S | `TEMAS_Y_TOKENS.md` §8 | `tokens.css`, fuentes | SEED-01 | — | Prueba de tokens |
 | [x] | TK-05 | Nombres y valores distintos (Q1, P3, P4: base 14, radio 9, trazo 1,5, foco 2 px `tinta`, avisos D1) | M | `TEMAS_Y_TOKENS.md` §8.2 y §8.3 | `tokens.css`, usos de `relleno_*` y `sobre_accion` | TK-01 | V-07 (Q1-Q3), V-04 (avisos) | Prueba de tokens; módulos tocados |
@@ -98,7 +98,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | L4-03 | CampoTexto | M | MB-11 (`:448`) | `ui/CampoTexto` | TK-01 | — | Módulo; geometría |
 | [x] | L4-04 | Interruptor | S | MB-13 (`:495`) | `ui/Interruptor` | TK-01 | — | Módulo; geometría |
 | [x] | L4-05 | SelectorFecha (3 defectos) | M | MB-16 (`:540`) | `ui/SelectorFecha` | TK-01 | — | Una prueba por defecto |
-| [ ] | L4-06 | VentanaEmergente | M | MB-22 (`:633`) | `ui/VentanaEmergente` | C3-02 | V-04 | Pruebas que hoy asumen cierre síncrono (`ANIMACIONES.md` §7) |
+| [x] | L4-06 | VentanaEmergente | M | MB-22 (`:633`) | `ui/VentanaEmergente` | C3-02 | V-04 | Pruebas que hoy asumen cierre síncrono (`ANIMACIONES.md` §7) |
 | [ ] | L4-07 | Confirmacion y lista M-nn → botón | M | MB-23 (`:680`); RD-106 | `ui/Confirmacion` | L4-06 | — | Módulo |
 | [ ] | L4-08 | CatalogoColores y SelectorColores | M | MB-26 (`:739`) | selector de colores | TK-02 | V-02 | Módulo |
 | [ ] | L4-09 | Mapa de navegación | S | MB-09 (`:393`) | `ventana_principal/` | C3-03 | — | Módulo |
@@ -109,7 +109,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | AN-01 | Hook `useSalidaAnimada`, ventanas y menús | M | `ANIMACIONES.md` A-01..A-04, regla 13 | `ui/movimiento/useSalidaAnimada.ts` (nuevo) | TK-06 | V-04 | F6-04a; pruebas ajustadas de VentanaEmergente, MenuDeAcciones, Confirmacion |
 | [x] | AN-02 | Avisos: entra, sale, pausa | M | A-05..A-07 | `ui/MensajeResultado` | AN-01, C3-04 | V-04 | F6-04a; MensajeResultado |
 | [x] | AN-03 | Hover, foco y pulsado de controles | M | A-05b, A-05c, A-23, A-25..A-29 | `tokens.css`, `marco.css`, `kanban.css` | TK-06 | — | F6-04a |
-| [ ] | AN-04 | Pantallas, panel de Windi, barra lateral | M | A-08..A-12 | `ventana_principal/` | AN-01 | V-06 | F6-04a; geometría |
+| [x] | AN-04 | Pantallas, panel de Windi, barra lateral | M | A-08..A-12 | `ventana_principal/` | AN-01 | V-06 | F6-04a; geometría |
 | [x] | AN-05 | Arrastre y asentamiento (widgets y tarjetas) | M | A-13..A-19 | `edicion/`, `screens/kanban/` | TK-06 | V-05 (`card_move`) | F6-04a |
 | [x] | AN-06 | Carga, esqueleto y estado vacío | S | A-31..A-33, A-36 | `screens/reports/Seccion.tsx`, `ui/EstadoVacio` | TK-06 | — | F6-04a |
 | [x] | AN-07 | Calendario y Windi | S | A-20..A-22, A-24, A-37 | calendario, `Windi.tsx` | TK-06 | — | F6-04a |
@@ -141,9 +141,9 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | PL-12 | Detalle de tarjeta y su estado sin datos | S | PL-12 (`:938`) | `screens/tarjeta/` | PL-11 | — | Prueba por CA |
 | [x] | PL-13 | Mover a | M | PL-13 (`:975`; `card_move` `:1001`) | `MoverTarjeta` | PL-12 | V-05 (`card_move`) | Prueba por CA |
 | [x] | PL-14 | Confirmaciones M-08 a M-14 | S | PL-14 (`:1005`) | confirmaciones | PL-13 | — | Prueba por CA |
-| [ ] | PL-15 | Windi superpuesto (6 estados) | S | PL-15 (`:1036`) | Planificador | PL-14, WI-01 | — | Prueba por CA |
+| [x] | PL-15 | Windi superpuesto (6 estados) | S | PL-15 (`:1036`) | Planificador | PL-14, WI-01 | — | Prueba por CA |
 | [x] | PL-EV32r | Evento EV-32 `card_reminder_due`: Rust | M | `SPEC_Planificador.md:1129`; `DECISIONES.md` PR-EV32 | Rust | PL-01br, SEED-01 | — | `cargo test`. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
-| [ ] | PL-EV32 | Evento EV-32: TypeScript | S | ídem | tipos generados, vista | PL-EV32r | — | Vitest |
+| [x] | PL-EV32 | Evento EV-32: TypeScript | S | ídem | tipos generados, vista | PL-EV32r | — | Vitest |
 
 ### 3.5 L6 Personalización y Configuración
 
@@ -151,14 +151,14 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | PW-01 | Marco de pasos y barra expandida | L | PW-01 (`:31`; `Personalization.tsx:56`, `:394`, `wallpaper.css:66`) | `Personalization.tsx`, `wallpaper.css`, `Widgets.tsx` | TK-02 | — | Prueba por CA; geometría |
-| [ ] | PW-02 | Paso 1 Tema: «Mis temas», marca de cambios, M-04; ruta R10 | S | PW-02 (`:131`); `ERRORES_Y_PRUEBAS.md` R10 (`temaAplicado.ts:61`) | `Themes.tsx`, `Personalization.tsx`, `temaAplicado.ts` | PW-01 | — | Prueba por CA; con `theme_get_applied` rechazado sale `TEMA_INICIAL_NO_APLICADO` |
-| [ ] | PW-03 | Guardar como tema y Renombrar tema | S | PW-03 (`:238`; G2) | `GuardarComoTema.tsx`, `RenombrarTema.tsx` | PW-02 | — | «Escribe un nombre para el tema.» |
-| [ ] | PW-04 | Avisos del paso 1 y del tema | S | PW-04 (`:331`) | `messages.es.json` (bloque Personalización) | PW-02 | V-04 | Prueba por CA |
-| [ ] | PW-05 | Barra de guardado | M | PW-05 (`:399`; `Personalization.tsx:604-650`) | `Personalization.tsx` | PW-02 | — | Prueba por CA; geometría |
-| [ ] | PW-06 | Ventanas de confirmación M-02, M-04, M-05, M-06, M-07, M-15 | S | PW-06 (`:477`) | `Personalization.tsx` | PW-05, L4-07 | — | Prueba por CA |
-| [ ] | PW-06c | Clima y RD-106: «Salir sin guardar» solo si la ciudad elegida es distinta de la inicial | S | `SPEC_Personalizacion…:550-552`; `DECISIONES.md:72`, `:201` (D-RD106); commit `af1a38a` | formulario de Clima; `docs/rediseno.md:206`; `docs/DUDAS.md` | PW-06 | — | Misma ciudad inicial: no pide descarte; otra ciudad: sí. Se corrige `rediseno.md:206` y se anota en `docs/DUDAS.md` |
-| [ ] | PW-07 | Paso 2 Fondo: «Oscurecer» y «Desenfocar» (NUEVA) | M | PW-07 (`:556`) | `AjusteDelFondo.tsx`, `wallpaper.css` | PW-01, MG-06t | — | Prueba por CA; geometría |
+| [x] | PW-01 | Marco de pasos y barra expandida | L | PW-01 (`:31`; `Personalization.tsx:56`, `:394`, `wallpaper.css:66`) | `Personalization.tsx`, `wallpaper.css`, `Widgets.tsx` | TK-02 | — | Prueba por CA; geometría |
+| [x] | PW-02 | Paso 1 Tema: «Mis temas», marca de cambios, M-04; ruta R10 | S | PW-02 (`:131`); `ERRORES_Y_PRUEBAS.md` R10 (`temaAplicado.ts:61`) | `Themes.tsx`, `Personalization.tsx`, `temaAplicado.ts` | PW-01 | — | Prueba por CA; con `theme_get_applied` rechazado sale `TEMA_INICIAL_NO_APLICADO` |
+| [x] | PW-03 | Guardar como tema y Renombrar tema | S | PW-03 (`:238`; G2) | `GuardarComoTema.tsx`, `RenombrarTema.tsx` | PW-02 | — | «Escribe un nombre para el tema.» |
+| [x] | PW-04 | Avisos del paso 1 y del tema | S | PW-04 (`:331`) | `messages.es.json` (bloque Personalización) | PW-02 | V-04 | Prueba por CA |
+| [x] | PW-05 | Barra de guardado | M | PW-05 (`:399`; `Personalization.tsx:604-650`) | `Personalization.tsx` | PW-02 | — | Prueba por CA; geometría |
+| [x] | PW-06 | Ventanas de confirmación M-02, M-04, M-05, M-06, M-07, M-15 | S | PW-06 (`:477`) | `Personalization.tsx` | PW-05, L4-07 | — | Prueba por CA |
+| [x] | PW-06c | Clima y RD-106: «Salir sin guardar» solo si la ciudad elegida es distinta de la inicial | S | `SPEC_Personalizacion…:550-552`; `DECISIONES.md:72`, `:201` (D-RD106); commit `af1a38a` | formulario de Clima; `docs/rediseno.md:206`; `docs/DUDAS.md` | PW-06 | — | Misma ciudad inicial: no pide descarte; otra ciudad: sí. Se corrige `rediseno.md:206` y se anota en `docs/DUDAS.md` |
+| [x] | PW-07 | Paso 2 Fondo: «Oscurecer» y «Desenfocar» (NUEVA) | M | PW-07 (`:556`) | `AjusteDelFondo.tsx`, `wallpaper.css` | PW-01, MG-06t | — | Prueba por CA; geometría |
 | [x] | PW-07r | Imágenes del fondo: disco lleno y permisos; ruta R20 | S | `ERRORES_Y_PRUEBAS.md` R20 (`imagenes.rs:165`, `:167`, `:195`); `IMAGEN_NO_GUARDADA` | `imagenes.rs` | SEED-01 | — | `cargo test`: sin permisos o disco lleno da `IMAGEN_NO_GUARDADA` |
 | [ ] | PW-08 | Ajuste por monitor | S | PW-08 (`:657`) | `AjusteDelFondo.tsx` | PW-07 | — | Prueba por CA |
 | [ ] | PW-09 | Paso 3 Colores y tipografía | M | PW-09 (`:725`) | `Colores.tsx`, `Paletas.tsx`, `Tipografia.tsx` | PW-01, TK-02 | V-07 | Prueba por CA; contrastes |
@@ -168,7 +168,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | PW-12 | Configurar widget: pantalla y selectores (NUEVA) | L | PW-12 (`:1015`) | `widgets/` | PW-12r, PW-11 | — | Prueba por CA; geometría |
 | [ ] | PW-13 | Forma de los widgets y Distribución predefinida: interfaz | M | PW-13 (`:1149-1253`; radios 0/9/22, sombra) | `Personalization.tsx`, vista previa | MG-07, PW-01 | — | Radios 0/9/22 en la vista previa; sombra activa/inactiva; cada distribución mueve los widgets; «Cambios sin guardar» |
 | [x] | PW-14 | Organizar widgets (S14) | M | PW-14 (`:1257`) | `edicion/` | AN-05 | — | Prueba por CA; geometría |
-| [ ] | PW-15 | Windi superpuesto | S | PW-15 (`:1345`) | `screens/` | PW-14, WI-01 | — | Prueba por CA |
+| [x] | PW-15 | Windi superpuesto | S | PW-15 (`:1345`) | `screens/` | PW-14, WI-01 | — | Prueba por CA |
 | [x] | CF-01 | Pantalla Configuración | M | `SPEC_Configuracion.md:59` (diff `:125-134`) | `screens/settings/` | L4-02 | — | Prueba por CA |
 | [x] | CF-02 | Control de densidad: interfaz | M | `:142`; CA-D1..D6 (`:444-462`) | `Settings.tsx` | MG-03, MG-05 | — | Una prueba por CA-D1..D6 |
 | [x] | PL-DENS | El Planificador lee la densidad | L | CF-02 (`:178-187`); `DECISIONES.md` PR-DENS | Planificador | CF-02, PL-03 | — | Vitest; geometría |
@@ -185,9 +185,9 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | WI-01 | Panel vacío: sin ilustración ni rótulo en el chat, radios, foco D6 | M | WI-01 (`:57`; diff `:92-98`) | `Windi.tsx`, `windi.css` | C3-03 | — | Prueba por CA; geometría 351×551 |
-| [ ] | WI-02 | Mensaje muy largo: contador en error y alto del campo | M | WI-02 (`:103`) | `Windi.tsx`, `windi.css` | WI-01 | — | HU01-CA05 con 2001 caracteres; Enter no envía |
-| [ ] | WI-03 | Escribiendo (puntos animados) | S | WI-03 (`:136`) | `Windi.tsx`, `windi.css` | WI-01 | — | Prueba por CA |
+| [x] | WI-01 | Panel vacío: sin ilustración ni rótulo en el chat, radios, foco D6 | M | WI-01 (`:57`; diff `:92-98`) | `Windi.tsx`, `windi.css` | C3-03 | — | Prueba por CA; geometría 351×551 |
+| [x] | WI-02 | Mensaje muy largo: contador en error y alto del campo | M | WI-02 (`:103`) | `Windi.tsx`, `windi.css` | WI-01 | — | HU01-CA05 con 2001 caracteres; Enter no envía |
+| [x] | WI-03 | Escribiendo (puntos animados) | S | WI-03 (`:136`) | `Windi.tsx`, `windi.css` | WI-01 | — | Prueba por CA |
 | [x] | WI-04 | Errores de Windi (G1a, G1b, G1d); rutas R01, R02, R03, R04 | M | WI-04 (`:168`; diff `:214-221`); `ERRORES_Y_PRUEBAS.md` R01-R04 | `Windi.tsx`, `Propuesta.tsx` | C3-05, SEED-01 | — | Petición real de cada ruta: `label_list` y `windi_get_conversation` rechazados no quedan en silencio |
 | [x] | WI-05 | Propuesta: botones ocultos en Descartada y medidas | M | WI-05 (`:229`) | `Propuesta.tsx`, `windi.css` | WI-04 | — | HU03-CA01, CA04, CA05, CA07 |
 | [x] | WI-06 | Propuestas de Crear, Cambiar y Mover | S | WI-06 (`:289`) | `Propuesta.tsx` | WI-05 | — | HU04, HU05 y HU06: una por CA |
@@ -197,7 +197,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | WI-09 | Propuesta descartada y variantes sin conexión | S | WI-09 (`:378`) | `Propuesta.tsx`, `Windi.tsx:157` | WI-05 | — | Prueba por CA |
 | [x] | WI-10r | Celebración y comillas «»: Rust; ruta R21 | M | WI-10 (`:405`; `messages.rs:428`; `pruebas.rs:437`, `:2576`, `:2588`); `ERRORES_Y_PRUEBAS.md` R21 (`manejador.rs:77`, `:297`, `:458`, `:495`; `servicio_de_windi.rs:211`) | `messages.rs`, `servicio_de_windi/` | WI-04, SEED-01 | — | `cargo test`: sin emoji, comillas «»; los fallos devuelven `WINDI_ERROR_INTERNO` (G1a) |
 | [x] | WI-10 | Catálogo de respuestas: `messages.es.json` | S | WI-10 (`:428`, `:459`, `:462`); S19 (`MENSAJE_MUY_LARGO` gana, G1e queda como alias) | `messages.es.json` | WI-10r | V-02 | Vitest |
-| [ ] | WI-11 | Nombre emergente de Windi | S | WI-11 (`:460`, `:478`) | `Windi.tsx` | WI-10 | — | Cerrar y Enviar reciben el nombre emergente |
+| [x] | WI-11 | Nombre emergente de Windi | S | WI-11 (`:460`, `:478`) | `Windi.tsx` | WI-10 | — | Cerrar y Enviar reciben el nombre emergente |
 
 ### 3.7 L8 Cuenta
 
@@ -209,7 +209,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | AC-02 | AC-02 | M | `:200` | `screens/` de cuenta | AC-01 | V-06 | Prueba por CA |
 | [x] | AC-03 | AC-03 | M | `:300` | idem | AC-02 | V-06 | Prueba por CA |
 | [x] | AC-04 | AC-04 | M | `:383` | idem | AC-03 | V-06 | Prueba por CA |
-| [ ] | AC-05 | AC-05 a AC-08 (`data-testid` y píldora) | M | `:481`, `:573`, `:647`, `:707` | idem | AC-04 | — | Prueba por CA |
+| [x] | AC-05 | AC-05 a AC-08 (`data-testid` y píldora) | M | `:481`, `:573`, `:647`, `:707` | idem | AC-04 | — | Prueba por CA |
 | [x] | AC-09 | AC-09 | S | `:783` | idem | AC-05 | — | Prueba por CA |
 | [x] | AC-10r | Sesión no guardada; ruta R14 | S | `ERRORES_Y_PRUEBAS.md` R14 (`servicio_de_sesion.rs:370`); `SESION_NO_GUARDADA` | `servicio_de_sesion.rs` | SEED-01 | — | `cargo test`: si no se persiste el token, devuelve `SESION_NO_GUARDADA` |
 | [x] | AC-10 | Manejador único de `session.expired` | M | `:845`; `VentanaPrincipal.tsx:174-180` | invocador IPC, `VentanaPrincipal.tsx` | AC-10r | — | Prueba por CA; petición real |
@@ -230,7 +230,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | EC-07 | Clima y Sin conexión: vacío y fallo silencioso | S | EC-07 (`:165`, `:175`) | widget de clima | EC-03 | V-01 | Prueba por CA |
 | [ ] | EC-08r | `system_open_url`: Rust | M | EC-08 (`:178`) | Rust | EV-31, SEED-01 | — | `cargo test` |
 | [ ] | EC-08 | Noticias, Sin conexión, Error y Puntero encima: TypeScript | M | EC-08 (`:178`) | widget de noticias | EC-08r | — | Prueba por CA; geometría |
-| [ ] | EC-09 | Imagen estática, Carrusel y Animación (En pausa, «2 de 10»); ruta R08 | M | EC-09 (`:191`); A-07; `ERRORES_Y_PRUEBAS.md` R08 (`WidgetAnimacion.tsx:25`, `WidgetCarrusel.tsx:25`, `WidgetImagen.tsx:30`) | widgets de imagen | AN-02, SEED-01 | — | Con `widget_list` rechazado sale `WIDGET_NO_CARGA` dentro del widget |
+| [x] | EC-09 | Imagen estática, Carrusel y Animación (En pausa, «2 de 10»); ruta R08 | M | EC-09 (`:191`); A-07; `ERRORES_Y_PRUEBAS.md` R08 (`WidgetAnimacion.tsx:25`, `WidgetCarrusel.tsx:25`, `WidgetImagen.tsx:30`) | widgets de imagen | AN-02, SEED-01 | — | Con `widget_list` rechazado sale `WIDGET_NO_CARGA` dentro del widget |
 | [x] | EC-10 | Texto: vacío y fallo de lectura | S | EC-10 (`:204`) | widget de texto | TK-01 | V-01 | Prueba por CA |
 | [x] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
 | [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
@@ -263,7 +263,7 @@ Rutas de `ERRORES_Y_PRUEBAS.md:144-196`. **Cada ruta R está en una sola pieza**
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [ ] | ER-04 | Rutas R22, R23, R24 (segundo plano) y lecturas silenciosas | S | `ERRORES_Y_PRUEBAS.md` R22-R24 (`puente_ipc.rs:416`, `:461`, `:1434`, `:1489`, `:1560`); `DECISIONES.md` V-01 | `puente_ipc.rs` | SEED-01 | V-01 | Decisión de V-01 escrita; prueba |
-| [ ] | ER-05 | Pendientes con destino de los documentos | S | `contratos.md:312` (errata); RD-106 en `docs/DUDAS.md` y `rediseno.md:206` (lo cubre PW-06c); título 51→50 de `rediseno_flujos_ids_prototipos.md:8`; aliases en `CONSISTENCIA.md` §6 (S19); `PROMPT_CONTINUAR.md:43` (`TRAZABILIDAD.md` §5) | esos documentos | PW-06c | — | Revisión de texto; sin código |
+| [x] | ER-05 | Pendientes con destino de los documentos | S | `contratos.md:312` (errata); RD-106 en `docs/DUDAS.md` y `rediseno.md:206` (lo cubre PW-06c); título 51→50 de `rediseno_flujos_ids_prototipos.md:8`; aliases en `CONSISTENCIA.md` §6 (S19); `PROMPT_CONTINUAR.md:43` (`TRAZABILIDAD.md` §5) | esos documentos | PW-06c | — | Revisión de texto; sin código |
 
 ### 3.11 Fases 8 y 9 (no son de la cola; se cuentan en la capacidad)
 

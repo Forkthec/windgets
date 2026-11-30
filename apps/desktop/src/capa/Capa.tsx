@@ -4,6 +4,7 @@ import { escuchar as escucharNucleo, type Escuchar } from '@/ipc/eventos';
 import { escucharArrastreReenviado, type EscucharArrastre } from '@/ipc/arrastreReenviado';
 import { desplazarConLaRueda, escucharRuedaReenviada, type EscucharRueda } from '@/ipc/ruedaReenviada';
 import { urlDeArchivo } from '@/ipc/archivos';
+import { desenfoque, formaDelWidget, velo } from './ajustesDeImagen';
 import { Reloj } from './Reloj';
 import { TareasDelDia } from './TareasDelDia';
 import { WidgetCalendario } from './WidgetCalendario';
@@ -207,6 +208,10 @@ export function Capa({
   const fondos = pintado.imagen
     ? fondosPorMonitor(pintado.estado.monitors, pintado.estado.wallpaper_fit ?? [], principal.scale_factor)
     : null;
+  const { background_dim: oscurecer, background_blur_px: borroso } = pintado.estado.applied;
+  const velado = pintado.imagen ? velo(oscurecer) : null;
+  // PW-07: con desenfoque, la imagen única va en su propia capa para no desenfocar los widgets.
+  const imagenAparte = !!pintado.imagen && !fondos && borroso > 0;
   return (
     <main
       aria-label="Wallpaper"
@@ -215,8 +220,9 @@ export function Capa({
         inset: 0,
         background: colors.primary,
         color: colors.text,
+        overflow: 'hidden',
         // La imagen cubre el escritorio sin deformarse (HE-02-HU03-ET05).
-        ...(pintado.imagen && !fondos
+        ...(pintado.imagen && !fondos && !imagenAparte
           ? {
               backgroundImage: `url("${pintado.imagen}")`,
               backgroundSize: 'cover',
@@ -232,9 +238,24 @@ export function Capa({
             className="wg-fondo"
             data-monitor-id={f.monitor_id}
             aria-hidden="true"
-            style={{ ...f.estilo, backgroundImage: `url("${pintado.imagen}")` }}
+            style={{ ...f.estilo, backgroundImage: `url("${pintado.imagen}")`, ...desenfoque(borroso) }}
           />
         ))}
+      {imagenAparte && (
+        <div
+          data-testid="capa-imagen"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: `url("${pintado.imagen}")`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            ...desenfoque(borroso),
+          }}
+        />
+      )}
+      {velado && <div data-testid="capa-oscurecer" aria-hidden="true" style={velado} />}
       {pintado.estado.widgets.map((w) => (
         <section
           key={w.widget_id}
@@ -242,7 +263,11 @@ export function Capa({
           className="wg-widget"
           data-widget-id={w.widget_id}
           data-interactivo={INTERACTIVOS.includes(w.type)}
-          style={{ position: 'absolute', ...aEscala(w, monitorPrincipal(pintado.estado.monitors)) }}
+          style={{
+            position: 'absolute',
+            ...aEscala(w, monitorPrincipal(pintado.estado.monitors)),
+            ...formaDelWidget(pintado.estado.applied.widget_shape, pintado.estado.applied.widget_shadow),
+          }}
         >
           {w.type === 'clock' && <Reloj invocar={invocar} escuchar={escuchar} />}
           {w.type === 'daily_tasks' && <TareasDelDia invocar={invocar} escuchar={escuchar} />}

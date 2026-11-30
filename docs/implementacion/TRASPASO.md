@@ -1,17 +1,17 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 00:01 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P88. La anterior (P60 a P63) anotó las 16:45 del mismo día.
+Actualizado el lunes 30-nov-2026, 01:05 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64, P65 y P67 en adelante (del 29 al 30-nov). La anterior (P60 a P63) anotó las 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
 cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `8f0e7ef`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
-  ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-97-avisos` con C3-01, C3-04, L4-01, AN-02, TK-06v, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 99 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- `main` en `3669b52`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
+  ese permiso a la sesión del 29-nov y el 30-nov pidió fusionar todo sin preguntar (ver §4).
+- En curso: rama `paso-112-cuenta-ids` con AC-05, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 121 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -53,6 +53,21 @@ cualquier apunte**.
 | P95 | PL-DENS | La densidad «Cómoda» agranda las filas del Planificador diario y las tarjetas del Kanban | RD-162 |
 | P96 | WI-06, WI-08r, WI-08, WI-10r, WI-10 | Windi: comillas « », celebración sin emoji y chip de color en la propuesta de crear etiqueta | RD-163 |
 | P97 | C3-01, C3-04, L4-01, AN-02, TK-06v | Mensajes emergentes: píldora arriba a la derecha, máximo 3, entrada y salida animadas; prueba de animaciones sin pendientes | RD-164 |
+| P98 | TK-02, TK-01v | Temas Rosa pastel y Enfoque en la interfaz; la prueba de tokens de los cuatro temas queda sin pendientes | RD-165 |
+| P99 | PW-01 | Personalización con los pasos Tema, Fondo, Colores y tipografía y Widgets, y panel de 300 | RD-166 |
+| P100 | PW-07 | Fondo con «Oscurecer» y «Desenfocar», pintados en la vista previa y en el escritorio | RD-167 |
+| P101 | PW-02, PW-05 | «Mis temas» dentro del paso 1 y barra «Cancelar cambios», «Guardar» y «Aplicar» con su estado | RD-168 |
+| P102 | PW-03, PW-04 | Ayuda y errores del nombre de un tema, y los avisos de máximo y de mismas propiedades como advertencia | RD-169 |
+| P103 |  | Esquinas y sombra de los widgets en Personalización, en la vista previa y en el escritorio (PW-13 sigue abierta) | RD-170 |
+| P104 | EC-09 | Contador del carrusel, animación pausada con su píldora y aviso cuando un widget de imagen no puede leer | RD-171 |
+| P105 | WI-01, WI-02, WI-03 | Windi: botón de 48, panel de 351, mensajes con borde, campo en error y puntos de «Escribiendo…» | RD-172 |
+| P106 | PW-06, PW-06c, PL-15, PW-15 | Confirmaciones de temas y widgets con sus títulos, descarte del Clima y prueba del panel de Windi superpuesto | RD-173 |
+| P107 | PL-EV32 | La aplicación avisa cuando empieza el bloque horario de una tarjeta | RD-174 |
+| P108 | AN-04, WI-11 | El panel de Windi entra y sale animado y «Enviar» tiene su nombre emergente | RD-175 |
+| P109 |  | Traspaso al día: piezas sin cerrar y por qué, fusión de los PR apilados y lista de pruebas manuales | — |
+| P110 | ER-05 | Errata de `label.limit_reached`, RD-106 con la regla del Clima, 50 familias y la cita de continuación | — |
+| P111 | L4-06 | Ventanas emergentes con radio 10, borde de 1,5, sombra dura, título de 20 y confirmaciones de 424 o 512 | RD-176 |
+| P112 | AC-05 | Identificadores de Verificar correo, Recuperar contraseña, código y Nueva contraseña | — |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
@@ -106,31 +121,54 @@ cualquier apunte**.
 
 ## 4. Qué sigue
 
-Vuelve a calcularlo sobre `COLA.md` («Depende de» todo en `[x]` y sin V-xx abierta; V-01 a V-07 están respondidas).
-Hoy, con las dependencias cumplidas:
+La persona pidió el 29 y 30-nov: terminar todo lo que se pueda, **primero el diseño** y luego la funcionalidad;
+fusionar en `main` cada PR con la CI en verde sin preguntar; **decidir por ella y por Paula** lo que haga falta,
+eligiendo lo más conveniente y anotándolo en `DUDAS.md` como «decisión delegada»; y dejar este archivo al día.
 
-| Pieza | Talla | Nota |
-|---|---|---|
-| EC-05, EC-07, EC-10 | M, S, S | Widgets de la capa (V-01 respondida) |
-| ER-04, CF-06 | S, S | Lecturas silenciosas y Configuración |
-| PL-DENS, PW-12r | L, L | Densidad en el Planificador y `WidgetPatch` en Rust |
-| WI-04, EV-31, AC-02, PW-14, IN-00, WE-01a, HU-01, AC-ESC | S a L | Revisa su spec antes: algunas piden Windows real |
+### 4.1 Primero: fusionar lo que quede abierto
 
-**Pendiente de la persona (Paula o el equipo):**
-- Aprobar **HE-13-HU06** (`docs/hu_v13.md`), la HU de «Más reportes» que entró con #104.
-- **PL-EV32:** falta el texto del aviso del recordatorio con la ventana enfocada.
-- **PL-15** espera WI-01, que espera C3-01.
-- Revisar las dudas `PL-02` a `PL-14`, `PL-EV32r` y `EC-11` de `DUDAS.md`: textos PROPUESTA y choques entre la spec, el
-  Figma y los CA.
-- Probar en Windows, a mano, la edición del escritorio.
+Cada rama `paso-NN` contiene a la anterior (van apiladas). Con `gh pr list --state open`, toma el PR más antiguo; si su
+CI está en verde: `gh pr ready N`, `gh pr merge N --squash --match-head-commit <sha de la rama>`, comprueba que
+`git diff origin/main <sha>` quede vacío y, en la rama siguiente, `git merge -s ours origin/main` y `git push` (la CI
+vuelve a correr). En esta máquina eso lo hace `.trabajo/herramientas/mergear.ps1` (no está en git).
 
-**No se pueden hacer todavía:**
-- C3-01: depende de cambios locales de otro compañero en `MensajeResultado` y `VentanaEmergente`. Detrás esperan C3-02
-  a C3-04, L4-01, L4-06, L4-07, L4-09, AN-02, WI-01, EC-09, y el «Reintentar» de CF-02 y CF-05.
-- TK-02 y lo que cuelga de ella (TK-01v, L4-08, PW-01): esperan V-08 (Rosa y Enfoque).
-- AN-04 (A-10, A-11): espera confirmación de Paula; no edites `PanelDeWindi` para esas animaciones.
-- S10-SP (y EC-15r): necesita Rust en Windows de verdad.
+Si urge tener todo en `main`: la rama más nueva contiene todas; basta con traerle `main` (`merge -s ours`, solo si
+`main` es igual a una rama ya contenida), esperar su CI y fusionarla; los PR intermedios quedan incluidos y se cierran.
 
+### 4.2 Piezas sin cerrar (calcular sobre `COLA.md`)
+
+| Piezas | Qué falta o por qué no se hizo |
+|---|---|
+| PW-08, PW-09, PW-10 | Composición del panel de 300; lo funcional ya existe |
+| PW-11, PW-12r, PW-12 | Subpantallas de «Agregar widget» y «Configurar widget» (`WidgetPatch` en Rust) |
+| PW-13 | Hecho forma y sombra; falta «Distribución predefinida» (`layout_preset` en el Núcleo) |
+| C3-02, C3-03, L4-06, L4-07, L4-09 | Ranura de acciones, panel modal con velo e `inert`, ventanas |
+| L4-08, AC-05, CF-05 | Selector de colores, `data-testid` de cuenta, «Reintentar» del indicador (sin orden en el contrato) |
+| EV-31, EC-01, EC-04, EC-08r, EC-08 | Piden Rust de Windows (Raw Input): no se puede comprobar en Docker ni en la CI de Linux |
+| S10-SP, EC-15r, EC-15 | Notificación de Windows: necesita Windows con Rust |
+| IN-00 a IN-04, AN-08 | Instalador NSIS: necesita compilarlo y probarlo en Windows |
+| ER-04, ER-05 | Fallos de tareas de fondo (sin superficie donde mostrarlos) y pendientes de documentos |
+| HU-01 a HU-03, F8-01, F8-02, F9-01, F9-02 | Piezas sin marco, comparación con el Figma, prueba manual, HU y manual |
+
+### 4.3 Probar a mano en Windows antes de entregar
+
+1. Instalar y abrir la aplicación; iniciar sesión con correo y con Google.
+2. Escritorio: widgets de Tareas del día (casilla), Kanban (arrastrar), Clima, Texto, Imagen, Carrusel y Animación.
+3. Personalización: los cuatro pasos; «Oscurecer» y «Desenfocar» **sobre el escritorio real**; forma y sombra; aplicar.
+4. Organizar widgets («Listo» y «Cancelar»), y el panel de Windi abierto sobre cada pantalla.
+5. Recordatorio: una tarjeta con bloque horario muestra «Es la hora de «…».» al empezar la hora.
+
+### 4.4 Pendiente de la persona (Paula o el equipo)
+
+- Aprobar **HE-13-HU06** (`docs/hu_v13.md`) y revisar en `DUDAS.md` las decisiones delegadas y los textos PROPUESTA.
+- Rosa pastel y Enfoque existen como colores de la app; para elegirlos falta una migración del catálogo en Supabase.
+- C3-01 se rehízo sin los cambios que un compañero no subió: que no los suba encima.
+- GitHub avisa de una vulnerabilidad moderada en las dependencias (Dependabot, alerta 2): sin revisar.
+
+### 4.5 Ojo
+
+- No pases Prettier sobre `apps/desktop/e2e` entero: reformatea las huellas de `e2e/figma` y rompe F6-05.
+- Si cambias `messages.rs`, corre `cargo fmt`, clippy y `cargo test` en Docker y revisa su salida.
 ## 5. Lo que aprendí
 
 - **Contratos con campos opcionales:** para guardar un campo sin pisar otro (`preference_set`) o para responder un

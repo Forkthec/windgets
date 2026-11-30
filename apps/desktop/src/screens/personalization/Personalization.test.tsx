@@ -1,7 +1,7 @@
 // HE-02-HU10 · Seleccionar el tema en edición en la pantalla de personalización. Una prueba por CA en la vista;
 // las reglas del Núcleo tienen su prueba ca_he_02_hu10_* en servicio_de_personalizacion_y_configuracion.
 import { open } from '@tauri-apps/plugin-dialog';
-import { fireEvent, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ThemeContent, ThemeDraftView, ThemeSummary } from '@/types';
 import textos from '@/types/messages.es.json';
@@ -188,12 +188,16 @@ async function abrir(
       );
     },
   );
-  // docs/rediseno.md RD-45: el inspector abre solo Plantillas; aquí se abren todas las secciones.
   await screen.findByRole('region', { name: 'Plantillas' });
-  for (const boton of screen.getAllByRole('button', { expanded: false })) {
-    if (boton.closest('.wg-wallpaper__encabezado-seccion')) fireEvent.click(boton);
-  }
   return nucleo;
+}
+
+/** La sección de un paso de PW-01: si no está a la vista, abre antes su paso. */
+function region(nombre: 'Plantillas' | 'Imagen de fondo' | 'Colores' | 'Tipografía' | 'Paletas') {
+  const paso = { Plantillas: 1, 'Imagen de fondo': 2, Colores: 3, Tipografía: 3, Paletas: 3 }[nombre];
+  if (!screen.queryByRole('region', { name: nombre }))
+    fireEvent.click(screen.getByTestId(`personalizacion-paso-${paso}`));
+  return screen.getByRole('region', { name: nombre });
 }
 
 function lista() {
@@ -207,10 +211,11 @@ describe('HE-02-HU10 · Personalización del wallpaper', () => {
     await waitFor(() => expect(lista().value).toBe('t1'));
     expect(within(lista()).getByRole('option', { name: 'Mi tema' })).toBeTruthy();
     expect(screen.getByRole('region', { name: 'Vista previa del escritorio' })).toBeTruthy();
-    for (const seccion of ['Plantillas', 'Imagen de fondo', 'Colores', 'Tipografía', 'Paletas']) {
-      expect(screen.getByRole('heading', { name: seccion })).toBeTruthy();
+    for (const seccion of ['Plantillas', 'Imagen de fondo', 'Colores', 'Tipografía', 'Paletas'] as const) {
+      expect(within(region(seccion)).getByRole('heading', { name: seccion })).toBeTruthy();
     }
-    for (const opcion of ['Guardar', 'Guardar como tema', 'Aplicar', 'Cancelar']) {
+    region('Plantillas');
+    for (const opcion of ['Guardar', 'Guardar como tema', 'Aplicar', 'Cancelar cambios']) {
       expect(screen.getByRole('button', { name: opcion })).toBeTruthy();
     }
   });
@@ -286,7 +291,7 @@ describe('HE-02-HU02 · Plantillas', () => {
     expect(catalogo.querySelectorAll('img')).toHaveLength(2);
     expect(within(catalogo).getAllByText('Activa')).toHaveLength(1);
     // ET04, ET05: nada para crear plantillas propias ni para subir archivos.
-    const seccion = screen.getByRole('region', { name: 'Plantillas' });
+    const seccion = region('Plantillas');
     expect(within(seccion).queryByRole('button', { name: /crear|subir|importar/i })).toBeNull();
   });
 
@@ -305,7 +310,7 @@ describe('HE-02-HU02 · Plantillas', () => {
 });
 
 describe('HE-02-HU03 · Imagen de fondo', () => {
-  const seccion = () => screen.getByRole('region', { name: 'Imagen de fondo' });
+  const seccion = () => region('Imagen de fondo');
   const vistaPrevia = () => screen.getByRole('region', { name: 'Vista previa del escritorio' });
   const elegir = (ruta: string | null) => vi.mocked(open).mockResolvedValueOnce(ruta);
 
@@ -495,7 +500,7 @@ describe('HE-02-HU03 · Imagen de fondo', () => {
 });
 
 describe('HE-02-HU04 · Quitar la imagen de fondo', () => {
-  const seccion = () => screen.getByRole('region', { name: 'Imagen de fondo' });
+  const seccion = () => region('Imagen de fondo');
   const vistaPrevia = () => screen.getByRole('region', { name: 'Vista previa del escritorio' });
   const quitar = () => within(seccion()).getByRole('button', { name: 'Quitar imagen' }) as HTMLButtonElement;
 
@@ -529,11 +534,15 @@ describe('HE-02-HU04 · Quitar la imagen de fondo', () => {
 });
 
 describe('HE-02-HU05 · Colores del tema', () => {
-  const seccion = () => screen.getByRole('region', { name: 'Colores' });
+  const seccion = () => region('Colores');
   const vistaPrevia = () => screen.getByRole('region', { name: 'Vista previa del escritorio' });
   const campo = (nombre: string) =>
     within(seccion()).getByRole('textbox', { name: nombre }) as HTMLInputElement;
-  const boton = (nombre: string) => screen.getByRole('button', { name: nombre }) as HTMLButtonElement;
+  /** «Guardar como tema» vive en el paso 1 (PW-02): se abre antes de buscarla. */
+  const boton = (nombre: string) => {
+    if (nombre === 'Guardar como tema') region('Plantillas');
+    return screen.getByRole('button', { name: nombre }) as HTMLButtonElement;
+  };
 
   /** Diligencia un valor hexadecimal y sale del campo. */
   function diligenciar(nombre: string, valor: string) {
@@ -643,11 +652,12 @@ describe('HE-02-HU05 · Colores del tema', () => {
 });
 
 describe('HE-02-HU06 · Tipografía del tema', () => {
-  const seccion = () => screen.getByRole('region', { name: 'Tipografía' });
+  const seccion = () => region('Tipografía');
   const vistaPrevia = () => screen.getByRole('region', { name: 'Vista previa del escritorio' });
 
   it('HE-02-HU06-CA01 · Cambiar la fuente', async () => {
     const nucleo = await abrir();
+    region('Tipografía');
     const catalogo = await screen.findByRole('list', { name: 'Catálogo de tipografías' });
     // ET01: cada fuente con su nombre escrito en esa fuente; los tres tamaños y «Restablecer tipografía».
     const inter = within(catalogo).getByRole('button', { name: 'Inter' });
@@ -665,6 +675,7 @@ describe('HE-02-HU06 · Tipografía del tema', () => {
 
   it('HE-02-HU06-CA02 · Cambiar el tamaño del texto', async () => {
     const nucleo = await abrir();
+    region('Tipografía');
     await screen.findByRole('list', { name: 'Catálogo de tipografías' });
     const tamano = (nombre: string) =>
       within(within(seccion()).getByRole('group', { name: 'Tamaño' })).getByRole('button', { name: nombre });
@@ -678,10 +689,11 @@ describe('HE-02-HU06 · Tipografía del tema', () => {
 });
 
 describe('HE-02-HU07 · Paletas', () => {
-  const seccion = () => screen.getByRole('region', { name: 'Paletas' });
+  const seccion = () => region('Paletas');
 
   it('HE-02-HU07-CA01 · Seleccionar una paleta', async () => {
     const nucleo = await abrir();
+    region('Paletas');
     const catalogo = await screen.findByRole('list', { name: 'Catálogo de paletas' });
     // ET01: el nombre y los tres colores de cada paleta; sin paleta, «Personalizada».
     const oceano = within(catalogo).getByRole('button', { name: 'Océano' });
@@ -703,7 +715,7 @@ describe('HE-02-HU07 · Paletas', () => {
     await waitFor(() => expect(oceano.getAttribute('aria-pressed')).toBe('true'));
     expect(llamadasA(nucleo, 'theme_draft_update')).toEqual([{ patch: { palette_id: 'oceano' } }]);
     expect(within(seccion()).queryByText('Personalizada')).toBeNull();
-    const colores = screen.getByRole('region', { name: 'Colores' });
+    const colores = region('Colores');
     expect(
       (within(colores).getByRole('textbox', { name: 'Color principal' }) as HTMLInputElement).value,
     ).toBe('#0B3954');
@@ -711,6 +723,7 @@ describe('HE-02-HU07 · Paletas', () => {
 
   it('HE-02-HU07-CA02 · Cambiar un color después de elegir una paleta', async () => {
     const nucleo = await abrir();
+    region('Paletas');
     const catalogo = await screen.findByRole('list', { name: 'Catálogo de paletas' });
     nucleo.responder('theme_draft_update', () => ({
       ok: true,
@@ -726,7 +739,7 @@ describe('HE-02-HU07 · Paletas', () => {
         content: { ...CONTENIDO, colors: { ...CONTENIDO.colors, primary: '#334455' }, palette_id: null },
       },
     }));
-    const principal = within(screen.getByRole('region', { name: 'Colores' })).getByRole('textbox', {
+    const principal = within(region('Colores')).getByRole('textbox', {
       name: 'Color principal',
     });
     fireEvent.change(principal, { target: { value: '#334455' } });
@@ -737,8 +750,8 @@ describe('HE-02-HU07 · Paletas', () => {
 
 describe('HE-02-HU08 · Restablecer los colores y la tipografía', () => {
   const vistaPrevia = () => screen.getByRole('region', { name: 'Vista previa del escritorio' });
-  const colores = () => screen.getByRole('region', { name: 'Colores' });
-  const tipografia = () => screen.getByRole('region', { name: 'Tipografía' });
+  const colores = () => region('Colores');
+  const tipografia = () => region('Tipografía');
 
   /** El Núcleo devuelve el borrador con los valores de la plantilla. */
   function restablecerEnElNucleo(nucleo: NucleoDelPlanificador) {
@@ -763,6 +776,7 @@ describe('HE-02-HU08 · Restablecer los colores y la tipografía', () => {
 
   it('HE-02-HU08-CA02 · Restablecer la tipografía', async () => {
     const nucleo = await abrir();
+    region('Tipografía');
     const catalogo = await screen.findByRole('list', { name: 'Catálogo de tipografías' });
     fireEvent.click(within(catalogo).getByRole('button', { name: 'Inter' }));
     fireEvent.click(within(tipografia()).getByRole('button', { name: 'Grande' }));
@@ -797,7 +811,7 @@ describe('HE-02-HU09 · Vista previa en tiempo real', () => {
     expect(within(vistaPrevia()).getByRole('img', { name: 'Tareas del día' })).toBeTruthy();
     // ET01, ET02: un cambio de color se ve en el wallpaper y en los widgets en cuanto responde el Núcleo.
     const fondoDelWidget = reloj.style.background;
-    const principal = within(screen.getByRole('region', { name: 'Colores' })).getByRole('textbox', {
+    const principal = within(region('Colores')).getByRole('textbox', {
       name: 'Color secundario',
     });
     fireEvent.change(principal, { target: { value: '#204060' } });
@@ -863,7 +877,7 @@ describe('HE-02-HU13 · Cancelar los cambios sin guardar', () => {
 
   it('HE-02-HU13-CA01 · Cancelar los cambios sin guardar', async () => {
     const nucleo = await conCambios(false);
-    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar cambios' }));
     // ET01, ET02: la vista previa vuelve a lo guardado, sin guardar nada, con el mensaje de resultado.
     expect((await screen.findByRole('status')).textContent).toContain('No se guardaron cambios.');
     expect(llamadasA(nucleo, 'theme_draft_discard')).toEqual([{}]);
@@ -1360,6 +1374,7 @@ describe('HE-02-HU12 · Aplicar al escritorio los cambios de la vista previa', (
 
   it('HE-02-HU12-CA08 · Aplicar la imagen de fondo', async () => {
     await aplicarSinGuardarTrasCambiar(async () => {
+      region('Imagen de fondo');
       fireEvent.click(await screen.findByRole('button', { name: 'Catálogo de imágenes' }));
       const catalogo = await screen.findByRole('list', { name: 'Catálogo de imágenes' });
       fireEvent.click(within(catalogo).getByRole('button', { name: /Mar/ }));
@@ -1408,7 +1423,7 @@ describe('HE-15-HU04 · Personalización desde otro computador', () => {
 describe('Rediseño · Personalización del wallpaper (P32)', () => {
   it('RD-43 · Título, subtítulo y «Tema en edición»', async () => {
     await abrir();
-    expect(screen.getByRole('heading', { level: 1, name: 'Personalización del wallpaper' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Personalización' })).toBeTruthy();
     expect(screen.getByText('Prueba los cambios aquí antes de aplicarlos a tu escritorio.')).toBeTruthy();
     expect(lista().closest('.wg-wallpaper__tema')).toBeTruthy();
   });
@@ -1420,20 +1435,30 @@ describe('Rediseño · Personalización del wallpaper (P32)', () => {
     expect(previa.closest('.wg-wallpaper__monitor')).toBeTruthy();
   });
 
-  it('RD-45 · Cada sección del inspector se abre y se cierra con su encabezado', async () => {
+  it('PW-01 · Cuatro pasos: cada uno muestra lo suyo y las flechas cambian de paso', async () => {
     await abrir();
-    const colores = screen.getByRole('region', { name: 'Colores' });
-    const encabezado = within(colores).getByRole('button', { name: 'Colores' });
-    expect(encabezado.getAttribute('aria-expanded')).toBe('true');
-    expect(within(colores).getByText('−')).toBeTruthy();
-    fireEvent.click(encabezado);
-    expect(encabezado.getAttribute('aria-expanded')).toBe('false');
-    expect(within(colores).getByText('+')).toBeTruthy();
-    expect(within(colores).queryByRole('button', { name: 'Restablecer colores' })).toBeNull();
-    fireEvent.click(encabezado);
-    expect(within(colores).getByRole('button', { name: 'Restablecer colores' })).toBeTruthy();
+    const pasos = screen.getByRole('navigation', { name: 'Pasos de personalización' });
+    expect(Array.from(pasos.querySelectorAll('button')).map((b) => b.textContent)).toEqual([
+      '1 Tema',
+      '2 Fondo',
+      '3 Colores y tipografía',
+      '4 Widgets',
+    ]);
+    const actual = () => pasos.querySelector('[aria-current="step"]')?.textContent;
+    expect(actual()).toBe('1 Tema');
+    expect(screen.queryByRole('region', { name: 'Colores' })).toBeNull();
+    fireEvent.keyDown(pasos, { key: 'ArrowRight' });
+    expect(actual()).toBe('2 Fondo');
+    expect(screen.getByRole('region', { name: 'Imagen de fondo' })).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'Plantillas' })).toBeNull();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: '4 Widgets' }));
+    });
+    expect(screen.getByRole('button', { name: 'Aplicar' })).toBeTruthy();
+    // PW-13: el paso 4 conserva la vista previa, con la forma de los widgets y su lista.
+    expect(screen.getByRole('region', { name: 'Vista previa del escritorio' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Forma de los widgets' })).toBeTruthy();
   });
-
   it('RD-46 · La barra dice si hay cambios y el motivo de «Aplicar»', async () => {
     await abrir();
     const barra = screen.getByText('Este tema ya está aplicado.');
@@ -1443,7 +1468,7 @@ describe('Rediseño · Personalización del wallpaper (P32)', () => {
     const botones = Array.from(barra.parentElement?.querySelectorAll('button') ?? []).map(
       (b) => b.textContent,
     );
-    expect(botones).toEqual(['Cancelar', 'Guardar', 'Guardar como tema', 'Aplicar']);
+    expect(botones).toEqual(['Cancelar cambios', 'Guardar', 'Aplicar']);
   });
 });
 
@@ -1488,7 +1513,7 @@ describe('RD-83 · Personalización: ninguna acción falla en silencio', () => {
 
   it.each([
     ['elegir una plantilla', 'theme_draft_update', /Minimal/],
-    ['«Cancelar»', 'theme_draft_discard', 'Cancelar'],
+    ['«Cancelar»', 'theme_draft_discard', 'Cancelar cambios'],
     ['«Restablecer colores»', 'theme_draft_reset', 'Restablecer colores'],
     ['«Aplicar»', 'theme_draft_apply', 'Aplicar'],
     ['«Catálogo de imágenes»', 'catalog_list', 'Catálogo de imágenes'],
@@ -1496,6 +1521,8 @@ describe('RD-83 · Personalización: ninguna acción falla en silencio', () => {
     // «Aplicar» solo se habilita con cambios (HE-02-HU12-ET06).
     const nucleo = await abrir(comando === 'theme_draft_apply');
     await waitFor(() => expect(lista().value).toBe('t1'));
+    if (opcion === 'Restablecer colores') region('Colores');
+    if (opcion === 'Catálogo de imágenes') region('Imagen de fondo');
     const accion = screen.getByRole('button', { name: opcion }) as HTMLButtonElement;
     await waitFor(() => expect(accion.disabled).toBe(false));
     nucleo.responder(comando, falla);
@@ -1518,5 +1545,59 @@ describe('RD-83 · Personalización: ninguna acción falla en silencio', () => {
     await waitFor(() => expect(avisos()).toContain(textos.ERROR_INESPERADO));
     expect(screen.getByRole('main', { name: 'Personalización del wallpaper' })).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});
+
+describe('PW-07 · «Oscurecer» y «Desenfocar» el fondo', () => {
+  it('los pasos de la sección se guardan en el tema en edición', async () => {
+    const nucleo = await abrir();
+    const seccion = () => region('Imagen de fondo');
+    const grupo = within(seccion()).getByTestId('fondo-oscurecer');
+    expect(
+      within(grupo)
+        .getAllByRole('radio')
+        .map((b) => b.textContent),
+    ).toEqual(['0 %', '15 %', '30 %', '45 %', '60 %']);
+    await act(async () => {
+      fireEvent.click(within(grupo).getByRole('radio', { name: '30 %' }));
+    });
+    const desenfocar = within(seccion()).getByTestId('fondo-desenfocar');
+    await act(async () => {
+      fireEvent.click(within(desenfocar).getByRole('radio', { name: '4 px' }));
+    });
+    expect(llamadasA(nucleo, 'theme_draft_update')).toEqual([
+      { patch: { background_dim: 30 } },
+      { patch: { background_blur_px: 4 } },
+    ]);
+  });
+});
+
+describe('PW-03 · El campo del nombre de un tema', () => {
+  it('muestra la ayuda y, con «Enter» sin nombre, qué falta', async () => {
+    await abrir(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar como tema' }));
+    const ventana = await screen.findByRole('dialog', { name: 'Guardar como tema' });
+    expect(within(ventana).getByText('Escribe de 1 a 40 caracteres.')).toBeTruthy();
+    fireEvent.keyDown(within(ventana).getByRole('textbox', { name: 'Nombre' }), { key: 'Enter' });
+    expect(within(ventana).getByText('Escribe un nombre para el tema.')).toBeTruthy();
+    expect(within(ventana).queryByText('Escribe de 1 a 40 caracteres.')).toBeNull();
+  });
+});
+
+describe('PW-13 · Forma y sombra de los widgets', () => {
+  it('elegir las esquinas y la sombra las guarda en el tema en edición', async () => {
+    const nucleo = await abrir();
+    fireEvent.click(screen.getByTestId('personalizacion-paso-4'));
+    const seccion = screen.getByRole('region', { name: 'Forma de los widgets' });
+    await act(async () => {
+      fireEvent.click(within(seccion).getByRole('radio', { name: 'Redondas' }));
+    });
+    await act(async () => {
+      fireEvent.click(within(seccion).getByRole('switch'));
+    });
+    expect(llamadasA(nucleo, 'theme_draft_update')).toEqual([
+      { patch: { widget_shape: 'redondas' } },
+      { patch: { widget_shadow: true } },
+    ]);
   });
 });

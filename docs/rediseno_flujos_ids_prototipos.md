@@ -5,7 +5,7 @@ Archivo Figma `A3Z03L20swFyo8qdP9jETF`. Extraído de Figma el 25-nov-2026 (hora 
 Los marcos son de nivel superior de su página. Para el flujo y las conexiones, ver [`rediseno_flujos_prototipos.md`](rediseno_flujos_prototipos.md).
 Las secciones «Mensajes emergentes (PR-25)» de cada página guardan copias de los mensajes emergentes en los cuatro temas (`79:2` → `2075:741`; `79:3` → `2075:854`; `79:4` → `2075:1415`; `79:5` → `2075:2116`; `79:6` → `2075:3034`); son documentación del mensaje, no pantallas.
 
-## 79:2 · 01 Acceso (51 familias)
+## 79:2 · 01 Acceso (50 familias)
 
 ```
 Nota de Windi · Inicio de sesión | 66:4 | 66:83 | - | -

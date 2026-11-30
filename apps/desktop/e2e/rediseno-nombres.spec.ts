@@ -347,10 +347,11 @@ test('RD-100 · Todo botón sin texto visible tiene `aria-label`', async ({ page
     .click();
   await expect(page.getByRole('region', { name: 'Vista previa del escritorio' })).toBeVisible();
   await revisar('Wallpaper');
-  for (const seccion of ['Imagen de fondo', 'Colores', 'Tipografía', 'Paletas']) {
+  for (const seccion of ['2 Fondo', '3 Colores y tipografía']) {
     await boton(page, seccion).click();
     await revisar(`Wallpaper, ${seccion}`);
   }
+  await boton(page, '1 Tema').click();
   await boton(page, 'Guardar como tema').click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await revisar('Guardar como tema');

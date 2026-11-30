@@ -34,7 +34,13 @@ export function descripcionDeWidget(widget: WidgetItem): string {
   return widget.distinguishing_value || tipoDeWidget(widget);
 }
 
-export function Widgets() {
+export interface WidgetsProps {
+  /** PW-01: dentro del paso 4 de Personalización, que ya es el `main` de la ventana. */
+  incrustado?: boolean;
+}
+
+export function Widgets({ incrustado = false }: WidgetsProps = {}) {
+  const Raiz = incrustado ? 'div' : 'main';
   const { invocar, escuchar } = useNucleo();
   const mostrarResultado = useMensajeDeResultado();
   const mostrarError = useMostrarError();
@@ -111,7 +117,7 @@ export function Widgets() {
   if (ruta.actual === 'agregar') return <AgregarWidget alRegresar={ruta.regresar} />;
 
   return (
-    <main aria-label="Widgets" aria-busy={widgets === null}>
+    <Raiz aria-label="Widgets" aria-busy={widgets === null}>
       {/* ET01: «Agregar widget» y «Editar escritorio» encima de la lista (81:110, 81:112). */}
       <div className="wg-fila wg-lista-widgets__acciones">
         <Boton principal onClick={() => ruta.avanzar('agregar')}>
@@ -191,15 +197,15 @@ export function Widgets() {
       {porEliminar && (
         // M-07 (HE-04-HU13-CA06, ET01). DUDA: HE-04-HU13 M-07 no define el título. Valor usado: «Eliminar», como M-08.
         <Confirmacion
-          titulo="Eliminar"
+          titulo="Eliminar widget"
           destructiva
           texto={textos.CONFIRMAR_ELIMINAR_WIDGET.replace('<nombre del widget>', porEliminar.display_name)}
-          opcionPrincipal="Confirmar"
+          opcionPrincipal="Eliminar widget"
           alConfirmar={() => void eliminar(porEliminar)}
           // CA03, ET07: se cierra sin cambios.
           alCancelar={() => setPorEliminar(null)}
         />
       )}
-    </main>
+    </Raiz>
   );
 }

@@ -263,21 +263,21 @@ test('RD-57 · La conversación con Windi baja sola hasta el último mensaje', a
   expect(await lista.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
 });
 
-test('RD-70 · El botón flotante abre el panel de Windi de 360 px sin cambiar la pantalla; × y Esc lo cierran', async ({
+test('RD-70 · El botón flotante abre el panel de Windi de 351 px sin cambiar la pantalla; × y Esc lo cierran', async ({
   page,
 }) => {
   await entrar(page);
   await abrir(page, 'Tablero Kanban');
   const flotante = page.getByRole('button', { name: 'Windi', exact: true });
   const b = await caja(flotante);
-  cerca(b.width, 40);
+  cerca(b.width, 48);
   cerca(b.x + b.width, REFERENCIA.width - 16);
   await flotante.click();
   const panel = page.getByRole('complementary', { name: 'Windi' });
   await expect(panel).toBeVisible();
   const p = await caja(panel);
-  cerca(p.width, 360);
-  cerca(p.height, REFERENCIA.height);
+  cerca(p.width, 351);
+  cerca(p.height, REFERENCIA.height - 9);
   // La pantalla y la miga no cambian.
   await expect(page.locator('.wg-encabezado-pantalla__seccion')).toHaveText('Planificador › Tablero Kanban');
   await panel.getByRole('button', { name: 'Cerrar' }).click();

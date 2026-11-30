@@ -15,6 +15,8 @@ export interface PasoCentradoProps {
   subtitulo: string;
   /** Vuelve al paso o la pantalla anterior sin completar la acción (RT-03-ET05). */
   alRegresar: () => void;
+  /** El prefijo de los `data-testid` del paso (AC-05 a AC-08): `<prefijo>-titulo` y `<prefijo>-subtitulo`. */
+  prefijo?: 'verificar' | 'recuperar' | 'codigo' | 'nueva';
   children: ReactNode;
 }
 
@@ -24,6 +26,7 @@ export function PasoCentrado({
   titulo,
   subtitulo,
   alRegresar,
+  prefijo,
   children,
 }: PasoCentradoProps) {
   return (
@@ -41,9 +44,13 @@ export function PasoCentrado({
             <IconoRegresar />
           </button>
         </NombreEmergente>
-        <h1 className="wg-nota__titulo">{titulo}</h1>
+        <h1 className="wg-nota__titulo" data-testid={prefijo && `${prefijo}-titulo`}>
+          {titulo}
+        </h1>
       </div>
-      <p className="wg-nota__subtitulo">{subtitulo}</p>
+      <p className="wg-nota__subtitulo" data-testid={prefijo && `${prefijo}-subtitulo`}>
+        {subtitulo}
+      </p>
       {children}
     </section>
   );

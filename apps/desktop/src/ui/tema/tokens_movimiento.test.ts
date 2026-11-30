@@ -71,6 +71,7 @@ describe('TK-06 · «reducir movimiento» (ANIMACIONES.md §4, regla 10)', () =>
     expect(quietos.split(',').map((s) => s.trim())).toEqual([
       ':root .wg-resultado',
       ':root .wg-icono--girando',
+      ':root .wg-windi__punto',
       ':root .wg-ojos-de-windi--parpadeando .wg-ojos-de-windi__ojo',
     ]);
   });

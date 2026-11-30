@@ -31,8 +31,9 @@
   align-self: flex-end;
   max-width: 85%;
   padding: 8px 12px;
-  border-radius: 12px;
-  background: var(--wgm-globo-propio);
+  border: 1px solid var(--wg-borde);
+  border-radius: 10px;
+  background: var(--wg-burbuja-propia, var(--wgm-globo-propio));
 }
 .wg-windi .wg-windi__mensaje--assistant {
   display: flex;
@@ -44,18 +45,56 @@
 .wg-windi__ilustracion {
   display: none;
 }
+/* WI-01: el chat no dibuja el rótulo «Windi»; se sigue leyendo. */
 .wg-windi .wg-windi__autor {
-  color: var(--wgm-nombre-windi);
-  font-size: 12px;
-  font-weight: 700;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .wg-windi .wg-windi__texto {
   margin: 0;
   overflow-wrap: anywhere;
+  font-size: 13px;
+}
+/* WI-01 y WI-03: los mensajes de Windi con borde de 1, radio 10 y relleno 9/12. */
+.wg-windi .wg-windi__mensaje--assistant > .wg-windi__texto,
+.wg-windi__escribiendo {
+  align-self: flex-start;
+  max-width: 266px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 10px;
+  background: var(--wg-superficie);
 }
 .wg-windi__escribiendo {
-  color: var(--wg-texto);
-  font-size: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--wg-tinta);
+  font-size: 13px;
+}
+/* WI-03 (E5): tres puntos que suben y bajan con 0,15 s de desfase. */
+.wg-windi__punto {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--wg-texto);
+  animation: wg-windi-punto var(--dur-giro) var(--ease-lineal) infinite;
+}
+.wg-windi__punto:nth-child(2) {
+  animation-delay: var(--dur-corto);
+}
+.wg-windi__punto:nth-child(3) {
+  animation-delay: calc(var(--dur-corto) * 2);
+}
+@keyframes wg-windi-punto {
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 /* Propuesta compacta con «Confirmar» (principal) y «Rechazar». */
@@ -149,8 +188,20 @@ body[data-sesion] .wg-windi__propuesta-acciones .wg-boton:not(.wg-boton--princip
   background: var(--wgm-campo-windi);
 }
 .wg-windi .wg-windi__escribir:focus-within {
-  outline: 2px solid var(--wgm-seleccion-texto);
-  outline-offset: 2px;
+  outline: 2px solid var(--wg-tinta);
+  outline-offset: 3px;
+}
+/* WI-02: con más de 2000 caracteres, el campo y el contador en `error`. */
+.wg-windi .wg-windi__escribir:has(textarea[aria-invalid='true']) {
+  border: 2px solid var(--wg-estado-vencida);
+}
+.wg-windi .wg-windi__escribir:has(textarea[aria-invalid='true']) .wg-windi__contador,
+.wg-windi .wg-windi__escribir:has(textarea[aria-invalid='true']) .wg-motivo {
+  color: var(--wg-estado-vencida);
+}
+.wg-windi__contador {
+  margin-left: auto;
+  white-space: nowrap;
 }
 .wg-windi .wg-windi__escribir textarea {
   /* A-37 (AN-07): sin conexión, la opacidad del campo cambia con fundido (el valor de «Sin conexión» lo pone WI-04). */

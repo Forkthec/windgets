@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useState, type ComponentType } from 'react';
 import { DibujoDeWindi } from '@/ui/OjosDeWindi/DibujoDeWindi';
+import { IconoCerrar } from '@/ui/Iconos/Iconos';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 
 // Windi en la ventana principal (docs/rediseno_final_prototipos.md §4.3; rediseno_final_backend.md §4.10 y §5.5, D-07;
-// docs/rediseno.md RD-70). Ya no es una opción del menú: un botón flotante de 40 px con los ojos, abajo a la derecha,
-// en todas las pantallas con sesión, abre un panel lateral derecho de 360 px de todo el alto, encima de la pantalla
+// docs/rediseno.md RD-70; MB-05). Ya no es una opción del menú: un botón flotante de 48 px, abajo a la derecha,
+// en todas las pantallas con sesión, abre un panel lateral derecho de 351 px, encima de la pantalla
 // actual y sin cambiar la pantalla ni la miga. «×» y Esc lo cierran. El chat reutiliza la conversación de HE-14
 // (IPC-WIN-01 a 04) y conserva el historial y la propuesta activa al cerrar y volver a abrir.
 
@@ -54,12 +55,13 @@ export function PanelDeWindi({ abierto, alAbrir, alCerrar, Conversacion }: Panel
           <button
             type="button"
             className="wg-windi-flotante"
+            data-testid="windi-flotante"
             aria-label="Windi"
             aria-expanded="false"
             onClick={alAbrir}
           >
             <DibujoDeWindi
-              tamano={28}
+              tamano={44}
               estado={escribiendo ? 'escribiendo' : 'reposo'}
               parpadeando={escribiendo}
             />
@@ -67,18 +69,19 @@ export function PanelDeWindi({ abierto, alAbrir, alCerrar, Conversacion }: Panel
         </NombreEmergente>
       )}
       {montado && (
-        <aside className="wg-panel-windi" aria-label="Windi" hidden={!abierto}>
+        <aside className="wg-panel-windi" aria-label="Windi" hidden={!abierto} data-testid="windi-panel">
+          {/* MB-05: el título y «Cerrar»; los ojos viven en el botón flotante. */}
           <header className="wg-panel-windi__cabecera">
-            <DibujoDeWindi
-              tamano={28}
-              estado={escribiendo ? 'escribiendo' : 'reposo'}
-              parpadeando={escribiendo}
-              className="wg-panel-windi__ojos"
-            />
             <h2 className="wg-panel-windi__titulo">Windi</h2>
             <NombreEmergente texto="Cerrar">
-              <button type="button" className="wg-panel-windi__cerrar" aria-label="Cerrar" onClick={alCerrar}>
-                ×
+              <button
+                type="button"
+                className="wg-panel-windi__cerrar"
+                data-testid="windi-cerrar"
+                aria-label="Cerrar"
+                onClick={alCerrar}
+              >
+                <IconoCerrar />
               </button>
             </NombreEmergente>
           </header>

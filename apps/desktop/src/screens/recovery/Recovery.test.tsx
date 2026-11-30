@@ -505,3 +505,13 @@ describe('RD-91 · Todos los errores de Recuperar contraseña a la vez', () => {
     expect(llamadasA(nucleo, 'auth_recovery_set_password')).toHaveLength(0);
   });
 });
+
+describe('AC-06 · Identificadores del paso del correo', () => {
+  it('el título, el subtítulo y «Enviar código» llevan su identificador', async () => {
+    await recuperar();
+    expect(screen.getByTestId('recuperar-titulo').textContent).toBe('Recupera tu contraseña');
+    expect(screen.getByTestId('recuperar-subtitulo')).toBeTruthy();
+    expect(screen.getByTestId('recuperar-enviar').textContent).toBe('Enviar código');
+    expect(screen.getByTestId('recuperar-correo')).toBeTruthy();
+  });
+});

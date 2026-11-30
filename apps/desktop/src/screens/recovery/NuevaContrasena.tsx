@@ -77,6 +77,7 @@ export function NuevaContrasena({ alRegresar }: NuevaContrasenaProps) {
 
   return (
     <PasoDeRecuperacion
+      prefijo="nueva"
       nombre="Nueva contraseña"
       {...PASOS_CENTRADOS.nueva}
       enLinea={enLinea}
@@ -116,7 +117,7 @@ export function NuevaContrasena({ alRegresar }: NuevaContrasenaProps) {
         {/* CA05, ET06, ET07: sin conexión, «Guardar contraseña» deshabilitado hasta que vuelva la conexión. */}
         {/* docs/rediseno.md RD-17, RD-18: «Regresar» junto a «Guardar contraseña». */}
         <AccionesDelPaso motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Guardar contraseña')}>
-          <Boton principal type="submit" disabled={!enLinea || envio.enCurso}>
+          <Boton principal type="submit" disabled={!enLinea || envio.enCurso} data-testid="nueva-guardar">
             Guardar contraseña
           </Boton>
         </AccionesDelPaso>

@@ -18,15 +18,20 @@ import { Boton } from '@/ui/Boton/Boton';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
+import { Segmentado } from '@/ui/Segmentado/Segmentado';
 import { Selector } from '@/ui/Selector/Selector';
+import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useGuardiaDeSalida, useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { AjusteDelFondo } from './AjusteDelFondo';
 import { Colores, type CampoDeColor } from './Colores';
 import { GuardarComoTema } from './GuardarComoTema';
+import { PasosDePersonalizacion, SECCIONES_DEL_PASO, type Paso } from './Pasos';
 import { Paletas } from './Paletas';
 import { VistaPrevia } from './VistaPrevia';
 import { familia, PIXELES_DEL_TAMANO } from '@/ui/tema/temaAplicado';
 import { Tipografia } from './Tipografia';
+import { Themes } from '../themes/Themes';
+import { Widgets } from '../widgets/Widgets';
 import { textoDelError } from '@/ipc/textoDelError';
 import './wallpaper.css';
 
@@ -49,23 +54,23 @@ export function avisoDeContraste(legibilidad: Legibility): string | null {
   );
 }
 
-/** Las secciones de la pantalla (HE-02-HU10-ET01), en este orden. */
 /** La miniatura de una imagen del catálogo, o nada si todavía no se descargó (INT-09). */
 const miniaturaDelCatalogo = (ruta: string | undefined) => (ruta ? urlDeArchivo(ruta) : undefined);
 
-const SECCIONES = ['Plantillas', 'Imagen de fondo', 'Colores', 'Tipografía', 'Paletas'] as const;
+/** PW-07: los pasos decididos de «Oscurecer» (tope 60 %) y de «Desenfocar». */
+const PASOS_DE_OSCURECER = [0, 15, 30, 45, 60].map((n) => ({ valor: String(n), texto: `${n} %` }));
+const PASOS_DE_DESENFOCAR = [0, 2, 4].map((n) => ({ valor: String(n), texto: `${n} px` }));
+
+const FORMAS = [
+  { valor: 'rectas', texto: 'Rectas' },
+  { valor: 'suaves', texto: 'Suaves' },
+  { valor: 'redondas', texto: 'Redondas' },
+] as const;
 
 export function Personalization() {
   const { invocar, escuchar } = useNucleo();
-  // docs/rediseno.md RD-45: las secciones abiertas del inspector; al entrar, Plantillas (91:1672).
-  const [abiertas, setAbiertas] = useState<ReadonlySet<string>>(() => new Set(['Plantillas']));
-  const alternarSeccion = (nombre: string) =>
-    setAbiertas((actuales) => {
-      const nuevas = new Set(actuales);
-      if (nuevas.has(nombre)) nuevas.delete(nombre);
-      else nuevas.add(nombre);
-      return nuevas;
-    });
+  // PW-01: el paso a la vista; al entrar, «1 Tema».
+  const [paso, setPaso] = useState<Paso>(1);
   const mostrarResultado = useMensajeDeResultado();
   const mostrarError = useMostrarError();
   const [temas, setTemas] = useState<ThemeSummary[]>([]);
@@ -328,7 +333,10 @@ export function Personalization() {
     if (!r.ok) {
       if (r.error.code === 'theme.not_found') return fallar(r.error);
       // RD-93: «Ya tienes el tema…» (HE-02-HU11-ET06) es una advertencia; en lo demás el tipo sale del texto (RD-63).
-      const tipo = r.error.code === 'theme.content_duplicate' ? 'advertencia' : undefined;
+      const tipo =
+        r.error.code === 'theme.content_duplicate' || r.error.code === 'theme.limit_reached'
+          ? 'advertencia'
+          : undefined;
       return mostrarResultado(textoDelError(r.error), tipo);
     }
     mostrarResultado(r.result_message?.message ?? '');
@@ -388,37 +396,42 @@ export function Personalization() {
     : yaAplicado
       ? textos.TEMA_YA_APLICADO
       : borrador.dirty || borrador.applied_unsaved
-        ? 'Cambios en la vista previa'
-        : '';
+        ? 'Cambios sin guardar'
+        : 'Tema guardado';
   return (
     <main className="wg-wallpaper" aria-label="Personalización del wallpaper" aria-busy={borrador === null}>
       {borrador && (
         <>
-          {/* docs/rediseno.md RD-43 (Figma 91:1642 a 91:1646): título, subtítulo y «Tema en edición». */}
+          {/* PW-01 (203:6362): título, los cuatro pasos en la cabecera y «Tema en edición». */}
           <div className="wg-wallpaper__cabecera">
             <div>
-              <h1 className="wg-wallpaper__titulo">Personalización del wallpaper</h1>
+              <h1 className="wg-wallpaper__titulo" data-testid="personalizacion-titulo">
+                Personalización
+              </h1>
               <p className="wg-wallpaper__subtitulo">
                 Prueba los cambios aquí antes de aplicarlos a tu escritorio.
               </p>
             </div>
-            <div className="wg-wallpaper__tema">
-              <Selector
-                etiqueta="Tema en edición"
-                valor={borrador.theme_id}
-                // El tema en edición va en la lista aunque aún no esté guardado o ya no exista (RD-86).
-                opciones={(temas.some((t) => t.id === borrador.theme_id)
-                  ? temas
-                  : [{ id: borrador.theme_id, name: borrador.name }, ...temas]
-                ).map((t) => ({ valor: t.id, texto: t.name }))}
-                alCambiar={(id) => void seleccionar(id)}
-              />
-            </div>
+            <PasosDePersonalizacion actual={paso} alElegir={setPaso} />
           </div>
           <div className="wg-wallpaper__cuerpo">
             {/* RD-44 (91:1647, 91:1648, 91:1670): «Vista previa de <tema>» y el monitor con su pie. */}
             <div className="wg-wallpaper__previa">
-              <h2 className="wg-wallpaper__previa-titulo">{`Vista previa de ${borrador.name}`}</h2>
+              <div className="wg-wallpaper__previa-cabecera">
+                <h2 className="wg-wallpaper__previa-titulo">{`Vista previa de ${borrador.name}`}</h2>
+                <div className="wg-wallpaper__tema">
+                  <Selector
+                    etiqueta="Tema en edición"
+                    valor={borrador.theme_id}
+                    // El tema en edición va en la lista aunque aún no esté guardado o ya no exista (RD-86).
+                    opciones={(temas.some((t) => t.id === borrador.theme_id)
+                      ? temas
+                      : [{ id: borrador.theme_id, name: borrador.name }, ...temas]
+                    ).map((t) => ({ valor: t.id, texto: t.name }))}
+                    alCambiar={(id) => void seleccionar(id)}
+                  />
+                </div>
+              </div>
               <div className="wg-wallpaper__monitor">
                 {/* HE-02-HU09-ET01, ET03: el wallpaper y los widgets activos con los cambios, antes de aplicarlos. */}
                 <VistaPrevia
@@ -438,177 +451,216 @@ export function Personalization() {
                 </p>
               )}
             </div>
-            <div className="wg-wallpaper__inspector">
-              {SECCIONES.map((nombre) => (
-                // docs/rediseno.md RD-45 (Figma 91:1671 «Inspector»): cada sección se abre y se cierra con su encabezado.
+            <div className="wg-wallpaper__inspector" data-testid="personalizacion-panel">
+              {SECCIONES_DEL_PASO[paso].map((nombre) => (
                 <section key={nombre} aria-label={nombre} className="wg-wallpaper__seccion">
-                  <h2 className="wg-wallpaper__encabezado-seccion">
-                    <button
-                      type="button"
-                      aria-expanded={abiertas.has(nombre)}
-                      aria-controls={`wg-wallpaper-${SECCIONES.indexOf(nombre)}`}
-                      onClick={() => alternarSeccion(nombre)}
-                    >
-                      {nombre}
-                      <span aria-hidden="true">{abiertas.has(nombre) ? '−' : '+'}</span>
-                    </button>
-                  </h2>
-                  {abiertas.has(nombre) && (
-                    <div id={`wg-wallpaper-${SECCIONES.indexOf(nombre)}`} className="wg-wallpaper__filas">
-                      {nombre === 'Plantillas' && (
-                        // HE-02-HU02-ET01, ET02, ET04: solo el catálogo, sin crear plantillas ni subir archivos.
-                        <ul className="wg-wallpaper__plantillas" aria-label="Catálogo de plantillas">
-                          {plantillas.map((p) => {
-                            const elegida = p.id === borrador.content.template_id;
-                            return (
-                              <li key={p.id}>
+                  <h2 className="wg-wallpaper__encabezado-seccion">{nombre}</h2>
+                  <div className="wg-wallpaper__filas">
+                    {nombre === 'Mis temas' && (
+                      // PW-02: «Guardar como tema» y la lista de temas; elegir uno lo pone en edición.
+                      <>
+                        <Boton
+                          disabled={colorVacio || enElMaximo}
+                          motivo={enElMaximo ? textos.MAXIMO_DE_TEMAS : undefined}
+                          motivoAlPasar
+                          aria-describedby={enElMaximo ? 'wg-wallpaper-motivo-maximo' : undefined}
+                          onClick={() => setGuardandoComo(true)}
+                        >
+                          Guardar como tema
+                        </Boton>
+                        {enElMaximo && (
+                          <span id="wg-wallpaper-motivo-maximo" className="wg-oculto">
+                            {textos.MAXIMO_DE_TEMAS}
+                          </span>
+                        )}
+                        <Themes
+                          enEdicion={{ id: borrador.theme_id, alElegir: (id) => void seleccionar(id) }}
+                        />
+                      </>
+                    )}
+                    {nombre === 'Plantillas' && (
+                      // HE-02-HU02-ET01, ET02, ET04: solo el catálogo, sin crear plantillas ni subir archivos.
+                      <ul className="wg-wallpaper__plantillas" aria-label="Catálogo de plantillas">
+                        {plantillas.map((p) => {
+                          const elegida = p.id === borrador.content.template_id;
+                          return (
+                            <li key={p.id}>
+                              <button
+                                type="button"
+                                className="wg-wallpaper__plantilla"
+                                aria-pressed={elegida}
+                                onClick={() => void cambiar({ template_id: p.id })}
+                              >
+                                {/* INT-09: mientras la miniatura se descarga, un espacio del mismo tamaño (sin imagen rota). */}
+                                {p.thumbnail_url ? (
+                                  <img src={urlDeArchivo(p.thumbnail_url)} alt="" width={182} height={45} />
+                                ) : (
+                                  <span className="wg-wallpaper__sin-miniatura" aria-hidden="true" />
+                                )}
+                                <span className="wg-wallpaper__plantilla-nombre">
+                                  <span>{p.name}</span>
+                                  {/* RD-45 (91:1686 «Cuaderno · Activa»): la elegida. */}
+                                  {elegida && (
+                                    <>
+                                      <span aria-hidden="true">·</span>
+                                      <span>Activa</span>
+                                    </>
+                                  )}
+                                </span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                    {nombre === 'Imagen de fondo' && (
+                      // HE-02-HU03-ET01, ET02: la imagen actual y las tres opciones.
+                      <>
+                        <p className="wg-wallpaper__fila">
+                          {fondo?.source === 'template_default'
+                            ? 'Imagen de fondo de la plantilla'
+                            : fondo?.source === 'own'
+                              ? 'Imagen propia'
+                              : 'Imagen del catálogo de imágenes'}
+                        </p>
+                        <div className="wg-wallpaper__opciones">
+                          <Boton onClick={() => void subirImagen()}>Subir imagen</Boton>
+                          <Boton onClick={() => void abrirCatalogoDeImagenes()}>Catálogo de imágenes</Boton>
+                          {/* HE-02-HU04: vuelve a la imagen de la plantilla (ET01); con ella, deshabilitada (ET02). */}
+                          <Boton
+                            disabled={fondo?.source === 'template_default'}
+                            motivo={textos.FONDO_YA_POR_DEFECTO}
+                            onClick={() => void cambiar({ background: { source: 'template_default' } })}
+                          >
+                            Quitar imagen
+                          </Boton>
+                        </div>
+                        {/* PW-07: se guardan con el tema (IPC-THEME-05, S13). */}
+                        <Segmentado
+                          etiqueta={`Oscurecer · ${borrador.content.background_dim} %`}
+                          testId="fondo-oscurecer"
+                          opciones={PASOS_DE_OSCURECER}
+                          valor={String(borrador.content.background_dim)}
+                          alCambiar={(v) => void cambiar({ background_dim: Number(v) })}
+                        />
+                        <Segmentado
+                          etiqueta={`Desenfocar · ${borrador.content.background_blur_px} px`}
+                          testId="fondo-desenfocar"
+                          opciones={PASOS_DE_DESENFOCAR}
+                          valor={String(borrador.content.background_blur_px)}
+                          alCambiar={(v) => void cambiar({ background_blur_px: Number(v) })}
+                        />
+                        {/* HE-02-HU14 (P29): el ajuste de la imagen en cada monitor, propio de este computador. */}
+                        <AjusteDelFondo invocar={invocar} escuchar={escuchar} />
+                        {/* RD-45 (91:1935): «JPG, JPEG o PNG · Máximo 20 MB». */}
+                        <p className="wg-wallpaper__fila">JPG, JPEG o PNG · Máximo 20 MB</p>
+                        {rechazo && <p role="alert">{rechazo}</p>}
+                        {fondo?.source === 'own' && imagenFaltante === claveDelFondo && (
+                          <p className="wg-aviso" aria-live="polite">
+                            {textos.IMAGEN_DE_FONDO_NO_ENCONTRADA}
+                          </p>
+                        )}
+                        {/* RT-04-ET19 (P26, DUDAS): el catálogo abierto sin imágenes muestra su estado vacío. */}
+                        {imagenes?.length === 0 && <EstadoVacio texto={textos.CATALOGO_DE_IMAGENES_VACIO} />}
+                        {imagenes && imagenes.length > 0 && (
+                          // ET07, ET08: solo miniaturas para elegir; no se agregan imágenes al catálogo.
+                          <ul className="wg-lista" aria-label="Catálogo de imágenes">
+                            {imagenes.map((i) => (
+                              <li key={i.id}>
                                 <button
                                   type="button"
-                                  className="wg-wallpaper__plantilla"
-                                  aria-pressed={elegida}
-                                  onClick={() => void cambiar({ template_id: p.id })}
+                                  className="wg-fila"
+                                  aria-pressed={fondo?.catalog_image_id === i.id}
+                                  onClick={() =>
+                                    void cambiar({
+                                      background: { source: 'catalog', catalog_image_id: i.id },
+                                    })
+                                  }
                                 >
-                                  {/* INT-09: mientras la miniatura se descarga, un espacio del mismo tamaño (sin imagen rota). */}
-                                  {p.thumbnail_url ? (
-                                    <img src={urlDeArchivo(p.thumbnail_url)} alt="" width={182} height={45} />
+                                  {i.thumbnail_url ? (
+                                    <img src={urlDeArchivo(i.thumbnail_url)} alt="" width={96} height={54} />
                                   ) : (
-                                    <span className="wg-wallpaper__sin-miniatura" aria-hidden="true" />
+                                    <span
+                                      className="wg-wallpaper__sin-miniatura wg-wallpaper__sin-miniatura--imagen"
+                                      aria-hidden="true"
+                                    />
                                   )}
-                                  <span className="wg-wallpaper__plantilla-nombre">
-                                    <span>{p.name}</span>
-                                    {/* RD-45 (91:1686 «Cuaderno · Activa»): la elegida. */}
-                                    {elegida && (
-                                      <>
-                                        <span aria-hidden="true">·</span>
-                                        <span>Activa</span>
-                                      </>
-                                    )}
-                                  </span>
+                                  <span>{i.name}</span>
                                 </button>
                               </li>
-                            );
-                          })}
-                        </ul>
-                      )}
-                      {nombre === 'Imagen de fondo' && (
-                        // HE-02-HU03-ET01, ET02: la imagen actual y las tres opciones.
-                        <>
-                          <p className="wg-wallpaper__fila">
-                            {fondo?.source === 'template_default'
-                              ? 'Imagen de fondo de la plantilla'
-                              : fondo?.source === 'own'
-                                ? 'Imagen propia'
-                                : 'Imagen del catálogo de imágenes'}
-                          </p>
-                          <div className="wg-wallpaper__opciones">
-                            <Boton onClick={() => void subirImagen()}>Subir imagen</Boton>
-                            <Boton onClick={() => void abrirCatalogoDeImagenes()}>Catálogo de imágenes</Boton>
-                            {/* HE-02-HU04: vuelve a la imagen de la plantilla (ET01); con ella, deshabilitada (ET02). */}
-                            <Boton
-                              disabled={fondo?.source === 'template_default'}
-                              motivo={textos.FONDO_YA_POR_DEFECTO}
-                              onClick={() => void cambiar({ background: { source: 'template_default' } })}
-                            >
-                              Quitar imagen
-                            </Boton>
-                          </div>
-                          {/* HE-02-HU14 (P29): el ajuste de la imagen en cada monitor, propio de este computador. */}
-                          <AjusteDelFondo invocar={invocar} escuchar={escuchar} />
-                          {/* RD-45 (91:1935): «JPG, JPEG o PNG · Máximo 20 MB». */}
-                          <p className="wg-wallpaper__fila">JPG, JPEG o PNG · Máximo 20 MB</p>
-                          {rechazo && <p role="alert">{rechazo}</p>}
-                          {fondo?.source === 'own' && imagenFaltante === claveDelFondo && (
-                            <p className="wg-aviso" aria-live="polite">
-                              {textos.IMAGEN_DE_FONDO_NO_ENCONTRADA}
-                            </p>
-                          )}
-                          {/* RT-04-ET19 (P26, DUDAS): el catálogo abierto sin imágenes muestra su estado vacío. */}
-                          {imagenes?.length === 0 && (
-                            <EstadoVacio texto={textos.CATALOGO_DE_IMAGENES_VACIO} />
-                          )}
-                          {imagenes && imagenes.length > 0 && (
-                            // ET07, ET08: solo miniaturas para elegir; no se agregan imágenes al catálogo.
-                            <ul className="wg-lista" aria-label="Catálogo de imágenes">
-                              {imagenes.map((i) => (
-                                <li key={i.id}>
-                                  <button
-                                    type="button"
-                                    className="wg-fila"
-                                    aria-pressed={fondo?.catalog_image_id === i.id}
-                                    onClick={() =>
-                                      void cambiar({
-                                        background: { source: 'catalog', catalog_image_id: i.id },
-                                      })
-                                    }
-                                  >
-                                    {i.thumbnail_url ? (
-                                      <img
-                                        src={urlDeArchivo(i.thumbnail_url)}
-                                        alt=""
-                                        width={96}
-                                        height={54}
-                                      />
-                                    ) : (
-                                      <span
-                                        className="wg-wallpaper__sin-miniatura wg-wallpaper__sin-miniatura--imagen"
-                                        aria-hidden="true"
-                                      />
-                                    )}
-                                    <span>{i.name}</span>
-                                  </button>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </>
-                      )}
-                      {nombre === 'Colores' && (
-                        <Colores
-                          colores={borrador.content.colors}
-                          mensajes={{
-                            primary: mensajesDeColor.primary?.message,
-                            secondary: mensajesDeColor.secondary?.message,
-                            text: mensajesDeColor.text?.message,
-                          }}
-                          alCambiar={(campo, valor) => void cambiarColor(campo, valor)}
-                          restablecer={
-                            <Boton onClick={() => void restablecer('colors')}>Restablecer colores</Boton>
-                          }
+                            ))}
+                          </ul>
+                        )}
+                      </>
+                    )}
+                    {nombre === 'Colores' && (
+                      <Colores
+                        colores={borrador.content.colors}
+                        mensajes={{
+                          primary: mensajesDeColor.primary?.message,
+                          secondary: mensajesDeColor.secondary?.message,
+                          text: mensajesDeColor.text?.message,
+                        }}
+                        alCambiar={(campo, valor) => void cambiarColor(campo, valor)}
+                        restablecer={
+                          <Boton onClick={() => void restablecer('colors')}>Restablecer colores</Boton>
+                        }
+                      />
+                    )}
+                    {nombre === 'Tipografía' && (
+                      <Tipografia
+                        fuentes={fuentes}
+                        tipografia={borrador.content.font}
+                        alElegirFuente={(id) => void cambiar({ font_id: id })}
+                        alElegirTamano={(tamano) => void cambiar({ font_size: tamano })}
+                        restablecer={
+                          <Boton onClick={() => void restablecer('typography')}>Restablecer tipografía</Boton>
+                        }
+                      />
+                    )}
+                    {nombre === 'Forma de los widgets' && (
+                      // PW-13 (203:10717): se guarda con el tema (IPC-THEME-05, S13); la vista previa cambia en vivo.
+                      <>
+                        <Segmentado
+                          etiqueta="Esquinas"
+                          testId="forma-esquinas"
+                          opciones={FORMAS}
+                          valor={borrador.content.widget_shape}
+                          alCambiar={(forma) => void cambiar({ widget_shape: forma })}
                         />
-                      )}
-                      {nombre === 'Tipografía' && (
-                        <Tipografia
-                          fuentes={fuentes}
-                          tipografia={borrador.content.font}
-                          alElegirFuente={(id) => void cambiar({ font_id: id })}
-                          alElegirTamano={(tamano) => void cambiar({ font_size: tamano })}
-                          restablecer={
-                            <Boton onClick={() => void restablecer('typography')}>
-                              Restablecer tipografía
-                            </Boton>
-                          }
+                        <Interruptor
+                          etiqueta="Sombra"
+                          testId="forma-sombra"
+                          activo={borrador.content.widget_shadow}
+                          alCambiar={(sombra) => void cambiar({ widget_shadow: sombra })}
                         />
-                      )}
-                      {nombre === 'Paletas' && (
-                        <Paletas
-                          paletas={paletas}
-                          actual={borrador.content.palette_id}
-                          alElegir={(id) => void elegirPaleta(id)}
-                          mensaje={mensajeDePaleta || undefined}
-                        />
-                      )}
-                    </div>
-                  )}
+                      </>
+                    )}
+                    {nombre === 'Paletas' && (
+                      <Paletas
+                        paletas={paletas}
+                        actual={borrador.content.palette_id}
+                        alElegir={(id) => void elegirPaleta(id)}
+                        mensaje={mensajeDePaleta || undefined}
+                      />
+                    )}
+                  </div>
                 </section>
               ))}
             </div>
           </div>
+          {/* PW-01: el paso 4 es la lista de widgets, dentro del mismo contenedor. */}
+          {paso === 4 && (
+            <div className="wg-wallpaper__widgets">
+              <Widgets incrustado />
+            </div>
+          )}
           {/* RD-46 (91:1711 «Acciones del tema»): el estado a la izquierda y las acciones a la derecha. */}
           <div className="wg-wallpaper__acciones">
             <p id="wg-wallpaper-estado" className="wg-wallpaper__estado" aria-live="polite">
               {estadoDeLaBarra}
             </p>
-            <Boton onClick={() => void cancelar()}>Cancelar</Boton>
+            <Boton onClick={() => void cancelar()}>Cancelar cambios</Boton>
             {/* ET04: sin cambios sin guardar, «Guardar» queda deshabilitada con su motivo. */}
             <Boton
               disabled={!borrador.dirty || colorVacio}
@@ -622,20 +674,6 @@ export function Personalization() {
             {!borrador.dirty && !colorVacio && (
               <span id="wg-wallpaper-motivo-guardar" className="wg-oculto">
                 {textos.SIN_CAMBIOS_PARA_GUARDAR}
-              </span>
-            )}
-            <Boton
-              disabled={colorVacio || enElMaximo}
-              motivo={enElMaximo ? textos.MAXIMO_DE_TEMAS : undefined}
-              motivoAlPasar
-              aria-describedby={enElMaximo ? 'wg-wallpaper-motivo-maximo' : undefined}
-              onClick={() => setGuardandoComo(true)}
-            >
-              Guardar como tema
-            </Boton>
-            {enElMaximo && (
-              <span id="wg-wallpaper-motivo-maximo" className="wg-oculto">
-                {textos.MAXIMO_DE_TEMAS}
               </span>
             )}
             {/* HE-02-HU12-CA06, ET06: «Aplicar» deshabilitada; su motivo es el estado de la barra (RD-46). */}
@@ -653,7 +691,7 @@ export function Personalization() {
       {alAplicar && (
         // M-15 (HE-02-HU12-CA02 a CA04). DUDA: HE-02-HU12 M-15 no define el título. Valor usado: «Aplicar».
         <Confirmacion
-          titulo="Aplicar"
+          titulo="Aplicar cambios"
           texto={alAplicar}
           opcionPrincipal="Guardar y aplicar"
           opcionSecundaria="Aplicar sin guardar"
@@ -665,7 +703,8 @@ export function Personalization() {
       {salida && !salida.aplicados && (
         // M-02 (HE-02-HU13-CA02 a CA04). DUDA: HE-02-HU13 M-02 no define el título. Valor usado: «Salir».
         <Confirmacion
-          titulo="Salir"
+          titulo="Salir sin guardar"
+          destructiva
           texto={textos.SALIR_SIN_GUARDAR}
           opcionPrincipal="Salir sin guardar"
           opcionSalir="Seguir editando"
@@ -706,6 +745,7 @@ export function Personalization() {
       {pendiente && (
         <Confirmacion
           titulo="Cambiar de tema"
+          destructiva
           texto={pendiente.mensaje}
           opcionPrincipal="Cambiar sin guardar"
           opcionSalir="Seguir editando"

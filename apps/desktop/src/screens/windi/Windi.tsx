@@ -4,6 +4,7 @@ import type { AppError, Label, WindiMessage, WindiProposal } from '@/types';
 import textos from '@/types/messages.es.json';
 import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
+import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import windiSaludo from '../cuenta/activos/windi-saludo.svg';
 import { Propuesta } from './Propuesta';
@@ -249,7 +250,14 @@ export function Windi() {
               ))}
           </li>
         ))}
-        {escribiendo && <li className="wg-windi__escribiendo">Escribiendo…</li>}
+        {escribiendo && (
+          <li className="wg-windi__escribiendo">
+            Escribiendo…
+            <span className="wg-windi__punto" aria-hidden="true" />
+            <span className="wg-windi__punto" aria-hidden="true" />
+            <span className="wg-windi__punto" aria-hidden="true" />
+          </li>
+        )}
         {/* ET16 y WI-04: el fallo, como mensaje de Windi. */}
         {fallo && !escribiendo && (
           <li className="wg-windi__mensaje wg-windi__mensaje--assistant" data-testid={fallo.testid}>
@@ -295,13 +303,19 @@ export function Windi() {
           onKeyDown={alTeclear}
         />
         <div className="wg-fila wg-windi__pie">
-          {/* ET01: el contador «<caracteres> / 2000». */}
-          <span id={`${idCampo}-contador`}>{`${largo} / ${WINDI_MENSAJE_MAX}`}</span>
           {/* ET04 (RT-04): el motivo de «Enviar» deshabilitado. */}
           {muyLargo && <span className="wg-motivo">{textos.MENSAJE_MUY_LARGO}</span>}
-          <Boton principal disabled={!puedeEnviar} onClick={enviarCampo}>
-            Enviar
-          </Boton>
+          {/* ET01: el contador «<caracteres> / 2000», a la derecha (WI-02). */}
+          <span
+            id={`${idCampo}-contador`}
+            className="wg-windi__contador"
+          >{`${largo} / ${WINDI_MENSAJE_MAX}`}</span>
+          {/* WI-11 (2048:669): su nombre emergente. */}
+          <NombreEmergente texto="Enviar">
+            <Boton principal disabled={!puedeEnviar} onClick={enviarCampo}>
+              Enviar
+            </Boton>
+          </NombreEmergente>
         </div>
       </div>
     </section>
