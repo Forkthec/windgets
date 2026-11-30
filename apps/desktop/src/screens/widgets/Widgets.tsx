@@ -197,10 +197,10 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
       {porEliminar && (
         // M-07 (HE-04-HU13-CA06, ET01). DUDA: HE-04-HU13 M-07 no define el título. Valor usado: «Eliminar», como M-08.
         <Confirmacion
-          titulo="Eliminar"
+          titulo="Eliminar widget"
           destructiva
           texto={textos.CONFIRMAR_ELIMINAR_WIDGET.replace('<nombre del widget>', porEliminar.display_name)}
-          opcionPrincipal="Confirmar"
+          opcionPrincipal="Eliminar widget"
           alConfirmar={() => void eliminar(porEliminar)}
           // CA03, ET07: se cierra sin cambios.
           alCancelar={() => setPorEliminar(null)}

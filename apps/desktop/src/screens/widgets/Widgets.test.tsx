@@ -364,7 +364,7 @@ describe('HE-04-HU13 · Eliminar un widget', () => {
   async function eliminarYConfirmar(i: number) {
     fireEvent.click(eliminarDe(fila(i)));
     const dialogo = await screen.findByRole('dialog');
-    fireEvent.click(within(dialogo).getByRole('button', { name: 'Confirmar' }));
+    fireEvent.click(within(dialogo).getByRole('button', { name: 'Eliminar widget' }));
   }
 
   it('HE-04-HU13-CA01 · Eliminar un widget agregado', async () => {
@@ -433,7 +433,7 @@ describe('HE-04-HU13 · Eliminar un widget', () => {
     // ET01: ventana emergente con «Eliminar» y «Cancelar»; todavía no se elimina.
     const dialogo = await screen.findByRole('dialog');
     expect(within(dialogo).getByText(M07('Clima'))).toBeTruthy();
-    expect(within(dialogo).getByRole('button', { name: 'Confirmar' })).toBeTruthy();
+    expect(within(dialogo).getByRole('button', { name: 'Eliminar widget' })).toBeTruthy();
     expect(within(dialogo).getByRole('button', { name: 'Cancelar' })).toBeTruthy();
     expect(llamadasA(nucleo, 'widget_delete')).toEqual([]);
   });
@@ -902,8 +902,8 @@ describe('HE-04-HU12 · Configurar un widget agregado', () => {
       expect(abierta()).toBeNull();
     });
 
-    it('RD-106 · Clima con solo la ciudad elegida (el texto queda igual): «×» y Esc piden el descarte', async () => {
-      // El campo ya dice «Popayán, Cauca, Colombia»; elegir esa misma sugerencia no cambia el texto, pero sí la ciudad.
+    it('PW-06c · Clima: elegir la misma ciudad inicial no pide el descarte', async () => {
+      // El campo ya dice «Popayán, Cauca, Colombia»; elegir esa misma sugerencia no cambia la ciudad.
       const { ventana } = await configurar(
         [...POR_DEFECTO, clima('Popayán, Cauca, Colombia')],
         'w-clima',
@@ -913,11 +913,8 @@ describe('HE-04-HU12 · Configurar un widget agregado', () => {
       await elegirCiudad(ventana, campo, 'Pop', 'Popayán, Cauca, Colombia');
       expect(campo.value).toBe('Popayán, Cauca, Colombia');
       cerrar(ventana);
-      expect(screen.getByText(textos.SALIR_SIN_GUARDAR)).toBeTruthy();
-      fireEvent.click(screen.getByRole('button', { name: 'Seguir editando' }));
-      fireEvent.keyDown(document, { key: 'Escape' });
-      expect(screen.getByText(textos.SALIR_SIN_GUARDAR)).toBeTruthy();
-      expect(abierta()).toBeTruthy();
+      expect(screen.queryByText(textos.SALIR_SIN_GUARDAR)).toBeNull();
+      expect(abierta()).toBeNull();
     });
   });
 });
@@ -1005,7 +1002,7 @@ describe('RD-92 · El widget ya no existe', () => {
     const { nucleo, filaDelTexto, lecturas } = await eliminadoEnOtroComputador('widget_delete');
     fireEvent.click(within(filaDelTexto).getByRole('button', { name: 'Eliminar' }));
     const ventana = await screen.findByRole('dialog');
-    fireEvent.click(within(ventana).getByRole('button', { name: 'Confirmar' }));
+    fireEvent.click(within(ventana).getByRole('button', { name: 'Eliminar widget' }));
     await loDiceYVuelveALeer(nucleo, lecturas);
   });
 });

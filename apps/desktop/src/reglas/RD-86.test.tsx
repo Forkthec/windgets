@@ -77,7 +77,7 @@ describe('RD-86 · Temas: el tema ya no existe', () => {
       'theme_delete',
       async () => {
         await accion('Eliminar');
-        await pulsar(screen.getByRole('dialog'), 'Confirmar');
+        await pulsar(screen.getByRole('dialog'), 'Eliminar tema');
       },
     ],
     [

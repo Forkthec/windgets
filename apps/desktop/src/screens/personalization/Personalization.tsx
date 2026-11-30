@@ -691,7 +691,7 @@ export function Personalization() {
       {alAplicar && (
         // M-15 (HE-02-HU12-CA02 a CA04). DUDA: HE-02-HU12 M-15 no define el título. Valor usado: «Aplicar».
         <Confirmacion
-          titulo="Aplicar"
+          titulo="Aplicar cambios"
           texto={alAplicar}
           opcionPrincipal="Guardar y aplicar"
           opcionSecundaria="Aplicar sin guardar"
@@ -703,7 +703,8 @@ export function Personalization() {
       {salida && !salida.aplicados && (
         // M-02 (HE-02-HU13-CA02 a CA04). DUDA: HE-02-HU13 M-02 no define el título. Valor usado: «Salir».
         <Confirmacion
-          titulo="Salir"
+          titulo="Salir sin guardar"
+          destructiva
           texto={textos.SALIR_SIN_GUARDAR}
           opcionPrincipal="Salir sin guardar"
           opcionSalir="Seguir editando"
@@ -744,6 +745,7 @@ export function Personalization() {
       {pendiente && (
         <Confirmacion
           titulo="Cambiar de tema"
+          destructiva
           texto={pendiente.mensaje}
           opcionPrincipal="Cambiar sin guardar"
           opcionSalir="Seguir editando"

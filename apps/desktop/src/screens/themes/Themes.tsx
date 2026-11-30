@@ -180,7 +180,7 @@ export function Themes({ enEdicion }: ThemesProps = {}) {
         // M-05 (HE-03-HU03-CA01, CA02, CA06; ET01). DUDA: HE-03-HU03 M-05 no define el título. Valor usado:
         // «Aplicar».
         <Confirmacion
-          titulo="Aplicar"
+          titulo="Aplicar tema"
           texto={textos.CONFIRMAR_APLICAR_TEMA.replace('<nombre del tema>', porAplicar.name)}
           opcionPrincipal="Aplicar"
           alConfirmar={() => void aplicar(porAplicar)}
@@ -205,10 +205,10 @@ export function Themes({ enEdicion }: ThemesProps = {}) {
       {porEliminar && (
         // M-06 (HE-03-HU05-ET01). DUDA: HE-03-HU05 M-06 no define el título. Valor usado: «Eliminar».
         <Confirmacion
-          titulo="Eliminar"
+          titulo="Eliminar tema"
           destructiva
           texto={textos.CONFIRMAR_ELIMINAR_TEMA.replace('<nombre del tema>', porEliminar.name)}
-          opcionPrincipal="Confirmar"
+          opcionPrincipal="Eliminar tema"
           alConfirmar={() => void eliminar(porEliminar)}
           alCancelar={() => setPorEliminar(null)}
         />
@@ -216,7 +216,7 @@ export function Themes({ enEdicion }: ThemesProps = {}) {
       {sinGuardar && (
         // M-15 (HE-03-HU03-CA05, ET08), igual que al aplicar la vista previa (HE-02-HU12-CA02).
         <Confirmacion
-          titulo="Aplicar"
+          titulo="Aplicar cambios"
           texto={sinGuardar.mensaje}
           opcionPrincipal="Guardar y aplicar"
           opcionSecundaria="Aplicar sin guardar"

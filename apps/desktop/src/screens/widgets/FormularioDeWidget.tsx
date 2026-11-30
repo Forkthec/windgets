@@ -38,8 +38,8 @@ export function FormularioDeWidget({
   // HE-04-HU12 con HE-04-HU05-ET18 (P29): la ciudad nueva se elige de las sugerencias.
   const [lugar, setLugar] = useState<GeocodeResult | null>(null);
   // RD-106: si el texto o la ciudad difieren de lo que tenía al abrir, «×» y Esc piden «Salir sin guardar».
-  // La ciudad elegida de las sugerencias parte de «ninguna» al abrir (`lugar` nulo): elegir una es un cambio.
-  const hayCambios = valor !== inicial || lugar !== null;
+  // PW-06c (decisión de Paula, 26-nov): elegir la misma ciudad inicial no es un cambio.
+  const hayCambios = esClima && lugar ? lugar.name !== inicial && valor !== inicial : valor !== inicial;
   const [mensaje, setMensaje] = useState('');
   const maximo = MAXIMO[esClima ? 'weather' : 'text'];
   const largo = [...valor.trim()].length;
