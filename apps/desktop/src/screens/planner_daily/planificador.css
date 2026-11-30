@@ -3,9 +3,27 @@
  * barra de 176): el contenido empieza en (200, 104), sin tarjeta propia. Los tamaños de letra salen de la escala del
  * tema (P4): con el tamaño mediano (14) miden lo de la huella; con pequeño y grande, en proporción. */
 body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily'] {
+  position: static;
   padding: 0;
   border: 0;
   background: transparent;
+}
+/* RD-197 (204:622): el «+» va a la derecha, en la línea del título. */
+body[data-sesion] .wg-planificador-diario .wg-planificador__nueva {
+  position: absolute;
+  top: 48px;
+  right: 24px;
+  z-index: 3;
+}
+/* RD-197: la «i» del final de la fila (RD-39) se ve con el puntero encima o con el foco, como el Figma en reposo. */
+.wg-planificador .wg-planificador__fila .wg-boton-informacion {
+  opacity: 0;
+}
+.wg-planificador .wg-planificador__fila:is(:hover, :focus-within) .wg-boton-informacion {
+  opacity: 1;
+}
+.wg-proximas__fila .wg-icono {
+  color: var(--wg-estado-pendiente);
 }
 /* La columna de la lista mide 529 desde x = 201 y la derecha, 317 desde x = 751. Si no caben las dos (por ejemplo a
  * 960 de ancho), la derecha pasa debajo de la lista (SPEC_Planificador PL-01, ventana real). */

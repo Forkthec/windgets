@@ -2,6 +2,7 @@ import { DndContext, PointerSensor, useDraggable, useSensor, useSensors } from '
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Label, PlannerItem, PlannerSummary, PlannerToday, ScreenParams } from '@/types';
 import { Boton } from '@/ui/Boton/Boton';
+import { IconoMas } from '@/ui/Iconos/Iconos';
 import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
@@ -56,6 +57,21 @@ export function detalleDeLaFila(item: PlannerItem, etiquetas: ReadonlyMap<string
   return [NOMBRE_DE_TIPO[item.card.type], ...nombres].join(' · ');
 }
 
+/** RD-197 (204:622): la fila muestra las etiquetas; «Tarea», el tipo por defecto, solo se lee. */
+function DetalleDeLaFila({ texto }: { texto: string }) {
+  const tarea = NOMBRE_DE_TIPO.task;
+  if (texto !== tarea && !texto.startsWith(`${tarea} · `))
+    return <span className="wg-planificador__detalle">{texto}</span>;
+  const resto = texto.slice(`${tarea} · `.length);
+  if (!resto) return <span className="wg-planificador__detalle wg-oculto">{texto}</span>;
+  return (
+    <span className="wg-planificador__detalle">
+      <span className="wg-oculto">{`${tarea} · `}</span>
+      {resto}
+    </span>
+  );
+}
+
 // PL-01 (huella 204-622): fila de 44 con la barra de la etiqueta a la izquierda, la casilla, y el título sobre la hora
 // y el detalle; la prioridad (RD-39) y la «i» al final.
 function Elemento({ item, etiquetas, alAbrir, alCompletar, retenida }: ElementoProps) {
@@ -103,7 +119,7 @@ function Elemento({ item, etiquetas, alAbrir, alCompletar, retenida }: ElementoP
           <span className="wg-tarjeta__titulo">{card.title}</span>
           <span className="wg-planificador__datos">
             <span className="wg-planificador__hora">{hour !== null ? horaVisible(hour) : 'Sin hora'}</span>
-            <span className="wg-planificador__detalle">{detalleDeLaFila(item, etiquetas)}</span>
+            <DetalleDeLaFila texto={detalleDeLaFila(item, etiquetas)} />
           </span>
         </span>
         <span className="wg-planificador__prioridad">
@@ -304,13 +320,16 @@ export function PlannerDaily() {
               acompaña al estado vacío (ET06; HE-12-HU03-ET06). */}
             <div className="wg-fila wg-planificador__cabecera">
               <Saludo fecha={fechaLarga(dia.date)} />
+              {/* RD-197 (204:622): «Nueva tarjeta» es el «+» de la línea del título. */}
               <Boton
-                principal
+                variante="icono"
+                className="wg-planificador__nueva"
+                aria-label="Nueva tarjeta"
                 disabled={pasado}
                 motivo={pasado ? textos.NO_CREAR_EN_DIAS_PASADOS : undefined}
                 onClick={() => tarjetas.abrirNueva(dia.date)}
               >
-                Nueva tarjeta
+                <IconoMas />
               </Boton>
             </div>
             {dia.items.length === 0 ? (
