@@ -392,7 +392,7 @@ describe('HE-10-HU03 · Tarjetas de un día desde el calendario', () => {
 });
 
 function formulario() {
-  return screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+  return screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
 }
 
 function campo(etiqueta: string) {
@@ -426,7 +426,7 @@ describe('HE-10-HU04 · Crear una tarjeta desde un día del calendario', () => {
     ]);
     expect(nucleo.tarjetas.at(-1)).toMatchObject({ title: 'Preparar informe', column_id: POR_HACER.id });
     // ET04: se cierra el formulario, sigo en el Calendario y veo «Tarjeta creada.».
-    expect(screen.queryByRole('dialog', { name: 'Formulario de tarjeta' })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBeNull();
     expect(screen.getByRole('main', { name: 'Calendario' })).toBeTruthy();
     expect(screen.getByText('Tarjeta creada.')).toBeTruthy();
     // ET05: la tarjeta en su día del calendario y, con EV-07 del Núcleo, en el Panel del día, que sigue abierto.
@@ -465,7 +465,7 @@ describe('HE-10-HU04 · Crear una tarjeta desde un día del calendario', () => {
     await act(async () => {
       fireEvent.click(nueva);
     });
-    expect(screen.queryByRole('dialog', { name: 'Formulario de tarjeta' })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBeNull();
     // Hoy sí se puede.
     await seleccionarDia('14');
     expect(
@@ -478,7 +478,7 @@ describe('HE-10-HU04 · Crear una tarjeta desde un día del calendario', () => {
     fireEvent.change(campo('Título'), { target: { value: 'Preparar informe' } });
     await enFormulario('Cancelar');
     // ET09: se cierra, no crea y el Panel del día sigue abierto en el Calendario.
-    expect(screen.queryByRole('dialog', { name: 'Formulario de tarjeta' })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBeNull();
     expect(llamadasA(nucleo, 'card_create')).toEqual([]);
     expect(screen.getByRole('main', { name: 'Calendario' })).toBeTruthy();
     expect(within(panel()).getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeTruthy();

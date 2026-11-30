@@ -91,20 +91,19 @@ for (const tamano of TAMANOS) {
         testid: 'barra-logo',
         huella: '204-32252',
         capa: 'Windgets (logo)',
-        caja: { x: 16, y: 12, w: 24, h: 24 },
+        caja: { x: 3, y: 15, w: 24, h: 24 },
       },
       {
         testid: 'barra-contraer',
         huella: '204-32252',
         capa: 'Ocultar menú',
-        caja: { x: 13, y: 44, w: 30, h: 36 },
+        caja: { x: 26, y: 9, w: 30, h: 36 },
       },
       ...PLANIFICADOR.map(([pantalla], i) => ({
         testid: `barra-opcion-${pantalla}`,
         huella: '204-32252',
         capa: PLANIFICADOR[i][1],
-        // P131: el botón va debajo del logo y las opciones bajan 4.
-        caja: { x: 8, y: 86 + 39 * i, w: 40, h: 34 },
+        caja: { x: 8, y: 82 + 39 * i, w: 40, h: 34 },
         sin: (pantalla === 'planner_daily'
           ? ['relleno', 'texto', 'fuente', 'radio']
           : ['relleno', 'texto', 'fuente']) as Fila['sin'],
@@ -113,7 +112,7 @@ for (const tamano of TAMANOS) {
         testid: 'barra-opcion-personalization',
         huella: '204-32252',
         capa: 'Nav · Personalización',
-        caja: { x: 8, y: 339, w: 40, h: 34 },
+        caja: { x: 8, y: 335, w: 40, h: 34 },
         sin: ['texto', 'fuente'],
       },
     ];

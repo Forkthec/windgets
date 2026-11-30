@@ -1,3 +1,4 @@
+import windiCompleto from '@/screens/cuenta/activos/windi-saludo.svg';
 import { WINDI_MENSAJE_MAX } from '@/reglas/limites';
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { AppError, Label, WindiMessage, WindiProposal } from '@/types';
@@ -6,7 +7,6 @@ import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
-import windiSaludo from '../cuenta/activos/windi-saludo.svg';
 import { Propuesta } from './Propuesta';
 import './windi.css';
 import { useAvisarEscribiendo } from '@/ventana_principal/PanelDeWindi';
@@ -53,6 +53,21 @@ interface FalloDeWindi {
   /** G1d: sin conexión al confirmar o rechazar; bloquea las propuestas hasta que vuelva. */
   alResponder?: boolean;
 }
+
+/** RD-195: Windi acompaña cada uno de sus mensajes, como en un chat con un asistente. */
+function AvatarDeWindi() {
+  return (
+    <span className="wg-windi__avatar" aria-hidden="true">
+      <img src={windiCompleto} alt="" width={42} height={26} />
+    </span>
+  );
+}
+
+/** RD-191: la aplicación no muestra emojis; los que traiga una respuesta se quitan. */
+const sinEmojis = (texto: string) =>
+  texto
+    .replace(/(?: ?(?![©®™])(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\u{FE0F}|\u{200D}))+/gu, '')
+    .trim();
 
 export function Windi() {
   const { invocar, escuchar } = useNucleo();
@@ -231,11 +246,9 @@ export function Windi() {
           // docs/rediseno.md RD-36 (Figma 76:27 «Tu mensaje», 76:29 a 76:42): tus mensajes en un globo a la derecha;
           // los de Windi a la izquierda, con su ilustración y su nombre.
           <li key={m.id} className={`wg-windi__mensaje wg-windi__mensaje--${m.role}`}>
-            {m.role === 'assistant' && (
-              <img className="wg-windi__ilustracion" src={windiSaludo} alt="" width={77} height={48} />
-            )}
+            {m.role === 'assistant' && <AvatarDeWindi />}
             {m.role === 'assistant' && <span className="wg-windi__autor">Windi</span>}
-            <p className="wg-windi__texto">{m.text}</p>
+            <p className="wg-windi__texto">{m.role === 'assistant' ? sinEmojis(m.text) : m.text}</p>
             {propuestas
               .filter((p) => p.despuesDe === m.id)
               .map(({ propuesta }) => (
@@ -252,6 +265,7 @@ export function Windi() {
         ))}
         {escribiendo && (
           <li className="wg-windi__escribiendo">
+            <AvatarDeWindi />
             Escribiendo…
             <span className="wg-windi__punto" aria-hidden="true" />
             <span className="wg-windi__punto" aria-hidden="true" />
@@ -261,6 +275,7 @@ export function Windi() {
         {/* ET16 y WI-04: el fallo, como mensaje de Windi. */}
         {fallo && !escribiendo && (
           <li className="wg-windi__mensaje wg-windi__mensaje--assistant" data-testid={fallo.testid}>
+            <AvatarDeWindi />
             <span className="wg-windi__autor">Windi</span>
             <p className="wg-windi__texto" role="alert">
               {fallo.texto}
@@ -278,6 +293,7 @@ export function Windi() {
             className="wg-windi__mensaje wg-windi__mensaje--assistant"
             data-testid="windi-mensaje-sin-conexion"
           >
+            <AvatarDeWindi />
             <span className="wg-windi__autor">Windi</span>
             <p className="wg-windi__texto" role="status">
               {textos.WINDI_SIN_CONEXION}

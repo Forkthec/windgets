@@ -36,7 +36,7 @@ async function abrirEdicion(datos: Parameters<typeof tarjeta>[0] = INFORME): Pro
     const detalle = screen.getByRole('dialog', { name: 'Detalle de tarjeta' });
     fireEvent.click(within(detalle).getByRole('button', { name: 'Editar' }));
   });
-  screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+  screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
   return nucleo;
 }
 
@@ -69,7 +69,7 @@ async function rechaza(campo: string, valor: string, mensaje: string) {
   await guardar();
   expect(textoDebajoDe(campo)).toBe(mensaje);
   expect(llamadasA(nucleo, 'card_update')).toHaveLength(0);
-  expect(screen.getByRole('dialog', { name: 'Formulario de tarjeta' })).toBeTruthy();
+  expect(screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBeTruthy();
 }
 
 describe('HE-07-HU04 · Editar una tarjeta', () => {
@@ -185,7 +185,7 @@ describe('HE-07-HU04 · Editar una tarjeta', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('menuitem', { name: 'Editar' }));
     });
-    screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     expect((screen.getByLabelText('Título') as HTMLInputElement).value).toBe('Informe');
     // ET23: al cancelar, sigue en el Tablero Kanban, sin el detalle.
     await act(async () => {

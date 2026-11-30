@@ -28,18 +28,27 @@ export const TITULO_DE_PANTALLA: Record<ScreenId, string> = {
   ...TEXTO_DEL_MENU,
   windi: 'Windi',
   personalization: 'Personalización del wallpaper',
+  // P133: sin opción en el menú; el Núcleo las puede seguir pidiendo (EV-19).
+  themes: 'Temas',
+  widgets: 'Widgets',
 };
 
 /**
  * RD-66 (rediseno_final_prototipos.md §2.2): la miga de pan del encabezado, «<bloque> › <opción del menú>»;
  * Configuración es su propio nivel (A-04).
  */
-export const MIGA_DE_PANTALLA = Object.fromEntries(
+const MIGA_DEL_MENU = Object.fromEntries(
   OPCIONES_MENU.map((o) => [
     o.pantalla,
     o.pantalla === 'settings' ? 'Configuración' : `${SECCION_DE_PANTALLA[o.pantalla]} › ${o.texto}`,
   ]),
 ) as Record<ScreenId, string>;
+
+export const MIGA_DE_PANTALLA: Record<ScreenId, string> = {
+  ...MIGA_DEL_MENU,
+  themes: 'Personalización › Temas',
+  widgets: 'Personalización › Widgets',
+};
 
 /** RD-31: nombres de las capas 85:329 y 85:400. */
 export const OCULTAR_MENU = 'Ocultar menú';

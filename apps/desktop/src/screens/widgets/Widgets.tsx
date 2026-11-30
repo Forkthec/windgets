@@ -1,3 +1,4 @@
+import { IconoDeWidget } from './IconoDeWidget';
 import { useCallback, useEffect, useState } from 'react';
 import { escucharResultadoDeLaEdicion } from '@/ipc/resultadoDeLaEdicion';
 import { useRuta } from '@/reglas/ruta';
@@ -175,6 +176,7 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
               className="wg-lista__elemento wg-lista-widgets__fila"
               data-testid={`widget-fila-${w.widget_id}`}
             >
+              <IconoDeWidget tipo={w.type} />
               <span className="wg-lista__nombre">{w.display_name}</span>
               <span className="wg-lista-widgets__descripcion">
                 {descripcionDeWidget(w)}

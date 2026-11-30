@@ -349,7 +349,11 @@ body[data-sesion] .wg-boton:where(:not(.wg-boton--icono)) {
 body[data-sesion] .wg-emergente {
   border: 1.5px solid var(--wg-borde);
   border-radius: 10px;
-  background: var(--wgm-emergente);
+  /* P134 (204:1849, 204:1915): las ventanas son una nota de papel con la esquina doblada. */
+  background:
+    linear-gradient(225deg, var(--wg-superficie-baja) 11px, var(--wg-borde) 11px 12.5px, transparent 12.5px)
+      top right / 22px 22px no-repeat,
+    var(--wg-superficie-alta, var(--wgm-emergente));
   box-shadow: 3px 5px 0 var(--wg-borde);
   color: var(--wg-tinta);
 }
@@ -593,21 +597,6 @@ body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] {
   justify-content: flex-end;
   padding: 12px 24px 0;
 }
-/* P131: contraído (56 px), el botón va debajo del logo; al lado quedaban encimados. */
-.wg-ventana-principal--menu-contraido .wg-menu__cabeza {
-  height: 78px;
-}
-.wg-ventana-principal--menu-contraido .wg-menu__marca {
-  top: 12px;
-  left: 16px;
-}
-.wg-ventana-principal--menu-contraido .wg-menu__ocultar {
-  top: 44px;
-  left: 13px;
-}
-.wg-ventana-principal--menu-contraido .wg-menu__navegacion {
-  padding-top: 8px;
-}
 /* P131: las barras de desplazamiento toman los colores del tema, no el gris del sistema. */
 body[data-sesion] * {
   scrollbar-width: thin;
@@ -665,4 +654,181 @@ body[data-sesion] .wg-formulario--tarjeta .wg-etiquetas-desplegable__lista .wg-b
 }
 body[data-sesion] .wg-formulario--tarjeta .wg-etiquetas-desplegable__lista .wg-fila {
   flex-wrap: wrap;
+}
+/* P133 (204:32251): la barra usa Rubik, como el Figma; las opciones en media y «Cerrar sesión» en regular. */
+body[data-sesion] .wg-menu,
+body[data-sesion] .wg-menu .wg-boton.wg-menu__opcion {
+  font-family: 'Rubik', var(--wg-fuente, 'Segoe UI'), sans-serif;
+}
+/* P133: el indicador comparte la franja de la miga de pan y no empuja la pantalla. */
+.wg-solo-sincronizacion {
+  margin-bottom: -22px;
+  padding-top: 20px;
+}
+/* P133 (204:805, 204:916): Calendario y Agenda van sin tarjeta y su navegación de fecha comparte la línea del título,
+   a la derecha: flechas, la fecha delineada y la vista. */
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='calendar'],
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='agenda'] {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.wg-ventana-principal__principal {
+  position: relative;
+}
+body[data-sesion] :is([data-pantalla='calendar'], [data-pantalla='agenda']) .wg-navegacion-fecha {
+  position: absolute;
+  top: 48px;
+  right: 24px;
+  z-index: 3;
+  gap: 6px;
+}
+body[data-sesion] :is([data-pantalla='calendar'], [data-pantalla='agenda']) .wg-navegacion-fecha__titulo {
+  order: 1;
+  margin: 0;
+  border: 1.5px solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: 9px;
+}
+body[data-sesion]
+  :is([data-pantalla='calendar'], [data-pantalla='agenda'])
+  .wg-navegacion-fecha
+  .wg-boton-titulo {
+  min-height: 33px;
+  font-size: 13px;
+  font-weight: 500;
+}
+body[data-sesion] :is([data-pantalla='calendar'], [data-pantalla='agenda']) .wg-navegacion-fecha__derecha {
+  order: 2;
+  margin: 0;
+}
+body[data-sesion]
+  :is([data-pantalla='calendar'], [data-pantalla='agenda'])
+  .wg-navegacion-fecha
+  .wg-icono-boton {
+  border: 1.5px solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: 9px;
+}
+/* P133: los desplegables de la fecha, ahora a la derecha, se abren hacia la izquierda. */
+body[data-sesion]
+  :is([data-pantalla='calendar'], [data-pantalla='agenda'])
+  .wg-navegacion-fecha__titulo
+  > :not(button) {
+  right: 0;
+  left: auto;
+}
+/* P134 (204:1849): el Detalle de tarjeta en dos columnas, con el nombre del dato encima. */
+body[data-sesion] .wg-detalle {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+body[data-sesion] .wg-detalle__fila {
+  flex-direction: column;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 4px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+body[data-sesion] .wg-detalle__fila > dt::after {
+  content: none;
+}
+body[data-sesion] .wg-detalle__fila > dt {
+  color: var(--wg-texto);
+  font-size: 12px;
+}
+.wg-detalle__fila[data-testid='detalle-titulo'] {
+  order: -1;
+}
+.wg-detalle__fila[data-testid='detalle-etiquetas'] {
+  order: 1;
+}
+.wg-detalle__fila[data-testid='detalle-descripcion'] {
+  order: 2;
+}
+.wg-detalle__fila[data-testid='detalle-bloque'] {
+  order: 3;
+}
+.wg-detalle__fila[data-testid='detalle-columna'] {
+  order: 4;
+}
+.wg-detalle__fila:is([data-testid='detalle-tipo'], [data-testid='detalle-prioridad']) > dd {
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: var(--wg-detalle, var(--wg-accion));
+  color: var(--wg-sobre-detalle, var(--wg-sobre-accion));
+}
+/* P134 (203:6696): «Agregar widget» como filas con ícono, nombre y descripción debajo. */
+.wg-subpantalla-widget__catalogo {
+  gap: 6px;
+}
+.wg-subpantalla-widget h2 {
+  margin: 8px 0 4px;
+  color: var(--wg-texto);
+  font-size: 12px;
+  font-weight: 500;
+}
+body[data-sesion] .wg-subpantalla-widget__catalogo .wg-boton {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: 0 10px;
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  padding: 5px 10px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 8px;
+  background: var(--wg-superficie);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+}
+.wg-subpantalla-widget__catalogo .wg-icono-widget {
+  grid-row: span 2;
+}
+.wg-subpantalla-widget__catalogo .wg-boton > span:last-child {
+  color: var(--wg-texto);
+  font-size: 11px;
+}
+/* El ícono de widget dibuja su trazo: sin el recuadro neutro. */
+.wg-icono-widget,
+.wg-catalogo .wg-icono-widget {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: transparent;
+}
+body[data-sesion] .wg-icono-widget[data-tipo] {
+  border: 0;
+  background: transparent;
+}
+body[data-sesion] .wg-detalle__fila:is([data-testid='detalle-tipo'], [data-testid='detalle-prioridad']) > dd {
+  color: var(--wg-sobre-detalle, var(--wg-sobre-accion));
+  font-size: 13px;
+}
+/* P134 (204:1915): las fichas de Tipo y Prioridad, de 32 de alto con borde de tinta. */
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'] {
+  min-height: 32px;
+  padding-inline: 10px;
+  border-color: var(--wg-tinta);
+  font-size: 13px;
+}
+body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'][aria-checked='true'] {
+  border-color: var(--wg-detalle, var(--wg-accion));
+}
+/* RD-195: el botón de Windi muestra la figura completa. */
+.wg-windi-flotante {
+  right: 8px;
+  bottom: 8px;
+  width: 84px;
+  height: 56px;
+}
+/* La barra de acciones de Personalización deja libre la esquina del botón. */
+body[data-sesion] .wg-wallpaper__acciones {
+  padding-right: 100px;
 }

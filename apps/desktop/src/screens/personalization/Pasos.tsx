@@ -5,7 +5,12 @@ import { Fragment, useRef, type KeyboardEvent } from 'react';
 
 export type Paso = 1 | 2 | 3 | 4;
 
-const NOMBRES: Record<Paso, string> = { 1: 'Tema', 2: 'Fondo', 3: 'Colores y tipografía', 4: 'Widgets' };
+export const NOMBRES: Record<Paso, string> = {
+  1: 'Tema',
+  2: 'Fondo',
+  3: 'Colores y tipografía',
+  4: 'Widgets',
+};
 const PASOS: Paso[] = [1, 2, 3, 4];
 
 /** Las secciones que muestra el panel de cada paso; el 4 lleva además la lista de widgets. */
@@ -55,7 +60,8 @@ export function PasosDePersonalizacion({ actual, alElegir }: PasosDePersonalizac
             data-testid={`personalizacion-paso-${paso}`}
             onClick={() => alElegir(paso)}
           >
-            {`${paso} ${NOMBRES[paso]}`}
+            <span className="wg-wallpaper__numero">{paso}</span>{' '}
+            <span className="wg-wallpaper__nombre-paso">{NOMBRES[paso]}</span>
           </button>
         </Fragment>
       ))}

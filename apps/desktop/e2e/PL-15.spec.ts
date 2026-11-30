@@ -44,7 +44,7 @@ test('PW-15 · el panel de Windi se abre desde el paso 4 de Personalización', a
   await entrar(page);
   await page
     .getByRole('navigation', { name: 'Menú principal' })
-    .getByRole('button', { name: 'Wallpaper', exact: true })
+    .getByRole('button', { name: 'Personalización', exact: true })
     .click();
   await page.getByTestId('personalizacion-paso-4').click();
   await comprobarPanel(page);

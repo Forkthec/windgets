@@ -9,7 +9,8 @@ test('PW-12 · «Apariencia» abre «Configurar Reloj» con sus selectores y «L
   await page.getByLabel('Correo electrónico').fill('usuario.prueba@example.com');
   await page.getByLabel('Contraseña', { exact: true }).fill('Clave123');
   await page.getByRole('button', { name: 'Iniciar sesión' }).click();
-  await page.getByRole('button', { name: 'Widgets', exact: true }).click();
+  await page.getByTestId('barra-opcion-personalization').click();
+  await page.getByRole('button', { name: /4 Widgets/ }).click();
   await page.getByTestId('widgets-panel').getByRole('button', { name: 'Apariencia' }).first().click();
   const ventana = page.getByRole('dialog', { name: 'Configurar Reloj' });
   for (const campo of ['Formato', 'Apariencia', 'Transparencia', 'Tamaño de texto']) {

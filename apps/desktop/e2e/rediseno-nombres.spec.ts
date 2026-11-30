@@ -18,10 +18,13 @@ async function entrar(page: Page) {
 }
 
 async function abrir(page: Page, opcion: string) {
+  // P133: Widgets es el paso 4 de Personalización.
+  const enElMenu = opcion === 'Widgets' ? 'Personalización' : opcion;
   await page
     .getByRole('navigation', { name: 'Menú principal' })
-    .getByRole('button', { name: opcion, exact: true })
+    .getByRole('button', { name: enElMenu, exact: true })
     .click();
+  if (opcion === 'Widgets') await page.getByRole('button', { name: '4 Widgets' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 }
 
@@ -326,8 +329,6 @@ test('RD-100 · Todo botón sin texto visible tiene `aria-label`', async ({ page
   await revisar('Nueva etiqueta');
   await cerrarConEsc();
 
-  await abrir(page, 'Temas');
-  await revisar('Temas');
   await abrir(page, 'Widgets');
   await revisar('Widgets');
   await boton(page, 'Agregar widget').click();
@@ -343,7 +344,7 @@ test('RD-100 · Todo botón sin texto visible tiene `aria-label`', async ({ page
   // Wallpaper va al final: la pantalla ocupa la ventana, sin el menú principal.
   await page
     .getByRole('navigation', { name: 'Menú principal' })
-    .getByRole('button', { name: 'Wallpaper', exact: true })
+    .getByRole('button', { name: 'Personalización', exact: true })
     .click();
   await expect(page.getByRole('region', { name: 'Vista previa del escritorio' })).toBeVisible();
   await revisar('Wallpaper');

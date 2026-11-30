@@ -320,7 +320,7 @@ export function FormularioTarjeta({
 
   return (
     <VentanaEmergente
-      titulo="Formulario de tarjeta"
+      titulo={tarjeta ? 'Editar tarjeta' : 'Nueva tarjeta'}
       alSalir={alCancelar}
       hayCambios={hayCambios}
       clase="wg-formulario-de-tarjeta"

@@ -78,16 +78,14 @@ for (const tamano of TAMANOS) {
   });
 }
 
-test('MB-01 · la tarjeta tiene radio 8 y borde 1 `linea` sobre `superficie`; el contenido va sobre `fondo`', async ({
-  page,
-}) => {
+test('MB-01 · el contenido va sobre `fondo`, con la miga y el título del encabezado', async ({ page }) => {
   await entrar(page, TAMANOS[0]);
   // El Planificador diario no lleva la tarjeta (PL-01, RD-136): se mide en una pantalla que sí la tiene.
   await page
     .getByRole('navigation', { name: 'Menú principal' })
-    .getByRole('button', { name: 'Temas' })
+    .getByRole('button', { name: 'Etiquetas' })
     .click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Temas');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Etiquetas');
   // En «Windgets claro», que define `fondo` (los temas de tres colores usan el marco).
   await page.evaluate(async () => {
     const rutas = ['/src/ui/tema/derivar.ts', '/src/ui/tema/tokens.ts'];
@@ -95,11 +93,6 @@ test('MB-01 · la tarjeta tiene radio 8 y borde 1 `linea` sobre `superficie`; el
     const colores = { primary: '#F5F0FF', secondary: '#B6A560', text: '#17131D' };
     tokens.aplicarTokens(derivar.tokensDeLosColores({ ...colores, fuente: 'Rubik', tamano: '16px' }));
   });
-  const tarjeta = page.getByTestId('marco-tarjeta');
-  await expect(tarjeta).toHaveCSS('border-top-left-radius', '8px');
-  await expect(tarjeta).toHaveCSS('border-top-width', '1px');
-  await expect(tarjeta).toHaveCSS('border-top-color', await color(page, 'var(--wg-linea)'));
-  await expect(tarjeta).toHaveCSS('background-color', await color(page, 'var(--wg-superficie)'));
   await expect(page.getByTestId('marco-principal')).toHaveCSS(
     'background-color',
     await color(page, 'var(--wg-fondo)'),

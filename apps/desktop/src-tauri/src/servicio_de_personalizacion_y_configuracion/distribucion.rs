@@ -191,6 +191,30 @@ impl ServicioDePersonalizacion {
         })
     }
 
+    /// IPC-LAY-08 `layout_widget_move` (RD-196): mueve un widget desde la vista previa y lo guarda de una vez, con
+    /// las mismas reglas que en la pantalla de edición (queda dentro del monitor y no se superpone). No toca una
+    /// edición abierta.
+    pub async fn mover_widget(
+        &self,
+        base: &BaseLocal,
+        user_id: &str,
+        destino: (&str, i64, i64),
+        monitores: &[Monitor],
+        ahora_ms: i64,
+    ) -> Result<LayoutEditRectResult, AppError> {
+        let previa = self.con_edicion(Option::take);
+        let (widget_id, x, y) = destino;
+        let resultado = async {
+            self.abrir_edicion(base, user_id, monitores).await?;
+            let movido = self.mover_en_edicion(widget_id, x, y)?;
+            self.guardar_edicion(base, user_id, ahora_ms).await?;
+            Ok(movido)
+        }
+        .await;
+        self.con_edicion(|e| *e = previa);
+        resultado
+    }
+
     /// IPC-LAY-03 `layout_edit_resize` (HE-05-HU03): el mínimo de su tipo (ET02), máximo hasta el borde del área
     /// visible (ET03) y se detiene en el borde de otro widget, con `collided` (ET04; D-042).
     pub fn redimensionar_en_edicion(

@@ -590,9 +590,20 @@ export async function abrirPantalla(
     return nucleo;
   }
   // docs/rediseno.md RD-30: la opción del menú puede decir otra cosa que la pantalla («Wallpaper»).
-  const opcion = OPCIONES_MENU.find((o) => o.pantalla === pantalla)?.texto ?? nombre;
-  fireEvent.click(within(menu).getByRole('button', { name: opcion }));
-  await screen.findByRole('main', { name: nombre });
+  const opcion = OPCIONES_MENU.find((o) => o.pantalla === pantalla)?.texto;
+  // P133: Temas y Widgets no tienen opción propia; se abren con EV-19 (`navigate_requested`).
+  if (opcion) fireEvent.click(within(menu).getByRole('button', { name: opcion }));
+  else
+    // En una máquina cargada el primer aviso puede llegar antes de que la ventana lo escuche: se repite.
+    await waitFor(
+      async () => {
+        if (screen.queryByRole('main', { name: nombre })) return;
+        await nucleo.emitir('navigate_requested', { screen: pantalla });
+        screen.getByRole('main', { name: nombre });
+      },
+      { timeout: 4000 },
+    );
+  await screen.findByRole('main', { name: nombre }, { timeout: 4000 });
   await act(async () => {});
   // A-32: en una máquina cargada la lectura puede pasar de 200 ms y el esqueleto del tablero se queda 300.
   if (pantalla === 'kanban' || pantalla === 'calendar' || pantalla === 'agenda' || pantalla === 'labels')

@@ -9,6 +9,7 @@ import { useAvisoDeLectura } from '@/ui/MensajeResultado/useAvisoDeLectura';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { escribirFecha } from '../tarjeta/fechas';
 import { RenombrarTema } from './RenombrarTema';
+import { muestraDelTema, TEMAS_DE_WINDGETS, type TemaDeWindgets } from './temasWindgets';
 import { textoDelError } from '@/ipc/textoDelError';
 import './temas.css';
 
@@ -22,14 +23,34 @@ function fechaDeModificacion(instante: string): string {
 
 export interface ThemesProps {
   /** PW-02: la lista «Mis temas» del paso 1 de Personalización, donde elegir un tema lo pone en edición. */
-  enEdicion?: { id: string; alElegir: (id: string) => void };
+  enEdicion?: {
+    id: string;
+    alElegir: (id: string) => void;
+    /** RD-193: las plantillas del catálogo y cómo crear un tema de Windgets que la cuenta aún no tiene. */
+    plantillas?: readonly string[];
+    alCrear?: (tema: TemaDeWindgets) => void;
+  };
+}
+
+/** La muestra en diagonal de cada fila (203:6362). */
+function Muestra({ nombre }: { nombre: string }) {
+  const colores = muestraDelTema(nombre);
+  const [a, b] = colores ?? ['var(--wg-accion)', 'var(--wg-superficie-baja)'];
+  return (
+    <span
+      className="wg-temas__muestra"
+      aria-hidden="true"
+      style={{ background: `linear-gradient(110deg, ${a} 50%, ${b} 50%)` }}
+    />
+  );
 }
 
 /** «24 nov»: la fecha de las filas de «Mis temas» (PW-02). */
 const fechaCorta = (instante: string) =>
   new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short' })
     .format(new Date(instante))
-    .replace('.', '');
+    .replace('.', '')
+    .replace(' de ', ' ');
 
 export function Themes({ enEdicion }: ThemesProps = {}) {
   const Raiz = enEdicion ? 'div' : 'main';
@@ -119,6 +140,7 @@ export function Themes({ enEdicion }: ThemesProps = {}) {
           >
             {temas.map((t) => (
               <li key={t.id} className="wg-fila wg-lista__elemento" data-testid={`tema-fila-${t.id}`}>
+                {enEdicion && <Muestra nombre={t.name} />}
                 {enEdicion ? (
                   <button
                     type="button"
@@ -173,6 +195,24 @@ export function Themes({ enEdicion }: ThemesProps = {}) {
               </li>
             ))}
           </ul>
+          {enEdicion?.alCrear && temas.length < 10 && (
+            <ul className="wg-lista wg-temas__predefinidos" aria-label="Temas de Windgets">
+              {TEMAS_DE_WINDGETS.filter(
+                (p) => enEdicion.plantillas?.includes(p.plantilla) && !temas.some((t) => t.name === p.nombre),
+              ).map((p) => (
+                <li key={p.nombre} className="wg-fila wg-lista__elemento">
+                  <Muestra nombre={p.nombre} />
+                  <button
+                    type="button"
+                    className="wg-temas__elegir wg-lista__nombre"
+                    onClick={() => enEdicion.alCrear?.(p)}
+                  >
+                    {p.nombre}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           {/* ET03: con solo el tema aplicado, el estado de ayuda debajo de la lista. */}
           {temas.length === 1 && (
             <p>Guarda otra personalización con “Guardar como tema” para tener más temas.</p>

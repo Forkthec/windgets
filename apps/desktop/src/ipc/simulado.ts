@@ -360,6 +360,13 @@ const respuestas: Respuestas = {
     return { ok: true, value: despues };
   },
   layout_preset_apply: () => ({ ok: true, value: null }),
+  layout_widget_move: ({ widget_id, x, y }) => ({
+    ok: true,
+    value: {
+      rect: { widget_id, type: 'clock', x, y, width: 320, height: 160, is_active: true },
+      collided: false,
+    },
+  }),
   theme_draft_select: ({ theme_id }) =>
     theme_id === TEMA_ELIMINADO ? conTemaSimulado(theme_id) : { ok: true, value: TEMA_SIMULADO },
   connectivity_get: () => ({ ok: true, value: { online: true } }),

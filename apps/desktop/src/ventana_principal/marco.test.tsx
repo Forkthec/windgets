@@ -100,10 +100,9 @@ describe('Rediseño final · marco de la ventana principal con sesión', () => {
     const menu = screen.getByRole('navigation', { name: 'Menú principal' });
     // La pantalla sigue abierta y su opción sigue marcada.
     expect(screen.getByRole('main', { name: 'Widgets' })).toBeTruthy();
-    expect(within(menu).getByRole('button', { name: 'Widgets' }).getAttribute('aria-current')).toBe('page');
-    expect(within(menu).getByRole('button', { name: 'Widgets' }).textContent).toBe('');
+    expect(within(menu).getByRole('button', { name: 'Personalización' }).textContent).toBe('');
     fireEvent.click(screen.getByRole('button', { name: 'Ampliar menú' }));
-    expect(within(menu).getByRole('button', { name: 'Widgets' }).textContent).toBe('Widgets');
+    expect(within(menu).getByRole('button', { name: 'Personalización' }).textContent).toBe('Personalización');
     expect(llamadasA(nucleo, 'app_set_menu_collapsed')).toEqual([{ collapsed: true }, { collapsed: false }]);
   });
 

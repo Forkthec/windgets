@@ -15,7 +15,7 @@ afterEach(() => {
 async function abrirFormulario(): Promise<NucleoDelPlanificador> {
   const nucleo = await abrirPantalla('kanban', 'Tablero Kanban', Kanban);
   fireEvent.click(screen.getByRole('button', { name: 'Nueva tarjeta' }));
-  screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+  screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
   await act(async () => {}); // label_list
   return nucleo;
 }
@@ -43,13 +43,13 @@ async function rechaza(valores: Record<string, string>, mensajes: Record<string,
   await guardar();
   for (const [etiqueta, texto] of Object.entries(mensajes)) expect(textoDebajoDe(etiqueta)).toBe(texto);
   expect(llamadasA(nucleo, 'card_create')).toHaveLength(0);
-  expect(screen.getByRole('dialog', { name: 'Formulario de tarjeta' })).toBeTruthy();
+  expect(screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBeTruthy();
 }
 
 describe('HE-07-HU01 · Crear una tarjeta', () => {
   it('HE-07-HU01-CA01 · Crear una tarjeta con los campos obligatorios', async () => {
     const nucleo = await abrirFormulario();
-    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    const formulario = screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     // ET02, ET03, ET25, ET27: los seis campos, «Guardar» y «Cancelar»; Tipo en «Tarea» y lo demás vacío.
     // RD-75: Tipo y Prioridad son controles segmentados; «Tarea» y «Sin prioridad» elegidos.
     expect(within(formulario).getByRole('radio', { name: 'Tarea' }).getAttribute('aria-checked')).toBe(
@@ -105,7 +105,7 @@ describe('HE-07-HU01 · Crear una tarjeta', () => {
 
   it('HE-07-HU01-CA03 · Crear una tarjeta de tipo Recordatorio o Evento', async () => {
     await abrirFormulario();
-    const formulario = screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+    const formulario = screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
     const opciones = within(within(formulario).getByRole('radiogroup', { name: 'Tipo' }))
       .getAllByRole('radio')
       .map((o) => o.textContent);
@@ -200,7 +200,7 @@ describe('HE-07-HU01 · Crear una tarjeta', () => {
     escribir('Fecha límite', '14/11/2026');
     await guardar();
     expect(textoDebajoDe('Fecha límite')).toBe('La fecha límite no puede ser anterior a hoy.');
-    expect(screen.getByRole('dialog', { name: 'Formulario de tarjeta' })).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBeTruthy();
   });
 
   it('el selector de fecha escribe la fecha elegida en DD/MM/AAAA (ET27)', async () => {
@@ -333,7 +333,7 @@ describe('RD-91 · Todos los errores del Formulario de tarjeta a la vez', () => 
 });
 
 describe('RD-106 · Tarjeta: «×» y Esc piden «Salir sin guardar» solo si hay datos', () => {
-  const dialogo = () => screen.getByRole('dialog', { name: 'Formulario de tarjeta' });
+  const dialogo = () => screen.getByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ });
 
   it('RD-106 · con datos escritos, «×» muestra la confirmación de descarte', async () => {
     await abrirFormulario();
@@ -355,6 +355,6 @@ describe('RD-106 · Tarjeta: «×» y Esc piden «Salir sin guardar» solo si ha
     await abrirFormulario();
     fireEvent.click(within(dialogo()).getByRole('button', { name: 'Cerrar' }));
     expect(screen.queryByText(textos.SALIR_SIN_GUARDAR)).toBeNull();
-    expect(screen.queryByRole('dialog', { name: 'Formulario de tarjeta' })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: /^(Nueva|Editar) tarjeta$/ })).toBeNull();
   });
 });

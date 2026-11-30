@@ -20,7 +20,7 @@ for (const [ancho, alto] of [
     await page.getByRole('button', { name: 'Iniciar sesión' }).click();
     await page
       .getByRole('navigation', { name: 'Menú principal' })
-      .getByRole('button', { name: 'Wallpaper', exact: true })
+      .getByRole('button', { name: 'Personalización', exact: true })
       .click();
     const aplicar = page.getByRole('button', { name: 'Aplicar', exact: true });
     await aplicar.scrollIntoViewIfNeeded();
