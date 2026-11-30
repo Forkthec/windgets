@@ -136,7 +136,7 @@ describe('HE-08-HU04 · Eliminar una etiqueta', () => {
   it('HE-08-HU04-CA01 · Abrir el mensaje de confirmación para eliminar una etiqueta sin tarjetas', async () => {
     const { nucleo, ventana } = await eliminar(0);
     expect(
-      within(ventana).getByText('¿Deseas eliminar la etiqueta “Estudio”? Esta acción no se puede deshacer.'),
+      within(ventana).getByText('¿Deseas eliminar la etiqueta «Estudio»? Esta acción no se puede deshacer.'),
     ).toBeTruthy();
     expect(within(ventana).getByRole('button', { name: 'Cancelar' })).toBeTruthy();
     expect(llamadasA(nucleo, 'label_delete')).toEqual([]);
@@ -153,7 +153,7 @@ describe('HE-08-HU04 · Eliminar una etiqueta', () => {
     const { ventana } = await eliminar(3);
     expect(
       within(ventana).getByText(
-        'La etiqueta “Estudio” está asignada a 3 tarjetas. Se quitará de ellas, pero las tarjetas no se eliminarán. ¿Deseas continuar?',
+        'La etiqueta «Estudio» está asignada a 3 tarjetas. Se quitará de ellas, pero las tarjetas no se eliminarán. ¿Deseas continuar?',
       ),
     ).toBeTruthy();
   });
@@ -162,7 +162,7 @@ describe('HE-08-HU04 · Eliminar una etiqueta', () => {
     const { ventana } = await eliminar(1);
     expect(
       within(ventana).getByText(
-        'La etiqueta “Estudio” está asignada a 1 tarjeta. Se quitará de ella, pero la tarjeta no se eliminará. ¿Deseas continuar?',
+        'La etiqueta «Estudio» está asignada a 1 tarjeta. Se quitará de ella, pero la tarjeta no se eliminará. ¿Deseas continuar?',
       ),
     ).toBeTruthy();
   });

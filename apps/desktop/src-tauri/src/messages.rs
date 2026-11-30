@@ -154,11 +154,11 @@ pub const ETIQUETA_CREADA: &str = "Etiqueta creada.";
 pub const ETIQUETA_ACTUALIZADA: &str = "Etiqueta actualizada.";
 /// M-10 (HE-08-HU04-CA01): eliminar una etiqueta sin tarjetas.
 pub const CONFIRMAR_ELIMINAR_ETIQUETA: &str =
-    "¿Deseas eliminar la etiqueta “<nombre de la etiqueta>”? Esta acción no se puede deshacer.";
+    "¿Deseas eliminar la etiqueta «<nombre de la etiqueta>»? Esta acción no se puede deshacer.";
 /// M-14 (HE-08-HU04-CA03): eliminar una etiqueta asignada a varias tarjetas.
-pub const CONFIRMAR_ELIMINAR_ETIQUETA_EN_TARJETAS: &str = "La etiqueta “<nombre de la etiqueta>” está asignada a <cantidad> tarjetas. Se quitará de ellas, pero las tarjetas no se eliminarán. ¿Deseas continuar?";
+pub const CONFIRMAR_ELIMINAR_ETIQUETA_EN_TARJETAS: &str = "La etiqueta «<nombre de la etiqueta>» está asignada a <cantidad> tarjetas. Se quitará de ellas, pero las tarjetas no se eliminarán. ¿Deseas continuar?";
 /// M-14 en singular (HE-08-HU04-CA04).
-pub const CONFIRMAR_ELIMINAR_ETIQUETA_EN_UNA_TARJETA: &str = "La etiqueta “<nombre de la etiqueta>” está asignada a 1 tarjeta. Se quitará de ella, pero la tarjeta no se eliminará. ¿Deseas continuar?";
+pub const CONFIRMAR_ELIMINAR_ETIQUETA_EN_UNA_TARJETA: &str = "La etiqueta «<nombre de la etiqueta>» está asignada a 1 tarjeta. Se quitará de ella, pero la tarjeta no se eliminará. ¿Deseas continuar?";
 /// Resultado de `label_delete` (HE-08-HU04-CA02, CA05; ET08).
 pub const ETIQUETA_ELIMINADA: &str = "Etiqueta eliminada.";
 /// `name.too_long` (HE-08-HU02-CA03; ET11).
@@ -189,9 +189,9 @@ pub const MAXIMO_DE_COLUMNAS: &str =
 pub const COLUMNA_ACTUALIZADA: &str = "Columna actualizada.";
 /// M-09 (HE-09-HU06-CA01, ET03): eliminar una columna sin tarjetas.
 pub const CONFIRMAR_ELIMINAR_COLUMNA: &str =
-    "¿Deseas eliminar la columna “<nombre de la columna>”? Esta acción no se puede deshacer.";
+    "¿Deseas eliminar la columna «<nombre de la columna>»? Esta acción no se puede deshacer.";
 /// M-13 (HE-09-HU06-CA03, CA07; ET04, ET06): con el nombre actual de Por hacer como destino.
-pub const CONFIRMAR_ELIMINAR_COLUMNA_CON_TARJETAS: &str = "La columna “<nombre de la columna>” tiene <cantidad> tarjetas. Se moverán a “<nombre de la columna destino>”. ¿Deseas continuar?";
+pub const CONFIRMAR_ELIMINAR_COLUMNA_CON_TARJETAS: &str = "La columna «<nombre de la columna>» tiene <cantidad> tarjetas. Se moverán a «<nombre de la columna destino>». ¿Deseas continuar?";
 /// Resultado de `column_delete` (HE-09-HU06-CA02, CA04).
 pub const COLUMNA_ELIMINADA: &str = "Columna eliminada.";
 /// `column.default_not_deletable` (HE-09-HU06-CA05, ET02): texto de «Eliminar» deshabilitada.
@@ -573,6 +573,9 @@ pub const ETIQUETA_NO_ELIMINADA: &str =
 /// `COLUMNA_NO_ELIMINADA` (PL-10, parte 8): la eliminación falló. Texto PROPUESTA.
 pub const COLUMNA_NO_ELIMINADA: &str =
     "No pudimos eliminar la columna. Intenta de nuevo más tarde.";
+/// `TARJETA_NO_ELIMINADA` (PL-14): la eliminación falló. Texto PROPUESTA.
+pub const TARJETA_NO_ELIMINADA: &str =
+    "No pudimos eliminar la tarjeta. Intenta de nuevo más tarde.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -871,6 +874,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("ETIQUETAS_NO_CARGAN", ETIQUETAS_NO_CARGAN),
     ("ETIQUETA_NO_ELIMINADA", ETIQUETA_NO_ELIMINADA),
     ("COLUMNA_NO_ELIMINADA", COLUMNA_NO_ELIMINADA),
+    ("TARJETA_NO_ELIMINADA", TARJETA_NO_ELIMINADA),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),

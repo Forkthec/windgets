@@ -100,8 +100,13 @@ describe('RD-83 · Errores sin texto, pantalla por pantalla', () => {
     fallar(nucleo, 'card_delete');
     await pulsar(await screen.findByRole('button', { name: 'Informe' }));
     await pulsar(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Eliminar' }));
-    await pulsar(within(screen.getByRole('dialog')).getByRole('button', { name: 'Confirmar' }));
-    await veElErrorGenerico();
+    await pulsar(within(screen.getByRole('dialog')).getByRole('button', { name: 'Eliminar tarjeta' }));
+    // PL-14: al eliminar, un fallo dice que la tarjeta no se eliminó.
+    await vi.waitFor(() =>
+      expect(screen.getByRole('alert').textContent).toContain(
+        'No pudimos eliminar la tarjeta. Intenta de nuevo más tarde.',
+      ),
+    );
   });
 
   it('RD-83 · Detalle de una tarjeta que no se puede leer', async () => {

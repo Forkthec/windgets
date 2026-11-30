@@ -836,7 +836,7 @@ export function Kanban() {
       {porEliminar && (
         // M-09 o M-13. DUDA: HE-09-HU06 las ventanas no definen título. Valor usado: «Eliminar».
         <Confirmacion
-          titulo="Eliminar"
+          titulo="Eliminar columna"
           destructiva
           texto={porEliminar.texto}
           opcionPrincipal="Confirmar"
