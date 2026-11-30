@@ -954,10 +954,11 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
 .wg-calendario-widget {
   box-sizing: border-box;
   width: 100%;
+  height: 100%;
   padding: 9.5px;
   border-collapse: separate;
   border-spacing: 0 2px;
-  font-size: 13px;
+  font-size: clamp(12px, min(5.4cqh, 4.6cqw), 26px);
   text-align: center;
 }
 .wg-calendario-widget caption {
@@ -981,10 +982,10 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   font-weight: 700;
 }
 .wg-calendario-widget__dia {
-  min-width: 22px;
-  height: 20px;
-  border-radius: 6px;
-  line-height: 20px;
+  min-width: 1.7em;
+  height: 1.55em;
+  border-radius: 0.45em;
+  line-height: 1.55em;
 }
 .wg-columna__tarjetas {
   display: flex;
@@ -1650,6 +1651,8 @@ button.wg-tarjeta__titulo:focus-visible {
   border-radius: var(--wg-radio);
   background: var(--wg-superficie);
   color: var(--wg-tinta);
+  /* RD-207: el contenido del widget se ajusta a su tamaño (unidades `cq`). */
+  container-type: size;
 }
 /* EC-13 (2233:8031): el anillo del widget seleccionado, trazo 2,5 `seleccion` y radio del widget + 3 (D6). No
    recibe el puntero. Sin `seleccion` (temas de tres colores), la acción. */
@@ -1794,16 +1797,16 @@ button.wg-tarjeta__titulo:focus-visible {
   margin: 0;
 }
 .wg-reloj__ciudad {
-  font-size: 13px;
+  font-size: clamp(13px, min(10cqh, 6cqw), 28px);
   font-weight: 700;
 }
 .wg-reloj__hora {
-  font-size: 41px;
+  font-size: clamp(28px, min(30cqh, 17cqw), 120px);
   font-weight: 700;
   line-height: 1.1;
 }
 .wg-reloj__fecha {
-  font-size: 13px;
+  font-size: clamp(13px, min(9cqh, 5.5cqw), 26px);
   font-weight: 400;
 }
 /* Clima (HE-04-HU05): ciudad, temperatura destacada y condición. */

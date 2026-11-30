@@ -17,6 +17,8 @@ describe('PW-13 · Forma de los widgets', () => {
   it('cada forma tiene su radio y la sombra es opcional', () => {
     expect(formaDelWidget('rectas', false)).toEqual({ borderRadius: 0 });
     expect(formaDelWidget('redondas', true)).toMatchObject({ borderRadius: 22 });
-    expect(formaDelWidget('suaves', true).boxShadow).toBe('1.3px 1.3px 0 var(--wg-borde)');
+    expect(formaDelWidget('suaves', true).boxShadow).toBe(
+      '1.3px 1.3px 0 var(--wg-borde), 0 8px 22px rgb(0 0 0 / 14%)',
+    );
   });
 });

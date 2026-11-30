@@ -21,9 +21,12 @@ export function desenfoque(px: number): CSSProperties {
 const RADIO: Record<WidgetShape, number> = { rectas: 0, suaves: 9, redondas: 22 };
 
 /** La forma y la sombra dura de 1,3 de los widgets, iguales en el escritorio y en la vista previa. */
+/** RD-207: el trazo sólido del tema más una sombra suave, para que el widget parezca un objeto sobre el escritorio. */
+const SOMBRA = '1.3px 1.3px 0 var(--wg-borde), 0 8px 22px rgb(0 0 0 / 14%)';
+
 export function formaDelWidget(forma: WidgetShape, sombra: boolean): CSSProperties {
   return {
     borderRadius: RADIO[forma] ?? RADIO.suaves,
-    ...(sombra ? { boxShadow: '1.3px 1.3px 0 var(--wg-borde)' } : {}),
+    ...(sombra ? { boxShadow: SOMBRA } : {}),
   };
 }
