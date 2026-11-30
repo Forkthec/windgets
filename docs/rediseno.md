@@ -274,6 +274,7 @@ Aprobadas por Paula el 2026-11-22. Valen para toda pantalla que se construya o c
 | RD-174 | 2026-11-30 | P107 | Recordatorio de tarjetas en la aplicación | PL-EV32 (PR-EV32; EV-32). Al empezar el bloque horario de una tarjeta, la ventana principal muestra el mensaje de Información «Es la hora de «<título>».» | — | Vitest `AvisoDeRecordatorio.test.tsx` |
 | RD-175 | 2026-11-30 | P108 | Animación del panel de Windi y nombre de «Enviar» | AN-04 y WI-11 (`docs/implementacion/ANIMACIONES.md` A-08 a A-12; huella `2048-669`). El panel entra y sale desde la derecha con un fundido (con «reducir movimiento», solo el fundido); «Enviar» muestra su nombre emergente. A-08 ya estaba y A-12 es instantánea, como el Figma | La aparición y desaparición instantáneas del panel (RD-70) | Playwright `AN-04.spec.ts`, `PL-15.spec.ts` |
 | RD-176 | 2026-11-30 | P111 | Ventanas emergentes | L4-06 (`docs/implementacion/SPEC_Marco_y_componentes_base.md` MB-22). El papel de las ventanas lleva radio 10, borde de 1,5 y sombra dura 3,5; el título mide 20; las confirmaciones miden 424 de ancho y 512 con tres opciones | RD-34 y RD-72 (radio 12, borde de 1 sin sombra, 480 de ancho y título de 18) | Playwright y Vitest existentes |
+| RD-177 | 2026-11-30 | P113 | Dos defectos de pantalla | El botón flotante de Windi ya no tapa «Aplicar» en Personalización (PW-05) y en «Nueva columna» y las demás ventanas con colores los nueve del catálogo bajan de línea en lugar de cortarse (PL-10) | — | Playwright `PW-05.spec.ts`, `PL-10.spec.ts` |
 
 ## Pendiente para la edición final
 

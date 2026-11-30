@@ -101,6 +101,10 @@
 .wg-wallpaper__acciones {
   border-top: 1px solid var(--wg-linea);
 }
+/* El botón flotante de Windi (48, a 16 de la esquina) no tapa «Aplicar». */
+body[data-sesion] .wg-wallpaper__acciones {
+  padding-right: 76px;
+}
 .wg-wallpaper__widgets {
   margin-top: 24px;
 }
