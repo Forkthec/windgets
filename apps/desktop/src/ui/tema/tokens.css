@@ -1829,7 +1829,9 @@ button.wg-tarjeta__titulo:focus-visible {
 .wg-widget-noticias {
   flex-direction: column;
   gap: calc(var(--wg-unidad) * 2);
+  padding: 9.5px;
   overflow-y: auto;
+  font-size: clamp(13px, min(4.3cqw, 7cqh), 20px); /* RD-209: como Tareas del día, el texto sigue al widget */
 }
 .wg-widget-noticias ul {
   display: flex;
@@ -1844,15 +1846,14 @@ button.wg-tarjeta__titulo:focus-visible {
   flex-direction: column;
   gap: calc(var(--wg-unidad) / 2);
   width: 100%;
-  padding: calc(var(--wg-unidad) * 2);
-  border: var(--wg-borde-ancho) solid transparent;
-  border-radius: var(--wg-radio);
-  background: none;
+  padding: 0.4em 0.6em;
+  border: 0;
+  border-radius: 0.55em;
+  background: var(--wg-superficie-baja, var(--wg-superficie));
   text-align: left;
   cursor: pointer;
 }
 .wg-widget-noticias__titular:hover {
-  border-color: var(--wg-borde);
   background: var(--wg-superficie-alta);
 }
 .wg-widget-noticias__titular > span:first-child {
@@ -1867,6 +1868,8 @@ button.wg-tarjeta__titulo:focus-visible {
   flex-direction: column;
   justify-content: center;
   gap: calc(var(--wg-unidad) * 2);
+  padding: 9.5px;
+  font-size: clamp(13px, min(4.3cqw, 8cqh), 20px);
 }
 /* EC-11 (huella 2233-9574): sin música, los tres controles al 0,4. */
 .wg-widget-reproductor--sin-musica button:disabled {
@@ -1880,9 +1883,9 @@ button.wg-tarjeta__titulo:focus-visible {
 .wg-widget-reproductor button {
   min-height: var(--wg-grosor-control);
   padding: 0 calc(var(--wg-unidad) * 3);
-  border: var(--wg-borde-ancho) solid var(--wg-borde);
-  border-radius: var(--wg-radio);
-  background: var(--wg-superficie-alta);
+  border: 0;
+  border-radius: 0.6em;
+  background: var(--wg-superficie-baja, var(--wg-superficie-alta));
   cursor: pointer;
 }
 /* Texto (HE-04-HU10; EC-10): rótulo y cuerpo en columna. */
@@ -1892,7 +1895,7 @@ button.wg-tarjeta__titulo:focus-visible {
   overflow-y: auto;
 }
 .wg-widget-texto__cuerpo {
-  font-size: 13px;
+  font-size: clamp(13px, min(4.3cqw, 8cqh), 24px);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
