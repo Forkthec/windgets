@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { CardDetail } from '@/types';
 import { Boton } from '@/ui/Boton/Boton';
+import { IconoPapelera } from '@/ui/Iconos/Iconos';
+import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 import { VentanaEmergente } from '@/ui/VentanaEmergente/VentanaEmergente';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { IndicadorDeEstado } from './EstadoDeTarjeta';
@@ -23,10 +25,10 @@ export interface DetalleTarjetaProps {
 }
 
 /** Un dato del detalle: su nombre y su valor. */
-function Dato({ nombre, children }: { nombre: string; children: React.ReactNode }) {
+function Dato({ nombre, parte, children }: { nombre: string; parte: string; children: React.ReactNode }) {
   return (
     // docs/rediseno.md RD-50 (Figma 84:514): cada dato en una fila «Tipo · Tarea».
-    <div className="wg-detalle__fila">
+    <div className="wg-detalle__fila" data-testid={`detalle-${parte}`}>
       <dt className="wg-campo__etiqueta">{nombre}</dt>
       <dd>{children}</dd>
     </div>
@@ -55,19 +57,30 @@ export function DetalleTarjeta({ id, alCerrar, alNoExistir, alEditar, alEliminar
     <VentanaEmergente
       titulo="Detalle de tarjeta"
       alSalir={alCerrar}
+      clase="wg-detalle-de-tarjeta"
       acciones={
         // ET04
         <>
-          {/* RD-72 (rediseno_final_prototipos.md §6.7): «×» arriba cierra; abajo a la derecha «Eliminar» (secundaria,
-              texto rojo) y «Editar» (principal). */}
+          {/* RD-72 (rediseno_final_prototipos.md §6.7): «×» arriba cierra; abajo a la derecha «Eliminar» (papelera de
+              44 × 44 en rojo, PL-12) y «Editar» (principal). */}
+          <NombreEmergente texto="Eliminar">
+            <button
+              type="button"
+              className="wg-icono-boton wg-detalle__eliminar"
+              data-testid="detalle-eliminar"
+              aria-label="Eliminar"
+              disabled={!detalle}
+              onClick={() => detalle && alEliminar?.(detalle)}
+            >
+              <IconoPapelera />
+            </button>
+          </NombreEmergente>
           <Boton
-            className="wg-boton--texto-peligro"
+            principal
+            data-testid="detalle-editar"
             disabled={!detalle}
-            onClick={() => detalle && alEliminar?.(detalle)}
+            onClick={() => detalle && alEditar?.(detalle)}
           >
-            Eliminar
-          </Boton>
-          <Boton principal disabled={!detalle} onClick={() => detalle && alEditar?.(detalle)}>
             Editar
           </Boton>
         </>
@@ -77,20 +90,26 @@ export function DetalleTarjeta({ id, alCerrar, alNoExistir, alEditar, alEliminar
         // ET03: tipo, título, fecha límite, descripción, prioridad, etiquetas con su color, columna y bloque
         // horario si lo tiene. ET05: «Sin descripción», «Sin prioridad» y «Sin etiquetas».
         <dl className="wg-detalle">
-          <Dato nombre="Tipo">{NOMBRE_DE_TIPO[detalle.type]}</Dato>
-          <Dato nombre="Título">{detalle.title}</Dato>
-          <Dato nombre="Fecha límite">
+          <Dato nombre="Tipo" parte="tipo">
+            {NOMBRE_DE_TIPO[detalle.type]}
+          </Dato>
+          <Dato nombre="Título" parte="titulo">
+            {detalle.title}
+          </Dato>
+          <Dato nombre="Fecha límite" parte="fecha">
             <span className="wg-fila">
               <span>{fechaVisible(detalle.due_date)}</span>
               {/* ET06, ET07 */}
               <IndicadorDeEstado tarjeta={detalle} />
             </span>
           </Dato>
-          <Dato nombre="Descripción">{detalle.description ?? 'Sin descripción'}</Dato>
-          <Dato nombre="Prioridad">
+          <Dato nombre="Descripción" parte="descripcion">
+            {detalle.description ?? 'Sin descripción'}
+          </Dato>
+          <Dato nombre="Prioridad" parte="prioridad">
             {detalle.priority ? NOMBRE_DE_PRIORIDAD[detalle.priority] : 'Sin prioridad'}
           </Dato>
-          <Dato nombre="Etiquetas">
+          <Dato nombre="Etiquetas" parte="etiquetas">
             {detalle.labels.length === 0 ? (
               'Sin etiquetas'
             ) : (
@@ -108,7 +127,7 @@ export function DetalleTarjeta({ id, alCerrar, alNoExistir, alEditar, alEliminar
               </ul>
             )}
           </Dato>
-          <Dato nombre="Columna">
+          <Dato nombre="Columna" parte="columna">
             <span className="wg-fila">
               <span
                 className="wg-muestra-color"
@@ -119,7 +138,7 @@ export function DetalleTarjeta({ id, alCerrar, alNoExistir, alEditar, alEliminar
             </span>
           </Dato>
           {detalle.time_block && (
-            <Dato nombre="Bloque horario">
+            <Dato nombre="Bloque horario" parte="bloque">
               {`${fechaVisible(detalle.time_block.date)} ${detalle.time_block.label}`}
             </Dato>
           )}

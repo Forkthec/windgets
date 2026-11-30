@@ -519,6 +519,16 @@ textarea.wg-campo__entrada {
   width: 560px;
   max-height: calc(100vh - 64px);
 }
+/* PL-12 (huella 204-1849): el Detalle de tarjeta mide 560 y su «Eliminar» es una papelera de 44 × 44. */
+.wg-emergente.wg-detalle-de-tarjeta {
+  width: 560px;
+}
+body[data-sesion] .wg-emergente .wg-detalle__eliminar {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  color: var(--wg-error, var(--wg-estado-vencida));
+}
 .wg-emergente__cabecera {
   display: flex;
   flex: none;
