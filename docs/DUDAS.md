@@ -562,6 +562,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 ### Windi (WI)
 - **WI-04 · fallos de Windi** · «Etiquetas no disponibles», el aviso de etiquetas con el texto general, «Reintentar» al leer la conversación y el lugar del mensaje sin conexión son PROPUESTA. Falta el tamaño exacto de las huellas (266 de ancho), que depende del panel (WI-01). Destino: Paula.
 - **Decisiones delegadas (29-nov)** · La persona autorizó a la sesión a decidir lo que dependiera de ella o de Paula, eligiendo lo más conveniente y coherente. Cada decisión tomada así se anota con «decisión delegada» para que Paula la revise. WI-06 y WI-08r se cierran sin cambio de comportamiento: las pruebas de HE-14 ya cubren los literales y los colores ya salen del catálogo. Destino: Paula.
+- **MB-05 · falta en el panel de Windi** · El velo y el fondo `inert` (panel modal) y la animación de entrada y salida no se construyen: cambian cómo se usa la pantalla con el panel abierto. C3-03 sigue abierta. Destino: Paula.
 
 ### Cuenta y acceso (AC)
 - **AC-01 · nota y globo: qué superficie** · La tabla C-2 pone la nota en `superficie` y el globo en `superficie_alta`, pero el Figma pinta la nota en crema (`superficie_alta` de «Windgets claro», #FFFBEA) y el globo en blanco (`superficie`). Valor usado: el del Figma (nota `superficie_alta`, globo `superficie`). Destino: Paula.
