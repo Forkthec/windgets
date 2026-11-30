@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 01:11 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el lunes 30-nov-2026, 01:37 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 en adelante (del 29 al 30-nov). La anterior (P60 a P63) anotó las 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -8,9 +8,10 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `3669b52`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
-  ese permiso a la sesión del 29-nov y el 30-nov pidió fusionar todo sin preguntar (ver §4).
-- En curso: rama `paso-113-defectos` con , PR contra `main`. Si sigue abierto, su CI manda.
+- `main` en `feb09eb` (más este traspaso). **Todo lo hecho hasta P113 está fusionado** (#113 a #121, #136 y #137; #122 a
+  #135 se cerraron porque #136 traía sus ramas apiladas). La persona dio permiso de fusionar al estar la CI en verde y
+  el 30-nov pidió no preguntar.
+- Sin trabajo en curso.
 - `COLA.md`: 121 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
@@ -126,16 +127,16 @@ La persona pidió el 29 y 30-nov: terminar todo lo que se pueda, **primero el di
 fusionar en `main` cada PR con la CI en verde sin preguntar; **decidir por ella y por Paula** lo que haga falta,
 eligiendo lo más conveniente y anotándolo en `DUDAS.md` como «decisión delegada»; y dejar este archivo al día.
 
-### 4.1 Primero: fusionar lo que quede abierto
+### 4.1 Antes de publicar la versión (urgente)
 
-Cada rama `paso-NN` contiene a la anterior (van apiladas). Con `gh pr list --state open`, toma el PR más antiguo; si su
-CI está en verde: `gh pr ready N`, `gh pr merge N --squash --match-head-commit <sha de la rama>`, comprueba que
-`git diff origin/main <sha>` quede vacío y, en la rama siguiente, `git merge -s ours origin/main` y `git push` (la CI
-vuelve a correr). En esta máquina eso lo hace `.trabajo/herramientas/mergear.ps1` (no está en git).
-
-Así se hizo con P98 a P112: **#136 contiene las ramas `paso-98` a `paso-112`**. Si sigue abierto, fusiónalo cuando
-su CI esté en verde y cierra #122 a #135 con un comentario de que quedan incluidos (`.trabajo/herramientas/mergear.ps1`
-hace las dos cosas).
+1. **Aplicar en Supabase las migraciones que faltan** (`supabase db push`, cada una en su transacción). `DUDAS.md`
+   (P43b) dice que `0011` y `0012` no se aplicaron, y no hay nota de que `0013_personalizacion_y_densidad.sql` se haya
+   aplicado. La aplicación ya escribe las columnas de la 0013 (densidad, forma, sombra, Oscurecer, Desenfocar): sin
+   ella la sincronización de temas y preferencias puede fallar. Estas sesiones no tocaron la nube.
+2. **Instalador:** el 30-nov se lanzó el flujo `instalador` sobre `main` (corrida 46367584972): compila en Windows,
+   prueba la instalación y deja `Windgets-Setup.exe` como artefacto. Revisa que esté en verde.
+3. **Publicar:** el flujo `release` (botón «Run workflow» sobre `main`) publica la versión y despliega las funciones.
+   Ninguna de estas sesiones lo lanzó.
 
 ### 4.2 Piezas sin cerrar (calcular sobre `COLA.md`)
 
