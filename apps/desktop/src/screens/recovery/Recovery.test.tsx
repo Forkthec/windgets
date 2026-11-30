@@ -432,17 +432,20 @@ describe('Rediseño · Recuperar contraseña', () => {
     expect(screen.getByRole('radiogroup', { name: 'Apariencia' })).toBeTruthy();
   });
 
-  it('RD-17 · «Regresar» va a la izquierda del botón principal en los tres pasos', async () => {
+  it('AC-ESC · «Regresar» es la flecha junto al título y abajo queda el botón principal en los tres pasos', async () => {
     const nucleo = await recuperar();
-    const acciones = () =>
-      Array.from(document.querySelectorAll('.wg-acciones button')).map((b) => b.textContent);
-    expect(acciones()).toEqual(['Regresar', 'Enviar código']);
+    const acciones = () => {
+      const encabezado = document.querySelector('.wg-paso-centrado__encabezado') as HTMLElement;
+      expect(within(encabezado).getByRole('button', { name: 'Regresar' })).toBeTruthy();
+      return Array.from(document.querySelectorAll('.wg-acciones button')).map((b) => b.textContent);
+    };
+    expect(acciones()).toEqual(['Enviar código']);
     escribir('Correo electrónico', 'ana@example.com');
     await seleccionar('Enviar código');
     expect(
       within(paso('Diligenciar código')).getByRole('heading', { name: 'Verifica el código' }),
     ).toBeTruthy();
-    expect(acciones()).toEqual(['Regresar', 'Verificar']);
+    expect(acciones()).toEqual(['Verificar']);
     nucleo.responder('auth_recovery_verify', () => ({ ok: true, value: null }));
     escribir('Código de verificación', '482913');
     await seleccionar('Verificar');
@@ -451,7 +454,7 @@ describe('Rediseño · Recuperar contraseña', () => {
     expect(
       within(nueva).getByText('8 a 64 caracteres, una mayúscula, una minúscula y un número.'),
     ).toBeTruthy();
-    expect(acciones()).toEqual(['Regresar', 'Guardar contraseña']);
+    expect(acciones()).toEqual(['Guardar contraseña']);
   });
 });
 

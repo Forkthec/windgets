@@ -103,6 +103,7 @@ export function Recovery() {
         {...PASOS_CENTRADOS.recuperar}
         enLinea={enLinea}
         avisoSinConexion={SIN_CONEXION_ENVIAR_CODIGO}
+        alRegresar={() => abrirCuenta('sign_in')}
       >
         <form
           className="wg-formulario"
@@ -127,10 +128,7 @@ export function Recovery() {
             mensaje={campos.mensajes.email}
           />
           {/* ET12: sin conexión, «Enviar código» se ve deshabilitado hasta que vuelva la conexión. */}
-          <AccionesDelPaso
-            alRegresar={() => abrirCuenta('sign_in')}
-            motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Enviar código')}
-          >
+          <AccionesDelPaso motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Enviar código')}>
             <Boton principal type="submit" disabled={!enLinea || envio.enCurso}>
               Enviar código
             </Boton>

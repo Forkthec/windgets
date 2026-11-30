@@ -522,7 +522,10 @@ describe('Rediseño · Verificar correo', () => {
   it('RD-16, RD-17 · «Registro» en la miga y «Regresar» vuelven al formulario con lo diligenciado', async () => {
     const nucleo = await enVerificar();
     const acciones = Array.from(document.querySelectorAll('.wg-acciones button')).map((b) => b.textContent);
-    expect(acciones).toEqual(['Regresar', 'Verificar']);
+    expect(acciones).toEqual(['Verificar']);
+    // AC-ESC: «Regresar» es la flecha junto al título.
+    const encabezado = document.querySelector('.wg-paso-centrado__encabezado') as HTMLElement;
+    expect(within(encabezado).getByRole('button', { name: 'Regresar' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Registro' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Crea tu cuenta' })).toBeTruthy();
     expect(screen.getByLabelText('Correo electrónico')).toHaveProperty('value', 'ana@example.com');

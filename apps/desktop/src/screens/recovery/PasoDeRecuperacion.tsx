@@ -5,14 +5,15 @@ import { PasoCentrado } from '../cuenta/PasoCentrado';
 import { TEXTOS } from '../cuenta/textos';
 
 // Un paso de Recuperar contraseña con la disposición del rediseño (docs/rediseno.md RD-16, RD-17): la miga de pan
-// «Inicio de sesión / Recuperar contraseña», el título, el subtítulo y, sin conexión, el aviso debajo. «Regresar»
-// va con el botón principal (AccionesDelPaso).
+// «Inicio de sesión / Recuperar contraseña», «Regresar» junto al título, el subtítulo y, sin conexión, el aviso
+// debajo.
 export function PasoDeRecuperacion({
   nombre,
   titulo,
   subtitulo,
   enLinea,
   avisoSinConexion = TEXTOS.SIN_CONEXION_RECUPERAR,
+  alRegresar,
   children,
 }: {
   nombre: string;
@@ -20,6 +21,7 @@ export function PasoDeRecuperacion({
   subtitulo: string;
   enLinea: boolean;
   avisoSinConexion?: string;
+  alRegresar: () => void;
   children: ReactNode;
 }) {
   const { abrirCuenta } = useNavegacion();
@@ -34,6 +36,7 @@ export function PasoDeRecuperacion({
       ]}
       titulo={titulo}
       subtitulo={subtitulo}
+      alRegresar={alRegresar}
     >
       {/* HE-01-HU06-ET11, HE-01-HU07-ET13: sin conexión, el aviso va en la parte superior del paso. */}
       {!enLinea && <Aviso texto={avisoSinConexion} />}

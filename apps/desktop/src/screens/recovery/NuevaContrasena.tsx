@@ -76,7 +76,12 @@ export function NuevaContrasena({ alRegresar }: NuevaContrasenaProps) {
   const envio = useEnvioUnico(guardar);
 
   return (
-    <PasoDeRecuperacion nombre="Nueva contraseña" {...PASOS_CENTRADOS.nueva} enLinea={enLinea}>
+    <PasoDeRecuperacion
+      nombre="Nueva contraseña"
+      {...PASOS_CENTRADOS.nueva}
+      enLinea={enLinea}
+      alRegresar={alRegresar}
+    >
       {aviso && enLinea && <Aviso texto={aviso} />}
       <form
         className="wg-formulario"
@@ -108,10 +113,7 @@ export function NuevaContrasena({ alRegresar }: NuevaContrasenaProps) {
         />
         {/* CA05, ET06, ET07: sin conexión, «Guardar contraseña» deshabilitado hasta que vuelva la conexión. */}
         {/* docs/rediseno.md RD-17, RD-18: «Regresar» junto a «Guardar contraseña». */}
-        <AccionesDelPaso
-          alRegresar={alRegresar}
-          motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Guardar contraseña')}
-        >
+        <AccionesDelPaso motivoSinConexion={enLinea ? null : REQUIERE_CONEXION('Guardar contraseña')}>
           <Boton principal type="submit" disabled={!enLinea || envio.enCurso}>
             Guardar contraseña
           </Boton>
