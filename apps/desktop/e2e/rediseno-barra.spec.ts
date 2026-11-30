@@ -7,6 +7,9 @@ import { TAMANOS, compararPantalla, type Fila } from './geometria/arnes';
 
 async function entrar(page: Page, tamano: { width: number; height: number }) {
   await page.setViewportSize(tamano);
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, boolean>).__WG_SIN_ESCALA__ = true; // RD-198
+  });
   await page.goto('/');
   await page.getByLabel('Correo electrónico').fill('usuario.prueba@example.com');
   await page.getByLabel('Contraseña', { exact: true }).fill('Clave123');
@@ -73,7 +76,8 @@ for (const tamano of TAMANOS) {
     const salir = await page.getByTestId('barra-cerrar-sesion').boundingBox();
     expect([config?.width, config?.height, salir?.width, salir?.height]).toEqual([164, 34, 164, 34]);
     expect((salir?.y ?? 0) - ((config?.y ?? 0) + 34)).toBe(8);
-    expect((salir?.y ?? 0) + 34).toBeLessThanOrEqual(600 - 20);
+    // RD-199: el pie llega al fondo de la barra, con su borde inferior a 20 px del de la ventana.
+    expect(Math.abs((salir?.y ?? 0) + 34 - (tamano.height - 20))).toBeLessThanOrEqual(2);
   });
 
   test(`MB-02 · barra contraída contra 204-32300 (${tamano.width}×${tamano.height})`, async ({ page }) => {

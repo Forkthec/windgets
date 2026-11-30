@@ -10,6 +10,9 @@ const REFERENCIA = { width: 1093, height: 560 };
 
 async function entrar(page: Page, tamano = REFERENCIA) {
   await page.setViewportSize(tamano);
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, boolean>).__WG_SIN_ESCALA__ = true; // RD-198
+  });
   await page.goto('/');
   await page.getByLabel('Correo electrónico').fill('usuario.prueba@example.com');
   await page.getByLabel('Contraseña', { exact: true }).fill('Clave123');
@@ -160,6 +163,9 @@ test('RD-105 · A 1200 × 800 el título y los controles van en la misma fila y 
 
   // Con más controles de los que caben junto al título: segunda línea, a la derecha y sin scroll horizontal.
   await page.setViewportSize({ width: 960, height: 600 });
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, boolean>).__WG_SIN_ESCALA__ = true; // RD-198
+  });
   await page.evaluate(() => {
     const acc = document.querySelector('.wg-encabezado-pantalla__acciones');
     for (let i = 3; i <= 6; i += 1) {
