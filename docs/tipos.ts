@@ -901,7 +901,7 @@ export interface EventMap {
   /** EV-28: el formato de hora corta de Windows cambió (HE-04-HU03-CA04). */
   time_format_changed: TimeFormat;
   /** EV-32: empieza el bloque horario de una tarjeta no completada. */
-  card_reminder_due: { card_id: Uuid; title: string; hour: number };
+  card_reminder_due: { card_id: Uuid; title: string; hour: number; notifications_blocked?: boolean };
 }
 
 export type EventName = keyof EventMap;

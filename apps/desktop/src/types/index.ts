@@ -922,6 +922,10 @@ export type EventMapCardReminderDue = {
    * La hora de inicio del bloque, de 0 a 23.
    */
   hour: number;
+  /**
+   * EC-15r: debió llegar como notificación de Windows y están desactivadas o fallaron.
+   */
+  notifications_blocked?: boolean;
 };
 
 export type EventMapCatalogUpdated = { kinds: Array<CatalogKind> };

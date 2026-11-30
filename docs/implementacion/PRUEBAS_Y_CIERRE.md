@@ -25,7 +25,7 @@ Pendiente de correr por quien tenga los secretos: Newman contra Supabase (`docs/
 | 1 | Instalar y abrir | Se instala sin errores y abre «Inicio de sesión» | |
 | 2 | Iniciar sesión con correo y con Google | Abre el Planificador diario | |
 | 3 | Crear, programar, mover y completar una tarjeta | Se ve igual en Kanban, Calendario y Agenda | |
-| 4 | Programar una tarjeta para la próxima hora y esperar | Aparece «Es la hora de «…».» | |
+| 4 | Programar una tarjeta para la próxima hora, cerrar la ventana y esperar | Notificación de Windows; «Abrir» muestra la tarjeta y «Marcar como completada» la completa | |
 | 5 | Mirar el escritorio | Reloj, Calendario, Tareas y Kanban sobre el fondo | |
 | 6 | Marcar una casilla y arrastrar una tarjeta en el escritorio | Cambia en la aplicación | |
 | 7 | Pasar el puntero por un día del Calendario y un titular de Noticias | Se marca el elemento y se desmarca al salir | |
@@ -37,6 +37,7 @@ Pendiente de correr por quien tenga los secretos: Newman contra Supabase (`docs/
 | 13 | Desconectar internet, hacer cambios y reconectar | Aviso sin conexión y luego sincroniza | |
 | 14 | Cerrar la ventana y «Salir» desde el área de notificación | El escritorio sigue al cerrar y vuelve a Windows al salir | |
 | 15 | Desinstalar | Se quita sin errores | |
+| 16 | Instalador: carpeta y espacio en «Opciones de instalación», avance y «Abrir Windgets» | Los textos se ven completos y la aplicación abre | |
 
 ## 4. Comparación con el Figma
 

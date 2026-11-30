@@ -55,7 +55,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
 | [x] | SEED-01 | Pieza semilla: catálogo de errores, `tokens.css`, `marco.css`, Postman, `contratos.md`, `DUDAS.md` con sus puntos de extensión | M | `ERRORES_Y_PRUEBAS.md:256-266` (58 códigos PROPUESTA por grupo); `DECISIONES.md` PC-G1..PC-NUEVOS, S19; tabla de §1 | `errores.rs`, `messages.es.json`, `messages.rs`, `tokens.css`, `marco.css`, colección Postman | F6-01a | — | `cargo test`; prueba que compara largos de columna con los del dominio; no cambia comportamiento. «Huérfanas»: ninguna ruta R queda sin pieza dueña (ver §3.10); si al cerrar la cola alguna quedara, va a ER-04 |
-| [-] | S10-SP | Spike S10: notificación de Windows con botones, y plan B | L | `DECISIONES.md` S10, PR-S10; `SPEC_Planificador.md:160-166` | prueba de concepto; resultado en `DECISIONES.md` | — | — | Resultado escrito. Si el spike no logra botones, Paula decide entre notificación sin botones o aviso en la app |
+| [ ] | S10-SP | Spike S10: notificación de Windows con botones, y plan B | L | `DECISIONES.md` S10, PR-S10; `SPEC_Planificador.md:160-166` | prueba de concepto; resultado en `DECISIONES.md` | — | — | Resultado escrito. Si el spike no logra botones, Paula decide entre notificación sin botones o aviso en la app |
 
 ### 3.1 Cierre de L3
 
@@ -115,7 +115,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | AN-05 | Arrastre y asentamiento (widgets y tarjetas) | M | A-13..A-19 | `edicion/`, `screens/kanban/` | TK-06 | V-05 (`card_move`) | F6-04a |
 | [x] | AN-06 | Carga, esqueleto y estado vacío | S | A-31..A-33, A-36 | `screens/reports/Seccion.tsx`, `ui/EstadoVacio` | TK-06 | — | F6-04a |
 | [x] | AN-07 | Calendario y Windi | S | A-20..A-22, A-24, A-37 | calendario, `Windi.tsx` | TK-06 | — | F6-04a |
-| [-] | AN-08 | Instalador A-34 y A-35 (I-13) | S | A-34, A-35; `ANIMACIONES.md` §8 | instalador | IN-01 | V-04 | F6-04a |
+| [x] | AN-08 | Instalador A-34 y A-35 (I-13) | S | A-34, A-35; `ANIMACIONES.md` §8 | instalador | IN-01 | V-04 | F6-04a |
 
 ### 3.4 L5 Planificador
 
@@ -238,15 +238,15 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
 | [x] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
 | [x] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
-| [-] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
+| [x] | EC-15r | Notificación de Windows: Rust (tras el spike) | L | EC-15 (`:269`); PL-01 S10 (`:160-166`) | Rust (plugin ausente) | S10-SP, PL-EV32r | V-03 | `cargo test` |
 | [x] | EC-15 | Notificación de Windows: TypeScript y aviso en la app | M | EC-15 (`:269`) | vista | EC-15r | V-03 | Vitest |
-| [-] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
+| [x] | IN-00 | IN-00 | S | `SPEC_Instalador…:67` | instalador | — | — | Prueba por CA |
 | [x] | WE-01a | Landing: páginas principales | L | `:79` (diff `:160-172`) | `apps/landing` | — | V-02 | Playwright de la landing |
 | [x] | WE-01b | Landing: resto de WE-01; ruta R30 | M | `:79`; `ERRORES_Y_PRUEBAS.md` R30 (`descarga.ts:19-29`) | `apps/landing` | WE-01a | V-02 | Red caída da `DESCARGA_SIN_CONEXION`; `!respuesta.ok`, `DESCARGA_NO_DISPONIBLE` |
-| [-] | IN-01 | Instalador NSIS | L | `:180` | NSIS | IN-00 | — | Build; prueba por CA |
-| [-] | IN-02 | IN-02; rutas R27, R28, R29 | M | `:277`; `ERRORES_Y_PRUEBAS.md` R27 (`installer.nsi:473-518`), R28 (`:452-457`), R29 (`:266-268`) | `installer.nsi` | IN-01 | — | `pruebas/instalador.ps1`: archivo bloqueado → `REVERSION_FALLIDA`; ejecutable ausente → `ABRIR_APLICACION_FALLIDO`; unidad de red → `ESPACIO_NO_MEDIBLE` |
-| [-] | IN-03 | IN-03 | S | `:335` | NSIS | IN-02 | — | Prueba por CA |
-| [-] | IN-04 | IN-04 a IN-07 | M | `:388-495` | NSIS | IN-03 | — | Prueba por CA |
+| [x] | IN-01 | Instalador NSIS | L | `:180` | NSIS | IN-00 | — | Build; prueba por CA |
+| [x] | IN-02 | IN-02; rutas R27, R28, R29 | M | `:277`; `ERRORES_Y_PRUEBAS.md` R27 (`installer.nsi:473-518`), R28 (`:452-457`), R29 (`:266-268`) | `installer.nsi` | IN-01 | — | `pruebas/instalador.ps1`: archivo bloqueado → `REVERSION_FALLIDA`; ejecutable ausente → `ABRIR_APLICACION_FALLIDO`; unidad de red → `ESPACIO_NO_MEDIBLE` |
+| [x] | IN-03 | IN-03 | S | `:335` | NSIS | IN-02 | — | Prueba por CA |
+| [x] | IN-04 | IN-04 a IN-07 | M | `:388-495` | NSIS | IN-03 | — | Prueba por CA |
 
 ### 3.9 Lo de HU v13 que el Figma dibuja
 

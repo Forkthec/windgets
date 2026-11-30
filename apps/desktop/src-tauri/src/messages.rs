@@ -363,6 +363,8 @@ pub const APARIENCIA_NO_VALIDA: &str = "Elige una apariencia válida.";
 pub const DISTRIBUCION_NO_VALIDA: &str = "Elige una distribución de la lista.";
 /// EC-01 (R07): la capa no pudo leer su estado la primera vez. Texto PROPUESTA.
 pub const ESCRITORIO_NO_CARGA: &str = "No pudimos cargar tus widgets. Intenta de nuevo más tarde.";
+/// EC-15 (S10): el recordatorio no pudo salir como notificación. Texto PROPUESTA.
+pub const NOTIFICACIONES_BLOQUEADAS: &str = "Windows tiene desactivadas las notificaciones de Windgets. Los recordatorios solo se ven en la aplicación.";
 
 // HE-04-HU05 · Agregar el widget Clima (IPC-WID-04, IPC-WID-07; INT-04).
 /// `city.not_found` (CA04).
@@ -825,6 +827,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("APARIENCIA_NO_VALIDA", APARIENCIA_NO_VALIDA),
     ("DISTRIBUCION_NO_VALIDA", DISTRIBUCION_NO_VALIDA),
     ("ESCRITORIO_NO_CARGA", ESCRITORIO_NO_CARGA),
+    ("NOTIFICACIONES_BLOQUEADAS", NOTIFICACIONES_BLOQUEADAS),
     ("CIUDAD_NO_ENCONTRADA", CIUDAD_NO_ENCONTRADA),
     ("CIUDAD_DUPLICADA", CIUDAD_DUPLICADA),
     ("CIUDAD_MUY_LARGA", CIUDAD_MUY_LARGA),

@@ -31,7 +31,9 @@ la conexión. El indicador de arriba a la derecha muestra el estado.
 | Reportes | Cifras de tus tarjetas por rango y etiquetas; «Más reportes» trae el detalle |
 | Etiquetas | Crear, editar y eliminar etiquetas |
 
-Cuando empieza la hora de una tarjeta programada, la aplicación muestra «Es la hora de «…».» mientras está abierta.
+Cuando empieza la hora de una tarjeta programada, Windows muestra una notificación con «Abrir» y «Marcar como
+completada». Si la ventana está a la vista, el aviso sale dentro de la aplicación. Si cerraste Windgets con «Salir»,
+no hay recordatorio.
 
 ## Personalización
 
@@ -70,5 +72,4 @@ clic derecho en su ícono y «Salir».
 
 ## Límites de esta versión
 
-- Los recordatorios se muestran solo dentro de la aplicación abierta, no como notificación de Windows.
 - Los temas «Rosa pastel» y «Enfoque rojo y negro» todavía no se pueden elegir.

@@ -108,6 +108,7 @@
   "NOMBRE_DE_TEMA_MUY_LARGO": "El nombre no puede superar los 40 caracteres.",
   "NOTA_VACIA": "Escribe tu nota aquí.",
   "NOTICIAS_NO_DISPONIBLES": "No pudimos cargar las noticias. Intenta de nuevo más tarde.",
+  "NOTIFICACIONES_BLOQUEADAS": "Windows tiene desactivadas las notificaciones de Windgets. Los recordatorios solo se ven en la aplicación.",
   "NO_CREAR_EN_DIAS_PASADOS": "No puedes crear tarjetas en días pasados.",
   "NO_PUDIMOS_ABRIR_EL_NAVEGADOR": "No pudimos abrir el navegador. Intenta de nuevo.",
   "NO_PUDIMOS_CAMBIAR_EL_INICIO_AUTOMATICO": "No pudimos cambiar el inicio automático. Intenta de nuevo.",
