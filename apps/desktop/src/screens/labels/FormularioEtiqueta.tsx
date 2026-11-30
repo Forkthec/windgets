@@ -88,10 +88,19 @@ export function FormularioEtiqueta({
       titulo={etiqueta ? 'Editar etiqueta' : 'Nueva etiqueta'}
       alSalir={alCancelar}
       hayCambios={hayCambios}
+      clase="wg-formulario-catalogo"
       acciones={
         <>
-          <Boton onClick={alCancelar}>Cancelar</Boton>
-          <Boton principal type="submit" form={idFormulario} disabled={enCurso}>
+          <Boton data-testid="formulario-etiqueta-cancelar" onClick={alCancelar}>
+            Cancelar
+          </Boton>
+          <Boton
+            principal
+            type="submit"
+            form={idFormulario}
+            disabled={enCurso}
+            data-testid="formulario-etiqueta-guardar"
+          >
             Guardar
           </Boton>
         </>
@@ -100,6 +109,7 @@ export function FormularioEtiqueta({
       <form
         id={idFormulario}
         className="wg-formulario"
+        data-testid="formulario-etiqueta"
         aria-label="Formulario de etiqueta"
         noValidate
         onSubmit={(e: FormEvent) => {
@@ -107,21 +117,25 @@ export function FormularioEtiqueta({
           void ejecutar();
         }}
       >
-        <CampoTexto
-          id={campos.ids.name}
-          etiqueta="Nombre"
-          valor={valores.name}
-          alCambiar={cambiar('name')}
-          mensaje={campos.mensajes.name}
-        />
-        <CatalogoColores
-          id={campos.ids.color_id}
-          etiqueta="Color"
-          colores={colores}
-          valor={valores.color_id}
-          alCambiar={cambiar('color_id')}
-          mensaje={campos.mensajes.color_id}
-        />
+        <div data-testid="formulario-etiqueta-nombre">
+          <CampoTexto
+            id={campos.ids.name}
+            etiqueta="Nombre"
+            valor={valores.name}
+            alCambiar={cambiar('name')}
+            mensaje={campos.mensajes.name}
+          />
+        </div>
+        <div data-testid="formulario-etiqueta-color">
+          <CatalogoColores
+            id={campos.ids.color_id}
+            etiqueta="Color"
+            colores={colores}
+            valor={valores.color_id}
+            alCambiar={cambiar('color_id')}
+            mensaje={campos.mensajes.color_id}
+          />
+        </div>
       </form>
     </VentanaEmergente>
   );

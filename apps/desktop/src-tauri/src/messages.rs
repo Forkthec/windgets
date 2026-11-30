@@ -570,6 +570,9 @@ pub const ETIQUETAS_NO_CARGAN: &str =
 /// `ETIQUETA_NO_ELIMINADA` (PL-09, parte 8): la eliminación falló. Texto PROPUESTA.
 pub const ETIQUETA_NO_ELIMINADA: &str =
     "No pudimos eliminar la etiqueta. Intenta de nuevo más tarde.";
+/// `COLUMNA_NO_ELIMINADA` (PL-10, parte 8): la eliminación falló. Texto PROPUESTA.
+pub const COLUMNA_NO_ELIMINADA: &str =
+    "No pudimos eliminar la columna. Intenta de nuevo más tarde.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -867,6 +870,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("REPORTE_NO_CARGA", REPORTE_NO_CARGA),
     ("ETIQUETAS_NO_CARGAN", ETIQUETAS_NO_CARGAN),
     ("ETIQUETA_NO_ELIMINADA", ETIQUETA_NO_ELIMINADA),
+    ("COLUMNA_NO_ELIMINADA", COLUMNA_NO_ELIMINADA),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),
