@@ -607,6 +607,10 @@ pub const SESION_NO_GUARDADA: &str = "No pudimos guardar tu sesión. Vuelve a in
 pub const NO_PUDIMOS_LEER_LA_ZONA_HORARIA: &str = "No pudimos leer la zona horaria de tu equipo.";
 /// `WIDGET_NO_CARGA` (EC-11, C-6): un widget no pudo leer sus datos. Texto PROPUESTA.
 pub const WIDGET_NO_CARGA: &str = "No pudimos cargar este widget. Intenta de nuevo más tarde.";
+/// `CLIMA_SIN_CIUDAD` (EC-07): el widget Clima sin ciudad elegida. Texto PROPUESTA.
+pub const CLIMA_SIN_CIUDAD: &str = "Elige una ciudad para ver el clima.";
+/// `NOTA_VACIA` (EC-10): el widget Texto sin texto. Texto PROPUESTA.
+pub const NOTA_VACIA: &str = "Escribe tu nota aquí.";
 
 // ── Instalador y web (IN, WE) ──
 
@@ -899,6 +903,8 @@ pub const TEXTOS: &[(&str, &str)] = &[
         NO_PUDIMOS_LEER_LA_ZONA_HORARIA,
     ),
     ("WIDGET_NO_CARGA", WIDGET_NO_CARGA),
+    ("CLIMA_SIN_CIUDAD", CLIMA_SIN_CIUDAD),
+    ("NOTA_VACIA", NOTA_VACIA),
     // ── Instalador y web (IN, WE) ──
     // ── Errores y lecturas silenciosas (ER) ──
 ];

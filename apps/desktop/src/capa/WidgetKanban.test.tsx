@@ -322,3 +322,31 @@ describe('HE-06-HU06 · Mover tarjetas con drag-and-drop en el widget Kanban', (
     expect(distribucion).toEqual([]);
   });
 });
+
+describe('EC-06 · Fallos del widget Kanban', () => {
+  it('EC-06 · si el movimiento falla, dice por qué y vuelve a leer el tablero', async () => {
+    const pagar = tarjeta({ title: 'Pagar la luz', column_id: POR_HACER.id });
+    const { nucleo, widget, arrastrar } = await pintar([pagar]);
+    nucleo.responder('card_move', () => ({
+      ok: false,
+      error: { code: 'column.not_found', message: 'Esta columna ya no existe.' },
+    }));
+    await arrastrar(titulo(widget, 'Pagar la luz'), columna(widget, EN_PROGRESO.name));
+    expect(within(widget).getByRole('alert').textContent).toBe('Esta columna ya no existe.');
+    expect(llamadasA(nucleo, 'kanban_widget_get')).toHaveLength(2);
+  });
+
+  it('EC-06 · si el tablero no se puede leer, el widget lo dice', async () => {
+    const { nucleo, widget } = await pintar([]);
+    nucleo.responder('kanban_widget_get', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: '' },
+    }));
+    await act(async () => {
+      nucleo.emitir('cards_changed', { ids: [], op: 'upsert', origin: 'local' });
+    });
+    expect(within(widget).getByRole('alert').textContent).toBe(
+      'No pudimos cargar este widget. Intenta de nuevo más tarde.',
+    );
+  });
+});

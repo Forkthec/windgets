@@ -218,18 +218,18 @@ describe('HE-06-HU03 · Casilla de completada en el widget', () => {
   });
 
   it('HE-06-HU03-CA05 · Seleccionar la casilla cerca del borde', async () => {
-    // ET06 (P29): la casilla mide 24 × 24 píxeles y tiene un área de selección de al menos 44 × 44. Seleccionar el
+    // ET06 y EC-05 (S4): la casilla mide 13,5 y tiene un área de selección de 44 × 44. Seleccionar el
     // borde de esa área (la etiqueta que envuelve la casilla) la alterna y no abre la aplicación.
     const pagar = tarjeta({ title: 'Pagar la luz', due_date: HOY, column_id: EN_PROGRESO.id });
     const { nucleo, widget } = await pintar([pagar]);
     const area = casilla(widget, 'Pagar la luz').closest('label') as HTMLLabelElement;
     expect(area.classList.contains('wg-widget__casilla')).toBe(true);
-    const regla = /\.wg-widget__casilla \{([^}]*)\}/.exec(estilos)?.[1] ?? '';
-    expect(regla).toContain('min-width: 44px;');
-    expect(regla).toContain('min-height: 44px;');
+    const regla = /\.wg-widget__casilla::after \{\s*z-index: 1;([^}]*)\}/.exec(estilos)?.[1] ?? '';
+    expect(regla).toContain('height: 44px;');
+    expect(estilos).toMatch(/\.wg-widget__casilla::after \{[^}]*width: 44px;/);
     const casillaVisible = /\.wg-widget__casilla input \{([^}]*)\}/.exec(estilos)?.[1] ?? '';
-    expect(casillaVisible).toContain('width: 24px;');
-    expect(casillaVisible).toContain('height: 24px;');
+    expect(casillaVisible).toContain('width: 13.5px;');
+    expect(casillaVisible).toContain('height: 13.5px;');
     await seleccionar(area);
     expect(llamadasA(nucleo, 'card_set_completed')).toEqual([{ card_id: pagar.id, completed: true }]);
     expect(pagar.column_id).toBe(HECHO.id);
@@ -252,5 +252,50 @@ describe('HE-06-HU04 · «Mover a» retirado del widget (P29)', () => {
       { screen: 'planner_daily', params: { card_id: pagar.id } },
     ]);
     expect(pagar.column_id).toBe(POR_HACER.id);
+  });
+});
+
+describe('EC-05 · Rótulo, tarea vencida y fallos', () => {
+  it('EC-05 · el widget lleva su rótulo y marca la tarjeta cuya hora de hoy ya pasó', async () => {
+    const { widget } = await pintar([
+      tarjeta({ title: 'Compartir el prototipo', scheduled_date: HOY, scheduled_hour: 10 }),
+      tarjeta({ title: 'Sin hora', due_date: HOY }),
+    ]);
+    expect(within(widget).getByTestId('tareas-rotulo').textContent).toBe('Tareas del día');
+    const vencidas = widget.querySelectorAll('.wg-widget-tareas__vencida');
+    expect(Array.from(vencidas).map((li) => li.querySelector('span')?.textContent)).toEqual([
+      'Compartir el prototipo',
+    ]);
+  });
+
+  it('EC-05 · si completar falla, dice por qué; al reintentar el aviso se quita', async () => {
+    const pagar = tarjeta({ title: 'Pagar la luz', due_date: HOY });
+    const { nucleo, widget } = await pintar([pagar]);
+    nucleo.responder('card_set_completed', () => ({
+      ok: false,
+      error: { code: 'card.not_found', message: 'Esta tarjeta ya no existe.' },
+    }));
+    await seleccionar(casilla(widget, 'Pagar la luz'));
+    expect(within(widget).getByRole('alert').textContent).toBe('Esta tarjeta ya no existe.');
+    nucleo.responder('card_set_completed', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: '' },
+    }));
+    await seleccionar(casilla(widget, 'Pagar la luz'));
+    expect(within(widget).getByRole('alert').textContent).toBe(
+      'No pudimos completar la operación. Intenta de nuevo más tarde.',
+    );
+  });
+
+  it('EC-05 · si el día no se puede leer, el widget lo dice', async () => {
+    const { nucleo, widget } = await pintar([]);
+    nucleo.responder('planner_get_today', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: '' },
+    }));
+    await avisarTarjetas(nucleo, []);
+    expect(within(widget).getByRole('alert').textContent).toBe(
+      'No pudimos cargar este widget. Intenta de nuevo más tarde.',
+    );
   });
 });

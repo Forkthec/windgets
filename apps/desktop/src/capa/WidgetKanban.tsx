@@ -4,7 +4,9 @@ import type { EscucharArrastre } from '@/ipc/arrastreReenviado';
 import type { Invoke, KanbanWidgetColumn, KanbanWidgetData } from '@/types';
 import { type LugarDeSoltar, movimientoDelArrastre } from '@/screens/kanban/arrastre';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
+import textos from '@/types/messages.es.json';
 import { abrirPantalla } from './abrirPantalla';
+import { avisoDeEscritura } from './avisoDeEscritura';
 
 // Widget Kanban de la capa (P-WAL-02, HE-06-HU05). Muestra las columnas del tablero en su orden, con su nombre,
 // su color y su cantidad de tarjetas, y hasta 5 títulos por columna con «+N más» (IPC-CARD-15; ET01, ET02).
@@ -42,6 +44,7 @@ function Columna({ columna, arrastre }: ColumnaProps) {
       className={`wg-columna wg-columna--widget${destino ? ' wg-columna--destino' : ''}`}
       aria-label={column.name}
       data-columna={column.id}
+      data-testid={`kanban-columna-${column.id}`}
     >
       <h2 className="wg-fila wg-columna__encabezado">
         {/* El color acompaña al nombre: el significado no depende solo del color (interfaz.md). */}
@@ -65,6 +68,7 @@ function Columna({ columna, arrastre }: ColumnaProps) {
                 key={t.card_id}
                 className={clases.filter(Boolean).join(' ')}
                 data-tarjeta={t.card_id}
+                data-testid={`kanban-tarjeta-${t.card_id}`}
                 // La tarjeta sigue al puntero y no tapa el lugar donde se suelta. Sin moverla, sigue siendo el
                 // elemento que recibe la selección al soltar (HE-06-HU08-ET05).
                 style={
@@ -85,7 +89,9 @@ function Columna({ columna, arrastre }: ColumnaProps) {
         </ul>
       )}
       {/* HE-06-HU05-CA03: la cantidad de tarjetas que no caben en el widget. */}
-      {extra_count > 0 && <p className="wg-columna__mas">{`+${extra_count} más`}</p>}
+      {extra_count > 0 && (
+        <p className="wg-columna__mas" data-testid={`kanban-mas-${column.id}`}>{`+${extra_count} más`}</p>
+      )}
     </section>
   );
 }
@@ -102,9 +108,14 @@ export function WidgetKanban({ invocar, escuchar, escucharArrastre }: WidgetKanb
   const actual = useRef<Arrastre | null>(null);
   const raiz = useRef<HTMLDivElement>(null);
 
+  // EC-06, parte 8 (C-6): la lectura y el movimiento que fallan se muestran.
+  const [falloDeLectura, setFalloDeLectura] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(null);
+
   const leer = useCallback(async () => {
     const r = await invocar('kanban_widget_get', {});
     if (r.ok) setTablero(r.value);
+    setFalloDeLectura(!r.ok);
   }, [invocar]);
 
   useEffect(() => {
@@ -162,7 +173,12 @@ export function WidgetKanban({ invocar, escuchar, escucharArrastre }: WidgetKanb
       // HE-06-HU06-ET01, ET03, ET04: el Núcleo mueve la tarjeta y la completa o la saca de Hecho. Soltada fuera
       // de las columnas o sobre sí misma no cambia (ET05). El widget no se mueve ni cambia de tamaño (ET06).
       const movimiento = movimientoDelArrastre(tomada.id, lugar);
-      if (movimiento) void invocar('card_move', movimiento).then(() => leer());
+      if (!movimiento) return;
+      setAviso(null);
+      void invocar('card_move', movimiento).then((r) => {
+        if (!r.ok) setAviso(avisoDeEscritura(r.error));
+        return leer();
+      });
     });
     return () => {
       clearTimeout(limite);
@@ -171,11 +187,14 @@ export function WidgetKanban({ invocar, escuchar, escucharArrastre }: WidgetKanb
     };
   }, [escuchar, escucharArrastre, invocar, leer]);
 
-  if (!tablero) return null;
+  if (!tablero) {
+    return falloDeLectura ? <p role="alert">{textos.WIDGET_NO_CARGA}</p> : null;
+  }
   const sinTarjetas = tablero.columns.every((c) => c.column.card_count === 0);
   return (
     <div
       ref={raiz}
+      data-testid="widget-kanban"
       style={{ width: '100%', height: '100%', overflow: 'auto' }}
       // HE-06-HU08-CA03, ET05: una tarjeta abre su detalle en el Tablero Kanban. CA04, ET04: el encabezado de una
       // columna, «+N más» y los espacios sin tarjetas abren el tablero.
@@ -187,6 +206,8 @@ export function WidgetKanban({ invocar, escuchar, escucharArrastre }: WidgetKanb
     >
       {/* HE-06-HU05-CA04: las columnas vacías y el estado vacío del tablero (RT-04). */}
       {sinTarjetas && <EstadoVacio texto="Tu tablero no tiene tarjetas." />}
+      {falloDeLectura && <p role="alert">{textos.WIDGET_NO_CARGA}</p>}
+      {aviso && <p role="alert">{aviso}</p>}
       <div className="wg-tablero wg-tablero--widget">
         {tablero.columns.map((c) => (
           <Columna key={c.column.id} columna={c} arrastre={arrastre} />

@@ -118,3 +118,26 @@ describe('HE-15-HU02 · Widgets externos offline', () => {
     expect(within(widget).getByText('25 °C')).toBeTruthy();
   });
 });
+
+describe('EC-07 · Clima: vacío y lectura fallida', () => {
+  it('EC-07 · sin dato pide elegir una ciudad', async () => {
+    const { widget } = await pintar({ status: 'ok', payload: null, fetched_at: null } as WidgetData);
+    expect(textos(widget)).toEqual(['Elige una ciudad para ver el clima.']);
+  });
+
+  it('EC-07 · C-6: si el dato no se puede leer, muestra el aviso del clima', async () => {
+    const n = crearNucleo();
+    n.nucleo.responder('layer_get_initial_state', () => ({ ok: true, value: ESTADO }));
+    n.nucleo.responder('asset_resolve', () => ({ ok: true, value: { url: '', state: 'unavailable' } }));
+    n.nucleo.responder('widget_get_data', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: '' },
+    }));
+    render(<Capa invocar={n.invocar} escuchar={n.escuchar} />);
+    await screen.findByRole('region', { name: 'Clima' });
+    await act(async () => {});
+    expect(screen.getByRole('status').textContent).toBe(
+      'No pudimos cargar el clima. Intenta de nuevo más tarde.',
+    );
+  });
+});
