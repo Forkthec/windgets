@@ -326,7 +326,10 @@ export function Personalization() {
     if (!r.ok) {
       if (r.error.code === 'theme.not_found') return fallar(r.error);
       // RD-93: «Ya tienes el tema…» (HE-02-HU11-ET06) es una advertencia; en lo demás el tipo sale del texto (RD-63).
-      const tipo = r.error.code === 'theme.content_duplicate' ? 'advertencia' : undefined;
+      const tipo =
+        r.error.code === 'theme.content_duplicate' || r.error.code === 'theme.limit_reached'
+          ? 'advertencia'
+          : undefined;
       return mostrarResultado(textoDelError(r.error), tipo);
     }
     mostrarResultado(r.result_message?.message ?? '');

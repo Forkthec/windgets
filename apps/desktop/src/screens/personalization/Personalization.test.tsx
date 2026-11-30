@@ -1569,3 +1569,15 @@ describe('PW-07 · «Oscurecer» y «Desenfocar» el fondo', () => {
     ]);
   });
 });
+
+describe('PW-03 · El campo del nombre de un tema', () => {
+  it('muestra la ayuda y, con «Enter» sin nombre, qué falta', async () => {
+    await abrir(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar como tema' }));
+    const ventana = await screen.findByRole('dialog', { name: 'Guardar como tema' });
+    expect(within(ventana).getByText('Escribe de 1 a 40 caracteres.')).toBeTruthy();
+    fireEvent.keyDown(within(ventana).getByRole('textbox', { name: 'Nombre' }), { key: 'Enter' });
+    expect(within(ventana).getByText('Escribe un nombre para el tema.')).toBeTruthy();
+    expect(within(ventana).queryByText('Escribe de 1 a 40 caracteres.')).toBeNull();
+  });
+});

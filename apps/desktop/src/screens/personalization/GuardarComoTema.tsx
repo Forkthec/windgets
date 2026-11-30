@@ -7,6 +7,7 @@ import { CampoTexto } from '@/ui/CampoTexto/CampoTexto';
 import { VentanaEmergente } from '@/ui/VentanaEmergente/VentanaEmergente';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { textoDelError } from '@/ipc/textoDelError';
+import { useMensajeDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
 
 // P-TEM-02 Guardar como tema (HE-03-HU02-ET01): ventana emergente sobre Personalización del wallpaper (RT-02),
 // con el campo Nombre y las opciones «Guardar» y «Cancelar». La vista repite el largo del nombre; el Núcleo
@@ -21,6 +22,7 @@ export interface GuardarComoTemaProps {
 
 export function GuardarComoTema({ alGuardar, alCancelar }: GuardarComoTemaProps) {
   const { invocar } = useNucleo();
+  const mostrar = useMensajeDeResultado();
   const idFormulario = useId();
   // CA07: el campo Nombre empieza vacío.
   const [nombre, setNombre] = useState('');
@@ -43,12 +45,14 @@ export function GuardarComoTema({ alGuardar, alCancelar }: GuardarComoTemaProps)
     }
     const r = await invocar('theme_draft_save_as', { name: nombre.trim() });
     if (!r.ok) {
+      // PW-04: el máximo de temas no es un error del nombre: sale como advertencia.
+      if (r.error.code === 'theme.limit_reached') mostrar(textoDelError(r.error), 'advertencia');
       // ET09: el largo y el duplicado van en el campo Nombre.
-      setMensaje(textoDelError(r.error));
+      else setMensaje(textoDelError(r.error));
       return;
     }
     alGuardar(r.result_message?.message ?? '');
-  }, [alGuardar, invocar, nombre, vacio]);
+  }, [alGuardar, invocar, mostrar, nombre, vacio]);
   const { ejecutar, enCurso } = useEnvioUnico(guardar);
 
   return (
@@ -70,12 +74,23 @@ export function GuardarComoTema({ alGuardar, alCancelar }: GuardarComoTemaProps)
         className="wg-formulario"
         aria-label="Guardar como tema"
         noValidate
+        // PW-03 (G2): con el nombre vacío, «Enter» dice qué falta («Guardar» sigue deshabilitada).
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && vacio) setMensaje(textos.TEMA_NOMBRE_VACIO);
+        }}
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
           void ejecutar();
         }}
       >
-        <CampoTexto etiqueta="Nombre" valor={nombre} alCambiar={cambiar} mensaje={mensaje || undefined} />
+        <CampoTexto
+          etiqueta="Nombre"
+          // PW-03: la ayuda deja su lugar al error.
+          ayuda={mensaje ? undefined : textos.AYUDA_NOMBRE_DE_TEMA}
+          valor={nombre}
+          alCambiar={cambiar}
+          mensaje={mensaje || undefined}
+        />
       </form>
     </VentanaEmergente>
   );

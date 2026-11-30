@@ -76,12 +76,23 @@ export function RenombrarTema({ tema, alGuardar, alCancelar, alDesaparecer }: Re
         className="wg-formulario"
         aria-label="Renombrar tema"
         noValidate
+        // PW-03 (G2): con el nombre vacío, «Enter» dice qué falta («Guardar» sigue deshabilitada).
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && vacio) setMensaje(textos.TEMA_NOMBRE_VACIO);
+        }}
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
           void ejecutar();
         }}
       >
-        <CampoTexto etiqueta="Nombre" valor={nombre} alCambiar={cambiar} mensaje={mensaje || undefined} />
+        <CampoTexto
+          etiqueta="Nombre"
+          // PW-03: la ayuda deja su lugar al error.
+          ayuda={mensaje ? undefined : textos.AYUDA_NOMBRE_DE_TEMA}
+          valor={nombre}
+          alCambiar={cambiar}
+          mensaje={mensaje || undefined}
+        />
       </form>
     </VentanaEmergente>
   );

@@ -578,6 +578,10 @@ pub const TARJETA_NO_ELIMINADA: &str =
     "No pudimos eliminar la tarjeta. Intenta de nuevo más tarde.";
 
 // ── Personalización y widgets (PW, MG) ──
+/// `AYUDA_NOMBRE_DE_TEMA` (PW-03): ayuda del campo del nombre de un tema.
+pub const AYUDA_NOMBRE_DE_TEMA: &str = "Escribe de 1 a 40 caracteres.";
+/// `TEMA_NOMBRE_VACIO` (PW-03): se pide guardar un tema sin nombre (G2). Texto PROPUESTA.
+pub const TEMA_NOMBRE_VACIO: &str = "Escribe un nombre para el tema.";
 /// `ORGANIZAR_SIN_CONEXION` (PW-14): aviso de Organizar widgets sin conexión.
 pub const ORGANIZAR_SIN_CONEXION: &str =
     "Sin conexión · Puedes organizar los widgets de este tema.";
@@ -897,6 +901,8 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("COLUMNA_NO_ELIMINADA", COLUMNA_NO_ELIMINADA),
     ("TARJETA_NO_ELIMINADA", TARJETA_NO_ELIMINADA),
     // ── Personalización y widgets (PW, MG) ──
+    ("AYUDA_NOMBRE_DE_TEMA", AYUDA_NOMBRE_DE_TEMA),
+    ("TEMA_NOMBRE_VACIO", TEMA_NOMBRE_VACIO),
     ("ORGANIZAR_SIN_CONEXION", ORGANIZAR_SIN_CONEXION),
     ("SIN_WIDGETS_ACTIVOS", SIN_WIDGETS_ACTIVOS),
     ("SIN_WIDGETS_ACTIVOS_AYUDA", SIN_WIDGETS_ACTIVOS_AYUDA),
