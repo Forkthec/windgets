@@ -18,7 +18,7 @@ export const SECCIONES_DEL_PASO = {
   1: ['Mis temas', 'Plantillas'],
   2: ['Imagen de fondo'],
   3: ['Paletas', 'Colores', 'Tipografía'],
-  4: ['Forma de los widgets'],
+  4: [],
 } as const;
 
 export interface PasosDePersonalizacionProps {

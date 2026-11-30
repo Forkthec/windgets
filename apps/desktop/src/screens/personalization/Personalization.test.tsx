@@ -1478,9 +1478,9 @@ describe('Rediseño · Personalización del wallpaper (P32)', () => {
       fireEvent.click(screen.getByRole('button', { name: '4 Widgets' }));
     });
     expect(screen.getByRole('button', { name: 'Aplicar' })).toBeTruthy();
-    // PW-13: el paso 4 conserva la vista previa, con la forma de los widgets y su lista.
+    // PW-13: el paso 4 conserva la vista previa, con su lista y la fila de la forma de los widgets (RD-204).
     expect(screen.getByRole('region', { name: 'Vista previa del escritorio' })).toBeTruthy();
-    expect(screen.getByRole('region', { name: 'Forma de los widgets' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Forma de los widgets/ })).toBeTruthy();
   });
   it('RD-46 · La barra dice si hay cambios y el motivo de «Aplicar»', async () => {
     await abrir();
@@ -1608,6 +1608,7 @@ describe('PW-13 · Forma y sombra de los widgets', () => {
   it('elegir las esquinas y la sombra las guarda en el tema en edición', async () => {
     const nucleo = await abrir();
     fireEvent.click(screen.getByTestId('personalizacion-paso-4'));
+    fireEvent.click(await screen.findByRole('button', { name: /^Forma de los widgets/ }));
     const seccion = screen.getByRole('region', { name: 'Forma de los widgets' });
     await act(async () => {
       fireEvent.click(within(seccion).getByRole('radio', { name: 'Redondas' }));

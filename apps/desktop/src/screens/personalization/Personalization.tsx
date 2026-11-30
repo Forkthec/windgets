@@ -528,7 +528,32 @@ export function Personalization() {
               {/* PW-01, PW-10: en el paso 4, la lista de widgets encabeza el panel. */}
               {paso === 4 && (
                 <div className="wg-wallpaper__widgets">
-                  <Widgets incrustado />
+                  <Widgets
+                    incrustado
+                    forma={{
+                      valor: { rectas: 'Rectas', suaves: 'Suaves', redondas: 'Redondas' }[
+                        borrador.content.widget_shape
+                      ],
+                      contenido: (
+                        // PW-13 (203:10717): se guarda con el tema (IPC-THEME-05, S13); la vista previa cambia en vivo.
+                        <>
+                          <Segmentado
+                            etiqueta="Esquinas"
+                            testId="forma-esquinas"
+                            opciones={FORMAS}
+                            valor={borrador.content.widget_shape}
+                            alCambiar={(forma) => void cambiar({ widget_shape: forma })}
+                          />
+                          <Interruptor
+                            etiqueta="Sombra"
+                            testId="forma-sombra"
+                            activo={borrador.content.widget_shadow}
+                            alCambiar={(sombra) => void cambiar({ widget_shadow: sombra })}
+                          />
+                        </>
+                      ),
+                    }}
+                  />
                 </div>
               )}
               {paso === 3 && (
@@ -711,24 +736,6 @@ export function Personalization() {
                             ))}
                           </ul>
                         )}
-                      </>
-                    )}
-                    {nombre === 'Forma de los widgets' && (
-                      // PW-13 (203:10717): se guarda con el tema (IPC-THEME-05, S13); la vista previa cambia en vivo.
-                      <>
-                        <Segmentado
-                          etiqueta="Esquinas"
-                          testId="forma-esquinas"
-                          opciones={FORMAS}
-                          valor={borrador.content.widget_shape}
-                          alCambiar={(forma) => void cambiar({ widget_shape: forma })}
-                        />
-                        <Interruptor
-                          etiqueta="Sombra"
-                          testId="forma-sombra"
-                          activo={borrador.content.widget_shadow}
-                          alCambiar={(sombra) => void cambiar({ widget_shadow: sombra })}
-                        />
                       </>
                     )}
                   </div>

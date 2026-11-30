@@ -1,14 +1,21 @@
 import { IconoDeWidget } from './IconoDeWidget';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { escucharResultadoDeLaEdicion } from '@/ipc/resultadoDeLaEdicion';
-import { useRuta } from '@/reglas/ruta';
+import { ContextoDePanelCompacto, useRuta } from '@/reglas/ruta';
 import type { WidgetItem } from '@/types';
 import textos from '@/types/messages.es.json';
 import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
-import { IconoEngranaje, IconoMas, IconoOrganizar, IconoPaleta, IconoPapelera } from '@/ui/Iconos/Iconos';
+import {
+  IconoEngranaje,
+  IconoLapiz,
+  IconoMas,
+  IconoOrganizar,
+  IconoPapelera,
+  IconoRegresar,
+} from '@/ui/Iconos/Iconos';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
@@ -48,9 +55,13 @@ const DISTRIBUCIONES = [
 export interface WidgetsProps {
   /** PW-01: dentro del paso 4 de Personalización, que ya es el `main` de la ventana. */
   incrustado?: boolean;
+  /** RD-204 (203:6607): «Forma de los widgets ›» es una fila de la lista que abre su propia vista. */
+  forma?: { valor: string; contenido: ReactNode };
 }
 
-export function Widgets({ incrustado = false }: WidgetsProps = {}) {
+type VistaDelPanel = 'lista' | 'forma' | 'distribucion';
+
+export function Widgets({ incrustado = false, forma }: WidgetsProps = {}) {
   const Raiz = incrustado ? 'div' : 'main';
   const { invocar, escuchar } = useNucleo();
   const mostrarResultado = useMensajeDeResultado();
@@ -65,6 +76,7 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
   const [porConfigurar, setPorConfigurar] = useState<WidgetItem | null>(null);
   // PW-12: el widget cuya apariencia y formato se están ajustando.
   const [porAjustar, setPorAjustar] = useState<WidgetItem | null>(null);
+  const [vista, setVista] = useState<VistaDelPanel>('lista');
   // T-064: «Agregar widget» abre la subpantalla Agregar widget (HE-04-HU04-CA01).
   const ruta = useRuta<'widgets' | 'agregar'>('widgets');
 
@@ -135,7 +147,52 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
 
   const esqueleto = useEsqueleto(widgets === null && errorAlLeer === null);
 
-  if (ruta.actual === 'agregar') return <AgregarWidget alRegresar={ruta.regresar} />;
+  if (ruta.actual === 'agregar')
+    return (
+      <ContextoDePanelCompacto.Provider value={incrustado}>
+        <AgregarWidget alRegresar={ruta.regresar} />
+      </ContextoDePanelCompacto.Provider>
+    );
+
+  // RD-204: las dos filas del final abren su vista, con una flecha para volver (203:10717, 223:15683).
+  if (vista === 'forma' && forma)
+    return (
+      <section aria-label="Forma de los widgets" className="wg-widgets-panel wg-widgets-panel--vista">
+        <div className="wg-widgets-panel__titulo">
+          <Boton variante="icono" aria-label="Volver" onClick={() => setVista('lista')}>
+            <IconoRegresar />
+          </Boton>
+          <h2 className="wg-widgets-panel__nombre">Forma de los widgets</h2>
+        </div>
+        {forma.contenido}
+      </section>
+    );
+  if (vista === 'distribucion')
+    return (
+      <section
+        aria-label="Distribución predefinida"
+        className="wg-widgets-panel wg-widgets-panel--vista"
+        data-testid="widgets-distribucion"
+      >
+        <div className="wg-widgets-panel__titulo">
+          <Boton variante="icono" aria-label="Volver" onClick={() => setVista('lista')}>
+            <IconoRegresar />
+          </Boton>
+          <h2 className="wg-widgets-panel__nombre">Distribución predefinida</h2>
+        </div>
+        <div className="wg-widgets-panel__distribuciones" role="group" aria-label="Distribución predefinida">
+          {DISTRIBUCIONES.map(([preset, nombre]) => (
+            <Boton
+              key={preset}
+              data-testid={`distribucion-${preset}`}
+              onClick={() => void distribuir(preset)}
+            >
+              {nombre}
+            </Boton>
+          ))}
+        </div>
+      </section>
+    );
 
   return (
     <Raiz
@@ -201,7 +258,7 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
                   className="wg-lista-widgets__apariencia"
                   onClick={() => setPorAjustar(w)}
                 >
-                  <IconoPaleta />
+                  <IconoEngranaje />
                 </Boton>
               </NombreEmergente>
               {w.can_configure && (
@@ -211,7 +268,7 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
                     className="wg-lista-widgets__configurar"
                     onClick={() => setPorConfigurar(w)}
                   >
-                    <IconoEngranaje />
+                    <IconoLapiz />
                   </Boton>
                 </NombreEmergente>
               )}
@@ -238,21 +295,21 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
           ))}
         </ul>
       )}
-      {/* PW-13 (223:15683): la distribución de los cuatro widgets por defecto, en el tema aplicado. */}
-      <div className="wg-widgets-panel__distribucion" role="group" aria-label="Distribución predefinida">
-        <span>Distribución predefinida</span>
-        <div className="wg-widgets-panel__distribuciones">
-          {DISTRIBUCIONES.map(([preset, nombre]) => (
-            <Boton
-              key={preset}
-              data-testid={`distribucion-${preset}`}
-              onClick={() => void distribuir(preset)}
-            >
-              {nombre}
-            </Boton>
-          ))}
+      {/* RD-204 (203:6607): «Forma de los widgets ›» y «Distribución predefinida ›», dos filas que abren su vista. */}
+      {!esqueleto && (
+        <div className="wg-widgets-panel__filas">
+          {forma && (
+            <button type="button" className="wg-widgets-panel__enlace" onClick={() => setVista('forma')}>
+              <span>Forma de los widgets</span>
+              <span className="wg-widgets-panel__valor">{`${forma.valor} ›`}</span>
+            </button>
+          )}
+          <button type="button" className="wg-widgets-panel__enlace" onClick={() => setVista('distribucion')}>
+            <span>Distribución predefinida</span>
+            <span className="wg-widgets-panel__valor">›</span>
+          </button>
         </div>
-      </div>
+      )}
       {porAjustar && <AjustesDeWidget widget={porAjustar} alCerrar={() => setPorAjustar(null)} />}
       {porConfigurar && (
         <FormularioDeWidget
