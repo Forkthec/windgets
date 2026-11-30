@@ -132,8 +132,9 @@ CI está en verde: `gh pr ready N`, `gh pr merge N --squash --match-head-commit 
 `git diff origin/main <sha>` quede vacío y, en la rama siguiente, `git merge -s ours origin/main` y `git push` (la CI
 vuelve a correr). En esta máquina eso lo hace `.trabajo/herramientas/mergear.ps1` (no está en git).
 
-Si urge tener todo en `main`: la rama más nueva contiene todas; basta con traerle `main` (`merge -s ours`, solo si
-`main` es igual a una rama ya contenida), esperar su CI y fusionarla; los PR intermedios quedan incluidos y se cierran.
+Así se hizo con P98 a P112: **#136 contiene las ramas `paso-98` a `paso-112`**. Si sigue abierto, fusiónalo cuando
+su CI esté en verde y cierra #122 a #135 con un comentario de que quedan incluidos (`.trabajo/herramientas/mergear.ps1`
+hace las dos cosas).
 
 ### 4.2 Piezas sin cerrar (calcular sobre `COLA.md`)
 
