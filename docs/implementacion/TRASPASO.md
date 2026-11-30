@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 22:22 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el domingo 29-nov-2026, 22:36 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P88. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -8,10 +8,10 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `ce86b14`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
+- `main` en `5eadb12`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-87-recordatorios` con PL-EV32r, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 70 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- En curso: rama `paso-88-reproductor` con EC-11, CF-06, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 72 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -43,6 +43,7 @@ cualquier apunte**.
 | P85 | PL-13 | «Mover a» es la ventana de la huella 204-2239 en lugar del submenú del «⋮» | RD-152 |
 | P86 | PL-14 | Confirmaciones de eliminar con comillas « » y sus títulos, y aviso si la tarjeta no se puede eliminar | RD-153 |
 | P87 | PL-EV32r | El Núcleo emite EV-32 `card_reminder_due` al empezar cada hora para las tarjetas programadas en ese bloque | RD-154 |
+| P88 | EC-11, CF-06 | Reproductor con el fallo de lectura y los controles al 0,4 sin música; prueba de que Windi no tapa Configuración | RD-155 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en

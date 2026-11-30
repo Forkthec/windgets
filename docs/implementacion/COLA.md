@@ -177,7 +177,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | CF-04r | Cerrar sesión: Rust (`auth_get_sign_out_info`); ruta R05 | S | `:265`; `puente_ipc.rs:2706-2717`; R05 | `puente_ipc.rs` | SEED-01 | — | `cargo test`: el fallo no llega como `InternalUnexpected` con mensaje vacío |
 | [x] | CF-04 | Cerrar sesión: pantalla; ruta R05 | S | `:265` (`CerrarSesion.tsx:29-32`) | `CerrarSesion.tsx` | CF-04r | — | Si `auth_get_sign_out_info` falla, aviso con su código |
 | [ ] | CF-05 | Indicador de sincronización | S | `:305` (`IndicadorSincronizacion.tsx`; test `:185`) | `IndicadorSincronizacion.tsx` | L4-10 | V-02 | Prueba por CA |
-| [ ] | CF-06 | CF-06 | S | `:363` (sin diferencia propia) | `screens/settings/` | CF-01 | — | Prueba por CA |
+| [x] | CF-06 | CF-06 | S | `:363` (sin diferencia propia) | `screens/settings/` | CF-01 | — | Prueba por CA |
 
 ### 3.6 L7 Windi
 
@@ -232,7 +232,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | EC-08 | Noticias, Sin conexión, Error y Puntero encima: TypeScript | M | EC-08 (`:178`) | widget de noticias | EC-08r | — | Prueba por CA; geometría |
 | [ ] | EC-09 | Imagen estática, Carrusel y Animación (En pausa, «2 de 10»); ruta R08 | M | EC-09 (`:191`); A-07; `ERRORES_Y_PRUEBAS.md` R08 (`WidgetAnimacion.tsx:25`, `WidgetCarrusel.tsx:25`, `WidgetImagen.tsx:30`) | widgets de imagen | AN-02, SEED-01 | — | Con `widget_list` rechazado sale `WIDGET_NO_CARGA` dentro del widget |
 | [ ] | EC-10 | Texto: vacío y fallo de lectura | S | EC-10 (`:204`) | widget de texto | TK-01 | V-01 | Prueba por CA |
-| [ ] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
+| [x] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
 | [x] | EC-12 | Widget de Windi: `data-testid` | S | EC-12 (`:230`; MB-05) | `WidgetWindi.tsx` | — | — | Prueba por CA |
 | [x] | EC-13 | Widget seleccionado (anillo) | M | EC-13 (`:243`) | widgets | TK-01 | — | Prueba por CA; geometría |
 | [x] | EC-14 | Aviso de wallpaper (lo muestra la ventana principal) | S | EC-14 (`:256`; MB-07, EV-16) | `Capa.test.tsx` | — | — | HE-02-HU01-CA04 |
