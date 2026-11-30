@@ -232,7 +232,6 @@ function hallazgos(): string[] {
 // Lo que falta el 27-nov-2026 (ANIMACIONES.md §2 y §6). Lo cierran AN-01 a AN-07 (TK-06 ya quitó sus líneas).
 const PENDIENTES: string[] = [
   // AN-02: el aviso entra con `transition`, no con @keyframes (regla 8; hoy 200ms ease-out).
-  '3 literal: ui/tema/tokens.css «.wg-resultado»',
 ];
 
 describe('F6-04a · movimiento en los CSS (ANIMACIONES.md §7, prueba global)', () => {

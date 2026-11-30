@@ -586,15 +586,22 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   --wg-sobre-mensaje: #ffffff;
 }
 
+/* MB-06 y D7: la franja superior derecha, sin tapar el indicador de sincronización. */
 .wg-resultados {
   position: fixed;
-  right: 16px;
-  bottom: 72px; /* encima del botón flotante de Windi (40 px + margen) */
+  top: 4px;
+  right: 127px;
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: flex-end;
+  gap: 4px;
   pointer-events: none;
+}
+@media (max-width: 700px) {
+  .wg-resultados {
+    right: 16px;
+  }
 }
 
 .wg-resultado {
@@ -602,20 +609,26 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   --wg-resultado-color: var(--wg-estado-completada);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   box-sizing: border-box;
-  min-height: 40px;
-  max-width: 360px;
-  padding: 8px 8px 8px 12px;
-  border: 1px solid var(--wg-linea);
-  border-left: 4px solid var(--wg-resultado-color);
-  border-radius: 8px;
+  min-height: 42px;
+  max-width: min(480px, calc(100vw - 32px));
+  padding: 5px 3px 5px 12px;
+  border: 1px solid var(--wg-resultado-color);
+  border-left-width: 4px;
+  border-radius: 21px;
   background: var(--wg-superficie-alta);
   color: var(--wg-texto);
   font-size: 13px;
   box-shadow: var(--wg-sombra);
   pointer-events: auto;
-  animation: wg-resultado-entra 200ms ease-out;
+  /* A-05: entra desde arriba; A-06: sale con un fundido. */
+  animation: wg-resultado-entra var(--dur-corto) var(--ease-salida);
+  transition: opacity var(--dur-corto) var(--ease-salida);
+}
+.wg-resultado--saliendo {
+  opacity: 0;
+  animation: none;
 }
 
 .wg-resultado--info {
@@ -640,15 +653,15 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
 }
 
 .wg-resultado__cerrar {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 30px;
   padding: 0;
   border: 0;
   border-radius: 4px;
   background: transparent;
   color: var(--wg-texto);
   font: inherit;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1;
   cursor: pointer;
 }
@@ -662,7 +675,7 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
 @keyframes wg-resultado-entra {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(-12px);
   }
   to {
     opacity: 1;

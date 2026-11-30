@@ -19,7 +19,7 @@ test('RT-04-CA11 · Alineación vertical centrada', async ({ page }) => {
   }
 });
 
-test('RT-04-ET01 · Mensaje de resultado en la esquina inferior derecha', async ({ page }) => {
+test('RT-04-ET01 · Mensaje de resultado arriba a la derecha', async ({ page }) => {
   await page.goto('/e2e/pantallas/rt.html?caso=resultado');
   await page.getByRole('button', { name: 'Guardar' }).click();
   const mensaje = page.getByRole('status');
@@ -27,9 +27,10 @@ test('RT-04-ET01 · Mensaje de resultado en la esquina inferior derecha', async 
   const caja = await mensaje.boundingBox();
   const ventana = page.viewportSize();
   if (!caja || !ventana) throw new Error('Sin medidas');
-  // RD-63: en la esquina inferior derecha, 16 px del borde y encima del botón flotante de Windi (72 px).
-  expect(ventana.width - (caja.x + caja.width)).toBeLessThanOrEqual(24);
-  expect(ventana.height - (caja.y + caja.height)).toBeLessThanOrEqual(80);
+  // MB-06 y D7 (reemplaza RD-63): en la franja superior, a 127 px del borde derecho; píldora de 42 de alto.
+  expect(Math.abs(ventana.width - (caja.x + caja.width) - 127)).toBeLessThanOrEqual(2);
+  await expect.poll(async () => (await mensaje.boundingBox())?.y).toBeLessThanOrEqual(6);
+  expect(caja.height).toBeGreaterThanOrEqual(42);
   // No bloquea: el botón de la pantalla sigue respondiendo con el mensaje visible.
   await page.getByRole('button', { name: 'Guardar' }).click();
   await expect(mensaje).toBeVisible();
