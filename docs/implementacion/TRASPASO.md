@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 21:41 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el domingo 29-nov-2026, 21:53 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P70. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -8,10 +8,10 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `3623f4d`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
+- `main` en `2c15ff6`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-83-formulario-tarjeta` con PL-11, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 66 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- En curso: rama `paso-84-detalle` con PL-12, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 67 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -39,6 +39,7 @@ cualquier apunte**.
 | P81 | PL-09 | Etiquetas con las filas de la huella, «Editar» y «Eliminar» en cada una, esqueleto y fallos con su texto | RD-148 |
 | P82 | PL-10 | Ventanas de etiqueta y columna de 420 con el campo de 372 × 34 y aviso si la columna no se elimina | RD-149 |
 | P83 | PL-11 | Formulario de tarjeta de 560 con fichas de 22, aviso si no cargan las etiquetas y texto al fallar el guardado (R09, R13) | RD-150 |
+| P84 | PL-12 | Detalle de tarjeta de 560 con «Eliminar» como papelera de 44 × 44 | RD-151 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
