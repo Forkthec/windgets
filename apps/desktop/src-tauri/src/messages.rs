@@ -562,6 +562,8 @@ pub const PANEL_DIA_NO_CARGA: &str =
     "No pudimos cargar las tarjetas de este día. Intenta de nuevo más tarde.";
 /// La ayuda permanente de «Escribir año» (PL-05, huella 219-14757).
 pub const AYUDA_ESCRIBIR_ANIO: &str = "Escribe un año entre 1970 y 2100.";
+/// `REPORTE_NO_CARGA` (PL-07, parte 8, G1i): no se pudo calcular el reporte. Texto PROPUESTA.
+pub const REPORTE_NO_CARGA: &str = "No se pudo cargar el reporte.";
 
 // ── Personalización y widgets (PW, MG) ──
 /// `IMAGEN_NO_GUARDADA` (PW-07r, ruta R20): la imagen no se pudo guardar en la carpeta de datos. Texto de
@@ -856,6 +858,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("MES_SIN_TARJETAS", MES_SIN_TARJETAS),
     ("PANEL_DIA_NO_CARGA", PANEL_DIA_NO_CARGA),
     ("AYUDA_ESCRIBIR_ANIO", AYUDA_ESCRIBIR_ANIO),
+    ("REPORTE_NO_CARGA", REPORTE_NO_CARGA),
     // ── Personalización y widgets (PW, MG) ──
     ("IMAGEN_NO_GUARDADA", IMAGEN_NO_GUARDADA),
     ("FORMA_FUERA_DE_LA_LISTA", FORMA_FUERA_DE_LA_LISTA),

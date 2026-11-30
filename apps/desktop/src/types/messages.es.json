@@ -118,6 +118,7 @@
   "PROXIMAS_VACIAS": "No tienes tarjetas próximas a vencer.",
   "RANGO_MUY_LARGO": "El rango máximo es de un año.",
   "REENVIO_EN_SEGUNDOS": "Puedes pedir un nuevo código en <segundos restantes> s.",
+  "REPORTE_NO_CARGA": "No se pudo cargar el reporte.",
   "SALIR_SIN_GUARDAR": "Tienes cambios sin guardar. ¿Deseas salir sin guardarlos?",
   "SERVICIO_NO_DISPONIBLE": "No pudimos completar la operación. Intenta de nuevo más tarde.",
   "SESION_CERRADA": "Sesión cerrada.",

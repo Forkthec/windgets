@@ -17,11 +17,19 @@ export function textoDeCumplimiento(aTiempo: number, total: number): string {
 export interface TasaCumplimientoProps {
   /** `null` mientras se calcula. */
   reporte: ComplianceReport | null;
+  fallo?: boolean;
+  alReintentar?: () => void;
 }
 
-export function TasaCumplimiento({ reporte }: TasaCumplimientoProps) {
+export function TasaCumplimiento({ reporte, fallo, alReintentar }: TasaCumplimientoProps) {
   return (
-    <Seccion titulo="Tasa de cumplimiento" vacia={reporte ? reporte.is_empty : null}>
+    <Seccion
+      titulo="Tasa de cumplimiento"
+      testId="reportes-cumplimiento"
+      vacia={reporte ? reporte.is_empty : null}
+      fallo={fallo}
+      alReintentar={alReintentar}
+    >
       {reporte && reporte.percent !== null && (
         <>
           <p className="wg-cifra">{porcentaje(reporte.percent)}</p>

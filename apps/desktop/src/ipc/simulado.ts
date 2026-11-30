@@ -13,6 +13,13 @@ import type {
 } from '@/types';
 import textos from '@/types/messages.es.json';
 import { diaDelCalendario, mesDelCalendario, semanaDelCalendario } from './calendarioSimulado';
+import {
+  completadasSimuladas,
+  cumplimientoSimulado,
+  estadosSimulados,
+  metaDeReportes,
+  rangoResuelto,
+} from './reportesSimulado';
 import { fechaIso } from '@/screens/tarjeta/fechas';
 
 // Núcleo simulado para `pnpm --filter desktop dev`: «solo las vistas en el navegador, con IPC simulado»
@@ -508,6 +515,21 @@ const respuestas: Respuestas = {
     value: semanaDelCalendario(tarjetasSimuladas, week_start, fechaIso(new Date())),
   }),
   // HE-10-HU03: las tarjetas del Panel del día (IPC-CARD-14).
+  // HE-13: los reportes de las tarjetas creadas en el simulado.
+  report_get_meta: () => ({ ok: true, value: metaDeReportes(tarjetasSimuladas) }),
+  report_resolve_range: ({ range }) => ({ ok: true, value: rangoResuelto(range, new Date()) }),
+  report_get_completed: ({ filter }) => ({
+    ok: true,
+    value: completadasSimuladas(tarjetasSimuladas, filter),
+  }),
+  report_get_compliance: ({ filter }) => ({
+    ok: true,
+    value: cumplimientoSimulado(tarjetasSimuladas, filter),
+  }),
+  report_get_status_breakdown: ({ filter }) => ({
+    ok: true,
+    value: estadosSimulados(tarjetasSimuladas, filter),
+  }),
   calendar_get_day: ({ date }) => ({
     ok: true,
     value: diaDelCalendario(tarjetasSimuladas, COLUMNAS_SIMULADAS, date, fechaIso(new Date())),

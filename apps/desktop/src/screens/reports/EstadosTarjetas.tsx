@@ -21,6 +21,9 @@ const ESTADOS: Array<{ estado: Estado; nombre: string; color: string }> = [
   { estado: 'completed', nombre: 'Completadas', color: 'var(--wg-estado-completada)' },
 ];
 
+/** El orden de la leyenda (huella 204-1005): completadas, pendientes y vencidas. */
+const LEYENDA = [...ESTADOS].reverse();
+
 const PORCENTAJE: Record<Estado, keyof StatusBreakdown> = {
   overdue: 'percent_overdue',
   pending: 'percent_pending',
@@ -38,9 +41,11 @@ export interface EstadosTarjetasProps {
   reporte: StatusBreakdown | null;
   rango: ResolvedRange | null;
   alAbrir: (id: string) => void;
+  fallo?: boolean;
+  alReintentar?: () => void;
 }
 
-export function EstadosTarjetas({ reporte, rango, alAbrir }: EstadosTarjetasProps) {
+export function EstadosTarjetas({ reporte, rango, alAbrir, fallo, alReintentar }: EstadosTarjetasProps) {
   const { invocar } = useNucleo();
   const [elegido, setElegido] = useState<Estado | null>(null);
   const [lista, setLista] = useState<Card[]>([]);
@@ -72,60 +77,94 @@ export function EstadosTarjetas({ reporte, rango, alAbrir }: EstadosTarjetasProp
   const nombreElegido = ESTADOS.find((e) => e.estado === elegido)?.nombre;
 
   return (
-    <Seccion titulo="Vencidas, pendientes y completadas" vacia={reporte ? reporte.is_empty : null}>
-      {reporte && (
-        <>
-          <PieChart width={240} height={240} aria-label="Gráfica de vencidas, pendientes y completadas">
-            <Pie
-              data={segmentos.map((e) => ({ nombre: e.nombre, valor: reporte[e.estado] }))}
-              dataKey="valor"
-              nameKey="nombre"
-              innerRadius={70}
-              outerRadius={110}
-              isAnimationActive={false}
-              onClick={(_, i) => {
-                const e = segmentos[i];
-                if (e) setElegido(e.estado);
-              }}
-            >
-              {segmentos.map((e) => (
-                <Cell key={e.estado} fill={e.color} />
-              ))}
-            </Pie>
-            <text x={120} y={120} textAnchor="middle" dominantBaseline="middle" className="wg-cifra">
-              {reporte.total}
-            </text>
-          </PieChart>
-          {/* ET03, ET07: la cantidad y el porcentaje de cada estado; seleccionarla abre su lista. */}
-          <div className="wg-fila" role="group" aria-label="Estados">
-            {ESTADOS.map((e) => (
-              <Boton
-                key={e.estado}
-                aria-pressed={elegido === e.estado}
-                onClick={() => setElegido(e.estado)}
-                disabled={reporte[e.estado] === 0}
-                // DUDA: HE-13-HU04 RT-04 no fija el motivo de un estado sin tarjetas; se usa un texto neutro.
-                motivo="No hay tarjetas en este estado."
-                motivoAlPasar
-              >
-                {`${e.nombre}: ${reporte[e.estado]} (${porcentaje(reporte[PORCENTAJE[e.estado]] as number)})`}
-              </Boton>
-            ))}
-          </div>
-          {elegido && (
-            <ul aria-label={`Tarjetas ${nombreElegido?.toLowerCase() ?? ''}`}>
-              {lista.map((t) => (
-                <li key={t.id}>
-                  <button type="button" className="wg-enlace" onClick={() => alAbrir(t.id)}>
-                    {t.title}
-                  </button>{' '}
-                  <span>{fechaVisible(t.due_date)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
+    <div className="wg-reportes__estados">
+      <Seccion
+        titulo="Vencidas, pendientes y completadas"
+        testId="reportes-estados"
+        vacia={reporte ? reporte.is_empty : null}
+        fallo={fallo}
+        alReintentar={alReintentar}
+      >
+        {reporte && (
+          <>
+            <p className="wg-reportes__subtitulo">Tarjetas con fecha límite en el periodo elegido.</p>
+            <div className="wg-reportes__reparto">
+              <div className="wg-reportes__anillo" data-testid="reportes-anillo">
+                <PieChart width={120} height={120} aria-label="Gráfica de vencidas, pendientes y completadas">
+                  <Pie
+                    data={segmentos.map((e) => ({ nombre: e.nombre, valor: reporte[e.estado] }))}
+                    dataKey="valor"
+                    nameKey="nombre"
+                    cx={60}
+                    cy={60}
+                    innerRadius={42}
+                    outerRadius={60}
+                    isAnimationActive={false}
+                    onClick={(_, i) => {
+                      const e = segmentos[i];
+                      if (e) setElegido(e.estado);
+                    }}
+                  >
+                    {segmentos.map((e) => (
+                      <Cell key={e.estado} fill={e.color} />
+                    ))}
+                  </Pie>
+                  <text x={60} y={54} textAnchor="middle" dominantBaseline="middle" className="wg-cifra">
+                    {reporte.total}
+                  </text>
+                  <text
+                    x={60}
+                    y={76}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    className="wg-reportes__unidad"
+                  >
+                    {reporte.total === 1 ? 'tarjeta' : 'tarjetas'}
+                  </text>
+                </PieChart>
+              </div>
+              {/* ET03, ET07: la cantidad y el porcentaje de cada estado; seleccionarla abre su lista. */}
+              <div className="wg-reportes__leyenda" role="group" aria-label="Estados">
+                {LEYENDA.map((e) => (
+                  <Boton
+                    key={e.estado}
+                    aria-pressed={elegido === e.estado}
+                    onClick={() => setElegido(e.estado)}
+                    disabled={reporte[e.estado] === 0}
+                    // DUDA: HE-13-HU04 RT-04 no fija el motivo de un estado sin tarjetas; se usa un texto neutro.
+                    motivo="No hay tarjetas en este estado."
+                    motivoAlPasar
+                  >
+                    <span
+                      className="wg-reportes__punto-estado"
+                      style={{ background: e.color }}
+                      aria-hidden="true"
+                    />
+                    {`${e.nombre} · ${reporte[e.estado]} · ${porcentaje(reporte[PORCENTAJE[e.estado]] as number)}`}
+                  </Boton>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+      </Seccion>
+      {reporte && elegido && (
+        // PL-07: la lista del estado elegido ocupa el alto que queda y se desplaza ella.
+        <ul
+          className="wg-reportes__lista-estado"
+          data-testid="reportes-lista-estado"
+          aria-label={`Tarjetas ${nombreElegido?.toLowerCase() ?? ''}`}
+        >
+          {lista.map((t) => (
+            <li key={t.id}>
+              <button type="button" className="wg-enlace" onClick={() => alAbrir(t.id)}>
+                {t.title}
+              </button>{' '}
+              <span>{fechaVisible(t.due_date)}</span>
+            </li>
+          ))}
+        </ul>
       )}
-    </Seccion>
+    </div>
   );
 }

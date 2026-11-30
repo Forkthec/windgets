@@ -57,9 +57,9 @@ describe('HE-13-HU04 · Vencidas, pendientes y completadas', () => {
   it('HE-13-HU04-CA01 · Consultar vencidas, pendientes y completadas', async () => {
     const { s } = await verSeccion();
     // ET03: cantidad y porcentaje de cada estado.
-    expect(within(s).getByRole('button', { name: 'Vencidas: 2 (20,0 %)' })).toBeTruthy();
-    expect(within(s).getByRole('button', { name: 'Pendientes: 3 (30,0 %)' })).toBeTruthy();
-    expect(within(s).getByRole('button', { name: 'Completadas: 5 (50,0 %)' })).toBeTruthy();
+    expect(within(s).getByRole('button', { name: 'Vencidas · 2 · 20,0 %' })).toBeTruthy();
+    expect(within(s).getByRole('button', { name: 'Pendientes · 3 · 30,0 %' })).toBeTruthy();
+    expect(within(s).getByRole('button', { name: 'Completadas · 5 · 50,0 %' })).toBeTruthy();
     // ET01, ET02: anillo con un segmento por estado en sus colores y el total en el centro.
     const sectores = [...s.querySelectorAll('.recharts-pie-sector path')].map((p) => p.getAttribute('fill'));
     expect(sectores).toEqual([
@@ -76,7 +76,7 @@ describe('HE-13-HU04 · Vencidas, pendientes y completadas', () => {
     );
     fireEvent.click(within(s).getByRole('button', { name: /^Vencidas/ }));
     // ET07, ET08: la lista debajo de la gráfica, con el título y la fecha límite.
-    const lista = await within(s).findByRole('list', { name: 'Tarjetas vencidas' });
+    const lista = await screen.findByRole('list', { name: 'Tarjetas vencidas' });
     await waitFor(() => expect(within(lista).getAllByRole('listitem')).toHaveLength(2));
     expect(within(lista).getByText('Pagar la luz')).toBeTruthy();
     expect(within(lista).getByText('01/11/2026')).toBeTruthy();
@@ -88,7 +88,7 @@ describe('HE-13-HU04 · Vencidas, pendientes y completadas', () => {
       n.responder('report_get_status_breakdown', estados(2, 0, 1)),
     );
     fireEvent.click(within(s).getByRole('button', { name: /^Vencidas/ }));
-    fireEvent.click(await within(s).findByRole('button', { name: 'Pagar la luz' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Pagar la luz' }));
     // ET09: Detalle de tarjeta sobre la pantalla Reportes (RT-02).
     const detalle = await screen.findByRole('dialog', { name: 'Detalle de tarjeta' });
     expect(within(detalle).getByText('Pagar la luz')).toBeTruthy();
@@ -104,7 +104,7 @@ describe('HE-13-HU04 · Vencidas, pendientes y completadas', () => {
   it('HE-13-HU04-CA05 · Estado sin tarjetas', async () => {
     const { s } = await verSeccion([], (n) => n.responder('report_get_status_breakdown', estados(0, 2, 3)));
     // ET10: cantidad 0, sin segmento y su selección deshabilitada (RT-04).
-    const vencidas = within(s).getByRole('button', { name: 'Vencidas: 0 (0,0 %)' }) as HTMLButtonElement;
+    const vencidas = within(s).getByRole('button', { name: 'Vencidas · 0 · 0,0 %' }) as HTMLButtonElement;
     expect(vencidas.disabled).toBe(true);
     const sectores = [...s.querySelectorAll('.recharts-pie-sector path')].map((p) => p.getAttribute('fill'));
     expect(sectores).toEqual(['var(--wg-estado-pendiente)', 'var(--wg-estado-completada)']);
