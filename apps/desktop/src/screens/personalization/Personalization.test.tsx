@@ -1420,10 +1420,10 @@ describe('HE-15-HU04 · Personalización desde otro computador', () => {
 });
 
 describe('Rediseño · Personalización del wallpaper (P32)', () => {
-  it('RD-43 · Título, subtítulo y «Tema en edición»', async () => {
+  it('RD-43 · Título, miga y «Tema en edición»', async () => {
     await abrir();
     expect(screen.getByRole('heading', { level: 1, name: 'Personalización' })).toBeTruthy();
-    expect(screen.getByText('Prueba los cambios aquí antes de aplicarlos a tu escritorio.')).toBeTruthy();
+    expect(screen.getByText('Personalización › 1 Tema')).toBeTruthy();
     expect(lista().closest('.wg-wallpaper__tema')).toBeTruthy();
   });
 

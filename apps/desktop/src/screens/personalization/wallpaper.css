@@ -137,7 +137,7 @@ body[data-sesion] .wg-wallpaper__acciones {
 /* 91:1648 «Monitor · vista previa»: marco de 9 px, radio 18; la pantalla 91:1649 con radio 12 (756 × 404). */
 .wg-wallpaper__monitor {
   /* La vista previa cabe en la ventana junto con la cabecera y la barra de acciones. */
-  max-width: max(360px, calc((100vh - 270px) * 756 / 404));
+  max-width: max(360px, calc((100vh - 200px) * 756 / 404));
   margin-inline: auto;
   padding: 9px;
   border-radius: 18px;
@@ -396,4 +396,166 @@ body[data-sesion] .wg-wallpaper__acciones .wg-boton:not(.wg-boton--principal):no
   position: sticky;
   bottom: 0;
   z-index: 2;
+}
+
+/* P133 (203:6362 a 203:6607): la pantalla va sin tarjeta, como las del Planificador. */
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='personalization'] {
+  margin-bottom: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body[data-sesion] .wg-wallpaper {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 0 24px;
+}
+.wg-wallpaper__miga {
+  margin: 0 0 6px;
+  color: var(--wg-texto);
+  font-size: 13px;
+}
+.wg-wallpaper__cabecera {
+  align-items: flex-end;
+}
+/* Los pasos: número en un círculo y nombre; el actual va subrayado. */
+.wg-wallpaper__pasos {
+  align-self: flex-end;
+}
+.wg-wallpaper__conector {
+  margin: 0 8px;
+}
+.wg-wallpaper__paso,
+.wg-wallpaper__paso[aria-current='step'] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--wg-texto);
+  font-size: 14px;
+}
+.wg-wallpaper__numero {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--wg-linea);
+  border-radius: 50%;
+  font-size: 12px;
+}
+.wg-wallpaper__paso[aria-current='step'] {
+  color: var(--wg-tinta);
+}
+.wg-wallpaper__paso[aria-current='step'] .wg-wallpaper__numero {
+  border-color: var(--wg-detalle, var(--wg-accion));
+  background: var(--wg-detalle, var(--wg-accion));
+  color: var(--wg-sobre-detalle, var(--wg-sobre-accion));
+}
+.wg-wallpaper__paso[aria-current='step'] .wg-wallpaper__nombre-paso {
+  border-bottom: 2px solid var(--wg-detalle, var(--wg-accion));
+}
+/* La vista previa sin marco de monitor y «Tema en edición» en una línea. */
+.wg-wallpaper__cuerpo {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  align-items: stretch;
+  margin-top: 8px;
+}
+@media (width < 900px) {
+  .wg-wallpaper__cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.wg-wallpaper__previa-titulo {
+  font-size: 14px;
+  font-weight: 400;
+}
+.wg-wallpaper__tema {
+  width: auto;
+  padding: 0;
+  background: transparent;
+}
+.wg-wallpaper__tema .wg-campo {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.wg-wallpaper__tema .wg-campo__etiqueta {
+  margin: 0;
+  font-size: 12px;
+}
+.wg-wallpaper__tema .wg-campo__entrada {
+  width: auto;
+  max-width: 200px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.wg-wallpaper__monitor {
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+}
+.wg-wallpaper__monitor .wg-vista-previa {
+  border-radius: 10px;
+}
+.wg-wallpaper__pie {
+  display: none;
+}
+.wg-wallpaper__inspector {
+  max-height: max(300px, calc(100vh - 168px));
+  padding: 4px 0 8px;
+}
+.wg-wallpaper__widgets {
+  margin: 0;
+  padding: 0 10px;
+}
+.wg-wallpaper__widgets .wg-lista-widgets__fila {
+  margin-bottom: 5px;
+  padding-block: 4px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 8px;
+}
+/* La barra de acciones: una línea a lo ancho, sin tarjeta. */
+.wg-wallpaper__acciones {
+  min-height: 58px;
+  margin: 8px -24px 0;
+  padding: 8px 24px;
+  border-radius: 0;
+  background: var(--wg-fondo, var(--wg-superficie));
+}
+.wg-wallpaper__estado {
+  font-size: 12px;
+}
+body[data-sesion] .wg-wallpaper__acciones .wg-boton {
+  min-height: 34px;
+}
+body[data-sesion] .wg-wallpaper__acciones .wg-boton:not(.wg-boton--principal):not(:disabled) {
+  background: var(--wg-superficie);
+}
+.wg-wallpaper__cabecera {
+  padding-top: 24px;
+}
+/* P133 (203:6362): «Guardar como tema» delineado y cada tema en una fila con borde. */
+body[data-sesion] .wg-wallpaper__filas > .wg-boton:not(.wg-boton--principal) {
+  align-self: flex-start;
+  width: auto;
+  padding: 0 16px;
+  border: 1.5px solid var(--wg-tinta);
+  border-radius: 9px;
+  background: var(--wg-superficie);
+}
+.wg-wallpaper__filas .wg-lista__elemento {
+  border: 1px solid var(--wg-linea);
+  border-radius: 8px;
+  background: var(--wg-superficie);
+}
+.wg-wallpaper__widgets .wg-lista-widgets__fila {
+  padding-inline: 8px;
+}
+.wg-wallpaper__widgets .wg-lista-widgets__descripcion {
+  white-space: nowrap;
 }

@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 
 // docs/rediseno.md RD-30: la opción de Personalización del wallpaper dice «Wallpaper». RD-70: Windi ya no es una pantalla
 // (su panel tiene su propia prueba en rediseno-marco.spec.ts).
-for (const pantalla of ['Wallpaper']) {
+for (const pantalla of ['Personalización']) {
   test(`RT-01 · En ${pantalla} solo se desplaza la pantalla, no el menú principal`, async ({ page }) => {
     const menu = page.getByRole('navigation', { name: 'Menú principal' });
     await menu.getByRole('button', { name: pantalla }).click();

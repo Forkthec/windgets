@@ -1,5 +1,5 @@
 import { open } from '@tauri-apps/plugin-dialog';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { recursoDelFondo } from '@/capa/Capa';
 import { urlDeArchivo } from '@/ipc/archivos';
 import textos from '@/types/messages.es.json';
@@ -26,12 +26,13 @@ import { useGuardiaDeSalida, useNucleo } from '@/ventana_principal/VentanaPrinci
 import { AjusteDelFondo } from './AjusteDelFondo';
 import { Colores, type CampoDeColor } from './Colores';
 import { GuardarComoTema } from './GuardarComoTema';
-import { PasosDePersonalizacion, SECCIONES_DEL_PASO, type Paso } from './Pasos';
+import { NOMBRES, PasosDePersonalizacion, SECCIONES_DEL_PASO, type Paso } from './Pasos';
 import { Paletas } from './Paletas';
 import { VistaPrevia } from './VistaPrevia';
 import { familia, PIXELES_DEL_TAMANO } from '@/ui/tema/temaAplicado';
 import { Tipografia } from './Tipografia';
 import { Themes } from '../themes/Themes';
+import { GUARDA_O_CANCELA_ANTES, type TemaDeWindgets } from '../themes/temasWindgets';
 import { Widgets } from '../widgets/Widgets';
 import { textoDelError } from '@/ipc/textoDelError';
 import './wallpaper.css';
@@ -252,6 +253,36 @@ export function Personalization() {
     }
   };
 
+  // RD-193: crea un tema de Windgets con «Guardar como tema» y lo deja en edición, listo para «Aplicar».
+  const creando = useRef(false);
+  const crearTema = async (tema: TemaDeWindgets) => {
+    if (creando.current) return;
+    if (borrador?.dirty) return mostrarResultado(GUARDA_O_CANCELA_ANTES, 'advertencia');
+    creando.current = true;
+    try {
+      const limpio = await invocar('theme_draft_discard', {});
+      if (!limpio.ok) return mostrarError(limpio.error);
+      // El Núcleo rechaza quitar la imagen si la vista previa ya muestra la de la plantilla (HE-02-HU04-ET02).
+      const conImagen = limpio.value.content.background.source !== 'template_default';
+      const cambiado = await invocar('theme_draft_update', {
+        patch: conImagen ? { ...tema.cambios, background: { source: 'template_default' } } : tema.cambios,
+      });
+      if (!cambiado.ok) return mostrarError(cambiado.error);
+      const guardado = await invocar('theme_draft_save_as', { name: tema.nombre });
+      if (!guardado.ok) {
+        mostrarError(guardado.error);
+        const r = await invocar('theme_draft_discard', {});
+        if (r.ok) setBorrador(r.value);
+        return;
+      }
+      const abierto = await invocar('theme_draft_open', {});
+      if (abierto.ok) setBorrador(abierto.value);
+      await leerTemas();
+    } finally {
+      creando.current = false;
+    }
+  };
+
   // HE-02-HU05: el color se valida en el Núcleo; si no es válido, la vista previa no cambia (ET05).
   const cambiarColor = async (campo: CampoDeColor, valor: string) => {
     const r = await invocar('theme_draft_update', { patch: { colors: { [campo]: valor.trim() } } });
@@ -427,12 +458,11 @@ export function Personalization() {
           {/* PW-01 (203:6362): título, los cuatro pasos en la cabecera y «Tema en edición». */}
           <div className="wg-wallpaper__cabecera">
             <div>
+              {/* P133 (203:6362): la miga de pan del paso, como el encabezado de las demás pantallas. */}
+              <p className="wg-wallpaper__miga">{`Personalización › ${paso} ${NOMBRES[paso]}`}</p>
               <h1 className="wg-wallpaper__titulo" data-testid="personalizacion-titulo">
                 Personalización
               </h1>
-              <p className="wg-wallpaper__subtitulo">
-                Prueba los cambios aquí antes de aplicarlos a tu escritorio.
-              </p>
             </div>
             <PasosDePersonalizacion actual={paso} alElegir={setPaso} />
           </div>
@@ -502,7 +532,12 @@ export function Personalization() {
                           </span>
                         )}
                         <Themes
-                          enEdicion={{ id: borrador.theme_id, alElegir: (id) => void seleccionar(id) }}
+                          enEdicion={{
+                            id: borrador.theme_id,
+                            alElegir: (id) => void seleccionar(id),
+                            plantillas: plantillas.map((p) => p.id),
+                            alCrear: (t) => void crearTema(t),
+                          }}
                         />
                       </>
                     )}

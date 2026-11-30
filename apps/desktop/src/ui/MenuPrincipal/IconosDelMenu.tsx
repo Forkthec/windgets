@@ -5,35 +5,35 @@ import type { ScreenId } from '@/types';
 
 /** El trazo de cada opción del menú, con el nodo del Figma de donde sale. */
 export const TRAZO_DEL_MENU: Record<ScreenId, string> = {
-  // Figma 85:307 «Icono · Planificador diario»
-  planner_daily: 'M5.4 8.1L7.2 10.8L11.7 5.4M2.7 2.7H15.3V15.3H2.7V2.7Z',
+  // Figma 204:32251: portapapeles con visto
+  planner_daily: 'M6.3 3.2H4.1V16.2H13.9V3.2H11.7M6.3 1.8H11.7V4.6H6.3V1.8ZM6.5 10.4L8.3 12.2L11.7 8.6',
   // Figma 85:309 «Icono · Tablero Kanban»
   kanban: 'M6.3 2.7V15.3M10.8 2.7V15.3M1.8 2.7H16.2V15.3H1.8V2.7Z',
-  // Figma 85:311 «Icono · Calendario»
-  calendar: 'M1.8 7.2H16.2M1.8 4.5H16.2V15.3H1.8V4.5Z',
-  // Figma 85:313 «Icono · Agenda diaria»
-  agenda:
-    'M9 1.8C7.09438 1.81191 5.2712 2.5788 3.93002 3.93261C2.58885 5.28642 1.83908 7.11671 1.84504 9.02236C1.85099 10.928 2.61218 12.7536 3.96179 14.099C5.3114 15.4444 7.13934 16.1999 9.045 16.1999C10.9507 16.1999 12.7786 15.4444 14.1282 14.099C15.4778 12.7536 16.239 10.928 16.245 9.02236C16.2509 7.11671 15.5012 5.28642 14.16 3.93261C12.8188 2.5788 10.9956 1.81191 9.09 1.8M9 4.5V9L12.6 10.8',
-  // Figma 85:315 «Icono · Reportes»
-  reports: 'M2.7 15.3V8.1M8.1 15.3V4.5M13.5 15.3V1.8',
+  // Figma 204:32251: calendario con sus argollas
+  calendar: 'M2.3 3.8H15.7V15.8H2.3V3.8ZM2.3 7.6H15.7M5.9 1.8V5.4M12.1 1.8V5.4',
+  // Figma 204:32251: libreta
+  agenda: 'M4.4 2.2H15V15.8H4.4V2.2ZM2.6 5.2H6.2M2.6 9H6.2M2.6 12.8H6.2M8.8 5.6H12.2',
+  // Figma 204:32251: barras con sus ejes
+  reports: 'M2.4 2.2V15.6H16.2M6 12.8V9M9.6 12.8V5.6M13.2 12.8V7.4',
   // Figma 85:317 «Icono · Etiquetas»
   labels: 'M1.8 2.7H9L16.2 9.9L9.9 16.2L1.8 8.1V2.7Z',
   // Figma 85:319 «Icono · Agente de IA»
   windi: 'M1.8 2.7H16.2V12.6H8.1L3.6 16.2V12.6H1.8V2.7Z',
-  // Figma 85:321 «Icono · Wallpaper»
-  personalization: 'M2.7 12.6L8.1 6.3L13.5 12.6M1.8 2.7H16.2V15.3H1.8V2.7Z',
+  // Figma 204:32251: monitor
+  personalization: 'M2.7 2.7H15.3V13H2.7V2.7ZM6.4 15.8H11.6',
   // Figma 85:323 «Icono · Temas»
   themes: 'M1.8 10.8L9 15.3L16.2 10.8M9 1.8L16.2 6.3L9 10.8L1.8 6.3L9 1.8Z',
   // Figma 85:325 «Icono · Widgets»
   widgets:
     'M1.8 1.8H7.2V7.2H1.8V1.8ZM10.8 1.8H16.2V7.2H10.8V1.8ZM1.8 10.8H7.2V16.2H1.8V10.8ZM10.8 10.8H16.2V16.2H10.8V10.8Z',
-  // Figma 85:327 «Icono · Configuración»
-  settings: 'M1.8 4.5H16.2M1.8 12.6H16.2M5.4 1.8V7.2M11.7 9.9V15.3',
+  // Figma 204:32251: engranaje
+  settings:
+    'M7.7 1.8H10.3L10.8 4L11.9 4.5L13.8 3.3L15.7 5.2L14.5 7.1L15 8.2L16.2 8.5V10.5L14 11L13.5 11.9L14.7 13.8L12.8 15.7L10.9 14.5L10.3 14.9L10 16.2H8L7.2 14L6.1 13.5L4.2 14.7L2.3 12.8L3.5 10.9L3 9.8L1.8 9.5V7.5L4 7L4.5 6.1L3.3 4.2L5.2 2.3L7.1 3.5L7.5 3.1L7.7 1.8ZM11.4 9A2.4 2.4 0 1 1 6.6 9A2.4 2.4 0 1 1 11.4 9Z',
 };
 
-/** Figma 85:330 «Contraer» (Ocultar menú) y 85:401 «Abrir» (Ampliar menú). */
-export const TRAZO_CONTRAER = 'M6.3 2.7V15.3M11.7 5.4L9 9L11.7 12.6M2.7 2.7H15.3V15.3H2.7V2.7Z';
-export const TRAZO_ABRIR = 'M1.8 3.6H16.2M1.8 9H16.2M1.8 14.4H16.2';
+/** Figma 204:32251 «Ocultar menú» y «Ampliar menú»: la flecha. */
+export const TRAZO_CONTRAER = 'M11 5L7 9L11 13';
+export const TRAZO_ABRIR = 'M7 5L11 9L7 13';
 /** rediseno_final_prototipos.md §3.6: «Cerrar sesión», ícono de salida al pie del menú. */
 export const TRAZO_CERRAR_SESION = 'M7.2 2.7H2.7V15.3H7.2M11.7 5.4L15.3 9L11.7 12.6M15.3 9H6.3';
 

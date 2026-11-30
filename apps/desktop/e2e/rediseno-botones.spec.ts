@@ -261,9 +261,10 @@ test('RD-99 · Las opciones del menú y del catálogo siguen alineadas a la izqu
       return rango.getBoundingClientRect().left - interior;
     });
   const menu = page.getByRole('navigation', { name: 'Menú principal' });
-  const opcion = menu.getByRole('button', { name: 'Widgets', exact: true });
+  const opcion = menu.getByRole('button', { name: 'Personalización', exact: true });
   expect(Math.abs(await desfase(opcion))).toBeLessThanOrEqual(1);
   await opcion.click();
+  await page.getByRole('button', { name: /4 Widgets/ }).click();
   await page.getByRole('button', { name: 'Agregar widget' }).click();
   const fila = page.locator('.wg-catalogo .wg-boton').first();
   expect(Math.abs(await desfase(fila))).toBeLessThanOrEqual(1);

@@ -13,9 +13,8 @@ export const TITULO_DEL_BLOQUE: Record<Exclude<BloqueDelMenu, 'pie'>, string> = 
   personalizacion: 'Personalización',
 };
 
-// RD-70 (D-07): «Agente de IA» ya no está en el menú; Windi es el botón flotante. DUDA: rediseno_final D-21 ·
-// Wallpaper, Temas y Widgets se vuelven una sola entrada «Personalización» con la pantalla por pasos (§5.12); hasta
-// ese paso siguen aquí para no dejar pantallas sin entrada.
+// RD-70 (D-07): «Agente de IA» ya no está en el menú; Windi es el botón flotante. P133 (D-21; Figma 204:32251):
+// «Personalización» es una sola entrada; Temas y Widgets están en sus pasos.
 export const OPCIONES_MENU: ReadonlyArray<{ pantalla: ScreenId; texto: string; bloque: BloqueDelMenu }> = [
   { pantalla: 'planner_daily', texto: 'Planificador diario', bloque: 'planificador' },
   { pantalla: 'kanban', texto: 'Tablero Kanban', bloque: 'planificador' },
@@ -23,9 +22,7 @@ export const OPCIONES_MENU: ReadonlyArray<{ pantalla: ScreenId; texto: string; b
   { pantalla: 'agenda', texto: 'Agenda diaria', bloque: 'planificador' },
   { pantalla: 'reports', texto: 'Reportes', bloque: 'planificador' },
   { pantalla: 'labels', texto: 'Etiquetas', bloque: 'planificador' },
-  { pantalla: 'personalization', texto: 'Wallpaper', bloque: 'personalizacion' },
-  { pantalla: 'themes', texto: 'Temas', bloque: 'personalizacion' },
-  { pantalla: 'widgets', texto: 'Widgets', bloque: 'personalizacion' },
+  { pantalla: 'personalization', texto: 'Personalización', bloque: 'personalizacion' },
   { pantalla: 'settings', texto: 'Configuración', bloque: 'pie' },
 ];
 

@@ -17,9 +17,7 @@ const OPCIONES = [
   'Agenda diaria',
   'Reportes',
   'Etiquetas',
-  'Wallpaper',
-  'Temas',
-  'Widgets',
+  'Personalización',
   'Configuración',
   // RD-65: «Cerrar sesión» al pie del menú.
   'Cerrar sesión',
@@ -179,7 +177,7 @@ describe('RT-01 · Menú principal y pantalla principal', () => {
     const Personalizacion = () => <PersonalizacionConCambios aplicados={false} />;
     render(<VentanaPrincipal {...nucleo(CON_SESION)} pantallas={{ personalization: Personalizacion }} />);
     await esperarPantallaPrincipal();
-    fireEvent.click(within(menu()).getByRole('button', { name: 'Wallpaper' }));
+    fireEvent.click(within(menu()).getByRole('button', { name: 'Personalización' }));
     await screen.findByRole('main', { name: 'Personalización del wallpaper' });
     // docs/rediseno.md RD-42: la pantalla ocupa la ventana; «Personalización» vuelve a mostrar el menú.
 
@@ -203,7 +201,7 @@ describe('RT-01 · Menú principal y pantalla principal', () => {
     const Personalizacion = () => <PersonalizacionConCambios aplicados />;
     render(<VentanaPrincipal {...nucleo(CON_SESION)} pantallas={{ personalization: Personalizacion }} />);
     await esperarPantallaPrincipal();
-    fireEvent.click(within(menu()).getByRole('button', { name: 'Wallpaper' }));
+    fireEvent.click(within(menu()).getByRole('button', { name: 'Personalización' }));
     await screen.findByRole('main', { name: 'Personalización del wallpaper' });
     // docs/rediseno.md RD-42: la pantalla ocupa la ventana; «Personalización» vuelve a mostrar el menú.
 
@@ -232,9 +230,9 @@ describe('RT-01 · Menú principal y pantalla principal', () => {
       <VentanaPrincipal {...nucleo(CON_SESION)} pantallas={{ personalization: PersonalizacionSinCambios }} />,
     );
     await esperarPantallaPrincipal();
-    fireEvent.click(within(menu()).getByRole('button', { name: 'Wallpaper' }));
+    fireEvent.click(within(menu()).getByRole('button', { name: 'Personalización' }));
     await screen.findByRole('main', { name: 'Personalización del wallpaper' });
-    expect(within(menu()).getByRole('button', { name: 'Wallpaper' }).getAttribute('aria-current')).toBe(
+    expect(within(menu()).getByRole('button', { name: 'Personalización' }).getAttribute('aria-current')).toBe(
       'page',
     );
   });

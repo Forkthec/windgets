@@ -36,3 +36,21 @@
   border: 2px solid var(--wg-principal-legible, var(--wg-accion));
   background: var(--wg-superficie-baja);
 }
+/* RD-193 (203:6362): muestra de colores, nombre que ocupa la fila y los temas por crear debajo. */
+.wg-temas__muestra {
+  flex: none;
+  width: 24px;
+  height: 18px;
+  border: 1px solid var(--wg-tinta);
+  border-radius: 5px;
+}
+.wg-temas .wg-temas__elegir {
+  flex: 1;
+  min-width: 0;
+}
+.wg-temas .wg-temas__predefinidos {
+  margin-top: 5px;
+}
+.wg-temas__predefinidos:empty {
+  display: none;
+}

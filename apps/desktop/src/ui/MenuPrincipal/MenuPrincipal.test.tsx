@@ -27,7 +27,7 @@ describe('Menú principal', () => {
       'Reportes',
       'Etiquetas',
     ]);
-    expect(textos('Personalización')).toEqual(['Wallpaper', 'Temas', 'Widgets']);
+    expect(textos('Personalización')).toEqual(['Personalización']);
     const opciones = screen.getAllByRole('button');
     expect(opciones.at(-1)?.textContent).toBe('Configuración');
     for (const opcion of opciones) {

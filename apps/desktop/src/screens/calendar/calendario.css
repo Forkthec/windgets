@@ -315,3 +315,15 @@ body[data-sesion] .wg-calendario-pantalla .wg-panel-del-dia .wg-tarjeta__titulo 
 .wg-fila.wg-calendario__aviso > p {
   margin: 0;
 }
+/* P133 (204:805): los días son celdas blancas con línea; los de estado conservan su relleno. */
+.wg-calendario-pantalla
+  .wg-calendario
+  td.wg-calendario__celda:not(.wg-calendario__dia--pendiente):not(.wg-calendario__dia--vencida):not(:hover) {
+  border-color: var(--wg-linea);
+  background: var(--wg-superficie);
+}
+/* P133: «Mes y año» queda a la derecha del encabezado: se abre hacia la izquierda. */
+body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__flotante {
+  right: 0;
+  left: auto;
+}

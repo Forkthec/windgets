@@ -593,21 +593,6 @@ body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] {
   justify-content: flex-end;
   padding: 12px 24px 0;
 }
-/* P131: contraído (56 px), el botón va debajo del logo; al lado quedaban encimados. */
-.wg-ventana-principal--menu-contraido .wg-menu__cabeza {
-  height: 78px;
-}
-.wg-ventana-principal--menu-contraido .wg-menu__marca {
-  top: 12px;
-  left: 16px;
-}
-.wg-ventana-principal--menu-contraido .wg-menu__ocultar {
-  top: 44px;
-  left: 13px;
-}
-.wg-ventana-principal--menu-contraido .wg-menu__navegacion {
-  padding-top: 8px;
-}
 /* P131: las barras de desplazamiento toman los colores del tema, no el gris del sistema. */
 body[data-sesion] * {
   scrollbar-width: thin;
@@ -665,4 +650,66 @@ body[data-sesion] .wg-formulario--tarjeta .wg-etiquetas-desplegable__lista .wg-b
 }
 body[data-sesion] .wg-formulario--tarjeta .wg-etiquetas-desplegable__lista .wg-fila {
   flex-wrap: wrap;
+}
+/* P133 (204:32251): la barra usa Rubik, como el Figma; las opciones en media y «Cerrar sesión» en regular. */
+body[data-sesion] .wg-menu,
+body[data-sesion] .wg-menu .wg-boton.wg-menu__opcion {
+  font-family: 'Rubik', var(--wg-fuente, 'Segoe UI'), sans-serif;
+}
+/* P133: el indicador comparte la franja de la miga de pan y no empuja la pantalla. */
+.wg-solo-sincronizacion {
+  margin-bottom: -22px;
+  padding-top: 20px;
+}
+/* P133 (204:805, 204:916): Calendario y Agenda van sin tarjeta y su navegación de fecha comparte la línea del título,
+   a la derecha: flechas, la fecha delineada y la vista. */
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='calendar'],
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='agenda'] {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.wg-ventana-principal__principal {
+  position: relative;
+}
+body[data-sesion] :is([data-pantalla='calendar'], [data-pantalla='agenda']) .wg-navegacion-fecha {
+  position: absolute;
+  top: 48px;
+  right: 24px;
+  z-index: 3;
+  gap: 6px;
+}
+body[data-sesion] :is([data-pantalla='calendar'], [data-pantalla='agenda']) .wg-navegacion-fecha__titulo {
+  order: 1;
+  margin: 0;
+  border: 1.5px solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: 9px;
+}
+body[data-sesion]
+  :is([data-pantalla='calendar'], [data-pantalla='agenda'])
+  .wg-navegacion-fecha
+  .wg-boton-titulo {
+  min-height: 33px;
+  font-size: 13px;
+  font-weight: 500;
+}
+body[data-sesion] :is([data-pantalla='calendar'], [data-pantalla='agenda']) .wg-navegacion-fecha__derecha {
+  order: 2;
+  margin: 0;
+}
+body[data-sesion]
+  :is([data-pantalla='calendar'], [data-pantalla='agenda'])
+  .wg-navegacion-fecha
+  .wg-icono-boton {
+  border: 1.5px solid var(--wg-borde-campo, var(--wg-borde));
+  border-radius: 9px;
+}
+/* P133: los desplegables de la fecha, ahora a la derecha, se abren hacia la izquierda. */
+body[data-sesion]
+  :is([data-pantalla='calendar'], [data-pantalla='agenda'])
+  .wg-navegacion-fecha__titulo
+  > :not(button) {
+  right: 0;
+  left: auto;
 }

@@ -142,7 +142,7 @@ test('RD-105 · A 1200 × 800 el título y los controles van en la misma fila y 
   page,
 }) => {
   await entrar(page, { width: 1200, height: 800 });
-  await abrir(page, 'Widgets');
+  await abrir(page, 'Etiquetas');
   await conAcciones(page, 2);
   const titulo = page.getByRole('heading', { level: 1 });
   const acciones = page.locator('.wg-encabezado-pantalla__acciones');
@@ -194,8 +194,7 @@ test('RD-68 · Ninguna pantalla del menú hace scroll de página a 1093 × 560',
     'Agenda diaria',
     'Reportes',
     'Etiquetas',
-    'Temas',
-    'Widgets',
+    'Personalización',
     'Configuración',
   ]) {
     await abrir(page, opcion);

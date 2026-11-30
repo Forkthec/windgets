@@ -36,7 +36,7 @@ for (const tamano of TAMANOS)
     await expect(panel.getByRole('heading', { name: 'Viernes, 20 de noviembre' })).toBeFocused();
     await expect(panel.getByText('No tienes tarjetas para este día.')).toBeVisible();
     // Más tarjetas de las que caben, creadas desde el panel con la fecha del día.
-    const total = 14;
+    const total = 20;
     for (let i = 1; i <= total; i++) {
       await page.getByTestId('panel-del-dia-nueva').click();
       await expect(page.getByRole('textbox', { name: 'Fecha límite' })).toHaveValue('20/11/2026');
