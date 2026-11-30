@@ -1725,7 +1725,7 @@ button.wg-tarjeta__titulo:focus-visible {
 /* Rótulo de un widget («Tareas del día», «Texto personal»). */
 .wg-widget__rotulo {
   margin: 0;
-  font-size: 13px;
+  font-size: clamp(13px, min(4.3cqw, 9cqh), 20px);
   font-weight: 700;
 }
 .wg-widget-tareas {
@@ -1733,6 +1733,7 @@ button.wg-tarjeta__titulo:focus-visible {
   flex-direction: column;
   box-sizing: border-box;
   gap: 4px;
+  font-size: clamp(13px, min(4.3cqw, 11cqh), 22px); /* RD-208: el texto sigue al tamaño del widget */
   width: 100%;
   height: 100%;
   padding: 9.5px;
@@ -1752,15 +1753,15 @@ button.wg-tarjeta__titulo:focus-visible {
   align-items: center;
   box-sizing: border-box;
   gap: 6px;
-  min-height: 24px;
-  height: 24px;
+  min-height: 1.85em;
+  height: 1.85em;
   margin: 0;
-  padding: 0 6px;
+  padding: 0 0.5em;
   border: 0;
-  border-radius: 7px;
+  border-radius: 0.55em;
   background: var(--wg-superficie-baja, var(--wg-superficie));
   box-shadow: none;
-  font-size: 13px;
+  font-size: inherit;
   white-space: nowrap;
 }
 .wg-widget-tareas .wg-tarjeta__titulo {
@@ -1816,10 +1817,11 @@ button.wg-tarjeta__titulo:focus-visible {
   gap: var(--wg-unidad);
 }
 .wg-widget-clima__ciudad {
+  font-size: clamp(13px, min(9cqh, 6cqw), 24px);
   font-weight: 600;
 }
 .wg-widget-clima__temperatura {
-  font-size: calc(var(--wg-unidad) * 8);
+  font-size: clamp(32px, min(32cqh, 22cqw), 96px);
   font-weight: 700;
   line-height: 1.1;
 }
