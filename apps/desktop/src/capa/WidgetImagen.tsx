@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { urlDeArchivo } from '@/ipc/archivos';
 import type { Escuchar } from '@/ipc/eventos';
 import type { AssetResolveParams, ImageRef, Invoke } from '@/types';
+import { WidgetNoCarga } from './WidgetNoCarga';
 
 // Widget Imagen estática en la capa (HE-04-HU07-CA01, CA02): la imagen propia o del catálogo sobre el wallpaper.
 // La imagen sale de la configuración del widget (IPC-WID-01) y el archivo, de `asset_resolve`.
@@ -22,17 +23,23 @@ export function recursoDeImagen(imagen: ImageRef): AssetResolveParams | null {
 
 export function WidgetImagen({ widgetId, invocar, escuchar }: WidgetImagenProps) {
   const [url, setUrl] = useState<string | null>(null);
+  const [fallo, setFallo] = useState(false);
 
   useEffect(() => {
     let vigente = true;
     const leer = async () => {
       const lista = await invocar('widget_list', {});
-      if (!lista.ok) return;
+      if (!lista.ok) {
+        if (vigente) setFallo(true);
+        return;
+      }
       const config = lista.value.find((w) => w.widget_id === widgetId)?.config;
       const recurso = config && 'source' in config ? recursoDeImagen(config as ImageRef) : null;
       if (!recurso) return;
       const archivo = await invocar('asset_resolve', recurso);
-      if (vigente && archivo.ok && archivo.value.state === 'ready') setUrl(urlDeArchivo(archivo.value.url));
+      if (!vigente) return;
+      setFallo(!archivo.ok);
+      if (archivo.ok && archivo.value.state === 'ready') setUrl(urlDeArchivo(archivo.value.url));
     };
     void leer();
     // EV-12: al configurar el widget o al descargarlo de otro computador.
@@ -43,8 +50,10 @@ export function WidgetImagen({ widgetId, invocar, escuchar }: WidgetImagenProps)
     };
   }, [escuchar, invocar, widgetId]);
 
+  if (fallo) return <WidgetNoCarga />;
   return url ? (
     <img
+      data-testid="widget-imagen"
       className="wg-widget-imagen"
       src={url}
       alt=""

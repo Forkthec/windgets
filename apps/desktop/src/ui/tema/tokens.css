@@ -1830,12 +1830,43 @@ button.wg-tarjeta__titulo:focus-visible {
   height: 100%;
   object-fit: cover;
 }
+/* EC-09 (2233:9681): la píldora de la pausa, centrada. */
 .wg-widget-animacion__pausa {
-  min-height: var(--wg-grosor-control);
-  padding: 0 calc(var(--wg-unidad) * 2);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: calc(100% - 8px);
+  min-height: 43px;
+  padding: 4px 14px;
+  transform: translate(-50%, -50%);
   border: var(--wg-borde-ancho) solid var(--wg-borde);
-  border-radius: var(--wg-radio);
+  border-radius: 22px;
   background: var(--wg-superficie-alta);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.wg-widget-carrusel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.wg-widget-carrusel__contador {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  min-width: 65px;
+  padding: 3px 8px;
+  box-sizing: border-box;
+  border: var(--wg-borde-ancho) solid var(--wg-borde);
+  border-radius: 11px;
+  background: var(--wg-superficie-alta);
+  font-size: 11px;
+  text-align: center;
 }
 
 /* El dibujo de Windi (MB-05, C3-05): colores fijos salvo el trazo del cuerpo, que es `borde` (F0b §3). El cuerpo sale

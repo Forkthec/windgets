@@ -59,5 +59,24 @@ describe('HE-04-HU08 · Widget Carrusel de imágenes', () => {
       vi.advanceTimersByTime(5000);
     });
     expect(imagen()).toContain('rio.jpg');
+    expect(screen.getByTestId('carrusel-contador').textContent).toBe('3 de 3');
+  });
+});
+
+describe('EC-09 · Contador y lectura fallida', () => {
+  it('con la lista de widgets ilegible, el carrusel lo dice', async () => {
+    const n = crearNucleo();
+    n.nucleo.responder('layer_get_initial_state', () => ({ ok: true, value: ESTADO }));
+    n.nucleo.responder('asset_resolve', () => ({ ok: true, value: { url: '', state: 'unavailable' } }));
+    n.nucleo.responder('widget_list', () => ({
+      ok: false,
+      error: { code: 'internal.unexpected', message: '' },
+    }));
+    render(<Capa invocar={n.invocar} escuchar={n.escuchar} />);
+    await screen.findByRole('region', { name: 'Carrusel de imágenes' });
+    await act(async () => {});
+    expect(screen.getByRole('alert').textContent).toBe(
+      'No pudimos cargar este widget. Intenta de nuevo más tarde.',
+    );
   });
 });
