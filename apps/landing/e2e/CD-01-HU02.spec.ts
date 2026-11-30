@@ -63,6 +63,9 @@ const sinInstalador: Array<[string, (ruta: Route) => Promise<void>]> = [
   ['sin conexión', (r) => r.abort('internetdisconnected')],
 ];
 
+// R30: con la red caída el aviso dice la causa (DESCARGA_SIN_CONEXION).
+const SIN_CONEXION = 'No pudimos conectar para iniciar la descarga. Revisa tu conexión e intenta de nuevo.';
+
 for (const [caso, responder] of sinInstalador) {
   test(`CD-01-HU02-CA02 · Error en la descarga: ${caso}`, async ({ page }) => {
     await page.route(API, responder);
@@ -72,7 +75,7 @@ for (const [caso, responder] of sinInstalador) {
     const boton = page.getByRole('button', { name: 'Descargar para Windows' });
     await boton.click();
     const zona = page.getByRole('region', { name: 'Descarga' });
-    await expect(zona.getByRole('alert')).toHaveText(AVISO);
+    await expect(zona.getByRole('alert')).toHaveText(caso === 'sin conexión' ? SIN_CONEXION : AVISO);
     await expect(boton).toBeEnabled();
     // Un segundo intento fallido no repite el aviso.
     await boton.click();

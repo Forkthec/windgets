@@ -24,3 +24,10 @@ export const AVISO_ARQUITECTURA =
   'Es posible que tu equipo no cumpla los requisitos. El instalador lo comprobará antes de instalar.';
 
 export const AVISO_DESCARGA = 'No pudimos iniciar la descarga. Intenta de nuevo.';
+
+// DUDA: WE-01 texto PROPUESTA para la red caída (R30); el de CD-01-HU02-CA02 queda para el instalador ausente.
+export const AVISO_SIN_CONEXION =
+  'No pudimos conectar para iniciar la descarga. Revisa tu conexión e intenta de nuevo.';
+
+/** Título de la lámina 84:1050; convive con el titular aprobado (S18). */
+export const TITULO = 'Windgets para Windows';

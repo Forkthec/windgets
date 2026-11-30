@@ -12,20 +12,31 @@ export function enlaceDeDescarga(repo: string): string {
   return `https://github.com/${repo}/releases/latest/download/${ACTIVO}`;
 }
 
+export type EstadoDelInstalador = 'disponible' | 'DESCARGA_SIN_CONEXION' | 'DESCARGA_NO_DISPONIBLE';
+
 /**
- * `true` si la última release tiene el instalador. Con la consulta fallida (sin conexión, 403 por el límite
- * de 60 consultas por hora, 404 sin releases) o sin el activo, `false` (CD-01-HU02-ET03).
+ * Estado del instalador en la última release (CD-01-HU02-ET03; R30). La consulta que no llega (red caída) se
+ * separa de la respuesta que no sirve (403 por el límite de 60 consultas por hora, 404 sin releases, cuerpo
+ * que no es JSON o release sin el activo).
  */
-export async function instaladorDisponible(repo: string, consultar: typeof fetch = fetch): Promise<boolean> {
+export async function estadoDelInstalador(
+  repo: string,
+  consultar: typeof fetch = fetch,
+): Promise<EstadoDelInstalador> {
+  let respuesta: Response;
   try {
-    const respuesta = await consultar(`https://api.github.com/repos/${repo}/releases/latest`, {
+    respuesta = await consultar(`https://api.github.com/repos/${repo}/releases/latest`, {
       headers: { Accept: 'application/vnd.github+json' },
     });
-    if (!respuesta.ok) return false;
-    const release = (await respuesta.json()) as { assets?: Array<{ name?: unknown }> };
-    return Array.isArray(release.assets) && release.assets.some((a) => a.name === ACTIVO);
   } catch {
-    // Sin conexión o respuesta que no es JSON: el instalador no está disponible para esta descarga.
-    return false;
+    return 'DESCARGA_SIN_CONEXION';
+  }
+  if (!respuesta.ok) return 'DESCARGA_NO_DISPONIBLE';
+  try {
+    const release = (await respuesta.json()) as { assets?: Array<{ name?: unknown }> };
+    const publicado = Array.isArray(release.assets) && release.assets.some((a) => a.name === ACTIVO);
+    return publicado ? 'disponible' : 'DESCARGA_NO_DISPONIBLE';
+  } catch {
+    return 'DESCARGA_NO_DISPONIBLE';
   }
 }
