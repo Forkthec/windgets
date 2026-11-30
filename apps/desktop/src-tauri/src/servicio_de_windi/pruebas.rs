@@ -434,9 +434,10 @@ fn ca_he_14_hu02_ca02() {
     // HE-14-HU02-CA02 · Celebrar un logro: al confirmar el movimiento a Hecho, una frase breve con el alias (ET03,
     // ET08) y como máximo un emoji, porque es una celebración (ET07). La usa la confirmación de HE-14-HU06.
     let texto = ServicioDeWindi::celebracion(" Prueba ");
-    assert_eq!(texto, "¡Bien hecho, Prueba! 🎉 Ya está en Hecho.");
+    assert_eq!(texto, "¡Bien hecho, Prueba! Ya está en Hecho.");
     assert!(texto.split_whitespace().count() <= 10);
-    assert_eq!(emojis(&texto), 1);
+    // Sin emoji (decisión D11), dentro del máximo de uno.
+    assert_eq!(emojis(&texto), 0);
     // El saludo también lleva el alias (ET03) y no lleva más de un emoji (ET07).
     let saludo = ServicioDeWindi::nuevo()
         .conversacion("Prueba", true, AHORA)
@@ -731,7 +732,7 @@ fn ca_he_14_hu03_ca06() {
     assert_eq!(code, ErrorCode::WindiColumnNotFound);
     assert_eq!(
         texto,
-        "No encuentro la columna “Archivo”. Tus columnas son: Por hacer, En progreso, Hecho."
+        "No encuentro la columna «Archivo». Tus columnas son: Por hacer, En progreso, Hecho."
     );
     assert_eq!(estado_de_la_propuesta(&windi), Some(ProposalState::Active));
     confirmar(&windi, &manejador_de(&planificador), &pan, true).unwrap();
@@ -1032,7 +1033,7 @@ fn ca_he_14_hu04_ca03() {
         ),
         (
             ErrorCode::DueDateRequired,
-            "A la tarjeta “Entregar el informe” le falta la fecha límite. ¿Para cuándo es?".into()
+            "A la tarjeta «Entregar el informe» le falta la fecha límite. ¿Para cuándo es?".into()
         )
     );
 }
@@ -1171,7 +1172,7 @@ fn ca_he_14_hu04_ca09() {
         (
             ErrorCode::WindiLabelNotFound,
             format!(
-                "No tienes la etiqueta “Viaje”. Tus etiquetas son: {}.",
+                "No tienes la etiqueta «Viaje». Tus etiquetas son: {}.",
                 etiquetas.join(", ")
             )
         )
@@ -1200,7 +1201,7 @@ fn ca_he_14_hu04_ca11() {
         ),
         (
             ErrorCode::DueDateInPast,
-            "“Informe”: La fecha límite no puede ser anterior a hoy.".into()
+            "«Informe»: La fecha límite no puede ser anterior a hoy.".into()
         )
     );
     assert!(por_hacer(&planificador).is_empty());
@@ -1329,7 +1330,7 @@ fn ca_he_14_hu05_ca03() {
         ),
         (
             ErrorCode::WindiCardNotFound,
-            "No encuentro una tarjeta llamada “Viaje a Cali”. ¿Me das más detalles?".into()
+            "No encuentro una tarjeta llamada «Viaje a Cali». ¿Me das más detalles?".into()
         )
     );
 }
@@ -1459,7 +1460,7 @@ fn ca_he_14_hu05_ca07() {
         ),
         (
             ErrorCode::WindiSameValue,
-            "La tarjeta “Informe” ya tiene ese valor.".into()
+            "La tarjeta «Informe» ya tiene ese valor.".into()
         )
     );
 }
@@ -1679,7 +1680,7 @@ fn ca_he_14_hu05_ca10() {
         (
             ErrorCode::WindiLabelNotFound,
             format!(
-                "No tienes la etiqueta “Viaje”. Tus etiquetas son: {}.",
+                "No tienes la etiqueta «Viaje». Tus etiquetas son: {}.",
                 nombres.join(", ")
             )
         )
@@ -2066,7 +2067,7 @@ fn ca_he_14_hu06_ca04() {
         rechazo(&planificador, &windi, propone_mover(&id, "Archivo")),
         (
             ErrorCode::WindiColumnNotFound,
-            "No encuentro la columna “Archivo”. Tus columnas son: Por hacer, En progreso, Hecho."
+            "No encuentro la columna «Archivo». Tus columnas son: Por hacer, En progreso, Hecho."
                 .into()
         )
     );
@@ -2086,7 +2087,7 @@ fn ca_he_14_hu06_ca05() {
         ),
         (
             ErrorCode::WindiCardNotFound,
-            "No encuentro una tarjeta llamada “00000000-0000-4000-8000-0000000000ee”. ¿Me das más \
+            "No encuentro una tarjeta llamada «00000000-0000-4000-8000-0000000000ee». ¿Me das más \
              detalles?"
                 .into()
         )
@@ -2122,7 +2123,7 @@ fn ca_he_14_hu06_ca07() {
         rechazo(&planificador, &windi, propone_mover(&id, POR_HACER)),
         (
             ErrorCode::WindiAlreadyInColumn,
-            "La tarjeta “Informe” ya está en Por hacer.".into()
+            "La tarjeta «Informe» ya está en Por hacer.".into()
         )
     );
 }
@@ -2237,7 +2238,7 @@ fn ca_he_14_hu06_et12() {
     let otra = tarjeta_en(&planificador, POR_HACER, "Gas", "2026-11-20", 4096.0);
     let r = mover_varias(&planificador, &windi, &[otra, pendiente], EN_PROGRESO).unwrap();
     assert!(r.proposal.is_none());
-    assert_eq!(r.reply.text, "La tarjeta “Agua” ya está en En progreso.");
+    assert_eq!(r.reply.text, "La tarjeta «Agua» ya está en En progreso.");
 }
 
 #[test]
@@ -2406,7 +2407,7 @@ fn ca_he_14_hu07_ca04() {
         (code, texto.as_str()),
         (
             ErrorCode::WindiCardNotFound,
-            "No encuentro una tarjeta llamada “Pagar el gas”. ¿Me das más detalles?"
+            "No encuentro una tarjeta llamada «Pagar el gas». ¿Me das más detalles?"
         )
     );
 }
@@ -2440,7 +2441,7 @@ fn ca_he_14_hu07_ca07() {
         (code, texto.as_str()),
         (
             ErrorCode::WindiCardNotFound,
-            "No encuentro una tarjeta llamada “Viaje”. ¿Me das más detalles?"
+            "No encuentro una tarjeta llamada «Viaje». ¿Me das más detalles?"
         )
     );
     assert!(existe(&planificador, &a) && existe(&planificador, &b));
@@ -2837,7 +2838,7 @@ fn ca_he_14_hu10_ca02() {
         let (codigo, texto) = rechazo(&planificador, &windi, propone_etiquetas(sin_color));
         assert_eq!(codigo, ErrorCode::WindiLabelColorRequired);
         assert!(
-            texto.starts_with("¿De qué color quieres la etiqueta “Viaje”? Los colores son: "),
+            texto.starts_with("¿De qué color quieres la etiqueta «Viaje»? Los colores son: "),
             "{texto}"
         );
         for color in ["gray", "blue", "green"] {
@@ -2902,7 +2903,7 @@ fn ca_he_14_hu10_ca05() {
             { "name": "casa", "color": "green" }
         ])),
     );
-    assert_eq!(texto, format!("“casa”: {}", messages::ETIQUETA_DUPLICADA));
+    assert_eq!(texto, format!("«casa»: {}", messages::ETIQUETA_DUPLICADA));
 }
 
 #[test]
@@ -2966,7 +2967,7 @@ fn ca_he_14_hu10_ca08() {
     );
     assert_eq!(codigo, ErrorCode::WindiColorNotFound);
     assert!(
-        texto.starts_with("No tengo el color “morado”. Los colores son: "),
+        texto.starts_with("No tengo el color «morado». Los colores son: "),
         "{texto}"
     );
 }

@@ -84,6 +84,21 @@
   font-size: 14px;
   font-weight: 500;
 }
+/* WI-08: chip de 18 de alto, punto de 12 y nombre SemiBold 13/18. */
+.wg-windi__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.wg-windi__chip .wg-muestra-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
 .wg-windi__dato {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);

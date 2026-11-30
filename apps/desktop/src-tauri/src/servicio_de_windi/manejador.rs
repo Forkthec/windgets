@@ -221,7 +221,7 @@ fn unir_motivos(motivos: Vec<(Option<String>, AppError)>, tarjetas: usize) -> Mo
         motivos
             .into_iter()
             .map(|(titulo, e)| match titulo {
-                Some(titulo) => format!("“{titulo}”: {}", e.message),
+                Some(titulo) => format!("«{titulo}»: {}", e.message),
                 None => e.message,
             })
             .collect::<Vec<_>>()

@@ -425,7 +425,7 @@ pub const WINDI_SALUDO: &str =
     "¡Hola, <alias>! Soy Windi. ¿Qué organizamos hoy con tus tarjetas o con la aplicación?";
 /// Celebración al completar una tarjeta desde una propuesta (HE-14-HU02-CA02, ET03, ET08; HE-14-HU06-CA02).
 /// DUDA: HE-14-HU02 el texto no es literal. Valor usado: una frase breve con el alias y un solo emoji (ET07).
-pub const WINDI_CELEBRACION: &str = "¡Bien hecho, <alias>! 🎉 Ya está en Hecho.";
+pub const WINDI_CELEBRACION: &str = "¡Bien hecho, <alias>! Ya está en Hecho.";
 
 // HE-14-HU03 · Confirmar una propuesta del agente de IA (IPC-WIN-03, IPC-WIN-04).
 
@@ -456,10 +456,10 @@ pub const WINDI_ETIQUETA_CREADA: &str = "Listo, creé la etiqueta «<nombre>»."
 pub const WINDI_ETIQUETAS_CREADAS: &str = "Listo, creé <cantidad> etiquetas.";
 /// `windi.label_color_required` (HE-14-HU10-CA02).
 pub const WINDI_COLOR_DE_LA_ETIQUETA: &str =
-    "¿De qué color quieres la etiqueta “<nombre>”? Los colores son: <colores>.";
+    "¿De qué color quieres la etiqueta «<nombre>»? Los colores son: <colores>.";
 /// `windi.color_not_found` (HE-14-HU10-CA08).
 pub const WINDI_COLOR_NO_ENCONTRADO: &str =
-    "No tengo el color “<color>”. Los colores son: <colores>.";
+    "No tengo el color «<color>». Los colores son: <colores>.";
 /// `name.required` (HE-14-HU10-CA03).
 pub const WINDI_NOMBRE_DE_LA_ETIQUETA: &str = "¿Qué nombre le pongo a la etiqueta?";
 // HE-14-HU05 · Editar tarjetas con el agente de IA.
@@ -505,24 +505,24 @@ pub const NO_PUDIMOS_CERRAR_LA_SESION: &str =
     "No pudimos cerrar la sesión. Cierra la aplicación y vuelve a intentarlo.";
 /// `windi.card_not_found` (HE-14-HU03-ET10; HE-14-HU07-CA07).
 pub const WINDI_TARJETA_NO_ENCONTRADA: &str =
-    "No encuentro una tarjeta llamada “<nombre>”. ¿Me das más detalles?";
+    "No encuentro una tarjeta llamada «<nombre>». ¿Me das más detalles?";
 /// `windi.column_not_found` (HE-14-HU03-CA06, ET10).
 pub const WINDI_COLUMNA_NO_ENCONTRADA: &str =
-    "No encuentro la columna “<columna>”. Tus columnas son: <columnas en orden>.";
+    "No encuentro la columna «<columna>». Tus columnas son: <columnas en orden>.";
 /// `windi.label_not_found` (HE-14-HU05-CA10; HE-14-HU03-ET10).
 pub const WINDI_ETIQUETA_NO_ENCONTRADA: &str =
-    "No tienes la etiqueta “<etiqueta>”. Tus etiquetas son: <etiquetas>.";
+    "No tienes la etiqueta «<etiqueta>». Tus etiquetas son: <etiquetas>.";
 /// `windi.same_value` (HE-14-HU03-ET10).
-pub const WINDI_MISMO_VALOR: &str = "La tarjeta “<título>” ya tiene ese valor.";
+pub const WINDI_MISMO_VALOR: &str = "La tarjeta «<título>» ya tiene ese valor.";
 /// `windi.already_in_column` (HE-14-HU03-ET10).
-pub const WINDI_YA_ESTA_EN_LA_COLUMNA: &str = "La tarjeta “<título>” ya está en <columna>.";
+pub const WINDI_YA_ESTA_EN_LA_COLUMNA: &str = "La tarjeta «<título>» ya está en <columna>.";
 /// `windi.apply_failed`: la propuesta no se pudo aplicar completa (HE-14-HU03-CA07, ET12, ET13).
 pub const WINDI_NO_PUDE_APLICAR: &str = "No pude aplicar los cambios. No se hizo ningún cambio.";
 /// `title.required` en una propuesta de creación de Windi. DUDA: HE-14-HU04 no define el texto (docs/DUDAS.md).
 pub const WINDI_FALTA_TITULO: &str = "Falta el título de una de las tarjetas. ¿Cómo se llama?";
 /// `due_date.required` en una propuesta de creación de Windi. DUDA: HE-14-HU04 no define el texto (docs/DUDAS.md).
 pub const WINDI_FALTA_FECHA: &str =
-    "A la tarjeta “<título>” le falta la fecha límite. ¿Para cuándo es?";
+    "A la tarjeta «<título>» le falta la fecha límite. ¿Para cuándo es?";
 
 // Fase 7 del rediseño (SEED-01): un bloque por área. Cada pieza escribe solo en el de su área (docs/implementacion/COLA.md §1, «Archivos compartidos»).
 // Cada constante nueva lleva también su fila en el bloque del mismo nombre de `TEXTOS`.
