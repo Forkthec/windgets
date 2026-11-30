@@ -23,7 +23,11 @@ pub fn mostrar(
 ) -> windows::core::Result<bool> {
     let notificador =
         ToastNotificationManager::CreateToastNotifierWithId(&HSTRING::from(identidad))?;
-    if notificador.Setting()? != NotificationSetting::Enabled {
+    // Una aplicación que aún no ha notificado nada no tiene ajuste y consultarlo falla («No se encontró el
+    // elemento», 0x80070490): en ese caso se muestra. Solo se desiste si Windows dice que están desactivadas.
+    if let Ok(ajuste) = notificador.Setting()
+        && ajuste != NotificationSetting::Enabled
+    {
         return Ok(false);
     }
     let documento = XmlDocument::new()?;

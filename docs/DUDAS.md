@@ -653,3 +653,7 @@ indica, y todos los textos marcados PROPUESTA quedan aprobados como están. Paul
 - **IN-02 · avance** · «Instalando… N %» cambia al terminar cada etapa (0, 20, 70, 85 y 100), no de forma continua.
 - **AN-08 · transiciones (I-13)** · Vale F7:46 y F2b:5: sin transición entre pasos; la barra de avance es la de Windows.
 - **R27 a R29 · textos** · PROPUESTA de la spec. Sus casos (archivo bloqueado, ejecutable ausente y unidad de red) no tienen prueba automática: quedan en la prueba manual.
+
+## P125 · Primera notificación (decisión delegada)
+
+- **EC-15r · ajuste ilegible** · Si Windows no puede decir si las notificaciones están activas (aplicación que nunca notificó), se intenta mostrar. Solo se usa el aviso de la aplicación cuando Windows dice que están desactivadas o el envío falla.

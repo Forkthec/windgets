@@ -39,6 +39,18 @@ Pendiente de correr por quien tenga los secretos: Newman contra Supabase (`docs/
 | 15 | Desinstalar | Se quita sin errores | |
 | 16 | Instalador: carpeta y espacio en «Opciones de instalación», avance y «Abrir Windgets» | Los textos se ven completos y la aplicación abre | |
 
+### Hecho el 30-nov en el equipo de desarrollo (Windows 11)
+
+| Comprobado | Resultado |
+|---|---|
+| Instalación silenciosa (`/S /SINARRANQUE`) y acceso directo del menú Inicio | Bien |
+| Abrir: «Inicio de sesión», campos obligatorios, «Crea tu cuenta», «Recupera tu contraseña» y Claro/Oscuro | Bien |
+| Cerrar la ventana deja Windgets en segundo plano y vuelve al abrirlo (parte de la fila 14) | Bien |
+| Notificación de Windows con la identidad instalada | Bien, tras la corrección de P125 |
+| Filas 2 a 13 (necesitan una sesión iniciada) | **Sin probar** |
+
+Si hay otro programa de fondo animado (por ejemplo Lively Wallpaper), ciérralo antes de las filas 5 a 11.
+
 ## 4. Comparación con el Figma
 
 Las huellas de `apps/desktop/e2e/figma/` se comprueban en la CI. Las filas «Pendiente» de
