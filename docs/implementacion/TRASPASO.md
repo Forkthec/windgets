@@ -1,7 +1,7 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 11:21 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
-cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P122 (del 29 al 30-nov). La anterior (P60 a P63) anotó las
+Actualizado el lunes 30-nov-2026, 12:06 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P126 (del 29 al 30-nov). La anterior (P60 a P63) anotó las
 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -9,11 +9,11 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- **Todo está en `main`** (#113 a #121, #136 a #142 y #146; #122 a #135 y #143 a #145 se cerraron porque otro PR traía
-  sus ramas apiladas). Si #146 sigue abierto, es lo primero: fusiónalo con la CI en verde.
-- Sin trabajo en curso.
-- `COLA.md`: 155 piezas marcadas, 8 fuera de la v1 (`[-]`) y 1 pendiente (F8-02, la prueba manual).
-- La persona dio permiso de fusionar al estar la CI en verde y el 30-nov pidió no preguntar y decidir lo pendiente.
+- **Todo el código está en `main`** (hasta #149; los PR que se cerraron sin fusionar entraron dentro de otro que traía
+  sus ramas apiladas). Sin PR abiertos salvo el de este traspaso.
+- `COLA.md`: 155 de 156 piezas marcadas. Falta solo F8-02 (la prueba manual con sesión iniciada).
+- La persona dio permiso de fusionar al estar la CI en verde; el 30-nov pidió decidir lo pendiente, probar y publicar.
+- **No se publicó:** falta aplicar las migraciones en Supabase (§4.1) y en esa máquina no había acceso.
 
 | PR | Pieza | Qué dejó | RD |
 |---|---|---|---|
@@ -134,25 +134,25 @@ cualquier apunte**.
 
 ## 4. Qué sigue
 
-### 4.1 Antes de publicar la versión (urgente)
+### 4.1 Para publicar, en este orden
 
-1. **Aplicar en Supabase las migraciones que faltan** (`supabase db push`, cada una en su transacción). `DUDAS.md`
-   (P43b) dice que `0011` y `0012` no se aplicaron, y no hay nota de que `0013_personalizacion_y_densidad.sql` se haya
-   aplicado. La aplicación escribe sus columnas (densidad, forma, sombra, Oscurecer, Desenfocar y los ajustes de cada
-   widget): sin ella la sincronización puede fallar. Estas sesiones no tocaron la nube.
-2. **Instalador:** corre el flujo `instalador` sobre `main` y comprueba que queda en verde; deja `Windgets-Setup.exe`
-   como artefacto.
-3. **Prueba manual:** [`PRUEBAS_Y_CIERRE.md`](PRUEBAS_Y_CIERRE.md) §3 (es F8-02).
-4. **Publicar:** el flujo `release` (botón «Run workflow» sobre `main`) publica la versión y despliega las funciones.
-   Ninguna de estas sesiones lo lanzó.
+1. **Aplicar en Supabase las migraciones que faltan** (`supabase link --project-ref <ref>` y `supabase db push`, cada
+   una en su transacción). `DUDAS.md` (P43b) dice que `0011` y `0012` no se aplicaron, y no hay nota de que
+   `0013_personalizacion_y_densidad.sql` se haya aplicado. La aplicación escribe sus columnas (densidad, forma, sombra,
+   Oscurecer, Desenfocar y los ajustes de cada widget): sin ella la sincronización puede fallar. Estas sesiones no
+   tocaron la nube.
+2. **Prueba manual** con el instalador de `main`: [`PRUEBAS_Y_CIERRE.md`](PRUEBAS_Y_CIERRE.md) §3, filas 2 a 13 (es
+   F8-02). Las filas sin sesión ya se probaron.
+3. **Publicar:** el flujo `release` (botón «Run workflow» sobre `main`, tipo `menor`: sale v0.7.0). El despliegue de las
+   funciones pide la aprobación del environment `produccion`.
 
-### 4.2 Fuera de la primera versión (decisión delegada, `DUDAS.md` P122)
+### 4.2 Fuera de la primera versión
 
-| Piezas | Qué falta |
+| Pieza | Qué falta |
 |---|---|
-| S10-SP, EC-15r | Recordatorio como notificación de Windows; hoy avisa dentro de la aplicación abierta |
-| IN-00 a IN-04, AN-08 | Pantallas del instalador según el Figma y rutas de error R27 a R29; el instalador actual instala y pasa sus pruebas |
 | V-08 | Elegir «Rosa pastel» y «Enfoque rojo y negro»: faltan plantillas, paletas y archivos en el catálogo de Supabase |
+
+La notificación de Windows y los cambios del instalador, que P122 dejaba fuera, se construyeron en P123 a P125.
 
 ### 4.3 Pendiente del equipo
 

@@ -24,8 +24,6 @@ Cada regla lleva su fuente. Lo que no tenga fuente no está aquí.
 
 Archivo compartido → pieza dueña y orden:
 
-`[-]`: fuera de la primera versión por decisión delegada del 30-nov (`docs/DUDAS.md`, P122).
-
 | Archivo | Dueña | Orden |
 |---|---|---|
 | `errores.rs`, `messages.es.json`, `messages.rs` (catálogo; 58 códigos PROPUESTA) | SEED-01 siembra un bloque vacío por área | Cada pieza de área rellena **solo su bloque** |
