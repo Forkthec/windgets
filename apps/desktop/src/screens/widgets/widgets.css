@@ -213,3 +213,6 @@ body[data-sesion] .wg-subpantalla-widget__acciones .wg-boton {
   order: 1;
   flex-basis: 100%;
 }
+.wg-contador--pasado {
+  color: var(--wg-error, var(--wg-tinta));
+}

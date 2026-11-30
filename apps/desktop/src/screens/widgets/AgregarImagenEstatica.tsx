@@ -38,7 +38,7 @@ export function AgregarImagenEstatica({ alRegresar, alIrAWidgets }: AgregarImage
       });
     } catch {
       // R11: si el selector de archivos falla, se dice; cancelarlo no es un error.
-      setMensaje(textos.OPERACION_FALLIDA);
+      setMensaje(textos.SERVICIO_NO_DISPONIBLE);
       return;
     }
     if (!ruta) return;

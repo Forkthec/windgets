@@ -61,7 +61,7 @@ export function AgregarTexto({ alRegresar, alIrAWidgets }: AgregarTextoProps) {
           mensaje={demasiado ? textos.TEXTO_MUY_LARGO : mensajeDelNucleo || undefined}
         />
         {/* PW-11 (2240:94470): pasado el máximo, el contador va en el color de error. */}
-        <p className={demasiado ? 'wg-campo__mensaje' : undefined}>{`${largo} / ${TEXTO_WIDGET_MAX}`}</p>
+        <p className={demasiado ? 'wg-contador--pasado' : undefined}>{`${largo} / ${TEXTO_WIDGET_MAX}`}</p>
       </div>
       {/* docs/rediseno.md RD-59: «Agregar» y «Regresar» abajo a la izquierda (84:864, 84:866). */}
       <div className="wg-subpantalla-widget__acciones">

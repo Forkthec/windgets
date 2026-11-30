@@ -307,7 +307,7 @@ export function Personalization() {
       });
     } catch {
       // R11: si el selector de archivos falla, se dice; cancelarlo no es un error.
-      setRechazo(textos.OPERACION_FALLIDA);
+      setRechazo(textos.SERVICIO_NO_DISPONIBLE);
       return;
     }
     if (!ruta) return;
