@@ -551,6 +551,7 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **CF-02 · `preference_set` sin campos** · Con `PreferenceUpdate` vacío no hay regla. Valor usado: no escribe, no emite EV-26 y responde bien. Destino: HE-09-HU07.
 
 ### Windi (WI)
+- **WI-04 · fallos de Windi** · «Etiquetas no disponibles», el aviso de etiquetas con el texto general, «Reintentar» al leer la conversación y el lugar del mensaje sin conexión son PROPUESTA. Falta el tamaño exacto de las huellas (266 de ancho), que depende del panel (WI-01). Destino: Paula.
 
 ### Cuenta y acceso (AC)
 - **AC-01 · nota y globo: qué superficie** · La tabla C-2 pone la nota en `superficie` y el globo en `superficie_alta`, pero el Figma pinta la nota en crema (`superficie_alta` de «Windgets claro», #FFFBEA) y el globo en blanco (`superficie`). Valor usado: el del Figma (nota `superficie_alta`, globo `superficie`). Destino: Paula.

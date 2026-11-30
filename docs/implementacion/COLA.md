@@ -188,13 +188,13 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [ ] | WI-01 | Panel vacío: sin ilustración ni rótulo en el chat, radios, foco D6 | M | WI-01 (`:57`; diff `:92-98`) | `Windi.tsx`, `windi.css` | C3-03 | — | Prueba por CA; geometría 351×551 |
 | [ ] | WI-02 | Mensaje muy largo: contador en error y alto del campo | M | WI-02 (`:103`) | `Windi.tsx`, `windi.css` | WI-01 | — | HU01-CA05 con 2001 caracteres; Enter no envía |
 | [ ] | WI-03 | Escribiendo (puntos animados) | S | WI-03 (`:136`) | `Windi.tsx`, `windi.css` | WI-01 | — | Prueba por CA |
-| [ ] | WI-04 | Errores de Windi (G1a, G1b, G1d); rutas R01, R02, R03, R04 | M | WI-04 (`:168`; diff `:214-221`); `ERRORES_Y_PRUEBAS.md` R01-R04 | `Windi.tsx`, `Propuesta.tsx` | C3-05, SEED-01 | — | Petición real de cada ruta: `label_list` y `windi_get_conversation` rechazados no quedan en silencio |
-| [ ] | WI-05 | Propuesta: botones ocultos en Descartada y medidas | M | WI-05 (`:229`) | `Propuesta.tsx`, `windi.css` | WI-04 | — | HU03-CA01, CA04, CA05, CA07 |
+| [x] | WI-04 | Errores de Windi (G1a, G1b, G1d); rutas R01, R02, R03, R04 | M | WI-04 (`:168`; diff `:214-221`); `ERRORES_Y_PRUEBAS.md` R01-R04 | `Windi.tsx`, `Propuesta.tsx` | C3-05, SEED-01 | — | Petición real de cada ruta: `label_list` y `windi_get_conversation` rechazados no quedan en silencio |
+| [x] | WI-05 | Propuesta: botones ocultos en Descartada y medidas | M | WI-05 (`:229`) | `Propuesta.tsx`, `windi.css` | WI-04 | — | HU03-CA01, CA04, CA05, CA07 |
 | [ ] | WI-06 | Propuestas de Crear, Cambiar y Mover | S | WI-06 (`:289`) | `Propuesta.tsx` | WI-05 | — | HU04, HU05 y HU06: una por CA |
-| [ ] | WI-07 | Tarjeta completada y Eliminar varias | M | WI-07 (`:321`) | `Propuesta.tsx` | WI-05 | — | Prueba por CA |
+| [x] | WI-07 | Tarjeta completada y Eliminar varias | M | WI-07 (`:321`) | `Propuesta.tsx` | WI-05 | — | Prueba por CA |
 | [ ] | WI-08r | Colores desde `catalog_color`: Rust | S | WI-08 (`:352`; `messages.rs:459`, `:462`) | `messages.rs` | WI-05, SEED-01 | — | `cargo test` |
 | [ ] | WI-08 | Propuesta de crear etiqueta: chip 63×18 y colores (TS y `messages.es.json`) | S | WI-08 (`:352`; `messages.es.json:141-143`, `Propuesta.tsx:127`) | `Propuesta.tsx`, `messages.es.json` | WI-08r | V-02 | HU10: el nombre del color sale del catálogo |
-| [ ] | WI-09 | Propuesta descartada y variantes sin conexión | S | WI-09 (`:378`) | `Propuesta.tsx`, `Windi.tsx:157` | WI-05 | — | Prueba por CA |
+| [x] | WI-09 | Propuesta descartada y variantes sin conexión | S | WI-09 (`:378`) | `Propuesta.tsx`, `Windi.tsx:157` | WI-05 | — | Prueba por CA |
 | [ ] | WI-10r | Celebración y comillas «»: Rust; ruta R21 | M | WI-10 (`:405`; `messages.rs:428`; `pruebas.rs:437`, `:2576`, `:2588`); `ERRORES_Y_PRUEBAS.md` R21 (`manejador.rs:77`, `:297`, `:458`, `:495`; `servicio_de_windi.rs:211`) | `messages.rs`, `servicio_de_windi/` | WI-04, SEED-01 | — | `cargo test`: sin emoji, comillas «»; los fallos devuelven `WINDI_ERROR_INTERNO` (G1a) |
 | [ ] | WI-10 | Catálogo de respuestas: `messages.es.json` | S | WI-10 (`:428`, `:459`, `:462`); S19 (`MENSAJE_MUY_LARGO` gana, G1e queda como alias) | `messages.es.json` | WI-10r | V-02 | Vitest |
 | [ ] | WI-11 | Nombre emergente de Windi | S | WI-11 (`:460`, `:478`) | `Windi.tsx` | WI-10 | — | Cerrar y Enviar reciben el nombre emergente |

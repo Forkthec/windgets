@@ -63,7 +63,7 @@
   box-sizing: border-box;
   width: 100%;
   margin-top: 8px;
-  padding: 12px;
+  padding: 9px 12px;
   border: 1px solid var(--wgm-linea-windi);
   border-radius: 10px;
   background: var(--wgm-propuesta);
@@ -100,12 +100,22 @@
 .wg-windi__propuesta-acciones {
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 8px;
 }
+/* WI-05 con A3 y MB-10: botones de 36, radio 9 y 16 de relleno a los lados. */
 body[data-sesion] .wg-windi__propuesta-acciones .wg-boton {
-  min-height: 32px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 9px;
   font-size: 14px;
+}
+/* WI-07: el aviso de la propuesta, en el color de error. */
+.wg-windi__propuesta .wg-motivo {
+  margin: 8px 0 0;
+  color: var(--wg-estado-vencida);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
 }
 body[data-sesion] .wg-windi__propuesta-acciones .wg-boton:not(.wg-boton--principal):not(:disabled) {
   background: var(--wg-superficie);
@@ -158,8 +168,12 @@ body[data-sesion] .wg-windi__pie .wg-boton {
   min-height: 32px;
   justify-content: center;
 }
-.wg-windi__falla {
-  justify-content: space-between;
-  gap: 8px;
+/* WI-04: «Reintentar» bajo el mensaje del fallo. */
+body[data-sesion] .wg-windi__mensaje--assistant .wg-boton[data-testid='windi-reintentar'] {
+  align-self: flex-start;
+  min-height: 36px;
+  margin-top: 6px;
+  border-radius: 9px;
   font-size: 13px;
+  font-weight: 500;
 }

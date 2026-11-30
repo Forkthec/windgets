@@ -256,8 +256,8 @@ describe('HE-14-HU01 · Conversar con el agente de IA', () => {
       { id: 'h2', role: 'user', text: 'Hola', sent_at: '', failed: false },
     ];
     const { nucleo } = await abrir(responde(''), { online: false, historial });
-    // ET13: el historial y el aviso (RT-04); ET12: campo y «Enviar» deshabilitados.
-    expect(conversacion()).toEqual([SALUDO, 'Hola']);
+    // ET13: el historial y, al final, el aviso como mensaje de Windi (WI-04); ET12: campo y «Enviar» deshabilitados.
+    expect(conversacion()).toEqual([SALUDO, 'Hola', expect.stringContaining('necesita conexión')]);
     expect(
       screen.getByText(
         'El agente de IA necesita conexión a internet. Podrás conversar con él cuando te reconectes.',
@@ -279,8 +279,12 @@ describe('HE-14-HU01 · Conversar con el agente de IA', () => {
     });
     await escribir('Ayúdame');
     await seleccionar(enviar());
-    // ET16: mi mensaje se conserva y aparece el mensaje con «Reintentar».
-    expect(conversacion()).toEqual([SALUDO, 'Ayúdame']);
+    // ET16: mi mensaje se conserva y aparece el mensaje de Windi con «Reintentar».
+    expect(conversacion()).toEqual([
+      SALUDO,
+      'Ayúdame',
+      'No pude responder en este momento. Intenta de nuevo.',
+    ]);
     expect(screen.getByText('No pude responder en este momento. Intenta de nuevo.')).toBeTruthy();
     await seleccionar(screen.getByRole('button', { name: 'Reintentar' }));
     // «Reintentar» vuelve a enviar el mismo mensaje, sin duplicarlo.
@@ -403,11 +407,10 @@ describe('HE-14-HU03 · Confirmar una propuesta del agente de IA', () => {
     );
     await pedir('Cambia el título del informe');
     await pedir('Mejor algo más corto');
-    // ET03, ET04: la anterior queda «Descartada» con sus opciones deshabilitadas.
+    // ET03, ET04 y WI-05 (E6): la anterior queda «Descartada», sin opciones.
     const [anterior, nueva] = propuestas();
     expect(within(anterior as HTMLElement).getByText('Descartada')).toBeTruthy();
-    expect(boton(anterior, 'Confirmar').disabled).toBe(true);
-    expect(boton(anterior, 'Rechazar').disabled).toBe(true);
+    expect(within(anterior as HTMLElement).queryAllByRole('button')).toEqual([]);
     await seleccionar(boton(nueva, 'Confirmar'));
     // Solo se aplica la nueva.
     expect(llamadasA(nucleo, 'windi_confirm_proposal')).toEqual([{ proposal_id: 'p2' }]);
@@ -841,7 +844,7 @@ describe('HE-14-HU10 · Crear etiquetas con el agente de IA (P29)', () => {
 });
 
 describe('RD-83 · Windi: «Rechazar» que falla', () => {
-  it('RD-83 · sin texto muestra el genérico y la propuesta sigue pendiente', async () => {
+  it('RD-83 · un error sin causa propia dice que Windi tuvo un problema y la propuesta sigue pendiente', async () => {
     const { nucleo } = await abrir(
       proponer({
         id: 'p1',
@@ -859,7 +862,58 @@ describe('RD-83 · Windi: «Rechazar» que falla', () => {
     await seleccionar(enviar());
     const p = screen.getByRole('region', { name: 'Propuesta' });
     await seleccionar(within(p).getByRole('button', { name: 'Rechazar' }));
-    expect(screen.getByText('Ocurrió un error inesperado. Intenta de nuevo.')).toBeTruthy();
+    expect(
+      screen.getByText('Windi tuvo un problema. Tus tarjetas no cambiaron. Intenta de nuevo.'),
+    ).toBeTruthy();
     expect((within(p).getByRole('button', { name: 'Rechazar' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+});
+
+describe('WI-04 · Cada causa tiene su mensaje', () => {
+  const INTERNO = 'Windi tuvo un problema. Tus tarjetas no cambiaron. Intenta de nuevo.';
+  const FALLA: Respuesta = () => ({ ok: false, error: { code: 'internal.unexpected', message: '' } });
+
+  it('WI-04 · un envío que falla por otra causa no dice que Windi no respondió', async () => {
+    await abrir(FALLA);
+    await pedir('Hola');
+    expect(screen.getByRole('alert').textContent).toBe(INTERNO);
+    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeTruthy();
+  });
+
+  it('WI-04 · si la conversación no se puede leer, el panel no queda ocupado y se puede reintentar', async () => {
+    let falla = true;
+    await abrirPantalla('windi', 'Windi', Windi, [], (nucleo) => {
+      nucleo.responder('windi_get_conversation', () =>
+        falla
+          ? { ok: false, error: { code: 'internal.unexpected', message: '' } }
+          : { ok: true, value: { messages: [], proposal: null, online: true } },
+      );
+    });
+    const panel = screen.getByRole('region', { name: 'Conversación con Windi' });
+    expect(panel.getAttribute('aria-busy')).toBe('false');
+    expect(screen.getByRole('alert').textContent).toBe(INTERNO);
+    falla = false;
+    await seleccionar(screen.getByRole('button', { name: 'Reintentar' }));
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('WI-04 · G1d: sin conexión al rechazar se puede reintentar cuando vuelve', async () => {
+    const { nucleo } = await abrir(proponer(propuesta('p1', 'Informe final')));
+    nucleo.responder('windi_reject_proposal', () => ({
+      ok: false,
+      error: { code: 'net.offline', message: '' },
+    }));
+    await pedir('Cambia el título del informe');
+    await seleccionar(boton(propuestas()[0], 'Rechazar'));
+    expect(screen.getByTestId('windi-mensaje-sin-conexion').textContent).toContain(
+      'Se perdió la conexión. No se hizo ningún cambio.',
+    );
+    await seleccionar(screen.getByRole('button', { name: 'Reintentar' }));
+    expect(llamadasA(nucleo, 'windi_reject_proposal')).toHaveLength(2);
+    await act(async () => {
+      nucleo.emitir('connectivity_changed', { online: true });
+    });
+    expect(screen.queryByTestId('windi-mensaje-sin-conexion')).toBeNull();
+    expect(boton(propuestas()[0], 'Confirmar').disabled).toBe(false);
   });
 });
