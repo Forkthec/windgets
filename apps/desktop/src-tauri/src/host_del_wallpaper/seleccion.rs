@@ -202,6 +202,79 @@ impl Arrastre {
     }
 }
 
+/// EV-31 `pointer_moved` (PR-EV31): un aviso como máximo cada estos milisegundos mientras el puntero está dentro.
+pub const PAUSA_DEL_MOVIMIENTO_MS: u64 = 50;
+
+/// Carga de `pointer_moved`, en coordenadas de la capa como EV-18. `inside: false` llega una sola vez al salir.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct PunteroReenviado {
+    pub x: i64,
+    pub y: i64,
+    pub monitor_id: String,
+    pub inside: bool,
+}
+
+/// El «puntero encima» de los widgets: la capa no recibe el mouse y el Núcleo le avisa dónde está.
+#[derive(Debug, Default)]
+pub struct Movimiento {
+    ultimo: Option<PunteroReenviado>,
+    avisado_ms: u64,
+}
+
+impl Movimiento {
+    pub const fn nuevo() -> Self {
+        Self {
+            ultimo: None,
+            avisado_ms: 0,
+        }
+    }
+
+    /// ¿Toca volver a mirar qué hay bajo el cursor? Limita las consultas mientras el puntero está dentro.
+    pub fn toca(&self, ahora_ms: u64) -> bool {
+        ahora_ms.saturating_sub(self.avisado_ms) >= PAUSA_DEL_MOVIMIENTO_MS
+    }
+
+    /// El puntero está dentro de un widget interactivo (`Some`) o fuera (`None`). Devuelve lo que se avisa: la
+    /// posición nueva, o la salida una sola vez. Fuera de los widgets no se avisa nada más.
+    pub fn seguir(
+        &mut self,
+        ahora_ms: u64,
+        dentro: Option<&EventMapPointerForwarded>,
+    ) -> Option<PunteroReenviado> {
+        match dentro {
+            Some(p) => {
+                let nuevo = PunteroReenviado {
+                    x: p.x,
+                    y: p.y,
+                    monitor_id: p.monitor_id.clone(),
+                    inside: true,
+                };
+                if self.ultimo.as_ref() == Some(&nuevo) {
+                    return None;
+                }
+                self.avisado_ms = ahora_ms;
+                self.ultimo = Some(nuevo.clone());
+                Some(nuevo)
+            }
+            None => self
+                .ultimo
+                .take()
+                .map(|p| PunteroReenviado { inside: false, ..p }),
+        }
+    }
+}
+
+/// ¿El punto cae en un widget interactivo activo? Es la consulta barata, antes de preguntar a Windows.
+pub fn sobre_un_widget(geometria: &GeometriaDeLaCapa, (x, y): (i32, i32)) -> bool {
+    let (fx, fy) = desde_el_origen(geometria, x, y);
+    geometria
+        .widgets
+        .iter()
+        .rev()
+        .find(|w| w.is_active && contiene(w, fx, fy))
+        .is_some_and(|w| es_interactivo(&w.r#type))
+}
+
 /// El punto físico desde el origen de la capa, en píxeles físicos, como los rectángulos de los widgets.
 fn desde_el_origen(geometria: &GeometriaDeLaCapa, x: i32, y: i32) -> (f64, f64) {
     (
@@ -385,6 +458,26 @@ mod pruebas {
 
     fn sin_icono() -> Option<bool> {
         Some(false)
+    }
+
+    #[test]
+    fn ev31_el_movimiento_se_avisa_dentro_sin_repetir_y_la_salida_una_vez() {
+        let punto = |x| EventMapPointerForwarded {
+            x,
+            y: 10,
+            monitor_id: "0".into(),
+            button: EventMapPointerForwardedButton::Primary,
+        };
+        let mut m = Movimiento::nuevo();
+        assert_eq!(m.seguir(1000, None), None);
+        let a = m.seguir(1000, Some(&punto(5))).unwrap();
+        assert!(a.inside && a.x == 5);
+        assert!(!m.toca(1049));
+        assert!(m.toca(1050));
+        assert_eq!(m.seguir(1060, Some(&punto(5))), None);
+        assert_eq!(m.seguir(1120, Some(&punto(9))).map(|p| p.x), Some(9));
+        assert_eq!(m.seguir(1121, None).map(|p| p.inside), Some(false));
+        assert_eq!(m.seguir(1122, None), None);
     }
 
     #[test]

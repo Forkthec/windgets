@@ -1,8 +1,10 @@
+import textos from '@/types/messages.es.json';
 import { useEffect, useRef, useState } from 'react';
 import { invocar as invocarNucleo } from '@/ipc/cliente';
 import { escuchar as escucharNucleo, type Escuchar } from '@/ipc/eventos';
 import { escucharArrastreReenviado, type EscucharArrastre } from '@/ipc/arrastreReenviado';
 import { desplazarConLaRueda, escucharRuedaReenviada, type EscucharRueda } from '@/ipc/ruedaReenviada';
+import { escucharPunteroReenviado, marcarEncima, type EscucharPuntero } from '@/ipc/punteroReenviado';
 import { urlDeArchivo } from '@/ipc/archivos';
 import { desenfoque, formaDelWidget, velo } from './ajustesDeImagen';
 import { Reloj } from './Reloj';
@@ -136,6 +138,8 @@ export interface CapaProps {
   escucharArrastre?: EscucharArrastre;
   /** La rueda del mouse sobre un widget (HE-06-HU01-CA09). */
   escucharRueda?: EscucharRueda;
+  /** EV-31: dónde está el puntero sobre los widgets. */
+  escucharPuntero?: EscucharPuntero;
 }
 
 export function Capa({
@@ -143,11 +147,13 @@ export function Capa({
   escuchar = escucharNucleo,
   escucharArrastre = escucharArrastreReenviado,
   escucharRueda = escucharRuedaReenviada,
+  escucharPuntero = escucharPunteroReenviado,
 }: CapaProps) {
   const [pintado, setPintado] = useState<Pintado | null>(null);
   // EC-13: el widget interactivo seleccionado; se quita al seleccionar otro o al soltar fuera de un widget
   // interactivo (PROPUESTA de EC-13, docs/DUDAS.md).
   const [seleccionado, setSeleccionado] = useState<string | null>(null);
+  const [sinEstado, setSinEstado] = useState(false);
   // HE-05-HU04-ET05: varias lecturas pueden cruzarse (guardar la distribución avisa con EV-13 y otros eventos);
   // solo la última pinta, para que una lectura vieja no deje los widgets donde estaban.
   const lectura = useRef(0);
@@ -157,7 +163,12 @@ export function Capa({
     const leer = async () => {
       const numero = ++lectura.current;
       const r = await invocar('layer_get_initial_state', {});
-      if (!r.ok) return;
+      // EC-01 (R07): sin el estado, la primera vez se dice; los eventos de la capa vuelven a intentarlo. Con algo
+      // ya pintado se conserva lo último.
+      if (!r.ok) {
+        if (vigente && numero === lectura.current) setSinEstado(true);
+        return;
+      }
       let imagen: string | null = null;
       const recurso = r.value.wallpaper_state === 'hidden' ? null : recursoDelFondo(r.value.applied);
       if (recurso) {
@@ -169,6 +180,7 @@ export function Capa({
       if (!vigente || numero !== lectura.current) return;
       aplicarTokens(tokens);
       setPintado({ estado: r.value, imagen });
+      setSinEstado(false);
     };
     void leer();
     // EV-16: al iniciar o cerrar sesión, o si el wallpaper no se pudo mostrar, la capa vuelve a leer. EV-11: al
@@ -187,6 +199,8 @@ export function Capa({
     const dejarSeleccion = escuchar('pointer_released', (carga) => setSeleccionado(entregarSeleccion(carga)));
     // HE-06-HU01-CA09 (P29): la rueda sobre un widget desplaza su contenido.
     const dejarRueda = escucharRueda((rueda) => void desplazarConLaRueda(rueda));
+    // EV-31 (EC-04, EC-08): el día o el titular bajo el puntero.
+    const dejarPuntero = escucharPuntero((puntero) => marcarEncima(puntero));
     return () => {
       vigente = false;
       dejarEstado();
@@ -197,10 +211,17 @@ export function Capa({
       dejarAjuste();
       dejarSeleccion();
       dejarRueda();
+      dejarPuntero();
     };
-  }, [escuchar, escucharRueda, invocar]);
+  }, [escuchar, escucharPuntero, escucharRueda, invocar]);
 
   // Sin sesión la capa no pinta y se ve el fondo original de Windows (HE-02-HU01-CA05, ET07).
+  if (!pintado && sinEstado)
+    return (
+      <p role="alert" className="wg-capa-aviso" data-testid="capa-sin-estado">
+        {textos.ESCRITORIO_NO_CARGA}
+      </p>
+    );
   if (!pintado || pintado.estado.wallpaper_state === 'hidden') return null;
 
   const { colors } = pintado.estado.applied;
@@ -217,6 +238,7 @@ export function Capa({
   return (
     <main
       aria-label="Wallpaper"
+      data-testid="capa-raiz"
       style={{
         position: 'fixed',
         inset: 0,
@@ -264,6 +286,7 @@ export function Capa({
           aria-label={NOMBRE_DEL_WIDGET[w.type]}
           className="wg-widget"
           data-widget-id={w.widget_id}
+          data-testid={`capa-widget-${w.widget_id}`}
           data-interactivo={INTERACTIVOS.includes(w.type)}
           style={{
             position: 'absolute',

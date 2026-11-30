@@ -2448,3 +2448,22 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
 /* ── Instalador y web (IN, WE) ── */
 
 /* ── Errores y lecturas silenciosas (ER) ── */
+/* EV-31 (2233:8749, 2233:9358): el día o el titular con el puntero encima, que el Núcleo reenvía. */
+.wg-calendario-widget__dia.wg-encima,
+.wg-widget-noticias__titular.wg-encima {
+  outline: 1.5px solid var(--wg-seleccion, var(--wg-accion));
+  outline-offset: -1.5px;
+  background: var(--wg-superficie-baja);
+}
+.wg-capa-aviso {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  max-width: 360px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 9px;
+  background: var(--wg-superficie);
+  color: var(--wg-tinta);
+}

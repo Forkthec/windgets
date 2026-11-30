@@ -30,7 +30,7 @@ export function WidgetCalendario({ invocar, escuchar, desdeDomingo = false }: Wi
   const titulo = nombreDelMes(anio, mes);
   const dias = desdeDomingo ? [...DIAS.slice(6), ...DIAS.slice(0, 6)] : DIAS;
   return (
-    <div style={{ width: '100%', height: '100%', overflow: 'auto' }}>
+    <div style={{ width: '100%', height: '100%', overflow: 'auto' }} data-testid="widget-calendario">
       <table className="wg-calendario-widget" aria-label={titulo}>
         <caption>
           {/* HE-06-HU08-CA06: el nombre del mes abre el Calendario en vista mensual. */}
@@ -68,6 +68,9 @@ export function WidgetCalendario({ invocar, escuchar, desdeDomingo = false }: Wi
                       <button
                         type="button"
                         className="wg-calendario-widget__dia"
+                        data-testid={
+                          esHoy ? 'calendario-hoy' : `calendario-dia-${fechaIso(new Date(anio, mes, dia))}`
+                        }
                         onClick={() =>
                           abrirPantalla(invocar, 'calendar', { date: fechaIso(new Date(anio, mes, dia)) })
                         }

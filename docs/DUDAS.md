@@ -618,3 +618,8 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 
 - **L4-08 · rellenos de estado en temas propios (Q1)** · Las cuatro tablas de los temas de Windgets ya usan los valores del Figma. Para los demás, la fórmula propuesta (30 % del estado) deja el relleno «completada» del tema por defecto sin verde reconocible. Valor usado: sin cambio en la fórmula (70 % del estado). Destino: Paula.
 - **CF-05 · «Reintentar» del indicador** · No hay orden en el contrato para forzar la sincronización, y el Núcleo reintenta solo. Valor usado: el indicador sin «Reintentar». Destino: edición final.
+
+## P121 · Escritorio (decisiones delegadas)
+
+- **EV-31 · prueba en Windows** · La decisión de qué se avisa tiene prueba; la parte de Raw Input solo se compila en Windows y falta verla en un equipo real. Destino: prueba manual.
+- **EC-01 · texto de `ESCRITORIO_NO_CARGA`** · PROPUESTA: «No pudimos cargar tus widgets. Intenta de nuevo más tarde.». Destino: Paula.

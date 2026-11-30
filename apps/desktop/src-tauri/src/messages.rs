@@ -361,6 +361,8 @@ pub const FORMATO_DE_WIDGET_NO_VALIDO: &str = "Elige un formato de la lista.";
 pub const APARIENCIA_NO_VALIDA: &str = "Elige una apariencia válida.";
 /// `layout_preset.invalid` (PW-13). Texto PROPUESTA.
 pub const DISTRIBUCION_NO_VALIDA: &str = "Elige una distribución de la lista.";
+/// EC-01 (R07): la capa no pudo leer su estado la primera vez. Texto PROPUESTA.
+pub const ESCRITORIO_NO_CARGA: &str = "No pudimos cargar tus widgets. Intenta de nuevo más tarde.";
 
 // HE-04-HU05 · Agregar el widget Clima (IPC-WID-04, IPC-WID-07; INT-04).
 /// `city.not_found` (CA04).
@@ -822,6 +824,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("FORMATO_DE_WIDGET_NO_VALIDO", FORMATO_DE_WIDGET_NO_VALIDO),
     ("APARIENCIA_NO_VALIDA", APARIENCIA_NO_VALIDA),
     ("DISTRIBUCION_NO_VALIDA", DISTRIBUCION_NO_VALIDA),
+    ("ESCRITORIO_NO_CARGA", ESCRITORIO_NO_CARGA),
     ("CIUDAD_NO_ENCONTRADA", CIUDAD_NO_ENCONTRADA),
     ("CIUDAD_DUPLICADA", CIUDAD_DUPLICADA),
     ("CIUDAD_MUY_LARGA", CIUDAD_MUY_LARGA),
