@@ -1540,3 +1540,27 @@ describe('RD-83 · Personalización: ninguna acción falla en silencio', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 });
+
+describe('PW-07 · «Oscurecer» y «Desenfocar» el fondo', () => {
+  it('los pasos de la sección se guardan en el tema en edición', async () => {
+    const nucleo = await abrir();
+    const seccion = () => region('Imagen de fondo');
+    const grupo = within(seccion()).getByTestId('fondo-oscurecer');
+    expect(
+      within(grupo)
+        .getAllByRole('radio')
+        .map((b) => b.textContent),
+    ).toEqual(['0 %', '15 %', '30 %', '45 %', '60 %']);
+    await act(async () => {
+      fireEvent.click(within(grupo).getByRole('radio', { name: '30 %' }));
+    });
+    const desenfocar = within(seccion()).getByTestId('fondo-desenfocar');
+    await act(async () => {
+      fireEvent.click(within(desenfocar).getByRole('radio', { name: '4 px' }));
+    });
+    expect(llamadasA(nucleo, 'theme_draft_update')).toEqual([
+      { patch: { background_dim: 30 } },
+      { patch: { background_blur_px: 4 } },
+    ]);
+  });
+});

@@ -18,6 +18,7 @@ import { Boton } from '@/ui/Boton/Boton';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
+import { Segmentado } from '@/ui/Segmentado/Segmentado';
 import { Selector } from '@/ui/Selector/Selector';
 import { useGuardiaDeSalida, useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { AjusteDelFondo } from './AjusteDelFondo';
@@ -53,6 +54,10 @@ export function avisoDeContraste(legibilidad: Legibility): string | null {
 
 /** La miniatura de una imagen del catálogo, o nada si todavía no se descargó (INT-09). */
 const miniaturaDelCatalogo = (ruta: string | undefined) => (ruta ? urlDeArchivo(ruta) : undefined);
+
+/** PW-07: los pasos decididos de «Oscurecer» (tope 60 %) y de «Desenfocar». */
+const PASOS_DE_OSCURECER = [0, 15, 30, 45, 60].map((n) => ({ valor: String(n), texto: `${n} %` }));
+const PASOS_DE_DESENFOCAR = [0, 2, 4].map((n) => ({ valor: String(n), texto: `${n} px` }));
 
 export function Personalization() {
   const { invocar, escuchar } = useNucleo();
@@ -503,6 +508,21 @@ export function Personalization() {
                             Quitar imagen
                           </Boton>
                         </div>
+                        {/* PW-07: se guardan con el tema (IPC-THEME-05, S13). */}
+                        <Segmentado
+                          etiqueta={`Oscurecer · ${borrador.content.background_dim} %`}
+                          testId="fondo-oscurecer"
+                          opciones={PASOS_DE_OSCURECER}
+                          valor={String(borrador.content.background_dim)}
+                          alCambiar={(v) => void cambiar({ background_dim: Number(v) })}
+                        />
+                        <Segmentado
+                          etiqueta={`Desenfocar · ${borrador.content.background_blur_px} px`}
+                          testId="fondo-desenfocar"
+                          opciones={PASOS_DE_DESENFOCAR}
+                          valor={String(borrador.content.background_blur_px)}
+                          alCambiar={(v) => void cambiar({ background_blur_px: Number(v) })}
+                        />
                         {/* HE-02-HU14 (P29): el ajuste de la imagen en cada monitor, propio de este computador. */}
                         <AjusteDelFondo invocar={invocar} escuchar={escuchar} />
                         {/* RD-45 (91:1935): «JPG, JPEG o PNG · Máximo 20 MB». */}
