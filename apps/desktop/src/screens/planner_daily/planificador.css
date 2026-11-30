@@ -33,7 +33,10 @@ body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily']
   min-height: 0;
 }
 .wg-planificador__derecha {
+  display: flex;
   flex: 0 0 317px;
+  flex-direction: column;
+  gap: 14px;
 }
 @container (width < 867px) {
   .wg-planificador__columnas {
@@ -44,9 +47,16 @@ body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily']
     flex: 1 1 0;
     width: min(529px, 100%);
   }
+  /* Debajo de la lista, el panel y el mini calendario van en dos columnas. */
   .wg-planificador__derecha {
     flex: none;
-    width: min(317px, 100%);
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .wg-planificador__derecha > * {
+    flex: 0 1 317px;
+    min-width: 0;
   }
 }
 
@@ -303,4 +313,98 @@ body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='planner_daily']
     transform var(--dur-medio) var(--ease-salida),
     box-shadow var(--dur-corto) var(--ease-salida),
     outline-color var(--dur-instante) var(--ease-salida);
+}
+
+/* La lectura del día que falló (parte 8). */
+.wg-fila.wg-planificador__fallo {
+  flex: none;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.wg-planificador__fallo > p {
+  margin: 0;
+}
+
+/* PL-01b · Mini calendario (huella 204-622): 317 × 195 en (751, 272), radio 8 y borde 1 `linea`; el mes en (765, 285)
+ * y columnas de 36 desde x = 763, con filas de 19 desde y = 322. Los resaltados miden 32 × 17. */
+.wg-mini {
+  box-sizing: border-box;
+  min-height: 195px;
+  padding: 12px 11px 8px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 8px;
+  background: var(--wg-superficie);
+}
+.wg-mini__titulo {
+  margin: 0 0 15px 2px;
+  color: var(--wg-tinta);
+  font-size: calc(var(--wg-tamano-fuente) * 16 / 14);
+  font-weight: 500;
+  line-height: 22px;
+}
+.wg-mini__rejilla {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 36px));
+  grid-auto-rows: 19px;
+  color: var(--wg-tinta);
+  font-size: calc(var(--wg-tamano-fuente) * 13 / 14);
+  line-height: 19px;
+  text-align: center;
+}
+.wg-mini__dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 19px;
+  padding: 1px 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.wg-mini__numero {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32px;
+  height: 17px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  line-height: 15px;
+  transition:
+    background-color var(--dur-corto) var(--ease-salida),
+    border-color var(--dur-corto) var(--ease-salida),
+    outline-color var(--dur-instante) var(--ease-salida);
+  outline: var(--wg-trazo-foco) solid transparent;
+}
+.wg-mini__dia:hover .wg-mini__numero {
+  border-color: var(--wg-linea);
+}
+.wg-mini__dia--completada .wg-mini__numero,
+.wg-mini__dia--completada:hover .wg-mini__numero {
+  border-color: var(--wg-estado-completada);
+  background: var(--wg-relleno-completada);
+}
+.wg-mini__dia--vencida .wg-mini__numero,
+.wg-mini__dia--vencida:hover .wg-mini__numero {
+  border-color: var(--wg-estado-vencida);
+  background: var(--wg-relleno-vencida);
+}
+.wg-mini__dia--pendiente .wg-mini__numero,
+.wg-mini__dia--pendiente:hover .wg-mini__numero {
+  border-color: var(--wg-estado-pendiente);
+  background: var(--wg-relleno-pendiente);
+}
+/* Hoy conserva su resalte con la letra en negrita; el día elegido lleva el trazo `seleccion` de 1,5. */
+.wg-mini__dia--hoy .wg-mini__numero {
+  font-weight: 700;
+}
+.wg-mini__dia[aria-pressed='true'] .wg-mini__numero {
+  border: 1.5px solid var(--wg-seleccion, var(--wg-accion));
+}
+.wg-mini__dia:focus-visible {
+  outline: none;
+}
+.wg-mini__dia:focus-visible .wg-mini__numero {
+  outline-color: var(--wg-trazo-foco-color);
 }
