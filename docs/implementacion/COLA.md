@@ -109,7 +109,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | AN-01 | Hook `useSalidaAnimada`, ventanas y menús | M | `ANIMACIONES.md` A-01..A-04, regla 13 | `ui/movimiento/useSalidaAnimada.ts` (nuevo) | TK-06 | V-04 | F6-04a; pruebas ajustadas de VentanaEmergente, MenuDeAcciones, Confirmacion |
 | [x] | AN-02 | Avisos: entra, sale, pausa | M | A-05..A-07 | `ui/MensajeResultado` | AN-01, C3-04 | V-04 | F6-04a; MensajeResultado |
 | [x] | AN-03 | Hover, foco y pulsado de controles | M | A-05b, A-05c, A-23, A-25..A-29 | `tokens.css`, `marco.css`, `kanban.css` | TK-06 | — | F6-04a |
-| [ ] | AN-04 | Pantallas, panel de Windi, barra lateral | M | A-08..A-12 | `ventana_principal/` | AN-01 | V-06 | F6-04a; geometría |
+| [x] | AN-04 | Pantallas, panel de Windi, barra lateral | M | A-08..A-12 | `ventana_principal/` | AN-01 | V-06 | F6-04a; geometría |
 | [x] | AN-05 | Arrastre y asentamiento (widgets y tarjetas) | M | A-13..A-19 | `edicion/`, `screens/kanban/` | TK-06 | V-05 (`card_move`) | F6-04a |
 | [x] | AN-06 | Carga, esqueleto y estado vacío | S | A-31..A-33, A-36 | `screens/reports/Seccion.tsx`, `ui/EstadoVacio` | TK-06 | — | F6-04a |
 | [x] | AN-07 | Calendario y Windi | S | A-20..A-22, A-24, A-37 | calendario, `Windi.tsx` | TK-06 | — | F6-04a |
@@ -197,7 +197,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | WI-09 | Propuesta descartada y variantes sin conexión | S | WI-09 (`:378`) | `Propuesta.tsx`, `Windi.tsx:157` | WI-05 | — | Prueba por CA |
 | [x] | WI-10r | Celebración y comillas «»: Rust; ruta R21 | M | WI-10 (`:405`; `messages.rs:428`; `pruebas.rs:437`, `:2576`, `:2588`); `ERRORES_Y_PRUEBAS.md` R21 (`manejador.rs:77`, `:297`, `:458`, `:495`; `servicio_de_windi.rs:211`) | `messages.rs`, `servicio_de_windi/` | WI-04, SEED-01 | — | `cargo test`: sin emoji, comillas «»; los fallos devuelven `WINDI_ERROR_INTERNO` (G1a) |
 | [x] | WI-10 | Catálogo de respuestas: `messages.es.json` | S | WI-10 (`:428`, `:459`, `:462`); S19 (`MENSAJE_MUY_LARGO` gana, G1e queda como alias) | `messages.es.json` | WI-10r | V-02 | Vitest |
-| [ ] | WI-11 | Nombre emergente de Windi | S | WI-11 (`:460`, `:478`) | `Windi.tsx` | WI-10 | — | Cerrar y Enviar reciben el nombre emergente |
+| [x] | WI-11 | Nombre emergente de Windi | S | WI-11 (`:460`, `:478`) | `Windi.tsx` | WI-10 | — | Cerrar y Enviar reciben el nombre emergente |
 
 ### 3.7 L8 Cuenta
 
