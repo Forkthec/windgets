@@ -262,7 +262,7 @@ Rutas de `ERRORES_Y_PRUEBAS.md:144-196`. **Cada ruta R está en una sola pieza**
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | ER-04 | Rutas R22, R23, R24 (segundo plano) y lecturas silenciosas | S | `ERRORES_Y_PRUEBAS.md` R22-R24 (`puente_ipc.rs:416`, `:461`, `:1434`, `:1489`, `:1560`); `DECISIONES.md` V-01 | `puente_ipc.rs` | SEED-01 | V-01 | Decisión de V-01 escrita; prueba |
+| [x] | ER-04 | Rutas R22, R23, R24 (segundo plano) y lecturas silenciosas | S | `ERRORES_Y_PRUEBAS.md` R22-R24 (`puente_ipc.rs:416`, `:461`, `:1434`, `:1489`, `:1560`); `DECISIONES.md` V-01 | `puente_ipc.rs` | SEED-01 | V-01 | Decisión de V-01 escrita; prueba |
 | [x] | ER-05 | Pendientes con destino de los documentos | S | `contratos.md:312` (errata); RD-106 en `docs/DUDAS.md` y `rediseno.md:206` (lo cubre PW-06c); título 51→50 de `rediseno_flujos_ids_prototipos.md:8`; aliases en `CONSISTENCIA.md` §6 (S19); `PROMPT_CONTINUAR.md:43` (`TRAZABILIDAD.md` §5) | esos documentos | PW-06c | — | Revisión de texto; sin código |
 
 ### 3.11 Fases 8 y 9 (no son de la cola; se cuentan en la capacidad)
