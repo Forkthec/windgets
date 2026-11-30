@@ -359,6 +359,8 @@ pub const TAMANO_DE_WIDGET_NO_VALIDO: &str = "Elige un tamaño de texto de la li
 pub const FORMATO_DE_WIDGET_NO_VALIDO: &str = "Elige un formato de la lista.";
 /// `widget_appearance.invalid` (PW-12). Texto PROPUESTA.
 pub const APARIENCIA_NO_VALIDA: &str = "Elige una apariencia válida.";
+/// `layout_preset.invalid` (PW-13). Texto PROPUESTA.
+pub const DISTRIBUCION_NO_VALIDA: &str = "Elige una distribución de la lista.";
 
 // HE-04-HU05 · Agregar el widget Clima (IPC-WID-04, IPC-WID-07; INT-04).
 /// `city.not_found` (CA04).
@@ -819,6 +821,7 @@ pub const TEXTOS: &[(&str, &str)] = &[
     ("TAMANO_DE_WIDGET_NO_VALIDO", TAMANO_DE_WIDGET_NO_VALIDO),
     ("FORMATO_DE_WIDGET_NO_VALIDO", FORMATO_DE_WIDGET_NO_VALIDO),
     ("APARIENCIA_NO_VALIDA", APARIENCIA_NO_VALIDA),
+    ("DISTRIBUCION_NO_VALIDA", DISTRIBUCION_NO_VALIDA),
     ("CIUDAD_NO_ENCONTRADA", CIUDAD_NO_ENCONTRADA),
     ("CIUDAD_DUPLICADA", CIUDAD_DUPLICADA),
     ("CIUDAD_MUY_LARGA", CIUDAD_MUY_LARGA),

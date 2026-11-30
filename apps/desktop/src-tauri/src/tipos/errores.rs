@@ -140,6 +140,9 @@ pub enum ErrorCode {
     WidgetFormatInvalid,
     #[serde(rename = "widget_appearance.invalid")]
     WidgetAppearanceInvalid,
+    /// PW-13: una distribución que no está en la lista.
+    #[serde(rename = "layout_preset.invalid")]
+    LayoutPresetInvalid,
     /// RD-87 (P43): el catálogo desactivó la paleta elegida.
     #[serde(rename = "palette.not_found")]
     PaletteNotFound,

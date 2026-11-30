@@ -359,6 +359,7 @@ const respuestas: Respuestas = {
     AJUSTES_SIMULADOS.set(widget_id, despues);
     return { ok: true, value: despues };
   },
+  layout_preset_apply: () => ({ ok: true, value: null }),
   theme_draft_select: ({ theme_id }) =>
     theme_id === TEMA_ELIMINADO ? conTemaSimulado(theme_id) : { ok: true, value: TEMA_SIMULADO },
   connectivity_get: () => ({ ok: true, value: { online: true } }),

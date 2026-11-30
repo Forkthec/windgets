@@ -13,6 +13,13 @@ pub struct LayoutEditOpenResult {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export, export_to = "index.ts")]
+pub struct LayoutPresetApplyParams {
+    /// `original`, `reloj-derecha` o `kanban-centrado`.
+    pub preset: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
 pub struct LayoutEditMoveParams {
     pub widget_id: Uuid,
     pub x: i64,
