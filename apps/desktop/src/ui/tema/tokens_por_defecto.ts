@@ -37,11 +37,13 @@ export interface TemaDeWindgets {
   /** Los tres colores de la plantilla y de la paleta del mismo nombre (0007, 0008). */
   colores: { primary: string; secondary: string; text: string };
   tokens: Record<NombreFijo, string>;
+  /** TK-02: Rosa y Enfoque fijan también los colores de estado; claro y oscuro los derivan (coinciden con la tabla). */
+  estados?: Record<`estado_${'vencida' | 'pendiente' | 'completada'}`, string>;
   /** TK-05, Q1: los rellenos de estado son los de la tabla 1 de TEMAS_Y_TOKENS.md, sin fórmula. */
   rellenos: Record<`relleno_${'vencida' | 'pendiente' | 'completada'}`, string>;
 }
 
-export const TEMAS_DE_WINDGETS: Record<'claro' | 'oscuro', TemaDeWindgets> = {
+export const TEMAS_DE_WINDGETS: Record<'claro' | 'oscuro' | 'rosa' | 'enfoque', TemaDeWindgets> = {
   claro: {
     colores: { primary: '#F5F0FF', secondary: '#B6A560', text: '#17131D' },
     tokens: {
@@ -107,6 +109,73 @@ export const TEMAS_DE_WINDGETS: Record<'claro' | 'oscuro', TemaDeWindgets> = {
       informacion: '#00D9E2',
     },
     rellenos: { relleno_vencida: '#5F2930', relleno_pendiente: '#5F4E30', relleno_completada: '#2A5B42' },
+  },
+  // TK-02 (TEMAS_Y_TOKENS.md §8.1.1): se reconocen por sus tres colores; el catálogo de la nube no cambia.
+  rosa: {
+    colores: { primary: '#F2B3CB', secondary: '#6B3550', text: '#3A1528' },
+    tokens: {
+      principal: '#F2B3CB',
+      secundario: '#6B3550',
+      marco: '#F2B3CB',
+      sobre_marco: '#3A1528',
+      superficie: '#FBEFF3',
+      superficie_alta: '#FBEFF3',
+      superficie_baja: '#F2B3CB',
+      linea: '#F2B3CB',
+      tinta: '#3A1528',
+      texto: '#6B3550',
+      accion: '#F2B3CB',
+      sobre_accion: '#3A1528',
+      borde: '#B04F7D',
+      sombra: '3px 5px 0 #B04F7D',
+      error: '#B3261E',
+      seleccion: '#F2B3CB',
+      velo: '#3A152866',
+      borde_campo: '#B04F7D',
+      burbuja_propia: '#FADCE7',
+      fondo: '#FBEFF3',
+      detalle: '#6B3550',
+      sobre_detalle: '#FFFFFF',
+      principal_legible: '#905F75',
+      sobre_seleccion: '#3A1528',
+      perilla: '#FFFFFF',
+      informacion: '#F2B3CB',
+    },
+    estados: { estado_vencida: '#D93226', estado_pendiente: '#A9861E', estado_completada: '#1CA048' },
+    rellenos: { relleno_vencida: '#F1B6B6', relleno_pendiente: '#E2D0B3', relleno_completada: '#B8D7C0' },
+  },
+  enfoque: {
+    colores: { primary: '#D1202F', secondary: '#C9C4BE', text: '#FFFFFF' },
+    tokens: {
+      principal: '#D1202F',
+      secundario: '#C9C4BE',
+      marco: '#D1202F',
+      sobre_marco: '#FFFFFF',
+      superficie: '#1E1D22',
+      superficie_alta: '#1E1D22',
+      superficie_baja: '#2B2A30',
+      linea: '#6E2A2E',
+      tinta: '#FFFFFF',
+      texto: '#C9C4BE',
+      accion: '#D1202F',
+      sobre_accion: '#FFFFFF',
+      borde: '#E0565B',
+      sombra: '3px 5px 0 #E0565B',
+      error: '#FF8A80',
+      seleccion: '#D1202F',
+      velo: '#0000008C',
+      borde_campo: '#E0565B',
+      burbuja_propia: '#4A1B22',
+      fondo: '#1E1D22',
+      detalle: '#C9C4BE',
+      sobre_detalle: '#141316',
+      principal_legible: '#E16E78',
+      sobre_seleccion: '#FFFFFF',
+      perilla: '#FFFFFF',
+      informacion: '#D1202F',
+    },
+    estados: { estado_vencida: '#D93226', estado_pendiente: '#D9AC26', estado_completada: '#26D962' },
+    rellenos: { relleno_vencida: '#562323', relleno_pendiente: '#564823', relleno_completada: '#205535' },
   },
 };
 

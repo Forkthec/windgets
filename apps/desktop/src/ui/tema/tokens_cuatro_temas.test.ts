@@ -41,7 +41,6 @@ const normalizar = (v: string) => (v.match(/#[0-9a-fA-F]{6,8}\b/)?.[0] ?? v).toL
 
 /** Los tokens que el código pinta en cada tema (vacío = el código no define ese tema). */
 function tokensDelCodigo(tema: Tema): Record<string, string> {
-  if (tema !== 'claro' && tema !== 'oscuro') return {};
   const t = tokensDeLosColores({ ...TEMAS_DE_WINDGETS[tema].colores, fuente: '', tamano: '' });
   return Object.fromEntries(
     Object.entries(t)
@@ -198,74 +197,8 @@ function diferencias(): string[] {
   return salida;
 }
 
-// Lo que falta en el código el 27-nov-2026 (TEMAS_Y_TOKENS.md §8.1 y §8.3). TK-01 y TK-05 ya cerraron las suyas; queda TK-02.
-const PENDIENTES: string[] = [
-  // TK-02: los temas Rosa y Enfoque, 32 colores cada uno (§8.1.1).
-  'rosa.principal: falta',
-  'rosa.secundario: falta',
-  'rosa.marco: falta',
-  'rosa.sobre_marco: falta',
-  'rosa.superficie: falta',
-  'rosa.superficie_alta: falta',
-  'rosa.superficie_baja: falta',
-  'rosa.linea: falta',
-  'rosa.tinta: falta',
-  'rosa.texto: falta',
-  'rosa.accion: falta',
-  'rosa.sobre_accion: falta',
-  'rosa.borde: falta',
-  'rosa.sombra: falta',
-  'rosa.error: falta',
-  'rosa.borde_campo: falta',
-  'rosa.burbuja_propia: falta',
-  'rosa.fondo: falta',
-  'rosa.detalle: falta',
-  'rosa.sobre_detalle: falta',
-  'rosa.principal_legible: falta',
-  'rosa.sobre_seleccion: falta',
-  'rosa.perilla: falta',
-  'rosa.informacion: falta',
-  'rosa.seleccion: falta',
-  'rosa.estado_vencida: falta',
-  'rosa.relleno_vencida: falta',
-  'rosa.estado_pendiente: falta',
-  'rosa.relleno_pendiente: falta',
-  'rosa.estado_completada: falta',
-  'rosa.relleno_completada: falta',
-  'rosa.velo: falta',
-  'enfoque.principal: falta',
-  'enfoque.secundario: falta',
-  'enfoque.marco: falta',
-  'enfoque.sobre_marco: falta',
-  'enfoque.superficie: falta',
-  'enfoque.superficie_alta: falta',
-  'enfoque.superficie_baja: falta',
-  'enfoque.linea: falta',
-  'enfoque.tinta: falta',
-  'enfoque.texto: falta',
-  'enfoque.accion: falta',
-  'enfoque.sobre_accion: falta',
-  'enfoque.borde: falta',
-  'enfoque.sombra: falta',
-  'enfoque.error: falta',
-  'enfoque.borde_campo: falta',
-  'enfoque.burbuja_propia: falta',
-  'enfoque.fondo: falta',
-  'enfoque.detalle: falta',
-  'enfoque.sobre_detalle: falta',
-  'enfoque.principal_legible: falta',
-  'enfoque.sobre_seleccion: falta',
-  'enfoque.perilla: falta',
-  'enfoque.informacion: falta',
-  'enfoque.seleccion: falta',
-  'enfoque.estado_vencida: falta',
-  'enfoque.relleno_vencida: falta',
-  'enfoque.estado_pendiente: falta',
-  'enfoque.relleno_pendiente: falta',
-  'enfoque.estado_completada: falta',
-  'enfoque.relleno_completada: falta',
-  'enfoque.velo: falta',
-];
+// TK-01, TK-02 y TK-05 cerraron todo lo que faltaba el 27-nov-2026 (TEMAS_Y_TOKENS.md §8.1 y §8.3): TK-01v.
+const PENDIENTES: string[] = [];
 
 describe('F6-01a · los cuatro temas del código frente a TEMAS_Y_TOKENS.md', () => {
   it('la tabla 1 trae las 32 variables de color en los cuatro temas', () => {

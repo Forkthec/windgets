@@ -121,14 +121,20 @@ export function derivarTokens({ primary: P, secondary: S, text: X, fuente, taman
 }
 
 /**
- * Los tokens con los que se pinta un tema: la tabla fija si es «Windgets claro» u «oscuro» (docs/rediseno.md RD-94)
- * y, en cualquier otro, los derivados. Los `estado_*` no están en la tabla: salen con la misma fórmula sobre la
- * superficie fija. Los `relleno_*` sí (TK-05, Q1).
+ * Los tokens con los que se pinta un tema: la tabla fija si es «Windgets claro», «oscuro», «Rosa pastel» o «Enfoque»
+ * (docs/rediseno.md RD-94, TK-02) y, en cualquier otro, los derivados. En claro y oscuro los `estado_*` salen con
+ * la misma fórmula sobre la superficie fija; Rosa y Enfoque los fijan. Los `relleno_*` van en la tabla (TK-05, Q1).
  */
 export function tokensDeLosColores(tema: TemaParaTokens): Tokens {
   const derivados = derivarTokens(tema);
   const fijo = temaDeWindgets(tema);
   return fijo
-    ? { ...derivados, ...fijo.tokens, ...estadosSobre(fijo.tokens.superficie), ...fijo.rellenos }
+    ? {
+        ...derivados,
+        ...fijo.tokens,
+        ...estadosSobre(fijo.tokens.superficie),
+        ...fijo.estados,
+        ...fijo.rellenos,
+      }
     : derivados;
 }
