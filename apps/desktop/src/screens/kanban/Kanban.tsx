@@ -1,3 +1,4 @@
+import { IconoListo } from '@/ui/Iconos/Iconos';
 import {
   DndContext,
   DragOverlay,
@@ -273,7 +274,7 @@ function ContenidoDeTarjeta({ tarjeta }: { tarjeta: Card }) {
         {tarjeta.priority && <span className="wg-chip">{NOMBRE_DE_PRIORIDAD[tarjeta.priority]}</span>}
         {tarjeta.is_completed && expandida && (
           <span className="wg-estado wg-estado--completada">
-            <span aria-hidden="true">✓</span>
+            <IconoListo />
             Completada
           </span>
         )}

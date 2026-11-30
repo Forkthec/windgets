@@ -23,6 +23,6 @@ describe('RD-73 · Colores de estado de una tarjeta (D-03)', () => {
     render(<IndicadorDeEstado tarjeta={tarjeta('2026-11-20', { is_overdue: true })} />);
     const vencida = screen.getByText('Vencida');
     expect(vencida.classList.contains('wg-estado--vencida')).toBe(true);
-    expect(vencida.textContent).toContain('⚠');
+    expect(vencida.querySelector('svg')).toBeTruthy();
   });
 });

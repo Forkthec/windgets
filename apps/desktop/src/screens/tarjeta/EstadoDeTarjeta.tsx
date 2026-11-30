@@ -1,9 +1,10 @@
+import { IconoAlerta, IconoReloj } from '@/ui/Iconos/Iconos';
 import type { Card } from '@/types';
 import { fechaIso, hoy } from './fechas';
 
 // Colores de estado de una tarjeta (docs/rediseno_final_prototipos.md §3.4; rediseno_final_backend.md §4.6, D-03;
 // docs/rediseno.md RD-73). Vencida (no completada y fecha límite pasada: `is_overdue` del Núcleo) siempre en rojo
-// con ⚠ y «Vencida»; próxima a vencer (no completada, fecha límite hoy o mañana) en amarillo con el reloj y «Vence
+// con el ícono de alerta y «Vencida»; próxima a vencer (no completada, fecha límite hoy o mañana) en amarillo con el reloj y «Vence
 // hoy» o «Vence mañana». El significado nunca depende solo del color (R-12): ícono y texto.
 
 export type EstadoDeTarjeta = 'vencida' | 'proxima' | null;
@@ -30,7 +31,7 @@ export function IndicadorDeEstado({
   if (estado === 'vencida')
     return (
       <span className="wg-estado wg-estado--vencida">
-        <span aria-hidden="true">⚠</span>
+        <IconoAlerta />
         Vencida
       </span>
     );
@@ -38,7 +39,7 @@ export function IndicadorDeEstado({
   // «Vence mañana».
   return (
     <span className="wg-estado wg-estado--proxima">
-      <span aria-hidden="true">🕒</span>
+      <IconoReloj />
       {tarjeta.due_date === fechaIso(hoy()) ? 'Vence hoy' : 'Vence mañana'}
     </span>
   );

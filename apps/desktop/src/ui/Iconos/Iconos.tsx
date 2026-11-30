@@ -172,6 +172,58 @@ export function IconoPaleta(props: IconoProps) {
   );
 }
 
+/** Marca de «listo». */
+export function IconoListo(props: IconoProps) {
+  return <IconoDeTrazo trazo="M3.6 9.5L7.2 13.1L14.4 5.4" {...props} />;
+}
+
+/** Información. */
+export function IconoInfo(props: IconoProps) {
+  return (
+    <IconoDeTrazo trazo="M9 1.8a7.2 7.2 0 1 0 0 14.4a7.2 7.2 0 1 0 0-14.4M9 8.2V12.6M9 5.4h.01" {...props} />
+  );
+}
+
+/** Error: no se pudo. */
+export function IconoProhibido(props: IconoProps) {
+  return <IconoDeTrazo trazo="M9 1.8a7.2 7.2 0 1 0 0 14.4a7.2 7.2 0 1 0 0-14.4M5.4 9H12.6" {...props} />;
+}
+
+/** Los tres puntos del botón de acciones. */
+export function IconoOpcionesVerticales(props: IconoProps) {
+  return <IconoDeTrazo trazo="M9 3.6h.01M9 9h.01M9 14.4h.01" {...props} />;
+}
+
+/** Reproducir. */
+export function IconoReproducir(props: IconoProps) {
+  return <IconoDeTrazo trazo="M5.4 3.6L14.4 9L5.4 14.4Z" {...props} />;
+}
+
+/** Pausar. */
+export function IconoPausa(props: IconoProps) {
+  return <IconoDeTrazo trazo="M6.3 3.6V14.4M11.7 3.6V14.4" {...props} />;
+}
+
+/** Pista anterior. */
+export function IconoAnterior(props: IconoProps) {
+  return <IconoDeTrazo trazo="M13.5 3.6L6.3 9L13.5 14.4ZM4.5 3.6V14.4" {...props} />;
+}
+
+/** Pista siguiente. */
+export function IconoSiguiente(props: IconoProps) {
+  return <IconoDeTrazo trazo="M4.5 3.6L11.7 9L4.5 14.4ZM13.5 3.6V14.4" {...props} />;
+}
+
+/** Música. */
+export function IconoNota(props: IconoProps) {
+  return (
+    <IconoDeTrazo
+      trazo="M6.75 13.5V3.6L14.4 2.25V12.15M6.75 13.5a2.25 1.8 0 1 1-4.5 0a2.25 1.8 0 1 1 4.5 0M14.4 12.15a2.25 1.8 0 1 1-4.5 0a2.25 1.8 0 1 1 4.5 0"
+      {...props}
+    />
+  );
+}
+
 /** El engranaje de «Configurar». */
 export function IconoEngranaje(props: IconoProps) {
   return (

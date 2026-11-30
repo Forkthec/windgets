@@ -63,7 +63,7 @@ describe('HE-03-HU01 · Temas', () => {
         within(li)
           .getAllByRole('button')
           .map((b) => b.textContent),
-      ).toEqual(['Aplicar', '⋮']);
+      ).toEqual(['Aplicar', '']);
       fireEvent.click(within(li).getByRole('button', { name: `Acciones de ${nombre}` }));
       const menu = screen.getByRole('menu', { name: `Acciones de ${nombre}` });
       expect(

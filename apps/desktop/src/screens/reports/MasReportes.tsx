@@ -1,3 +1,4 @@
+import { IconoListo } from '@/ui/Iconos/Iconos';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Cell, Pie, PieChart } from 'recharts';
 import type { ComplianceReport, MoreReport, ResolvedRange, StatusBreakdown } from '@/types';
@@ -125,11 +126,7 @@ export function MasReportes({ rango, etiquetas, calculo, estados, cumplimiento }
       <ul className="wg-mas__cifras" data-testid="reportes-mas-cifras" aria-label="Cifras del periodo">
         <Cifra nombre="Vencidas" valor={cifra(estados?.overdue)} icono={<IconoAlerta />} />
         <Cifra nombre="Pendientes" valor={cifra(estados?.pending)} icono={<IconoReloj />} />
-        <Cifra
-          nombre="Completadas"
-          valor={cifra(estados?.completed)}
-          icono={<span aria-hidden="true">✓</span>}
-        />
+        <Cifra nombre="Completadas" valor={cifra(estados?.completed)} icono={<IconoListo />} />
         <Cifra
           nombre="A tiempo"
           valor={cumplimiento ? `${cumplimiento.on_time} de ${cumplimiento.total}` : '–'}

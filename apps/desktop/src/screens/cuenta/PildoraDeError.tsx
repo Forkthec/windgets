@@ -1,3 +1,4 @@
+import { IconoProhibido } from '@/ui/Iconos/Iconos';
 import { type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ATRIBUTO_SIN_INERTE } from '@/ui/MensajeResultado/MensajeResultado';
@@ -15,7 +16,7 @@ export function PildoraDeError({ children, alCerrar }: PildoraDeErrorProps) {
     <div className="wg-resultados" {...{ [ATRIBUTO_SIN_INERTE]: '' }}>
       <div className="wg-resultado wg-resultado--error wg-fila" data-testid="login-pildora">
         <span className="wg-resultado__icono" aria-hidden="true" data-testid="login-pildora-icono">
-          ⛔
+          <IconoProhibido />
         </span>
         <span className="wg-resultado__texto" role="alert" data-testid="login-pildora-texto">
           {children}

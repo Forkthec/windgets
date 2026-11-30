@@ -47,7 +47,8 @@ for (const tamano of TAMANOS)
       cerca(c.x, 200 + (ancho + 12) * i, `x de ${nombre}`);
       cerca(c.y, 104, `y de ${nombre}`);
       cerca(c.width, ancho, `ancho de ${nombre}`);
-      cerca(c.y + c.height, tamano.height - 24, `borde inferior de ${nombre}`);
+      // P132: la columna mide lo que sus tarjetas, sin pasar del alto del tablero.
+      expect(c.y + c.height).toBeLessThanOrEqual(tamano.height - 22);
     }
     const tarjetas = page.getByRole('region', { name: 'Por hacer' }).getByRole('listitem');
     for (const [k, tarjeta] of (await tarjetas.all()).entries()) {

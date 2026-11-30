@@ -1,3 +1,4 @@
+import { conBarras } from '@/screens/tarjeta/fechas';
 import { TARJETA_DESCRIPCION_MAX, TARJETA_ETIQUETAS_MAX, TARJETA_TITULO_MAX } from '@/reglas/limites';
 import { useCallback, useEffect, useId, useMemo, useState, type CSSProperties, type FormEvent } from 'react';
 import { useEnvioUnico } from '@/reglas/envio';
@@ -366,7 +367,7 @@ export function FormularioTarjeta({
             etiqueta="Fecha límite"
             placeholder="DD/MM/AAAA"
             valor={valores.due_date}
-            alCambiar={cambiar('due_date')}
+            alCambiar={(v) => cambiar('due_date')(conBarras(v, valores.due_date))}
             mensaje={campos.mensajes.due_date}
           />
           {/* HE-07-HU01-ET04, ET27: el calendario escribe la fecha elegida en DD/MM/AAAA. RD-75 (§3.6-1): los días
@@ -481,7 +482,7 @@ export function FormularioTarjeta({
               etiqueta="Fecha del bloque"
               placeholder="DD/MM/AAAA"
               valor={valores.block_date}
-              alCambiar={cambiar('block_date')}
+              alCambiar={(v) => cambiar('block_date')(conBarras(v, valores.block_date))}
               mensaje={campos.mensajes.block_date}
             />
             <SelectorFecha

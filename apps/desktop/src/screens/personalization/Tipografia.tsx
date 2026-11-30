@@ -1,3 +1,4 @@
+import { IconoListo } from '@/ui/Iconos/Iconos';
 import type { ReactNode } from 'react';
 import type { CatalogItem, FontSize, ThemeContentFont } from '@/types';
 import { familia } from '@/ui/tema/temaAplicado';
@@ -45,7 +46,7 @@ export function Tipografia({
                 style={{ fontFamily: familia(f.name) }}
                 onClick={() => alElegirFuente(f.id)}
               >
-                {f.id === tipografia.id && <span aria-hidden="true">✓ </span>}
+                {f.id === tipografia.id && <IconoListo />}
                 {f.name}
               </button>
             </li>

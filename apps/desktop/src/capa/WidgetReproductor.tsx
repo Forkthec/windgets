@@ -1,3 +1,4 @@
+import { IconoAnterior, IconoNota, IconoPausa, IconoReproducir, IconoSiguiente } from '@/ui/Iconos/Iconos';
 import { useEffect, useState } from 'react';
 import type { Escuchar } from '@/ipc/eventos';
 import type { Invoke, MediaSession } from '@/types';
@@ -56,7 +57,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
             <img src={sesion.thumbnail_url} alt="" width={64} height={64} />
           ) : (
             <span role="img" aria-label="Música" className="wg-widget-reproductor__icono">
-              ♪
+              <IconoNota />
             </span>
           )}
           <div>
@@ -77,7 +78,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
           disabled={!hay || !sesion?.can_previous}
           onClick={() => void controlar('media_skip_previous')}
         >
-          ⏮
+          <IconoAnterior />
         </button>
         <button
           type="button"
@@ -86,7 +87,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
           disabled={!hay || !sesion?.can_play_pause}
           onClick={() => void controlar('media_toggle_play_pause')}
         >
-          {sesion?.status === 'playing' ? '⏸' : '▶'}
+          {sesion?.status === 'playing' ? <IconoPausa /> : <IconoReproducir />}
         </button>
         <button
           type="button"
@@ -95,7 +96,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
           disabled={!hay || !sesion?.can_next}
           onClick={() => void controlar('media_skip_next')}
         >
-          ⏭
+          <IconoSiguiente />
         </button>
       </div>
     </div>
