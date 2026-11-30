@@ -674,3 +674,193 @@ body[data-sesion] .wg-wallpaper__filas .wg-wallpaper__opciones--fondo .wg-boton:
   outline: 2px solid var(--wgm-seleccion-texto);
   outline-offset: 3px;
 }
+
+/* RD-203 (203:6520, 203:10565, 203:10640): el panel del paso 3. Cabeza con el título a 12 px del borde; filas
+ * de 36 px con borde de 1,5 y radio 8; las paletas en dos columnas de 8 px de separación. */
+.wg-panel-colores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.wg-panel-colores__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wg-panel-colores__cabeza h2.wg-wallpaper__encabezado-seccion {
+  padding: 8px 0;
+}
+.wg-panel-colores__atras {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wg-tinta);
+  cursor: pointer;
+}
+.wg-panel-colores__atras:hover {
+  background: var(--wg-superficie-baja);
+}
+.wg-panel-colores > h2.wg-wallpaper__encabezado-seccion {
+  padding: 8px 0;
+}
+.wg-panel-colores .wg-lista.wg-paletas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-panel-colores .wg-lista.wg-paletas > li > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--wg-superficie-baja);
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wg-panel-colores .wg-lista.wg-paletas > li > button[aria-pressed='true'] {
+  background: var(--wgm-seleccion-fondo);
+}
+/* El Figma muestra solo el nombre; los tres colores de la paleta están en la leyenda al elegirla. */
+.wg-panel-colores .wg-paletas__muestras {
+  display: none;
+}
+.wg-panel-colores__enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wg-panel-colores__valor {
+  color: var(--wg-texto);
+  font-size: 12px;
+}
+.wg-panel-colores__leyenda {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 5px;
+  list-style: none;
+  font-size: 13px;
+}
+.wg-panel-colores__leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wg-panel-colores__leyenda .wg-muestra-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.wg-panel-colores__restablecer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+body[data-sesion] .wg-panel-colores__restablecer .wg-boton:not(.wg-boton--principal) {
+  width: auto;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+.wg-panel-colores__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-panel-colores__fila {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.wg-panel-colores__fila[aria-pressed='true'] {
+  border-color: var(--wg-detalle, var(--wg-accion));
+  outline: 1px solid var(--wg-detalle, var(--wg-accion));
+}
+.wg-panel-colores__tamanos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.wg-panel-colores__tamano {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wg-panel-colores__tamano[aria-pressed='true'] {
+  border-color: var(--wg-detalle, var(--wg-accion));
+  outline: 1px solid var(--wg-detalle, var(--wg-accion));
+}
+.wg-panel-colores__editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wg-panel-colores__editor .wg-campo__etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wg-panel-colores button:focus-visible {
+  outline: 2px solid var(--wg-tinta);
+  outline-offset: 2px;
+}

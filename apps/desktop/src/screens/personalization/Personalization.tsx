@@ -25,14 +25,13 @@ import { Selector } from '@/ui/Selector/Selector';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useGuardiaDeSalida, useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { AjusteDelFondo } from './AjusteDelFondo';
-import { Colores, type CampoDeColor } from './Colores';
+import { type CampoDeColor } from './Colores';
+import { PanelDeColores } from './PanelDeColores';
 import { GuardarComoTema } from './GuardarComoTema';
 import { NOMBRES, PasosDePersonalizacion, SECCIONES_DEL_PASO, type Paso } from './Pasos';
-import { Paletas } from './Paletas';
 import { VistaPrevia } from './VistaPrevia';
 import { AHI_HAY_OTRO_WIDGET, AYUDA_PARA_MOVER } from './textosDeLaVista';
 import { familia, PIXELES_DEL_TAMANO } from '@/ui/tema/temaAplicado';
-import { Tipografia } from './Tipografia';
 import { Themes } from '../themes/Themes';
 import { GUARDA_O_CANCELA_ANTES, type TemaDeWindgets } from '../themes/temasWindgets';
 import { Widgets } from '../widgets/Widgets';
@@ -532,7 +531,33 @@ export function Personalization() {
                   <Widgets incrustado />
                 </div>
               )}
-              {SECCIONES_DEL_PASO[paso].map((nombre) => (
+              {paso === 3 && (
+                // RD-203 (203:6520): un solo panel que entra y vuelve; antes eran tres secciones abiertas.
+                <PanelDeColores
+                  paletas={paletas}
+                  paletaActual={borrador.content.palette_id}
+                  alElegirPaleta={(id) => void elegirPaleta(id)}
+                  mensajeDePaleta={mensajeDePaleta || undefined}
+                  colores={borrador.content.colors}
+                  mensajesDeColor={{
+                    primary: mensajesDeColor.primary?.message,
+                    secondary: mensajesDeColor.secondary?.message,
+                    text: mensajesDeColor.text?.message,
+                  }}
+                  alCambiarColor={(campo, valor) => void cambiarColor(campo, valor)}
+                  fuentes={fuentes}
+                  tipografia={borrador.content.font}
+                  alElegirFuente={(id) => void cambiar({ font_id: id })}
+                  alElegirTamano={(tamano) => void cambiar({ font_size: tamano })}
+                  restablecerColores={
+                    <Boton onClick={() => void restablecer('colors')}>Restablecer colores</Boton>
+                  }
+                  restablecerTipografia={
+                    <Boton onClick={() => void restablecer('typography')}>Restablecer tipografía</Boton>
+                  }
+                />
+              )}
+              {(paso === 3 ? [] : SECCIONES_DEL_PASO[paso]).map((nombre) => (
                 <section key={nombre} aria-label={nombre} className="wg-wallpaper__seccion">
                   <h2 className="wg-wallpaper__encabezado-seccion">{nombre}</h2>
                   <div className="wg-wallpaper__filas">
@@ -688,31 +713,6 @@ export function Personalization() {
                         )}
                       </>
                     )}
-                    {nombre === 'Colores' && (
-                      <Colores
-                        colores={borrador.content.colors}
-                        mensajes={{
-                          primary: mensajesDeColor.primary?.message,
-                          secondary: mensajesDeColor.secondary?.message,
-                          text: mensajesDeColor.text?.message,
-                        }}
-                        alCambiar={(campo, valor) => void cambiarColor(campo, valor)}
-                        restablecer={
-                          <Boton onClick={() => void restablecer('colors')}>Restablecer colores</Boton>
-                        }
-                      />
-                    )}
-                    {nombre === 'Tipografía' && (
-                      <Tipografia
-                        fuentes={fuentes}
-                        tipografia={borrador.content.font}
-                        alElegirFuente={(id) => void cambiar({ font_id: id })}
-                        alElegirTamano={(tamano) => void cambiar({ font_size: tamano })}
-                        restablecer={
-                          <Boton onClick={() => void restablecer('typography')}>Restablecer tipografía</Boton>
-                        }
-                      />
-                    )}
                     {nombre === 'Forma de los widgets' && (
                       // PW-13 (203:10717): se guarda con el tema (IPC-THEME-05, S13); la vista previa cambia en vivo.
                       <>
@@ -730,14 +730,6 @@ export function Personalization() {
                           alCambiar={(sombra) => void cambiar({ widget_shadow: sombra })}
                         />
                       </>
-                    )}
-                    {nombre === 'Paletas' && (
-                      <Paletas
-                        paletas={paletas}
-                        actual={borrador.content.palette_id}
-                        alElegir={(id) => void elegirPaleta(id)}
-                        mensaje={mensajeDePaleta || undefined}
-                      />
                     )}
                   </div>
                 </section>
