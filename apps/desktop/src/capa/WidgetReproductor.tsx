@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Escuchar } from '@/ipc/eventos';
 import type { Invoke, MediaSession } from '@/types';
 import textos from '@/types/messages.es.json';
+import { avisoDeEscritura } from './avisoDeEscritura';
 
 // Widget Reproductor de música en la capa (HE-04-HU11-ET03; D-175): el título, el artista y la carátula (o un ícono
 // genérico, CA05) de la sesión actual de Windows, con reproducir/pausar, anterior y siguiente. Se actualiza con
@@ -17,6 +18,12 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
 
   // EC-11, parte 8 (C-6): si la sesión no se puede leer, el widget lo dice.
   const [fallo, setFallo] = useState(false);
+  // ER-04 (V-01): un control que no responde lo dice en el widget.
+  const [aviso, setAviso] = useState('');
+  const controlar = async (orden: 'media_skip_previous' | 'media_toggle_play_pause' | 'media_skip_next') => {
+    const r = await invocar(orden, {});
+    setAviso(r.ok ? '' : avisoDeEscritura(r.error));
+  };
 
   useEffect(() => {
     let vigente = true;
@@ -60,6 +67,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
       ) : (
         <p data-testid="reproductor-sin-musica">{textos.SIN_MUSICA}</p>
       )}
+      {aviso && <p role="alert">{aviso}</p>}
       {/* ET07: sin sesión, los controles deshabilitados (RT-04). */}
       <div className="wg-fila">
         <button
@@ -67,7 +75,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
           data-testid="reproductor-anterior"
           aria-label="Anterior"
           disabled={!hay || !sesion?.can_previous}
-          onClick={() => void invocar('media_skip_previous', {})}
+          onClick={() => void controlar('media_skip_previous')}
         >
           ⏮
         </button>
@@ -76,7 +84,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
           data-testid="reproductor-play"
           aria-label={sesion?.status === 'playing' ? 'Pausar' : 'Reproducir'}
           disabled={!hay || !sesion?.can_play_pause}
-          onClick={() => void invocar('media_toggle_play_pause', {})}
+          onClick={() => void controlar('media_toggle_play_pause')}
         >
           {sesion?.status === 'playing' ? '⏸' : '▶'}
         </button>
@@ -85,7 +93,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
           data-testid="reproductor-siguiente"
           aria-label="Siguiente"
           disabled={!hay || !sesion?.can_next}
-          onClick={() => void invocar('media_skip_next', {})}
+          onClick={() => void controlar('media_skip_next')}
         >
           ⏭
         </button>

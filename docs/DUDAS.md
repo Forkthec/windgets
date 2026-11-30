@@ -608,3 +608,8 @@ Un bloque por área. Cada pieza escribe solo en el de su área (docs/implementac
 - **PW-13 · posiciones** · Los documentos nombran las distribuciones pero no sus medidas. Valor usado: sobre la referencia 1920 × 1080, «Reloj a la derecha» deja Tareas y Kanban a la izquierda y Reloj y Calendario en x = 1080; «Kanban centrado» deja el Kanban en x = 380 y Tareas a su derecha. Destino: Paula.
 - **PW-13 · widgets agregados** · No se mueven; si la persona puso uno dentro del rectángulo de los cuatro por defecto, puede quedar debajo. Destino: edición final.
 - **Dependabot, alerta 2 (`glib` < 0.20)** · Llega por GTK, que solo se compila en Linux (la CI); el instalador de Windows no lo incluye y subirlo exige cambiar la versión de Tauri. Valor usado: sin cambio antes de la entrega. Destino: equipo.
+
+## P119 · Errores en segundo plano (decisiones delegadas)
+
+- **ER-04 · R22 a R24** · Son tareas de fondo sin pantalla (avisos sin sesión, refresco de clima y noticias, vigilancia de carga). Valor usado: sin aviso, como propuso `ERRORES_Y_PRUEBAS.md`; la persona sigue viendo el último dato y el widget muestra su propio error si no carga. Destino: edición final.
+- **ER-04 · `app_exit`, `app_set_menu_collapsed` y `app_set_last_screen`** · Valor usado: sin cambio; un aviso por no recordar el menú o la última pantalla distrae más de lo que informa. Destino: Paula.

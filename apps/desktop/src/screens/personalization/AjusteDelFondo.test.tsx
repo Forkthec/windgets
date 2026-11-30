@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { Escuchar } from '@/ipc/eventos';
 import type { Invoke, WallpaperFit, WallpaperFitSettings } from '@/types';
+import { ProveedorDeResultado } from '@/ui/MensajeResultado/MensajeResultado';
 import { AjusteDelFondo } from './AjusteDelFondo';
 
 // HE-02-HU14 (P29) · El ajuste de la imagen de fondo en cada monitor, en Personalización > Imagen de fondo.
@@ -24,7 +25,11 @@ function montar(
     return alElegir?.(params) ?? { ok: true, value: inicial };
   }) as unknown as Invoke;
   const escuchar = (() => () => {}) as unknown as Escuchar;
-  render(<AjusteDelFondo invocar={invocar} escuchar={escuchar} />);
+  render(
+    <ProveedorDeResultado>
+      <AjusteDelFondo invocar={invocar} escuchar={escuchar} />
+    </ProveedorDeResultado>,
+  );
   return pedidos;
 }
 

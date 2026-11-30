@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useAvisoDeLectura } from '@/ui/MensajeResultado/useAvisoDeLectura';
 import type { CalendarMonthDay } from '@/types';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { nombreDelMes, semanasDelMes } from '../calendar/mes';
@@ -34,11 +35,13 @@ export function MiniCalendario({ elegido, alElegir }: MiniCalendarioProps) {
   const mes = ahora.getMonth();
   const [dias, setDias] = useState<ReadonlyMap<string, CalendarMonthDay>>(new Map());
 
+  const avisarLectura = useAvisoDeLectura();
   const leer = useCallback(async () => {
     const r = await invocar('calendar_get_month', { year: anio, month: mes + 1 });
-    // Sin la lectura, el mes se ve sin resaltados y sus días se pueden elegir igual.
+    // Sin la lectura, el mes se ve sin resaltados y sus días se pueden elegir igual; el motivo se dice (ER-04).
     if (r.ok) setDias(new Map(r.value.days.map((d) => [d.date, d])));
-  }, [anio, invocar, mes]);
+    else avisarLectura(r.error);
+  }, [anio, avisarLectura, invocar, mes]);
 
   useEffect(() => {
     void leer();
