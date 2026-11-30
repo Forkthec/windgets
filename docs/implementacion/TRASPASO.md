@@ -136,7 +136,9 @@ cualquier apunte**.
 
 ### 4.1 Para publicar, en este orden
 
-1. **Aplicar en Supabase las migraciones que faltan** (`supabase link --project-ref <ref>` y `supabase db push`, cada
+1. **Aplicar en Supabase las migraciones que faltan** (desde P127 la aplicación funciona sin ellas, pero la forma, la
+   sombra, Oscurecer, Desenfocar, los ajustes de cada widget y la densidad no se sincronizan hasta aplicarlas):
+   **Aplicar las que faltan** (`supabase link --project-ref <ref>` y `supabase db push`, cada
    una en su transacción). `DUDAS.md` (P43b) dice que `0011` y `0012` no se aplicaron, y no hay nota de que
    `0013_personalizacion_y_densidad.sql` se haya aplicado. La aplicación escribe sus columnas (densidad, forma, sombra,
    Oscurecer, Desenfocar y los ajustes de cada widget): sin ella la sincronización puede fallar. Estas sesiones no

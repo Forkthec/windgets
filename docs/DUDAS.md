@@ -657,3 +657,7 @@ indica, y todos los textos marcados PROPUESTA quedan aprobados como están. Paul
 ## P125 · Primera notificación (decisión delegada)
 
 - **EC-15r · ajuste ilegible** · Si Windows no puede decir si las notificaciones están activas (aplicación que nunca notificó), se intenta mostrar. Solo se usa el aviso de la aplicación cuando Windows dice que están desactivadas o el envío falla.
+
+## P127 · Publicar antes de actualizar la nube (decisión delegada)
+
+- **Sin las migraciones** · La persona no administra el proyecto de Supabase. Valor usado: la aplicación funciona contra el esquema anterior; las tarjetas, columnas, etiquetas y temas se sincronizan, y los campos de la 0013 quedan en cada computador hasta que se aplique (los ya enviados sin ellos no se reenvían solos: se sincronizan al volver a cambiarlos). Sin las 0011 y 0012 la nube sigue admitiendo 5 etiquetas por tarjeta y la aplicación 3. No se probó contra un proyecto real. Destino: quien administre Supabase.
