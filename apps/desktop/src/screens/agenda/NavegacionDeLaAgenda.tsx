@@ -104,7 +104,7 @@ export function NavegacionDeLaAgenda({ dia, alCambiar, alIrAHoy }: NavegacionDeL
         diaDeHoy={Number(hoyEs.slice(8))}
       />
       {/* D-26: la tira semanal. */}
-      <div className="wg-agenda__tira" role="group" aria-label="Días de la semana">
+      <div className="wg-agenda__tira" data-testid="agenda-dias" role="group" aria-label="Días de la semana">
         {semanaDe(dia).map((f, i) => {
           const iso = fechaIso(f);
           return (

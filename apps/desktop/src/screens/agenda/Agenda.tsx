@@ -12,6 +12,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { AgendaBlock, AgendaDay, Card } from '@/types';
 import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
+import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { IndicadorDeEstado } from '../tarjeta/EstadoDeTarjeta';
@@ -20,6 +21,7 @@ import { NavegacionDeLaAgenda } from './NavegacionDeLaAgenda';
 import './agenda.css';
 import { useVentanasDeTarjeta } from '../tarjeta/useVentanasDeTarjeta';
 import { asignacionDelArrastre, type BloqueDeSoltar } from './arrastre';
+import { avisoDelArrastre } from '../planner_daily/arrastre';
 
 // P-AGE-01 Agenda diaria (Menú principal > Planificador > Agenda diaria; HE-11-HU01). Los bloques y las tarjetas
 // vienen del Núcleo (IPC-CARD-09), que lee solo la base local: sin conexión muestra lo guardado (ET08). El
@@ -51,6 +53,7 @@ function TarjetaDeLaAgenda({
   return (
     <li
       ref={arrastre.setNodeRef}
+      data-testid={`agenda-tarjeta-${tarjeta.id}`}
       className={`wg-tarjeta${arrastre.isDragging ? ' wg-tarjeta--arrastrada' : ''}`}
       style={transform ? { transform: `translate(${transform.x}px, ${transform.y}px)` } : undefined}
       {...arrastre.listeners}
@@ -92,6 +95,7 @@ function Bloque({
   const clases = [
     'wg-agenda__bloque',
     actual ? 'wg-agenda__bloque--actual' : '',
+    bloque.is_past ? 'wg-agenda__bloque--pasado' : '',
     deshabilitado ? 'wg-deshabilitado' : '',
     soltar.isOver && !deshabilitado ? 'wg-columna--destino' : '',
   ]
@@ -104,6 +108,7 @@ function Bloque({
         alUbicar(nodo);
       }}
       className={clases}
+      data-testid={`agenda-bloque-${bloque.hour}`}
     >
       <section aria-label={textoDelBloque(bloque.hour)} aria-disabled={deshabilitado || undefined}>
         {/* RD-52 (93:45): se ve la hora de inicio; el bloque conserva «HH:00 – HH:00» como nombre accesible. */}
@@ -117,6 +122,8 @@ function Bloque({
             ))}
           </ul>
         )}
+        {/* PL-06 (huella 217-15662): un bloque que ya terminó lo dice; no recibe tarjetas. */}
+        {bloque.is_past && <span className="wg-agenda__pasado">Bloque pasado</span>}
       </section>
     </li>
   );
@@ -133,10 +140,16 @@ export function Agenda() {
   const [ubicar, setUbicar] = useState(true);
   const bloques = useRef<Array<HTMLElement | null>>([]);
 
+  // DUDA: PL-06 no define el fallo de lectura. Valor usado: sin aviso, como hasta ahora (docs/DUDAS.md).
+  const [fallo, setFallo] = useState(false);
   const leer = useCallback(async () => {
     const r = await invocar('agenda_get_day', { date: dia });
     if (r.ok) setAgenda(r.value);
+    setFallo(!r.ok);
   }, [dia, invocar]);
+  // A-32: el esqueleto sale si la primera carga pasa de 200 ms.
+  const cargando = agenda === null && !fallo;
+  const esqueleto = useEsqueleto(cargando);
 
   useEffect(() => {
     void leer();
@@ -169,7 +182,12 @@ export function Agenda() {
       if (!asignacion) return;
       const r = await invocar('card_assign_time_block', asignacion);
       if (r.ok) mostrarResultado(r.result_message?.message ?? '');
-      else mostrarError(r.error);
+      else {
+        // PL-06, parte 8: las reglas del bloque salen como Advertencia.
+        const aviso = avisoDelArrastre(r.error);
+        if (aviso?.tipo === 'advertencia') mostrarResultado(aviso.texto, aviso.tipo);
+        else mostrarError(r.error);
+      }
       await leer();
     },
     [dia, invocar, leer, mostrarError, mostrarResultado],
@@ -188,7 +206,7 @@ export function Agenda() {
   );
 
   return (
-    <main className="wg-agenda-diaria" aria-label="Agenda diaria" aria-busy={agenda === null}>
+    <main className="wg-agenda-diaria" data-testid="agenda" aria-label="Agenda diaria" aria-busy={cargando}>
       {/* ET02: la fecha del día consultado y la navegación entre días (ET06, ET07). RD-79 (D-26): fija arriba, con el
           mini calendario, las flechas, «Ir a hoy» y la tira semanal. */}
       <NavegacionDeLaAgenda
@@ -199,7 +217,12 @@ export function Agenda() {
           setUbicar(true);
         }}
       />
-      {agenda && (
+      {esqueleto && (
+        <div data-testid="agenda-esqueleto">
+          <Esqueleto />
+        </div>
+      )}
+      {!esqueleto && agenda && (
         <DndContext
           sensors={sensores}
           collisionDetection={pointerWithin}
@@ -214,7 +237,7 @@ export function Agenda() {
         >
           <div className="wg-agenda">
             {/* ET01, ET03: 24 bloques de una hora con sus tarjetas. */}
-            <ol className="wg-agenda__bloques" aria-label="Bloques horarios">
+            <ol className="wg-agenda__bloques" data-testid="agenda-bloques" aria-label="Bloques horarios">
               {agenda.blocks.map((bloque) => (
                 <Bloque
                   key={bloque.hour}
@@ -230,7 +253,11 @@ export function Agenda() {
               ))}
             </ol>
             {/* ET04, ET05: las tarjetas que no están en Hecho ni tienen bloque horario. */}
-            <section className="wg-agenda__sin-horario" aria-label="Tarjetas sin horario">
+            <section
+              className="wg-agenda__sin-horario"
+              data-testid="agenda-sin-horario"
+              aria-label="Tarjetas sin horario"
+            >
               <h3>Tarjetas sin horario</h3>
               {agenda.unscheduled.length === 0 ? (
                 <EstadoVacio texto="No tienes tarjetas pendientes por programar." />

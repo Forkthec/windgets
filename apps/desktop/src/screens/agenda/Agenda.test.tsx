@@ -1,8 +1,9 @@
 // HE-11-HU01 · Consultar la agenda diaria. Una prueba por CA en la vista; las reglas del Núcleo tienen su prueba
 // ca_he_11_hu01_* en servicio_del_planificador/pruebas_de_la_agenda.rs. Hoy es el 14/11/2026 y son las 14:25.
-import { act, fireEvent, within } from '@testing-library/react';
+import { act, fireEvent, render, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { abrirPantalla, fijarHoy, HECHO, llamadasA, screen, tarjeta } from '../kanban/pruebas';
+import { VentanaPrincipal } from '@/ventana_principal/VentanaPrincipal';
+import { abrirPantalla, crearNucleo, fijarHoy, HECHO, llamadasA, screen, tarjeta } from '../kanban/pruebas';
 import { Agenda } from './Agenda';
 
 let ubicados: Element[];
@@ -191,5 +192,24 @@ describe('HE-11-HU03 · Quitar una tarjeta de un bloque horario', () => {
     // ET04, ET05: sin bloque de hoy y con fecha límite mañana, deja de estar en el planificador diario (y en el
     // widget Tareas del día, que lee lo mismo: IPC-CARD-08).
     expect(await delDia()).toEqual([]);
+  });
+});
+
+describe('PL-06 · bloques pasados y carga', () => {
+  it('un bloque que ya terminó dice «Bloque pasado»; la hora actual y las siguientes, no', async () => {
+    await abrirPantalla('agenda', 'Agenda diaria', Agenda);
+    expect(within(bloque('13:00 – 14:00')).getByText('Bloque pasado')).toBeTruthy();
+    expect(within(bloque('14:00 – 15:00')).queryByText('Bloque pasado')).toBeNull();
+    expect(within(bloque('23:00 – 00:00')).queryByText('Bloque pasado')).toBeNull();
+  });
+
+  it('un día que tarda en llegar muestra el esqueleto', async () => {
+    const { nucleo, invocar, escuchar } = crearNucleo();
+    nucleo.responder('agenda_get_day', () => new Promise(() => {}) as never);
+    render(<VentanaPrincipal invocar={invocar} escuchar={escuchar} pantallas={{ agenda: Agenda }} />);
+    const menu = await screen.findByRole('navigation', { name: 'Menú principal' });
+    fireEvent.click(within(menu).getByRole('button', { name: 'Agenda diaria' }));
+    expect(await screen.findByTestId('agenda-esqueleto', {}, { timeout: 2000 })).toBeTruthy();
+    expect(screen.getByRole('main', { name: 'Agenda diaria' }).getAttribute('aria-busy')).toBe('true');
   });
 });
