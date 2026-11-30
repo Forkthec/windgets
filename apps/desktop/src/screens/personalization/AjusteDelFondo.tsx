@@ -3,6 +3,7 @@ import type { Escuchar } from '@/ipc/eventos';
 import type { Invoke, WallpaperFit, WallpaperFitSettings } from '@/types';
 import { Selector } from '@/ui/Selector/Selector';
 import { textoDelError } from '@/ipc/textoDelError';
+import textos from '@/types/messages.es.json';
 
 // HE-02-HU14 (P29) · Ajuste de la imagen de fondo en cada monitor, como en Windows. Es propio de este computador:
 // se guarda y se pinta al elegirlo, sin «Guardar» ni «Aplicar» (no es parte del tema). Hasta 6 monitores; los demás
@@ -56,12 +57,7 @@ export function AjusteDelFondo({ invocar, escuchar }: AjusteDelFondoProps) {
       {ajustes.monitors.map((m) => (
         <Selector
           key={m.monitor_id}
-          // Con un solo monitor no hace falta nombrarlo.
-          etiqueta={
-            varios
-              ? `Ajuste del monitor ${m.number}${m.is_primary ? ' (principal)' : ''}`
-              : 'Ajuste de la imagen'
-          }
+          etiqueta={`Ajuste del monitor ${m.number}${m.is_primary ? ' (principal)' : ''}`}
           valor={m.fit}
           // Extender necesita más de un monitor.
           opciones={AJUSTES.filter((a) => varios || a.valor !== 'span')}
@@ -73,10 +69,9 @@ export function AjusteDelFondo({ invocar, escuchar }: AjusteDelFondoProps) {
         <p>Extender pone una sola imagen sobre todos los monitores.</p>
       )}
       {ajustes.other_monitors > 0 && (
-        <p>
-          {ajustes.other_monitors === 1
-            ? 'El otro monitor usa el ajuste del monitor principal.'
-            : `Los otros ${ajustes.other_monitors} monitores usan el ajuste del monitor principal.`}
+        // PW-08 (2180:33358): nota en línea, no un aviso flotante.
+        <p className="wg-wallpaper__nota" aria-live="polite">
+          {textos.MONITOR_NO_AJUSTABLE}
         </p>
       )}
     </div>

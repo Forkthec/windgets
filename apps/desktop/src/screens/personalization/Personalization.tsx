@@ -306,6 +306,8 @@ export function Personalization() {
         filters: [{ name: 'Imágenes', extensions: ['jpg', 'jpeg', 'png'] }],
       });
     } catch {
+      // R11: si el selector de archivos falla, se dice; cancelarlo no es un error.
+      setRechazo(textos.SERVICIO_NO_DISPONIBLE);
       return;
     }
     if (!ruta) return;

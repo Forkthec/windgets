@@ -48,6 +48,15 @@ const rechazo = (code: ErrorCode, message: string) => () => ({
 });
 
 describe('HE-04-HU07 · Agregar el widget Imagen estática', () => {
+  it('R11 · si el selector de archivos falla, la pantalla lo dice', async () => {
+    await abrir();
+    vi.mocked(open).mockRejectedValueOnce(new Error('selector'));
+    fireEvent.click(screen.getByRole('button', { name: 'Subir imagen' }));
+    expect(
+      await screen.findByText('No pudimos completar la operación. Intenta de nuevo más tarde.'),
+    ).toBeTruthy();
+  });
+
   it('HE-04-HU07-CA01 · Agregar una imagen estática con una imagen propia', async () => {
     vi.mocked(open).mockResolvedValue('C:\\fotos\\foto.jpg');
     const { n, sub, agregar } = await abrir((n) => {

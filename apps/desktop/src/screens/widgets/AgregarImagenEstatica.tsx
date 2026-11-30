@@ -6,6 +6,7 @@ import type { CatalogItem, ImageRef } from '@/types';
 import { Boton } from '@/ui/Boton/Boton';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { MiniaturaDelCatalogo } from './MiniaturaDelCatalogo';
+import textos from '@/types/messages.es.json';
 import { textoDelError } from '@/ipc/textoDelError';
 
 // Subpantalla Imagen estática (Widgets > Agregar widget > Imagen estática; HE-04-HU07-ET01): «Subir imagen» con el
@@ -36,6 +37,8 @@ export function AgregarImagenEstatica({ alRegresar, alIrAWidgets }: AgregarImage
         filters: [{ name: 'Imágenes', extensions: ['jpg', 'jpeg', 'png'] }],
       });
     } catch {
+      // R11: si el selector de archivos falla, se dice; cancelarlo no es un error.
+      setMensaje(textos.SERVICIO_NO_DISPONIBLE);
       return;
     }
     if (!ruta) return;

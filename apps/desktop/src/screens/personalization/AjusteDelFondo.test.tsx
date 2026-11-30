@@ -29,9 +29,9 @@ function montar(
 }
 
 describe('HE-02-HU14 · Ajuste de la imagen por monitor', () => {
-  it('HE-02-HU14-CA01 · con un monitor: «Ajuste de la imagen» en Rellenar y sin «Extender»', async () => {
+  it('HE-02-HU14-CA01 · con un monitor: «Ajuste del monitor 1 (principal)» en Rellenar y sin «Extender»', async () => {
     montar(configuracion(['fill']));
-    const campo = (await screen.findByLabelText('Ajuste de la imagen')) as HTMLSelectElement;
+    const campo = (await screen.findByLabelText('Ajuste del monitor 1 (principal)')) as HTMLSelectElement;
     expect(campo.value).toBe('fill');
     const opciones = [...campo.options].map((o) => o.textContent);
     expect(opciones).toEqual(['Rellenar', 'Ajustar', 'Expandir', 'Mosaico', 'Centrar']);
@@ -58,7 +58,9 @@ describe('HE-02-HU14 · Ajuste de la imagen por monitor', () => {
   it('HE-02-HU14-CA06 · con más de 6 monitores, los demás usan el ajuste del principal', async () => {
     montar(configuracion(['fill', 'fill', 'fill', 'fill', 'fill', 'fill'], 2));
     expect(
-      await screen.findByText('Los otros 2 monitores usan el ajuste del monitor principal.'),
+      await screen.findByText(
+        'Puedes ajustar el fondo de hasta 6 monitores. Los demás usan el ajuste del monitor principal.',
+      ),
     ).toBeTruthy();
     expect(screen.getAllByRole('combobox')).toHaveLength(6);
   });
