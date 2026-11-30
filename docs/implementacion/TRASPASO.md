@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el lunes 30-nov-2026, 09:14 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el lunes 30-nov-2026, 09:38 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 en adelante (del 29 al 30-nov). La anterior (P60 a P63) anotó las 16:45 del 29.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -10,8 +10,8 @@ cualquier apunte**.
 
 - `main` en `325922b`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y el 30-nov pidió fusionar todo sin preguntar (ver §4).
-- En curso: rama `paso-120-marco` con C3-02, C3-03, L4-07, L4-08, L4-09, CF-05, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 135 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- En curso: rama `paso-121-puntero` con EV-31, EC-01, EC-04, EC-08r, EC-08, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 140 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -75,6 +75,7 @@ cualquier apunte**.
 | P118 | PW-13 | «Original», «Reloj a la derecha» y «Kanban centrado» desde la lista de widgets | RD-181 |
 | P119 | ER-04 | Aviso de error en las lecturas silenciosas de Personalización, Temas y mini calendario, y en el Reproductor y Noticias del escritorio | RD-182 |
 | P120 | C3-02, C3-03, L4-07, L4-08, L4-09, CF-05 | Windi con velo y fondo inerte, variante Destructivo en las confirmaciones y cierre de las piezas del marco que ya estaban | RD-183 |
+| P121 | EV-31, EC-01, EC-04, EC-08r, EC-08 | Evento `pointer_moved`, día y titular marcados, aviso si la capa no carga y errores de Noticias | RD-184 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en

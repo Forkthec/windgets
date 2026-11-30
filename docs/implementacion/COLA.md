@@ -220,16 +220,16 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 
 | | ID | Título | Talla | Spec y piezas (IDs) | Archivos principales | Depende de | Bloqueada por | Pruebas que deben pasar |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | EV-31 | Evento `pointer_moved` | L | `SPEC_Escritorio…:30-36`; `Capa.tsx:146`; `DECISIONES.md` PR-EV31 | Rust y TS (junto a EV-18 y EV-29) | SEED-01 | — | `cargo test`; Vitest. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
-| [ ] | EC-01 | Capa y escritorio: `Capa.tsx:146` y `data-testid`; ruta R07 | M | EC-01 (`:71`; diff `:101-103`; C-7 `:66`); `ERRORES_Y_PRUEBAS.md` R07 | `Capa.tsx`, `Capa.test.tsx` | EV-31, SEED-01 | — | `layer_get_initial_state` con `ok:false` da `ESCRITORIO_NO_CARGA`; geometría 100/125/150 % |
+| [x] | EV-31 | Evento `pointer_moved` | L | `SPEC_Escritorio…:30-36`; `Capa.tsx:146`; `DECISIONES.md` PR-EV31 | Rust y TS (junto a EV-18 y EV-29) | SEED-01 | — | `cargo test`; Vitest. Registrar en `docs/DUDAS.md` lo NO DEFINIDO con el valor neutro |
+| [x] | EC-01 | Capa y escritorio: `Capa.tsx:146` y `data-testid`; ruta R07 | M | EC-01 (`:71`; diff `:101-103`; C-7 `:66`); `ERRORES_Y_PRUEBAS.md` R07 | `Capa.tsx`, `Capa.test.tsx` | EV-31, SEED-01 | — | `layer_get_initial_state` con `ok:false` da `ESCRITORIO_NO_CARGA`; geometría 100/125/150 % |
 | [x] | EC-02 | Fondo oscurecido (variable `velo`) | S | EC-02 (`:109`; C12) | capa | TK-01 | — | Prueba por CA |
 | [x] | EC-03 | Reloj y Reloj 12 horas: fecha y ciudad | M | EC-03 (`:113`) | widget de reloj | C3-06 | — | Prueba por CA |
-| [ ] | EC-04 | Calendario, Puntero encima y Semana desde domingo | M | EC-04 (`:126`) | widget de calendario | EV-31, MG-00 | — | Prueba por CA; geometría |
+| [x] | EC-04 | Calendario, Puntero encima y Semana desde domingo | M | EC-04 (`:126`) | widget de calendario | EV-31, MG-00 | — | Prueba por CA; geometría |
 | [x] | EC-05 | Tareas del día, Sin tareas y Tarea vencida | M | EC-05 (`:139`) | widget de tareas | SEED-01 | V-01 | Prueba por CA |
 | [x] | EC-06 | Kanban del escritorio y sus estados | S | EC-06 (`:152`, `:161-162`; `WidgetKanban.tsx:107`) | `WidgetKanban.tsx` | EC-05 | V-01, V-05 (`card_move`) | Prueba por CA |
 | [x] | EC-07 | Clima y Sin conexión: vacío y fallo silencioso | S | EC-07 (`:165`, `:175`) | widget de clima | EC-03 | V-01 | Prueba por CA |
-| [ ] | EC-08r | `system_open_url`: Rust | M | EC-08 (`:178`) | Rust | EV-31, SEED-01 | — | `cargo test` |
-| [ ] | EC-08 | Noticias, Sin conexión, Error y Puntero encima: TypeScript | M | EC-08 (`:178`) | widget de noticias | EC-08r | — | Prueba por CA; geometría |
+| [x] | EC-08r | `system_open_url`: Rust | M | EC-08 (`:178`) | Rust | EV-31, SEED-01 | — | `cargo test` |
+| [x] | EC-08 | Noticias, Sin conexión, Error y Puntero encima: TypeScript | M | EC-08 (`:178`) | widget de noticias | EC-08r | — | Prueba por CA; geometría |
 | [x] | EC-09 | Imagen estática, Carrusel y Animación (En pausa, «2 de 10»); ruta R08 | M | EC-09 (`:191`); A-07; `ERRORES_Y_PRUEBAS.md` R08 (`WidgetAnimacion.tsx:25`, `WidgetCarrusel.tsx:25`, `WidgetImagen.tsx:30`) | widgets de imagen | AN-02, SEED-01 | — | Con `widget_list` rechazado sale `WIDGET_NO_CARGA` dentro del widget |
 | [x] | EC-10 | Texto: vacío y fallo de lectura | S | EC-10 (`:204`) | widget de texto | TK-01 | V-01 | Prueba por CA |
 | [x] | EC-11 | Reproductor: opacidad 0,4, `WIDGET_NO_CARGA`, `data-testid` | S | EC-11 (`:217`; `WidgetReproductor.tsx:21`) | `WidgetReproductor.tsx` | SEED-01 | V-01 | `WidgetReproductor.test.tsx` |
