@@ -1506,23 +1506,112 @@ button.wg-tarjeta__titulo:focus-visible {
 .wg-widget p {
   margin: 0;
 }
-/* HE-06-HU03-ET06 (P29): área de selección de la casilla de completada del widget Tareas del día, de 44 × 44 px
-   como mínimo, con la casilla visible de 24 × 24 px. */
+/* EC-05 (204:23024; S4): casilla de 13,5 con radio 3,6 y un área de selección de 44 × 44 (HE-06-HU03-ET06) que no
+   agranda la fila de 24. El tramo del área que cae en la propia fila va por encima del que invaden las vecinas:
+   gana la fila bajo el cursor. */
 .wg-widget__casilla {
+  position: relative;
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  width: 13.5px;
+  height: 13.5px;
   cursor: pointer;
 }
+.wg-widget__casilla::before,
+.wg-widget__casilla::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  transform: translate(-50%, -50%);
+}
+.wg-widget__casilla::before {
+  z-index: 2;
+  height: 24px;
+}
+.wg-widget__casilla::after {
+  z-index: 1;
+  height: 44px;
+}
 .wg-widget__casilla input {
-  width: 24px;
+  position: relative;
+  z-index: 3;
+  appearance: none;
+  box-sizing: border-box;
+  width: 13.5px;
+  height: 13.5px;
+  margin: 0;
+  border: 1.5px solid var(--wg-seleccion, var(--wg-accion));
+  border-radius: 3.6px;
+  background: transparent;
+  cursor: pointer;
+}
+.wg-widget__casilla input:checked {
+  background: var(--wg-seleccion, var(--wg-accion));
+}
+.wg-widget__casilla input:checked::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 3.5px;
+  width: 3px;
+  height: 6px;
+  border: solid var(--wg-sobre-seleccion, var(--wg-superficie));
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+/* Rótulo de un widget («Tareas del día», «Texto personal»). */
+.wg-widget__rotulo {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.wg-widget-tareas {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 9.5px;
+  overflow: auto;
+}
+.wg-widget-tareas .wg-planificador {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+.wg-widget-tareas .wg-planificador > li {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 6px;
+  min-height: 24px;
   height: 24px;
   margin: 0;
-  accent-color: var(--wg-accion);
-  cursor: pointer;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--wg-superficie-baja, var(--wg-superficie));
+  box-shadow: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.wg-widget-tareas .wg-tarjeta__titulo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-widget-tareas .wg-widget-tareas__vencida > span {
+  color: var(--wg-estado-vencida);
 }
 .wg-widget button {
   font: inherit;
@@ -1622,10 +1711,6 @@ button.wg-tarjeta__titulo:focus-visible {
 .wg-widget-reproductor--sin-musica button:disabled {
   opacity: 0.4;
 }
-/* EC-11 (huella 2233-9574): sin música, los tres controles al 0,4. */
-.wg-widget-reproductor--sin-musica button:disabled {
-  opacity: 0.4;
-}
 .wg-widget-reproductor img,
 .wg-widget-reproductor__icono {
   flex: 0 0 auto;
@@ -1639,9 +1724,16 @@ button.wg-tarjeta__titulo:focus-visible {
   background: var(--wg-superficie-alta);
   cursor: pointer;
 }
-/* Texto (HE-04-HU10). */
+/* Texto (HE-04-HU10; EC-10): rótulo y cuerpo en columna. */
 .wg-widget-texto {
+  flex-direction: column;
+  gap: calc(var(--wg-unidad) * 2);
   overflow-y: auto;
+}
+.wg-widget-texto__cuerpo {
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 /* Imagen estática y Carrusel (HE-04-HU07, HU08): la imagen cubre el widget sin deformarse. */
 .wg-widget-imagen {

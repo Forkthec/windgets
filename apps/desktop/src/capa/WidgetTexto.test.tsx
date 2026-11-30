@@ -46,7 +46,7 @@ describe('HE-04-HU10 · Widget Texto', () => {
 
   it('HE-04-HU10-CA01 · muestra el texto sin fuente, tamaño ni color propios', async () => {
     const widget = await pintar();
-    const p = widget.querySelector('.wg-widget-texto') as HTMLElement;
+    const p = widget.querySelector('.wg-widget-texto__cuerpo') as HTMLElement;
     expect(p.textContent).toBe('Estudiar redes a las 6');
     // ET04: hereda la tipografía y el color del tema que la capa aplica a todos los widgets.
     expect(p.style.fontFamily).toBe('');
@@ -57,7 +57,29 @@ describe('HE-04-HU10 · Widget Texto', () => {
   it('HE-04-HU10-CA04 · Tipografía del widget Texto', async () => {
     // Al cambiar la tipografía del tema, el widget no tiene una propia que la tape: hereda la nueva.
     const widget = await pintar();
-    const p = widget.querySelector('.wg-widget-texto') as HTMLElement;
+    const p = widget.querySelector('.wg-widget-texto__cuerpo') as HTMLElement;
     expect(p.getAttribute('style') ?? '').not.toMatch(/font-(family|size)/);
+  });
+
+  it('EC-10 · sin texto pide escribir la nota; con la lectura fallida lo dice', async () => {
+    const n = crearNucleo();
+    let falla = false;
+    n.nucleo.responder('layer_get_initial_state', () => ({ ok: true, value: ESTADO }));
+    n.nucleo.responder('asset_resolve', () => ({ ok: true, value: { url: '', state: 'unavailable' } }));
+    n.nucleo.responder('widget_list', () =>
+      falla ? { ok: false, error: { code: 'internal.unexpected', message: '' } } : { ok: true, value: [] },
+    );
+    render(<Capa invocar={n.invocar} escuchar={n.escuchar} />);
+    await screen.findByRole('region', { name: 'Texto' });
+    await act(async () => {});
+    expect(screen.getByTestId('texto-rotulo').textContent).toBe('Texto personal');
+    expect(screen.getByTestId('texto-cuerpo').textContent).toBe('Escribe tu nota aquí.');
+    falla = true;
+    await act(async () => {
+      n.nucleo.emitir('widgets_changed', {} as never);
+    });
+    expect(screen.getByRole('alert').textContent).toBe(
+      'No pudimos cargar este widget. Intenta de nuevo más tarde.',
+    );
   });
 });
