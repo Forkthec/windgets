@@ -185,6 +185,7 @@ impl ServicioDePersonalizacion {
             monitors: monitores,
             wallpaper_state,
             wallpaper_fit,
+            widget_settings: Some(self.ajustes_de_los_widgets(base, user_id).await?),
         })
     }
 }

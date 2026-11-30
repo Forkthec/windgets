@@ -131,6 +131,15 @@ pub enum ErrorCode {
     /// RD-86 (P43): el tema ya no existe (se eliminó en otro computador).
     #[serde(rename = "theme.not_found")]
     ThemeNotFound,
+    /// PW-12: un ajuste de widget fuera de su lista.
+    #[serde(rename = "widget_opacity.invalid")]
+    WidgetOpacityInvalid,
+    #[serde(rename = "widget_font_size.invalid")]
+    WidgetFontSizeInvalid,
+    #[serde(rename = "widget_format.invalid")]
+    WidgetFormatInvalid,
+    #[serde(rename = "widget_appearance.invalid")]
+    WidgetAppearanceInvalid,
     /// RD-87 (P43): el catálogo desactivó la paleta elegida.
     #[serde(rename = "palette.not_found")]
     PaletteNotFound,

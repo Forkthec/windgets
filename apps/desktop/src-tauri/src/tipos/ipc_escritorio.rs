@@ -24,6 +24,10 @@ pub struct LayerInitialState {
     pub wallpaper_state: WallpaperState,
     /// HE-02-HU14 (P29): el ajuste de la imagen en cada monitor, en el orden de `monitors`.
     pub wallpaper_fit: Vec<WallpaperMonitorFit>,
+    /// PW-12: los ajustes de los widgets del tema aplicado.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub widget_settings: Option<Vec<super::WidgetSettings>>,
 }
 
 /// HE-02-HU14 (P29): cómo se ajusta la imagen de fondo a un monitor, como en Windows: Rellenar (`fill`), Ajustar

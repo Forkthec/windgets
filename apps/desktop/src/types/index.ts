@@ -188,7 +188,7 @@ export type ColumnRole = "todo" | "in_progress" | "done" | "custom";
 
 export type ColumnUpdateParams = { id: Uuid, name?: string, color_id?: string, };
 
-export type CommandMap = { auth_register_start: CommandMapAuthRegisterStart, auth_register_verify: CommandMapAuthRegisterVerify, auth_register_resend: CommandMapAuthRegisterResend, auth_register_cancel: CommandMapAuthRegisterCancel, auth_sign_in: CommandMapAuthSignIn, auth_google_start: CommandMapAuthGoogleStart, auth_google_cancel: CommandMapAuthGoogleCancel, auth_recovery_request: CommandMapAuthRecoveryRequest, auth_recovery_verify: CommandMapAuthRecoveryVerify, auth_recovery_resend: CommandMapAuthRecoveryResend, auth_recovery_set_password: CommandMapAuthRecoverySetPassword, auth_get_session: CommandMapAuthGetSession, auth_get_sign_out_info: CommandMapAuthGetSignOutInfo, auth_sign_out: CommandMapAuthSignOut, card_create: CommandMapCardCreate, card_update: CommandMapCardUpdate, card_delete: CommandMapCardDelete, card_get: CommandMapCardGet, card_list_board: CommandMapCardListBoard, card_move: CommandMapCardMove, card_set_completed: CommandMapCardSetCompleted, planner_get_today: CommandMapPlannerGetToday, card_list_upcoming: CommandMapCardListUpcoming, agenda_get_day: CommandMapAgendaGetDay, card_assign_time_block: CommandMapCardAssignTimeBlock, card_unassign_time_block: CommandMapCardUnassignTimeBlock, calendar_get_month: CommandMapCalendarGetMonth, calendar_get_week: CommandMapCalendarGetWeek, calendar_get_day: CommandMapCalendarGetDay, kanban_widget_get: CommandMapKanbanWidgetGet, label_list: CommandMapLabelList, label_create: CommandMapLabelCreate, label_update: CommandMapLabelUpdate, label_get_delete_info: CommandMapLabelGetDeleteInfo, label_delete: CommandMapLabelDelete, column_list: CommandMapColumnList, column_create: CommandMapColumnCreate, column_update: CommandMapColumnUpdate, column_reorder: CommandMapColumnReorder, column_get_delete_info: CommandMapColumnGetDeleteInfo, column_delete: CommandMapColumnDelete, report_resolve_range: CommandMapReportResolveRange, report_get_meta: CommandMapReportGetMeta, report_get_completed: CommandMapReportGetCompleted, report_get_compliance: CommandMapReportGetCompliance, report_get_status_breakdown: CommandMapReportGetStatusBreakdown, report_get_more: CommandMapReportGetMore, theme_list: CommandMapThemeList, theme_get_applied: CommandMapThemeGetApplied, theme_draft_open: CommandMapThemeDraftOpen, theme_draft_select: CommandMapThemeDraftSelect, theme_draft_update: CommandMapThemeDraftUpdate, theme_draft_reset: CommandMapThemeDraftReset, theme_draft_save: CommandMapThemeDraftSave, theme_draft_save_as: CommandMapThemeDraftSaveAs, theme_draft_apply: CommandMapThemeDraftApply, theme_draft_get_status: CommandMapThemeDraftGetStatus, theme_draft_discard: CommandMapThemeDraftDiscard, theme_apply: CommandMapThemeApply, theme_rename: CommandMapThemeRename, theme_delete: CommandMapThemeDelete, catalog_list: CommandMapCatalogList, catalog_refresh: CommandMapCatalogRefresh, image_import: CommandMapImageImport, asset_resolve: CommandMapAssetResolve, widget_list: CommandMapWidgetList, widget_catalog_get: CommandMapWidgetCatalogGet, widget_set_active: CommandMapWidgetSetActive, widget_add: CommandMapWidgetAdd, widget_configure: CommandMapWidgetConfigure, weather_city_search: CommandMapWeatherCitySearch, widget_delete: CommandMapWidgetDelete, widget_get_data: CommandMapWidgetGetData, layout_edit_open: CommandMapLayoutEditOpen, layout_edit_move: CommandMapLayoutEditMove, layout_edit_resize: CommandMapLayoutEditResize, layout_edit_get_status: CommandMapLayoutEditGetStatus, layout_edit_save: CommandMapLayoutEditSave, layout_edit_cancel: CommandMapLayoutEditCancel, layer_get_initial_state: CommandMapLayerGetInitialState, wallpaper_get_status: CommandMapWallpaperGetStatus, wallpaper_fit_get: CommandMapWallpaperFitGet, wallpaper_fit_set: CommandMapWallpaperFitSet, app_open_screen: CommandMapAppOpenScreen, app_get_last_screen: CommandMapAppGetLastScreen, app_set_last_screen: CommandMapAppSetLastScreen, app_get_menu_collapsed: CommandMapAppGetMenuCollapsed, app_set_menu_collapsed: CommandMapAppSetMenuCollapsed, app_hide_main_window: CommandMapAppHideMainWindow, app_request_exit: CommandMapAppRequestExit, app_exit: CommandMapAppExit, system_open_url: CommandMapSystemOpenUrl, system_time_format_get: CommandMapSystemTimeFormatGet, autostart_get: CommandMapAutostartGet, autostart_set: CommandMapAutostartSet, preference_get: CommandMapPreferenceGet, preference_set: CommandMapPreferenceSet, connectivity_get: CommandMapConnectivityGet, media_get_session: CommandMapMediaGetSession, media_toggle_play_pause: CommandMapMediaTogglePlayPause, media_skip_next: CommandMapMediaSkipNext, media_skip_previous: CommandMapMediaSkipPrevious, windi_get_conversation: CommandMapWindiGetConversation, windi_send_message: CommandMapWindiSendMessage, windi_confirm_proposal: CommandMapWindiConfirmProposal, windi_reject_proposal: CommandMapWindiRejectProposal, sync_get_status: CommandMapSyncGetStatus, };
+export type CommandMap = { auth_register_start: CommandMapAuthRegisterStart, auth_register_verify: CommandMapAuthRegisterVerify, auth_register_resend: CommandMapAuthRegisterResend, auth_register_cancel: CommandMapAuthRegisterCancel, auth_sign_in: CommandMapAuthSignIn, auth_google_start: CommandMapAuthGoogleStart, auth_google_cancel: CommandMapAuthGoogleCancel, auth_recovery_request: CommandMapAuthRecoveryRequest, auth_recovery_verify: CommandMapAuthRecoveryVerify, auth_recovery_resend: CommandMapAuthRecoveryResend, auth_recovery_set_password: CommandMapAuthRecoverySetPassword, auth_get_session: CommandMapAuthGetSession, auth_get_sign_out_info: CommandMapAuthGetSignOutInfo, auth_sign_out: CommandMapAuthSignOut, card_create: CommandMapCardCreate, card_update: CommandMapCardUpdate, card_delete: CommandMapCardDelete, card_get: CommandMapCardGet, card_list_board: CommandMapCardListBoard, card_move: CommandMapCardMove, card_set_completed: CommandMapCardSetCompleted, planner_get_today: CommandMapPlannerGetToday, card_list_upcoming: CommandMapCardListUpcoming, agenda_get_day: CommandMapAgendaGetDay, card_assign_time_block: CommandMapCardAssignTimeBlock, card_unassign_time_block: CommandMapCardUnassignTimeBlock, calendar_get_month: CommandMapCalendarGetMonth, calendar_get_week: CommandMapCalendarGetWeek, calendar_get_day: CommandMapCalendarGetDay, kanban_widget_get: CommandMapKanbanWidgetGet, label_list: CommandMapLabelList, label_create: CommandMapLabelCreate, label_update: CommandMapLabelUpdate, label_get_delete_info: CommandMapLabelGetDeleteInfo, label_delete: CommandMapLabelDelete, column_list: CommandMapColumnList, column_create: CommandMapColumnCreate, column_update: CommandMapColumnUpdate, column_reorder: CommandMapColumnReorder, column_get_delete_info: CommandMapColumnGetDeleteInfo, column_delete: CommandMapColumnDelete, report_resolve_range: CommandMapReportResolveRange, report_get_meta: CommandMapReportGetMeta, report_get_completed: CommandMapReportGetCompleted, report_get_compliance: CommandMapReportGetCompliance, report_get_status_breakdown: CommandMapReportGetStatusBreakdown, report_get_more: CommandMapReportGetMore, theme_list: CommandMapThemeList, theme_get_applied: CommandMapThemeGetApplied, theme_draft_open: CommandMapThemeDraftOpen, theme_draft_select: CommandMapThemeDraftSelect, theme_draft_update: CommandMapThemeDraftUpdate, theme_draft_reset: CommandMapThemeDraftReset, theme_draft_save: CommandMapThemeDraftSave, theme_draft_save_as: CommandMapThemeDraftSaveAs, theme_draft_apply: CommandMapThemeDraftApply, theme_draft_get_status: CommandMapThemeDraftGetStatus, theme_draft_discard: CommandMapThemeDraftDiscard, theme_apply: CommandMapThemeApply, theme_rename: CommandMapThemeRename, theme_delete: CommandMapThemeDelete, catalog_list: CommandMapCatalogList, catalog_refresh: CommandMapCatalogRefresh, image_import: CommandMapImageImport, asset_resolve: CommandMapAssetResolve, widget_list: CommandMapWidgetList, widget_catalog_get: CommandMapWidgetCatalogGet, widget_set_active: CommandMapWidgetSetActive, widget_settings_set: CommandMapWidgetSettingsSet, widget_add: CommandMapWidgetAdd, widget_configure: CommandMapWidgetConfigure, weather_city_search: CommandMapWeatherCitySearch, widget_delete: CommandMapWidgetDelete, widget_get_data: CommandMapWidgetGetData, layout_edit_open: CommandMapLayoutEditOpen, layout_edit_move: CommandMapLayoutEditMove, layout_edit_resize: CommandMapLayoutEditResize, layout_edit_get_status: CommandMapLayoutEditGetStatus, layout_edit_save: CommandMapLayoutEditSave, layout_edit_cancel: CommandMapLayoutEditCancel, layer_get_initial_state: CommandMapLayerGetInitialState, wallpaper_get_status: CommandMapWallpaperGetStatus, wallpaper_fit_get: CommandMapWallpaperFitGet, wallpaper_fit_set: CommandMapWallpaperFitSet, app_open_screen: CommandMapAppOpenScreen, app_get_last_screen: CommandMapAppGetLastScreen, app_set_last_screen: CommandMapAppSetLastScreen, app_get_menu_collapsed: CommandMapAppGetMenuCollapsed, app_set_menu_collapsed: CommandMapAppSetMenuCollapsed, app_hide_main_window: CommandMapAppHideMainWindow, app_request_exit: CommandMapAppRequestExit, app_exit: CommandMapAppExit, system_open_url: CommandMapSystemOpenUrl, system_time_format_get: CommandMapSystemTimeFormatGet, autostart_get: CommandMapAutostartGet, autostart_set: CommandMapAutostartSet, preference_get: CommandMapPreferenceGet, preference_set: CommandMapPreferenceSet, connectivity_get: CommandMapConnectivityGet, media_get_session: CommandMapMediaGetSession, media_toggle_play_pause: CommandMapMediaTogglePlayPause, media_skip_next: CommandMapMediaSkipNext, media_skip_previous: CommandMapMediaSkipPrevious, windi_get_conversation: CommandMapWindiGetConversation, windi_send_message: CommandMapWindiSendMessage, windi_confirm_proposal: CommandMapWindiConfirmProposal, windi_reject_proposal: CommandMapWindiRejectProposal, sync_get_status: CommandMapSyncGetStatus, };
 
 export type CommandMapAgendaGetDay = { params: AgendaDayParams, result: AgendaDay, };
 
@@ -396,6 +396,8 @@ export type CommandMapWidgetList = { params: NoParams, result: Array<WidgetItem>
 
 export type CommandMapWidgetSetActive = { params: WidgetSetActiveParams, result: WidgetItem, };
 
+export type CommandMapWidgetSettingsSet = { params: WidgetSettingsSetParams, result: WidgetSettings, };
+
 export type CommandMapWindiConfirmProposal = { params: WindiConfirmProposalParams, result: WindiConfirmProposalResult, };
 
 export type CommandMapWindiGetConversation = { params: NoParams, result: WindiConversation, };
@@ -442,7 +444,7 @@ export type EntityChange = { ids: Array<Uuid>, op: ChangeOp, origin: OriginKind,
 
 export type Err = { ok: false, error: AppError, };
 
-export type ErrorCode = "net.offline" | "service.unavailable" | "internal.unexpected" | "session.expired" | "alias.required" | "alias.too_long" | "email.required" | "email.invalid" | "email.too_long" | "email.already_registered" | "password.required" | "password.invalid" | "password.same_as_current" | "password_confirmation.required" | "password_confirmation.mismatch" | "code.required" | "code.incorrect" | "code.expired" | "code.resend_too_soon" | "auth.rate_limited" | "auth.invalid_credentials" | "auth.sign_out_failed" | "auth.user_banned" | "title.required" | "title.too_long" | "due_date.required" | "due_date.invalid" | "due_date.in_past" | "description.too_long" | "labels.too_many" | "labels.not_found" | "card.not_found" | "limit.out_of_range" | "column.not_found" | "time_block.past" | "time_block.after_due_date" | "time_block.invalid" | "name.required" | "name.too_long" | "name.duplicate" | "color.required" | "color.invalid" | "label.limit_reached" | "label.not_found" | "column.limit_reached" | "column.order_invalid" | "column.default_not_deletable" | "range.start_required" | "range.end_required" | "range.invalid_date" | "range.start_after_end" | "range.too_long" | "draft.unsaved_changes" | "draft.unsaved_changes_on_apply" | "draft.no_changes" | "theme.limit_reached" | "theme.already_applied" | "theme.applied_not_deletable" | "theme.content_duplicate" | "theme.not_found" | "palette.not_found" | "background.already_default" | "template.not_found" | "font.not_found" | "image.not_found" | "image.format_not_allowed" | "image.too_large" | "image.unreadable" | "asset.unavailable" | "widget.not_found" | "monitor.not_found" | "monitor.not_configurable" | "widget.already_added" | "widget.default_not_deletable" | "layout.widget_missing" | "city.not_found" | "city.duplicate" | "city.too_long" | "text.too_long" | "carousel.too_few" | "carousel.too_many" | "interval.out_of_range" | "interval.required" | "url.not_allowed" | "autostart.failed" | "browser.open_failed" | "media.no_session" | "media.action_unsupported" | "message.too_long" | "windi.unavailable" | "proposal.discarded" | "windi.card_not_found" | "windi.column_not_found" | "windi.label_not_found" | "windi.same_value" | "windi.already_in_column" | "windi.apply_failed" | "windi.label_color_required" | "windi.color_not_found" | "widget_shape.invalid" | "background_dim.invalid" | "background_blur.invalid" | "draft.not_open" | "widget.not_configurable";
+export type ErrorCode = "net.offline" | "service.unavailable" | "internal.unexpected" | "session.expired" | "alias.required" | "alias.too_long" | "email.required" | "email.invalid" | "email.too_long" | "email.already_registered" | "password.required" | "password.invalid" | "password.same_as_current" | "password_confirmation.required" | "password_confirmation.mismatch" | "code.required" | "code.incorrect" | "code.expired" | "code.resend_too_soon" | "auth.rate_limited" | "auth.invalid_credentials" | "auth.sign_out_failed" | "auth.user_banned" | "title.required" | "title.too_long" | "due_date.required" | "due_date.invalid" | "due_date.in_past" | "description.too_long" | "labels.too_many" | "labels.not_found" | "card.not_found" | "limit.out_of_range" | "column.not_found" | "time_block.past" | "time_block.after_due_date" | "time_block.invalid" | "name.required" | "name.too_long" | "name.duplicate" | "color.required" | "color.invalid" | "label.limit_reached" | "label.not_found" | "column.limit_reached" | "column.order_invalid" | "column.default_not_deletable" | "range.start_required" | "range.end_required" | "range.invalid_date" | "range.start_after_end" | "range.too_long" | "draft.unsaved_changes" | "draft.unsaved_changes_on_apply" | "draft.no_changes" | "theme.limit_reached" | "theme.already_applied" | "theme.applied_not_deletable" | "theme.content_duplicate" | "theme.not_found" | "widget_opacity.invalid" | "widget_font_size.invalid" | "widget_format.invalid" | "widget_appearance.invalid" | "palette.not_found" | "background.already_default" | "template.not_found" | "font.not_found" | "image.not_found" | "image.format_not_allowed" | "image.too_large" | "image.unreadable" | "asset.unavailable" | "widget.not_found" | "monitor.not_found" | "monitor.not_configurable" | "widget.already_added" | "widget.default_not_deletable" | "layout.widget_missing" | "city.not_found" | "city.duplicate" | "city.too_long" | "text.too_long" | "carousel.too_few" | "carousel.too_many" | "interval.out_of_range" | "interval.required" | "url.not_allowed" | "autostart.failed" | "browser.open_failed" | "media.no_session" | "media.action_unsupported" | "message.too_long" | "windi.unavailable" | "proposal.discarded" | "windi.card_not_found" | "windi.column_not_found" | "windi.label_not_found" | "windi.same_value" | "windi.already_in_column" | "windi.apply_failed" | "windi.label_color_required" | "windi.color_not_found" | "widget_shape.invalid" | "background_dim.invalid" | "background_blur.invalid" | "draft.not_open" | "widget.not_configurable";
 
 export type ErrorParams = { [key in string]: ErrorParamsValue };
 
@@ -608,7 +610,11 @@ export type LayerInitialState = { applied: ThemeContent, widgets: Array<WidgetRe
 /**
  * HE-02-HU14 (P29): el ajuste de la imagen en cada monitor, en el orden de `monitors`.
  */
-wallpaper_fit: Array<WallpaperMonitorFit>, };
+wallpaper_fit: Array<WallpaperMonitorFit>, 
+/**
+ * PW-12: los ajustes de los widgets del tema aplicado.
+ */
+widget_settings?: Array<WidgetSettings>, };
 
 export type LayoutEditMoveParams = { widget_id: Uuid, x: number, y: number, };
 
@@ -967,9 +973,52 @@ export type WidgetDeleteParams = { widget_id: Uuid, };
 
 export type WidgetItem = { widget_id: Uuid, type: WidgetType, display_name: string, distinguishing_value: string | null, is_default: boolean, is_active: boolean, can_configure: boolean, can_delete: boolean, paused_by_load: boolean, config: WidgetConfig, };
 
+/**
+ * PW-12: lo que cambia de los ajustes; los campos que no llegan quedan como están.
+ */
+export type WidgetPatch = { appearance_mode?: string, palette_id?: string, colors?: ThemeColors, opacity_pct?: number, 
+/**
+ * `theme`, `small`, `medium` o `large`.
+ */
+font_size?: string, hour_cycle?: string, week_start?: string, };
+
 export type WidgetRect = { widget_id: Uuid, type: WidgetType, x: number, y: number, width: number, height: number, is_active: boolean, };
 
 export type WidgetSetActiveParams = { widget_id: Uuid, active: boolean, };
+
+/**
+ * PW-12 (S13): los ajustes de un widget en el tema aplicado.
+ */
+export type WidgetSettings = { widget_id: Uuid, 
+/**
+ * `theme` (Paleta del tema), `palette` (Otra paleta) o `free` (Colores libres).
+ */
+appearance_mode: string, palette_id: string | null, 
+/**
+ * Los colores que pinta el widget; `null` con la paleta del tema.
+ */
+colors: ThemeColors | null, 
+/**
+ * 0, 25, 50, 75 o 100.
+ */
+opacity_pct: number, 
+/**
+ * `null`: igual que el tema.
+ */
+font_size: FontSize | null, 
+/**
+ * `h23` o `h12`, solo si la persona lo eligió; `null`: el formato de Windows.
+ */
+hour_cycle: string | null, 
+/**
+ * `monday` o `sunday`, solo si la persona lo eligió.
+ */
+week_start: string | null, };
+
+/**
+ * IPC-WID-10 `widget_settings_set` (PW-12).
+ */
+export type WidgetSettingsSetParams = { widget_id: Uuid, patch: WidgetPatch, };
 
 export type WidgetShape = "rectas" | "suaves" | "redondas";
 

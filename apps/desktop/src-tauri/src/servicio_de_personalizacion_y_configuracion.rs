@@ -1022,6 +1022,7 @@ impl ServicioDePersonalizacion {
 pub mod agregar;
 pub mod ajuste;
 pub mod ajuste_del_fondo;
+mod apariencia_del_widget;
 mod aplicar;
 pub mod distribucion;
 mod eliminar_tema;
@@ -1049,6 +1050,8 @@ fn widget_no_existe() -> AppError {
 mod pruebas_de_agregar_clima;
 #[cfg(test)]
 mod pruebas_de_agregar_imagen;
+#[cfg(test)]
+mod pruebas_de_ajustes_del_widget;
 #[cfg(test)]
 mod pruebas_de_apariencia;
 #[cfg(test)]

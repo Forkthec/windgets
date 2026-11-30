@@ -312,6 +312,45 @@ fn v05_sin_tema_aplicado_activar_un_widget_dice_el_motivo() {
     );
 }
 
+#[test]
+fn pw12_los_ajustes_se_guardan_se_leen_y_viajan_al_guardar_como_tema() {
+    let (base, servicio) = con_widgets_agregados();
+    let cambio = crate::tipos::WidgetPatch {
+        opacity_pct: Some(50),
+        font_size: Some("large".into()),
+        appearance_mode: Some("free".into()),
+        colors: Some(crate::tipos::ThemeColors {
+            primary: crate::tipos::Hex("#112233".into()),
+            secondary: crate::tipos::Hex("#445566".into()),
+            text: crate::tipos::Hex("#ffffff".into()),
+        }),
+        ..Default::default()
+    };
+    let guardado = bloquear(servicio.ajustar_widget(&base, USUARIO, CLIMA, &cambio, 0)).unwrap();
+    assert_eq!(guardado.opacity_pct, 50);
+    assert_eq!(guardado.colors.as_ref().unwrap().text.0, "#FFFFFF");
+    assert_eq!(guardado.hour_cycle, None);
+    let todos = bloquear(servicio.ajustes_de_los_widgets(&base, USUARIO)).unwrap();
+    assert!(todos.contains(&guardado));
+    // «Guardar como tema» pide un contenido distinto al de los temas guardados.
+    let distinto = crate::tipos::ThemeDraftPatch {
+        background_dim: Some(15),
+        ..Default::default()
+    };
+    bloquear(servicio.actualizar_borrador(&base, USUARIO, &distinto)).unwrap();
+    bloquear(servicio.guardar_como_tema(&base, USUARIO, "Con ajustes", 0)).unwrap();
+    let copias: i64 = bloquear(async {
+        sqlx::query_scalar(
+            "SELECT count(*) FROM theme_widget WHERE widget_id = ? AND opacity_pct = 50              AND appearance_color_primary = '#112233'",
+        )
+        .bind(CLIMA)
+        .fetch_one(base.pool().await.unwrap())
+        .await
+        .unwrap()
+    });
+    assert_eq!(copias, 2);
+}
+
 fn catalogo(base: &BaseLocal, servicio: &ServicioDePersonalizacion) -> crate::tipos::WidgetCatalog {
     bloquear(servicio.catalogo_de_widgets(base, USUARIO)).unwrap()
 }

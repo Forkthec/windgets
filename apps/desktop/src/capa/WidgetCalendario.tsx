@@ -15,9 +15,11 @@ import { abrirPantalla } from './abrirPantalla';
 export interface WidgetCalendarioProps {
   invocar: Invoke;
   escuchar: Escuchar;
+  /** PW-12, EC-04: la semana empieza el domingo. */
+  desdeDomingo?: boolean;
 }
 
-export function WidgetCalendario({ invocar, escuchar }: WidgetCalendarioProps) {
+export function WidgetCalendario({ invocar, escuchar, desdeDomingo = false }: WidgetCalendarioProps) {
   const [hoy, setHoy] = useState(() => new Date());
 
   // A las 00:00 el Núcleo avisa que cambió el día y el widget pasa al día (y al mes) nuevo.
@@ -26,6 +28,7 @@ export function WidgetCalendario({ invocar, escuchar }: WidgetCalendarioProps) {
   const anio = hoy.getFullYear();
   const mes = hoy.getMonth();
   const titulo = nombreDelMes(anio, mes);
+  const dias = desdeDomingo ? [...DIAS.slice(6), ...DIAS.slice(0, 6)] : DIAS;
   return (
     <div style={{ width: '100%', height: '100%', overflow: 'auto' }}>
       <table className="wg-calendario-widget" aria-label={titulo}>
@@ -41,7 +44,7 @@ export function WidgetCalendario({ invocar, escuchar }: WidgetCalendarioProps) {
         </caption>
         <thead>
           <tr>
-            {DIAS.map((d) => (
+            {dias.map((d) => (
               <th key={d} scope="col" abbr={d}>
                 {d[0]}
               </th>
@@ -49,7 +52,7 @@ export function WidgetCalendario({ invocar, escuchar }: WidgetCalendarioProps) {
           </tr>
         </thead>
         <tbody>
-          {semanasDelMes(anio, mes).map((semana, i) => (
+          {semanasDelMes(anio, mes, desdeDomingo).map((semana, i) => (
             <tr key={i}>
               {semana.map((dia, j) => {
                 const esHoy = dia === hoy.getDate();

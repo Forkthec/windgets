@@ -7,11 +7,12 @@ import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
-import { IconoEngranaje, IconoMas, IconoOrganizar, IconoPapelera } from '@/ui/Iconos/Iconos';
+import { IconoEngranaje, IconoMas, IconoOrganizar, IconoPaleta, IconoPapelera } from '@/ui/Iconos/Iconos';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { AgregarWidget } from './AgregarWidget';
+import { AjustesDeWidget } from './AjustesDeWidget';
 import { FormularioDeWidget } from './FormularioDeWidget';
 import './widgets.css';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
@@ -54,6 +55,8 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
   const [porEliminar, setPorEliminar] = useState<WidgetItem | null>(null);
   // HE-04-HU12: el widget que se está configurando (Formulario de widget).
   const [porConfigurar, setPorConfigurar] = useState<WidgetItem | null>(null);
+  // PW-12: el widget cuya apariencia y formato se están ajustando.
+  const [porAjustar, setPorAjustar] = useState<WidgetItem | null>(null);
   // T-064: «Agregar widget» abre la subpantalla Agregar widget (HE-04-HU04-CA01).
   const ruta = useRuta<'widgets' | 'agregar'>('widgets');
 
@@ -176,6 +179,16 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
                   alCambiar={(activo) => void alternar(w, activo)}
                 />
               </span>
+              {/* PW-12: apariencia, transparencia, tamaño del texto y formato, en todos los widgets. */}
+              <NombreEmergente texto="Apariencia">
+                <Boton
+                  variante="icono"
+                  className="wg-lista-widgets__apariencia"
+                  onClick={() => setPorAjustar(w)}
+                >
+                  <IconoPaleta />
+                </Boton>
+              </NombreEmergente>
               {w.can_configure && (
                 <NombreEmergente texto="Configurar">
                   <Boton
@@ -210,6 +223,7 @@ export function Widgets({ incrustado = false }: WidgetsProps = {}) {
           ))}
         </ul>
       )}
+      {porAjustar && <AjustesDeWidget widget={porAjustar} alCerrar={() => setPorAjustar(null)} />}
       {porConfigurar && (
         <FormularioDeWidget
           widget={porConfigurar}

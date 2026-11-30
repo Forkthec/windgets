@@ -24,10 +24,13 @@ export function nombreDelMes(anio: number, mes: number): string {
   return `${MESES[mes]} ${anio}`;
 }
 
-/** Las semanas del mes, de lunes a domingo; `null` en los días que no son del mes. `mes` va de 0 a 11. */
-export function semanasDelMes(anio: number, mes: number): (number | null)[][] {
+/**
+ * Las semanas del mes, de lunes a domingo (o de domingo a sábado en el widget que lo pida, PW-12); `null` en los
+ * días que no son del mes. `mes` va de 0 a 11.
+ */
+export function semanasDelMes(anio: number, mes: number, desdeDomingo = false): (number | null)[][] {
   // getDay(): 0 es domingo; con lunes primero, el domingo va en la posición 6.
-  const hueco = (new Date(anio, mes, 1).getDay() + 6) % 7;
+  const hueco = (new Date(anio, mes, 1).getDay() + (desdeDomingo ? 0 : 6)) % 7;
   const dias = new Date(anio, mes + 1, 0).getDate();
   const celdas: (number | null)[] = [
     ...Array<null>(hueco).fill(null),

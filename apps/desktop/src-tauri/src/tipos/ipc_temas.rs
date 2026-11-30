@@ -102,7 +102,7 @@ pub struct ThemeDraftPatchColors {
     pub text: Option<ThemeDraftPatchColorsText>,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS, Default)]
 #[ts(export, export_to = "index.ts")]
 pub struct ThemeDraftPatch {
     #[ts(optional)]
