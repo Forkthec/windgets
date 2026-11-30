@@ -98,7 +98,7 @@ Ninguna pieza de esta fase depende de una de la fase 7 (`PLAN.md:123-137`). Las 
 | [x] | L4-03 | CampoTexto | M | MB-11 (`:448`) | `ui/CampoTexto` | TK-01 | — | Módulo; geometría |
 | [x] | L4-04 | Interruptor | S | MB-13 (`:495`) | `ui/Interruptor` | TK-01 | — | Módulo; geometría |
 | [x] | L4-05 | SelectorFecha (3 defectos) | M | MB-16 (`:540`) | `ui/SelectorFecha` | TK-01 | — | Una prueba por defecto |
-| [ ] | L4-06 | VentanaEmergente | M | MB-22 (`:633`) | `ui/VentanaEmergente` | C3-02 | V-04 | Pruebas que hoy asumen cierre síncrono (`ANIMACIONES.md` §7) |
+| [x] | L4-06 | VentanaEmergente | M | MB-22 (`:633`) | `ui/VentanaEmergente` | C3-02 | V-04 | Pruebas que hoy asumen cierre síncrono (`ANIMACIONES.md` §7) |
 | [ ] | L4-07 | Confirmacion y lista M-nn → botón | M | MB-23 (`:680`); RD-106 | `ui/Confirmacion` | L4-06 | — | Módulo |
 | [ ] | L4-08 | CatalogoColores y SelectorColores | M | MB-26 (`:739`) | selector de colores | TK-02 | V-02 | Módulo |
 | [ ] | L4-09 | Mapa de navegación | S | MB-09 (`:393`) | `ventana_principal/` | C3-03 | — | Módulo |
