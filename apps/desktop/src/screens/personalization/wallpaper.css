@@ -590,6 +590,26 @@ body[data-sesion] .wg-wallpaper__filas > .wg-boton:not(.wg-boton--principal) {
   outline: 2px solid var(--wg-tinta);
   outline-offset: 2px;
 }
+.wg-vista-previa__widget {
+  position: absolute; /* ya lo era; el asa se ancla a su esquina */
+}
+/* RD-211: el asa para cambiar el tamaño, en la esquina inferior derecha de cada widget de la vista previa. */
+.wg-vista-previa__asa {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  border-radius: 0 0 3px;
+  cursor: nwse-resize;
+  touch-action: none;
+  opacity: 0.6;
+}
+.wg-vista-previa__asa:hover {
+  opacity: 1;
+}
 .wg-wallpaper__ayuda {
   margin: 6px 0 0;
   color: var(--wg-texto);

@@ -131,6 +131,7 @@ pub fn run() {
             puente_ipc::widget_settings_set,
             puente_ipc::layout_preset_apply,
             puente_ipc::layout_widget_move,
+            puente_ipc::layout_widget_resize,
             puente_ipc::widget_delete,
             puente_ipc::layout_edit_open,
             puente_ipc::layout_edit_move,

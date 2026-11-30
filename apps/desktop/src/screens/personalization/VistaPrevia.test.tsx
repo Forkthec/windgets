@@ -67,3 +67,42 @@ describe('RD-196 · Mover widgets en la vista previa', () => {
     expect(screen.getByRole('img', { name: 'Reloj' }).getAttribute('tabindex')).toBeNull();
   });
 });
+
+describe('RD-211 · Cambiar el tamaño de los widgets en la vista previa', () => {
+  const pintarConTamano = (alRedimensionar?: (id: string, ancho: number, alto: number) => Promise<void>) =>
+    render(
+      <VistaPrevia
+        contenido={CONTENIDO}
+        tamano="16px"
+        widgets={[RELOJ]}
+        monitor={MONITOR as never}
+        alRedimensionar={alRedimensionar}
+      />,
+    );
+
+  it('Mayús y las flechas cambian el tamaño', () => {
+    const alRedimensionar = vi.fn(() => Promise.resolve());
+    pintarConTamano(alRedimensionar);
+    fireEvent.keyDown(screen.getByRole('img', { name: 'Reloj' }), { key: 'ArrowRight', shiftKey: true });
+    expect(alRedimensionar).toHaveBeenLastCalledWith('reloj', 340, 160);
+  });
+
+  it('arrastrar el asa pide las medidas a la escala del monitor', () => {
+    const alRedimensionar = vi.fn(() => Promise.resolve());
+    pintarConTamano(alRedimensionar);
+    const area = screen.getByRole('region', { name: 'Vista previa del escritorio' });
+    Object.defineProperty(area, 'clientWidth', { value: 480 });
+    const asa = screen.getByTestId('previa-asa-reloj');
+    const puntero = (tipo: string, clientX: number, clientY: number) =>
+      fireEvent(asa, new MouseEvent(tipo, { bubbles: true, button: 0, clientX, clientY }));
+    puntero('pointerdown', 100, 100);
+    puntero('pointerup', 120, 110);
+    // Cada píxel de la vista previa vale 4 del monitor: 320 + 80 y 160 + 40.
+    expect(alRedimensionar).toHaveBeenCalledWith('reloj', 400, 200);
+  });
+
+  it('sin `alRedimensionar` no hay asa', () => {
+    pintarConTamano();
+    expect(screen.queryByTestId('previa-asa-reloj')).toBeNull();
+  });
+});

@@ -179,6 +179,16 @@ export function Personalization() {
     await leerEscritorio();
   };
 
+  // RD-211: el asa de la esquina de un widget de la vista previa cambia su tamaño en el escritorio.
+  const redimensionarWidget = async (widget_id: string, width: number, height: number) => {
+    const actual = escritorio?.widgets.find((w) => w.widget_id === widget_id);
+    if (!actual) return;
+    const r = await invocar('layout_widget_resize', { widget_id, x: actual.x, y: actual.y, width, height });
+    if (!r.ok) mostrarError(r.error);
+    else if (r.value.collided) mostrarResultado(AHI_HAY_OTRO_WIDGET, 'advertencia');
+    await leerEscritorio();
+  };
+
   // Los temas guardados cambian al guardar, crear o eliminar uno (EV-12 `themes_changed`).
   useEffect(
     () =>
@@ -513,6 +523,7 @@ export function Personalization() {
                   widgets={escritorio?.widgets ?? []}
                   monitor={escritorio?.monitor ?? null}
                   alMover={paso === 4 ? moverWidget : undefined}
+                  alRedimensionar={paso === 4 ? redimensionarWidget : undefined}
                 />
               </div>
               <div className="wg-wallpaper__pie" aria-hidden="true" />

@@ -556,6 +556,13 @@ pub struct CommandMapLayoutWidgetMove {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export, export_to = "index.ts")]
+pub struct CommandMapLayoutWidgetResize {
+    pub params: LayoutEditResizeParams,
+    pub result: LayoutEditRectResult,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export, export_to = "index.ts")]
 pub struct CommandMapLayoutEditResize {
     pub params: LayoutEditResizeParams,
     pub result: LayoutEditRectResult,
@@ -852,6 +859,7 @@ pub struct CommandMap {
     pub widget_settings_set: CommandMapWidgetSettingsSet,
     pub layout_preset_apply: CommandMapLayoutPresetApply,
     pub layout_widget_move: CommandMapLayoutWidgetMove,
+    pub layout_widget_resize: CommandMapLayoutWidgetResize,
     pub widget_add: CommandMapWidgetAdd,
     pub widget_configure: CommandMapWidgetConfigure,
     pub weather_city_search: CommandMapWeatherCitySearch,

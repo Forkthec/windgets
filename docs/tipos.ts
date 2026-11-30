@@ -797,6 +797,7 @@ export interface CommandMap {
   widget_settings_set: { params: WidgetSettingsSetParams; result: WidgetSettings };
   layout_preset_apply: { params: LayoutPresetApplyParams; result: null };
   layout_widget_move: { params: LayoutEditMoveParams; result: LayoutEditRectResult };
+  layout_widget_resize: { params: LayoutEditResizeParams; result: LayoutEditRectResult };
   widget_add: { params: WidgetAddParams; result: WidgetItem };
   widget_configure: { params: WidgetConfigureParams; result: WidgetItem };
   weather_city_search: { params: WeatherCitySearchParams; result: GeocodeResult[] };

@@ -21,6 +21,8 @@ export interface VistaPreviaProps {
   monitor: Monitor | null;
   /** RD-196: con ella, los widgets se arrastran con el mouse o se mueven con las flechas. */
   alMover?: (widgetId: string, x: number, y: number) => Promise<void>;
+  /** RD-211: con ella, la esquina inferior derecha de cada widget amplía o reduce su tamaño; también Mayús + flechas. */
+  alRedimensionar?: (widgetId: string, ancho: number, alto: number) => Promise<void>;
 }
 
 /** Cuánto se mueve un widget con una flecha, en píxeles del monitor. */
@@ -42,12 +44,63 @@ export function VistaPrevia({
   widgets,
   monitor,
   alMover,
+  alRedimensionar,
 }: VistaPreviaProps) {
   const { colors } = contenido;
   const area = useRef<HTMLElement>(null);
   // El widget que se está arrastrando y dónde va, en coordenadas del monitor.
   const [arrastre, setArrastre] = useState<{ id: string; x: number; y: number } | null>(null);
   const inicio = useRef<{ puntero: [number, number]; widget: [number, number] } | null>(null);
+
+  // RD-211: el widget que cambia de tamaño y las medidas que lleva, en píxeles del monitor.
+  const [cambioDeTamano, setCambioDeTamano] = useState<{ id: string; ancho: number; alto: number } | null>(
+    null,
+  );
+  const inicioTamano = useRef<{ puntero: [number, number]; medidas: [number, number] } | null>(null);
+  const medidasDelPuntero = (w: WidgetRect, e: PointerEvent) => {
+    const desde = inicioTamano.current;
+    const ancho = area.current?.clientWidth;
+    if (!desde || !ancho || !monitor) return null;
+    const escala = monitor.width / ancho;
+    return {
+      ancho: Math.round(
+        Math.min(
+          Math.max(desde.medidas[0] + (e.clientX - desde.puntero[0]) * escala, 1),
+          monitor.x + monitor.width - w.x,
+        ),
+      ),
+      alto: Math.round(
+        Math.min(
+          Math.max(desde.medidas[1] + (e.clientY - desde.puntero[1]) * escala, 1),
+          monitor.y + monitor.height - w.y,
+        ),
+      ),
+    };
+  };
+  const cambiarTamano = (w: WidgetRect, ancho: number, alto: number) => {
+    setCambioDeTamano({ id: w.widget_id, ancho, alto });
+    void alRedimensionar?.(w.widget_id, ancho, alto).finally(() => setCambioDeTamano(null));
+  };
+  const alPresionarAsa = (w: WidgetRect) => (e: PointerEvent<HTMLElement>) => {
+    if (!alRedimensionar || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    inicioTamano.current = { puntero: [e.clientX, e.clientY], medidas: [w.width, w.height] };
+    setCambioDeTamano({ id: w.widget_id, ancho: w.width, alto: w.height });
+  };
+  const alArrastrarAsa = (w: WidgetRect) => (e: PointerEvent<HTMLElement>) => {
+    e.stopPropagation();
+    const medidas = medidasDelPuntero(w, e);
+    if (medidas) setCambioDeTamano({ id: w.widget_id, ...medidas });
+  };
+  const alSoltarAsa = (w: WidgetRect) => (e: PointerEvent<HTMLElement>) => {
+    e.stopPropagation();
+    const medidas = medidasDelPuntero(w, e);
+    inicioTamano.current = null;
+    if (!medidas || (medidas.ancho === w.width && medidas.alto === w.height)) setCambioDeTamano(null);
+    else cambiarTamano(w, medidas.ancho, medidas.alto);
+  };
 
   const dentro = (w: WidgetRect, x: number, y: number) => {
     if (!monitor) return { x, y };
@@ -92,6 +145,12 @@ export function VistaPrevia({
   };
   const alTeclear = (w: WidgetRect) => (e: KeyboardEvent) => {
     const flecha = FLECHAS[e.key];
+    // RD-211: con Mayús, las flechas cambian el tamaño en lugar de la posición.
+    if (alRedimensionar && flecha && e.shiftKey) {
+      e.preventDefault();
+      cambiarTamano(w, w.width + flecha[0] * PASO_CON_FLECHAS, w.height + flecha[1] * PASO_CON_FLECHAS);
+      return;
+    }
     if (!alMover || !flecha) return;
     e.preventDefault();
     mover(w, w.x + flecha[0] * PASO_CON_FLECHAS, w.y + flecha[1] * PASO_CON_FLECHAS);
@@ -138,6 +197,10 @@ export function VistaPrevia({
           .filter((w) => w.is_active)
           .map((w) => {
             const en = arrastre?.id === w.widget_id ? arrastre : w;
+            const medidas =
+              cambioDeTamano?.id === w.widget_id
+                ? { width: cambioDeTamano.ancho, height: cambioDeTamano.alto }
+                : w;
             return (
               // ET03: los widgets activos, con el fondo y la tinta del tema (interfaz.md, «Tema a tokens»).
               <div
@@ -153,8 +216,8 @@ export function VistaPrevia({
                 style={{
                   left: porcentaje(en.x - monitor.x, monitor.width),
                   top: porcentaje(en.y - monitor.y, monitor.height),
-                  width: porcentaje(w.width, monitor.width),
-                  height: porcentaje(w.height, monitor.height),
+                  width: porcentaje(medidas.width, monitor.width),
+                  height: porcentaje(medidas.height, monitor.height),
                   background: tokens.superficie,
                   color: tokens.tinta,
                   borderColor: tokens.borde,
@@ -162,6 +225,17 @@ export function VistaPrevia({
                 }}
               >
                 {NOMBRE_DEL_WIDGET[w.type]}
+                {alRedimensionar && (
+                  // RD-211: el asa de la esquina inferior derecha; arrastrarla cambia el tamaño del widget.
+                  <span
+                    className="wg-vista-previa__asa"
+                    role="presentation"
+                    data-testid={`previa-asa-${w.widget_id}`}
+                    onPointerDown={alPresionarAsa(w)}
+                    onPointerMove={alArrastrarAsa(w)}
+                    onPointerUp={alSoltarAsa(w)}
+                  />
+                )}
               </div>
             );
           })}
