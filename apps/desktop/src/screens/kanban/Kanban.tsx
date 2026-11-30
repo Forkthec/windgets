@@ -1,12 +1,8 @@
 import {
   DndContext,
   DragOverlay,
-  pointerWithin,
-  PointerSensor,
   useDraggable,
   useDroppable,
-  useSensor,
-  useSensors,
   type DragEndEvent,
   type DragMoveEvent,
   type DragOverEvent,
@@ -44,6 +40,9 @@ import { fechaCorta, fechaIso, hoy } from '../tarjeta/fechas';
 import { opcionesDeMoverA } from '../tarjeta/MoverA';
 import { NOMBRE_DE_PRIORIDAD, NOMBRE_DE_TIPO } from '../tarjeta/nombres';
 import './kanban.css';
+import { Boton } from '@/ui/Boton/Boton';
+import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
+import { useArrastreDelTablero } from './useArrastreConTeclado';
 import { useVentanasDeTarjeta } from '../tarjeta/useVentanasDeTarjeta';
 import { ENCABEZADO, type LugarDeSoltar, movimientoDelArrastre, ordenDelArrastre } from './arrastre';
 import { type Linea, lineaDeInsercion } from './insercion';
@@ -183,8 +182,11 @@ function Tarjeta({ tarjeta }: { tarjeta: Card }) {
     <li
       ref={(nodo) => {
         arrastre.setNodeRef(nodo);
+        arrastre.setActivatorNodeRef(nodo);
         soltar.setNodeRef(nodo);
       }}
+      // PL-02 (S7): la tarjeta recibe el foco; Espacio la levanta y Enter abre su detalle.
+      tabIndex={0}
       data-asentar={clave}
       className={`${claseDeTarjeta(tarjeta)}${arrastre.isDragging || sostenida ? ' wg-tarjeta--arrastrada' : ''}${
         soltar.isOver && !arrastre.isDragging ? ' wg-tarjeta--destino' : ''
@@ -192,6 +194,13 @@ function Tarjeta({ tarjeta }: { tarjeta: Card }) {
       // Con `style` y no con una clase: cambiar `className` le quitaría `wg-asentando`.
       style={conCopia ? { opacity: 0 } : undefined}
       {...arrastre.listeners}
+      onKeyDown={(e) => {
+        arrastre.listeners?.onKeyDown?.(e);
+        if (e.key !== 'Enter' || e.target !== e.currentTarget || arrastre.isDragging) return;
+        // Sin la acción propia de la tecla: pulsaría el botón que la ventana enfoca al abrirse.
+        e.preventDefault();
+        alAbrir(tarjeta.id);
+      }}
       onClick={(e) => {
         // El «⋮», su menú y el título (que ya abre) no cuentan; un arrastre que termina tampoco.
         if ((e.target as Element).closest('.wg-menu-acciones, button') || recienArrastrada()) return;
@@ -267,9 +276,9 @@ function ContenidoDeTarjeta({ tarjeta }: { tarjeta: Card }) {
             Completada
           </span>
         )}
+        {/* HE-09-HU01-ET06, ET07 y RD-73: «Vencida» en rojo o la próxima a vencer en amarillo. */}
+        <IndicadorDeEstado tarjeta={tarjeta} />
       </span>
-      {/* HE-09-HU01-ET06, ET07 y RD-73: «Vencida» en rojo o la próxima a vencer en amarillo. */}
-      <IndicadorDeEstado tarjeta={tarjeta} />
       {expandida && suyas.length > 0 && (
         <ul className="wg-fila wg-tarjeta__etiquetas" aria-label="Etiquetas">
           {suyas.map((e) => (
@@ -338,7 +347,16 @@ function Columna({
       aria-label={column.name}
       style={desplazada ? { transform: desplazada } : undefined}
     >
-      <h2 ref={arrastre.setNodeRef} className="wg-fila wg-columna__encabezado" {...arrastre.listeners}>
+      <h2
+        ref={(nodo) => {
+          arrastre.setNodeRef(nodo);
+          arrastre.setActivatorNodeRef(nodo);
+        }}
+        // PL-02 (S7): el encabezado recibe el foco; Espacio levanta la columna.
+        tabIndex={0}
+        className="wg-fila wg-columna__encabezado"
+        {...arrastre.listeners}
+      >
         {/* El color acompaña al nombre: el significado no depende solo del color (interfaz.md). */}
         <span className="wg-muestra-color" style={{ background: column.color_hex }} aria-hidden="true" />
         <span>{column.name}</span>
@@ -397,10 +415,16 @@ export function Kanban() {
   // HE-09-HU06: la columna que se va a eliminar con el texto de su confirmación (M-09 o M-13).
   const [porEliminar, setPorEliminar] = useState<{ columna: Column; texto: string } | null>(null);
 
+  // La última lectura falló (parte 8): se queda lo que se veía y se ofrece «Reintentar».
+  const [fallo, setFallo] = useState(false);
   const leer = useCallback(async () => {
     const r = await invocar('card_list_board', {});
     if (r.ok) setColumnas(r.value.columns);
+    setFallo(!r.ok);
   }, [invocar]);
+  // A-32: el esqueleto sale si la carga pasa de 200 ms.
+  const cargando = columnas === null && !fallo;
+  const esqueleto = useEsqueleto(cargando);
 
   // HE-09-HU07: la vista guardada (compacta por defecto, ET02) y las etiquetas para la vista expandida.
   const [vista, setVista] = useState<PreferenceBoardCardView>('compact');
@@ -486,8 +510,11 @@ export function Kanban() {
     },
     [invocar, leer, mostrarError],
   );
-  // Arrastrar empieza al desplazar el puntero unos píxeles: así seleccionar el título o «Mover a» no arrastra.
-  const sensores = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+  // PL-02 (S7): arrastre con el puntero o con el teclado.
+  const { sensores, colision, accesibilidad, empezar } = useArrastreDelTablero(
+    columnas?.map((c) => ({ id: c.column.id, nombre: c.column.name, tarjetas: c.cards.map((t) => t.id) })) ??
+      [],
+  );
   // HE-09-HU05: reordenar con el encabezado. Sin mensaje de resultado (DP-05); el tablero se vuelve a leer.
   const reordenar = useCallback(
     async (orden: string[]) => {
@@ -645,10 +672,10 @@ export function Kanban() {
   const enElMaximo = (columnas?.length ?? 0) >= 10;
 
   return (
-    <main className="wg-kanban" aria-label="Tablero Kanban" aria-busy={columnas === null}>
+    <main className="wg-kanban" aria-label="Tablero Kanban" aria-busy={cargando} data-testid="kanban">
       {/* HE-09-HU07-ET01 y RD-74 (§3.6): el cambio de vista es un interruptor de dos íconos, con la vista actual
           resaltada (`aria-pressed`). «Nueva tarjeta» va en Por hacer y «Nueva columna» es la columna fantasma. */}
-      <div className="wg-fila wg-kanban__barra-superior">
+      <div className="wg-fila wg-kanban__barra-superior" data-testid="kanban-vista">
         <div className="wg-segmentado" role="group" aria-label="Vista de las tarjetas">
           <NombreEmergente texto="Vista compacta">
             <button
@@ -674,14 +701,31 @@ export function Kanban() {
           </NombreEmergente>
         </div>
       </div>
-      {columnas && (
+      {esqueleto && (
+        <div className="wg-kanban__esqueleto" data-testid="kanban-esqueleto">
+          <Esqueleto />
+        </div>
+      )}
+      {!esqueleto && fallo && (
+        <div className="wg-fila wg-kanban__aviso">
+          <p role="alert">{textos.TABLERO_NO_CARGA}</p>
+          <Boton onClick={() => void leer()}>Reintentar</Boton>
+        </div>
+      )}
+      {/* RD-84: sin el tablero descargado no hay columnas que mostrar. */}
+      {!esqueleto && columnas?.length === 0 && (
+        <p className="wg-kanban__aviso">{textos.TABLERO_NO_DESCARGADO}</p>
+      )}
+      {!esqueleto && columnas && columnas.length > 0 && (
         <ContextoDelTablero.Provider value={acciones}>
           {/* ET09: cuenta el punto donde se suelta (el puntero), no lo que tapa la tarjeta arrastrada. */}
           <DndContext
             sensors={sensores}
-            collisionDetection={pointerWithin}
+            collisionDetection={colision}
+            accessibility={accesibilidad}
             onDragStart={({ active }) => {
               arrastrando.current = true;
+              empezar();
               const id = String(active.id);
               setArrastrada(id.startsWith(ENCABEZADO) ? null : id);
             }}
@@ -705,7 +749,12 @@ export function Kanban() {
             }}
           >
             {/* D-10: las columnas se estrechan hasta su ancho mínimo; recién ahí el tablero hace scroll horizontal. */}
-            <div className="wg-tablero" ref={tableroRef}>
+            {/* PL-02: con más de 5 columnas, cada una mide 201 (Figma 217:13190). */}
+            <div
+              className={columnas.length > 5 ? 'wg-tablero wg-tablero--muchas' : 'wg-tablero'}
+              ref={tableroRef}
+              data-testid="kanban-tablero"
+            >
               {columnas.map((c) => (
                 <Columna
                   key={c.column.id}

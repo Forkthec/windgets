@@ -2009,7 +2009,7 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
 
     /// IPC-COL-04 `column_reorder` (HE-09-HU05): el orden completo de las columnas. Cada columna queda en la
     /// posición de su lugar en la lista y solo las que cambian se encolan (ET03, ET04). Una lista que no tiene
-    /// exactamente las columnas del usuario responde `column.order_invalid`, sin texto, y no cambia nada.
+    /// exactamente las columnas del usuario responde `column.order_invalid` con su texto (PL-02, V-05) y no cambia nada.
     pub async fn reordenar_columnas(
         &self,
         user_id: &str,
@@ -2034,7 +2034,11 @@ impl<C: Calendario> ServicioDelPlanificador<C> {
             actuales.iter().map(|(id, _)| id.clone()).collect();
         ordenadas_actuales.sort();
         if ordenadas_pedidas != ordenadas_actuales {
-            return Err(error(ErrorCode::ColumnOrderInvalid, "", None));
+            return Err(error(
+                ErrorCode::ColumnOrderInvalid,
+                messages::ORDEN_DE_COLUMNAS_INVALIDO,
+                None,
+            ));
         }
 
         let ahora = instante(self.calendario.ahora_ms()).0;

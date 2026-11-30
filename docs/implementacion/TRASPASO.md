@@ -1,6 +1,6 @@
 # TRASPASO: siguientes pasos para el próximo agente
 
-Actualizado el domingo 29-nov-2026, 19:25 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
+Actualizado el domingo 29-nov-2026, 19:40 (hora de Colombia, UTC-5, según el reloj de la máquina de esa sesión), al
 cerrar la sesión de Claude Code que hizo P64, P65 y P67 a P70. La anterior (P60 a P63) anotó las 16:45 del mismo día.
 Entrega: martes 1-dic-2026, 4:00 p. m. Este archivo no reemplaza a [`RELEVO.md`](RELEVO.md): lo complementa con el
 estado de hoy y con lo aprendido. Si algo de aquí choca con `git`, `COLA.md` o `RELEVO.md`, gana eso: **git gana sobre
@@ -8,10 +8,10 @@ cualquier apunte**.
 
 ## 1. Estado al cerrar
 
-- `main` en `1166fcc`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
+- `main` en `5cd67de`. Los PR de la cola desde #87 se fusionan con squash cuando su CI está en verde; la persona dio
   ese permiso a la sesión del 29-nov y le pidió seguir con la cola. En una sesión nueva, vuelve a preguntar.
-- En curso: rama `paso-72-mini-calendario` con PL-01b, PR contra `main`. Si sigue abierto, su CI manda.
-- `COLA.md`: 55 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
+- En curso: rama `paso-73-tablero` con PL-02, PR contra `main`. Si sigue abierto, su CI manda.
+- `COLA.md`: 56 piezas marcadas. La última fila de `RELEVO.md` §11 manda.
 - Piezas cerradas en esta sesión, una por PR (fusionados con squash):
 
 | PR | Pieza | Qué dejó | RD |
@@ -28,6 +28,7 @@ cualquier apunte**.
 | #93 | PL-01c | «Próximas a vencer» y el foco al cerrar una ventana | RD-137 |
 | P71 | PL-01a | Arrastrar una fila del Planificador diario le cambia la hora, con línea de inserción | RD-138 |
 | P72 | PL-01b | Mini calendario del Planificador diario y lectura del día elegido | RD-139 |
+| P73 | PL-02 | Tablero Kanban según la huella 204-704, arrastre con teclado y estados de carga y error | RD-140 |
 
 - **Commits perdidos de Codex:** los de la otra máquina posteriores a `77e24a2` (restricciones de la 0013, cierre de
   EC-02/EC-14 y el inicio de AC-10) nunca llegaron a GitHub. Se rehicieron en #84. Aparecieron en
