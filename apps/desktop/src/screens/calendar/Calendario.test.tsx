@@ -649,15 +649,19 @@ describe('RD-77 · Selector de mes y año', () => {
     await abrir([]);
     fireEvent.click(screen.getByRole('button', { name: 'Noviembre 2026' }));
     const selector = screen.getByRole('dialog', { name: 'Mes y año' });
-    const anio = within(selector).getByLabelText('Año');
-    fireEvent.change(anio, { target: { value: '1969' } });
+    // PL-05: el campo del año abre «Escribir año».
+    const escribir = (valor: string) => {
+      fireEvent.click(screen.getByRole('button', { name: /^Año \d+$/ }));
+      fireEvent.change(screen.getByRole('textbox', { name: 'Año' }), { target: { value: valor } });
+      fireEvent.click(screen.getByRole('button', { name: 'Listo' }));
+    };
+    expect(selector).toBeTruthy();
+    escribir('1969');
     // A-09: fuera del rango los meses quedan deshabilitados.
-    expect((within(selector).getByRole('button', { name: 'Marzo' }) as HTMLButtonElement).disabled).toBe(
-      true,
-    );
-    fireEvent.change(anio, { target: { value: '2030' } });
+    expect((screen.getByRole('button', { name: 'Marzo' }) as HTMLButtonElement).disabled).toBe(true);
+    escribir('2030');
     await act(async () => {
-      fireEvent.click(within(selector).getByRole('button', { name: 'Marzo' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Marzo' }));
     });
     expect(screen.getByRole('grid', { name: 'Marzo 2030' })).toBeTruthy();
     expect(screen.queryByRole('dialog', { name: 'Mes y año' })).toBeNull();
