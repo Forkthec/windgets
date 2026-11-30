@@ -117,7 +117,12 @@ describe('RD-83 · Errores sin texto, pantalla por pantalla', () => {
     fireEvent.change(screen.getByLabelText('Título'), { target: { value: 'Comprar pan' } });
     fireEvent.change(screen.getByLabelText('Fecha límite'), { target: { value: '20/11/2026' } });
     await pulsar(boton('Guardar'));
-    await veElErrorGenerico();
+    // PL-11 (R13, G1h): al guardar la tarjeta, sin texto dice que no se pudo completar la operación.
+    await vi.waitFor(() =>
+      expect(screen.getByRole('alert').textContent).toContain(
+        'No pudimos completar la operación. Intenta de nuevo más tarde.',
+      ),
+    );
     expect((screen.getByLabelText('Título') as HTMLInputElement).value).toBe('Comprar pan');
   });
 

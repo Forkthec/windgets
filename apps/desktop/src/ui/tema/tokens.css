@@ -513,6 +513,12 @@ textarea.wg-campo__entrada {
   height: 34px;
   min-height: 34px;
 }
+/* PL-11 (huellas 204-1915 y 204-1981): el Formulario de tarjeta mide 560 y crece hasta dejar 32 arriba y abajo; si no
+ * cabe, solo su cuerpo se desplaza. */
+.wg-emergente.wg-formulario-de-tarjeta {
+  width: 560px;
+  max-height: calc(100vh - 64px);
+}
 .wg-emergente__cabecera {
   display: flex;
   flex: none;
@@ -1723,6 +1729,14 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
   background: var(--wg-superficie-baja);
   color: var(--wg-tinta);
   font-size: 11px;
+}
+/* PL-11: la ficha de una etiqueta elegida, de 22 con radio 11 y el relleno de su color al 0,16. */
+.wg-chip.wg-chip--etiqueta {
+  box-sizing: border-box;
+  height: 22px;
+  padding-inline: 8px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--wg-chip-color) 16%, transparent);
 }
 /* Interruptor de dos íconos (§3.6): la opción actual resaltada con el color de acción. */
 /* MB-14 (L4-11; F0 2005:397, huella 204-3109): 36 de alto, radio 9, borde 1,5 `borde`, fondo `superficie`; la
