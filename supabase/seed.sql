@@ -73,6 +73,13 @@ INSERT INTO public.catalog_image (id, name, storage_path, thumbnail_path, width,
   ('degradado-atardecer',  'Atardecer',  'images/degradado-atardecer.jpg',  'images/degradado-atardecer-miniatura.png',  3840, 2160, 6)
 ON CONFLICT (id) DO NOTHING;
 
+-- Animaciones del catálogo (0014): webm de 320 × 180 y 5 s en bucle (HE-04-HU09).
+INSERT INTO public.catalog_animation (id, name, storage_path, thumbnail_path, format, sort_order) VALUES
+  ('degradado-cian',     'Degradado cian',     'animations/01.webm', 'animations/01.png', 'webm', 1),
+  ('degradado-dorado',   'Degradado dorado',   'animations/02.webm', 'animations/02.png', 'webm', 2),
+  ('degradado-oceano',   'Degradado océano',   'animations/03.webm', 'animations/03.png', 'webm', 3)
+ON CONFLICT (id) DO NOTHING;
+
 -- Versión de los catálogos (D-198). Se inserta al final: los disparadores de arriba solo actualizan
 -- una fila que ya exista.
 INSERT INTO public.catalog_meta (id, version) VALUES (1, 1) ON CONFLICT (id) DO NOTHING;
