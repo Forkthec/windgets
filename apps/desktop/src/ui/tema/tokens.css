@@ -2028,6 +2028,7 @@ button.wg-tarjeta__titulo:focus-visible {
 /* RD-232: pista con carátula grande y título en una línea; controles centrados con el de reproducir redondo. */
 .wg-widget-reproductor__pista {
   align-items: center;
+  justify-content: center;
   gap: 0.8em;
   min-width: 0;
 }
