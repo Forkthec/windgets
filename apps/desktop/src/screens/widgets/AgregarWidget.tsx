@@ -112,7 +112,9 @@ export function AgregarWidget({ alRegresar }: AgregarWidgetProps) {
       )}
       {/* docs/rediseno.md RD-58: «Regresar» abajo a la izquierda (84:736). */}
       <div className="wg-subpantalla-widget__acciones">
-        <Boton className="wg-boton--regresar" onClick={alRegresar}>Regresar</Boton>
+        <Boton className="wg-boton--regresar" onClick={alRegresar}>
+          Regresar
+        </Boton>
       </div>
     </main>
   );

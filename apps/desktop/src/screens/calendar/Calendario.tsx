@@ -77,7 +77,13 @@ function EncabezadoDelDia({
 }) {
   return (
     <span className="wg-fila wg-calendario__encabezado">
-      <button type="button" className="wg-calendario__numero" data-fecha={fecha} aria-label={etiqueta} tabIndex={enTab ? 0 : -1}>
+      <button
+        type="button"
+        className="wg-calendario__numero"
+        data-fecha={fecha}
+        aria-label={etiqueta}
+        tabIndex={enTab ? 0 : -1}
+      >
         {texto}
       </button>
       {estado?.has_pending && <IconoReloj />}
@@ -171,7 +177,12 @@ function DiaDeLaSemana({
       onClick={alSeleccionar}
     >
       <h3>
-        <EncabezadoDelDia texto={`${nombre.slice(0, 3)} ${Number(dia.date.slice(8))}`} etiqueta={`${nombre} ${fechaVisible(dia.date)}`} estado={dia} fecha={dia.date} />
+        <EncabezadoDelDia
+          texto={`${nombre.slice(0, 3)} ${Number(dia.date.slice(8))}`}
+          etiqueta={`${nombre} ${fechaVisible(dia.date)}`}
+          estado={dia}
+          fecha={dia.date}
+        />
       </h3>
       <Vencidas estado={dia} />
       {dia.cards.length > 0 && (
@@ -317,7 +328,15 @@ export function Calendario() {
             />
           ) : (
             <h2 className="wg-calendario__titulo wg-calendario__rango" aria-label={titulo}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <rect x="3" y="5" width="18" height="16" rx="2" />
                 <path d="M3 10h18M8 3v4M16 3v4" />
               </svg>

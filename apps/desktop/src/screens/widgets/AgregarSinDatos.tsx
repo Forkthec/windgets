@@ -58,7 +58,9 @@ export function AgregarSinDatos({
         <Boton principal disabled={enCurso} onClick={() => void ejecutar()}>
           Agregar
         </Boton>
-        <Boton className="wg-boton--regresar" onClick={alRegresar}>Regresar</Boton>
+        <Boton className="wg-boton--regresar" onClick={alRegresar}>
+          Regresar
+        </Boton>
       </div>
     </main>
   );

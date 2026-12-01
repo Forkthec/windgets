@@ -325,9 +325,7 @@ body[data-sesion] .wg-wallpaper__inspector .wg-subpantalla-widget__acciones .wg-
   border-radius: 8px;
   font-size: 14px;
 }
-.wg-wallpaper__inspector
-  .wg-subpantalla-widget__acciones
-  .wg-boton--regresar {
+.wg-wallpaper__inspector .wg-subpantalla-widget__acciones .wg-boton--regresar {
   display: none;
 }
 

@@ -339,7 +339,9 @@ export function Capa({
           data-testid={`capa-widget-${w.widget_id}`}
           data-interactivo={INTERACTIVOS.includes(w.type)}
           // RD-236: una imagen al 100 % de transparencia es un «sticker»: sin marco, sombra ni cristal.
-          data-sin-fondo={w.type === 'static_image' && ajustesDe(w.widget_id)?.opacity_pct === 100 ? true : undefined}
+          data-sin-fondo={
+            w.type === 'static_image' && ajustesDe(w.widget_id)?.opacity_pct === 100 ? true : undefined
+          }
           style={{
             position: 'absolute',
             ...aEscala(w, monitorPrincipal(pintado.estado.monitors)),
