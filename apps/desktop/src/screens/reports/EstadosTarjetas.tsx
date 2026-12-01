@@ -90,7 +90,12 @@ export function EstadosTarjetas({ reporte, rango, alAbrir, fallo, alReintentar }
             <p className="wg-reportes__subtitulo">Tarjetas con fecha límite en el periodo elegido.</p>
             <div className="wg-reportes__reparto">
               <div className="wg-reportes__anillo" data-testid="reportes-anillo">
-                <PieChart width={120} height={120} aria-label="Gráfica de vencidas, pendientes y completadas">
+                <PieChart
+                  width={120}
+                  height={120}
+                  margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+                  aria-label="Gráfica de vencidas, pendientes y completadas"
+                >
                   <Pie
                     data={segmentos.map((e) => ({ nombre: e.nombre, valor: reporte[e.estado] }))}
                     dataKey="valor"
