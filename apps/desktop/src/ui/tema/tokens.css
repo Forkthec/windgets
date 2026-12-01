@@ -1845,7 +1845,9 @@ button.wg-tarjeta__titulo:focus-visible {
 /* EC-03 (204:22964): ciudad Bold 13, hora Bold 41 y fecha Regular 13, en `tinta`, con 9,5 de relleno (A12: 13 y 41). */
 .wg-reloj {
   flex-direction: column;
+  align-items: center; /* RD-235: centrado, pedido por la persona */
   justify-content: center;
+  text-align: center;
   padding: 9.5px;
   color: var(--wg-tinta);
 }
@@ -1868,7 +1870,9 @@ button.wg-tarjeta__titulo:focus-visible {
 /* Clima (HE-04-HU05): ciudad, temperatura destacada y condición. */
 .wg-widget-clima {
   flex-direction: column;
+  align-items: center; /* RD-235 */
   justify-content: center;
+  text-align: center;
   gap: var(--wg-unidad);
   padding: 9.5px;
   font-size: clamp(13px, min(8cqh, 5cqw), 22px); /* RD-213: condición y avisos siguen el tamaño del widget */
@@ -1980,6 +1984,12 @@ button.wg-tarjeta__titulo:focus-visible {
 .wg-widget-reproductor__pista p:last-child {
   color: var(--wg-texto);
   font-size: 0.85em;
+}
+.wg-widget-reproductor__pista img {
+  width: 3.6em;
+  height: 3.6em;
+  object-fit: cover;
+  border-radius: 0.6em;
 }
 .wg-widget-reproductor__icono {
   display: grid;
