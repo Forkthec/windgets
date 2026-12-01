@@ -130,17 +130,24 @@ pub fn periodos(
     lista
 }
 
+/// La fecha de la primera tarjeta: la menor entre la creación y la finalización. Una tarjeta ya existía el día en que
+/// se completó; si se importó o se sincronizó después, su creación no puede ser posterior (RD-250).
+const PRIMERA_TARJETA: &str = concat!(
+    "SELECT min(d) FROM (SELECT substr(created_at, 1, 10) AS d FROM card WHERE user_id = ?1 ",
+    "UNION ALL SELECT substr(completed_on, 1, 10) FROM card ",
+    "WHERE user_id = ?1 AND completed_on IS NOT NULL)"
+);
+
 impl<C: Calendario> ServicioDelPlanificador<C> {
     /// Fecha de creación de la primera tarjeta del usuario (HE-13-HU02-ET13). DUDA: HE-13-HU02 `created_at` es
     /// un instante UTC; se toma su fecha (AAAA-MM-DD) sin pasarla a la hora local.
     async fn primera_tarjeta(&self, user_id: &str) -> Result<Option<NaiveDate>, AppError> {
         let pool = self.base.pool().await.map_err(de_sqlx)?;
-        let primera: Option<String> =
-            sqlx::query_scalar("SELECT min(substr(created_at, 1, 10)) FROM card WHERE user_id = ?")
-                .bind(user_id)
-                .fetch_one(pool)
-                .await
-                .map_err(de_sqlx)?;
+        let primera: Option<String> = sqlx::query_scalar(PRIMERA_TARJETA)
+            .bind(user_id)
+            .fetch_one(pool)
+            .await
+            .map_err(de_sqlx)?;
         Ok(primera.as_deref().and_then(fecha))
     }
 

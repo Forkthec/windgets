@@ -35,16 +35,25 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Paletas (HE-02-HU07-ET02): tres colores cada una
 INSERT INTO public.catalog_palette (id, name, color_primary, color_secondary, color_text, sort_order) VALUES
-  ('windgets', 'Windgets',  '#00D9E2', '#DC026C', '#FFFFFF', 1),
-  ('amanecer', 'Amanecer',  '#DCBA04', '#DC026C', '#121216', 2),
-  ('oceano',   'Océano',    '#0B6E99', '#00D9E2', '#FFFFFF', 3),
+  -- 0015: ocho paletas pastel al inicio.
+  ('rosa-chicle',      'Rosa chicle',       '#FCE4EC', '#C2185B', '#3A1528', 1),
+  ('atardecer-pastel', 'Atardecer pastel',  '#F7C6D9', '#8F3A66', '#3A1528', 2),
+  ('algodon',          'Algodón de azúcar', '#FDE2F3', '#B02A7E', '#3A1030', 3),
+  ('lila-nube',        'Lila nube',         '#F1E8FF', '#7B4BC7', '#2A1747', 4),
+  ('menta-suave',      'Menta suave',       '#E3F6EE', '#1D7F5A', '#12352A', 5),
+  ('durazno',          'Durazno',           '#FFE9DC', '#C4501F', '#4A2012', 6),
+  ('cielo-bebe',       'Cielo bebé',        '#E3F1FF', '#2B72B8', '#12294A', 7),
+  ('mantequilla',      'Mantequilla',       '#FFF6D6', '#8F6508', '#3D2E05', 8),
+  ('windgets', 'Windgets',  '#00D9E2', '#DC026C', '#FFFFFF', 21),
+  ('amanecer', 'Amanecer',  '#DCBA04', '#DC026C', '#121216', 22),
+  ('oceano',   'Océano',    '#0B6E99', '#00D9E2', '#FFFFFF', 23),
   -- P29 (0008): cumplen los tres pares de R-13.
-  ('aurora',     'Aurora',     '#0E2A3B', '#2BB3A3', '#F2FFFC', 4),
-  ('bosque',     'Bosque',     '#1E3A2B', '#4F7F5C', '#F3FFF6', 5),
-  ('atardecer',  'Atardecer',  '#3B1E2E', '#E0613A', '#FFF5EE', 6),
-  ('lavanda',    'Lavanda',    '#EDE7FF', '#7C5CC4', '#1B1430', 7),
-  ('arena',      'Arena',      '#F7EFE2', '#A07C4A', '#2A1F12', 8),
-  ('medianoche', 'Medianoche', '#0B1226', '#3E63DD', '#EEF2FF', 9)
+  ('aurora',     'Aurora',     '#0E2A3B', '#2BB3A3', '#F2FFFC', 24),
+  ('bosque',     'Bosque',     '#1E3A2B', '#4F7F5C', '#F3FFF6', 25),
+  ('atardecer',  'Atardecer',  '#3B1E2E', '#E0613A', '#FFF5EE', 26),
+  ('lavanda',    'Lavanda',    '#EDE7FF', '#7C5CC4', '#1B1430', 27),
+  ('arena',      'Arena',      '#F7EFE2', '#A07C4A', '#2A1F12', 28),
+  ('medianoche', 'Medianoche', '#0B1226', '#3E63DD', '#EEF2FF', 29)
 ON CONFLICT (id) DO NOTHING;
 
 -- Colores de etiquetas y columnas (HE-08-HU02-ET05; HE-09-HU03-ET06). `gray` existe y es el
