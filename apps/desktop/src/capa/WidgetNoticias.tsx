@@ -55,6 +55,7 @@ export function WidgetNoticias({ widgetId, invocar, escuchar }: WidgetNoticiasPr
         : null;
   return (
     <div className="wg-widget-noticias" data-testid="widget-noticias">
+      <p className="wg-widget-noticias__cabecera">Noticias</p>
       <ul aria-label="Titulares">
         {titulares.slice(0, 5).map((t, i) => (
           <li key={t.url}>

@@ -1886,9 +1886,9 @@ button.wg-tarjeta__titulo:focus-visible {
 .wg-widget-noticias {
   flex-direction: column;
   gap: calc(var(--wg-unidad) * 2);
-  padding: 9.5px;
+  padding: 12px;
   overflow-y: auto;
-  font-size: clamp(13px, min(4.3cqw, 7cqh), 20px); /* RD-209: como Tareas del día, el texto sigue al widget */
+  font-size: clamp(12px, min(4cqw, 6cqh), 18px); /* RD-209: como Tareas del día, el texto sigue al widget */
 }
 .wg-widget-noticias ul {
   display: flex;
@@ -1898,15 +1898,29 @@ button.wg-tarjeta__titulo:focus-visible {
   padding: 0;
   list-style: none;
 }
+/* RD-231: Noticias con encabezado, titulares en tarjetas claras con barra de acento y a lo más tres líneas. */
+.wg-widget-noticias__cabecera {
+  margin: 0;
+  color: var(--wg-tinta);
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.wg-widget-noticias__titular > span:first-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
 .wg-widget-noticias__titular {
   display: flex;
   flex-direction: column;
   gap: calc(var(--wg-unidad) / 2);
   width: 100%;
-  padding: 0.4em 0.6em;
+  padding: 0.5em 0.7em;
   border: 0;
+  border-left: 3px solid var(--wg-accion);
   border-radius: 0.55em;
-  background: var(--wg-superficie-baja, var(--wg-superficie));
+  background: color-mix(in srgb, var(--wg-superficie) 70%, white);
   text-align: left;
   cursor: pointer;
 }
