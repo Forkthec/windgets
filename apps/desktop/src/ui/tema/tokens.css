@@ -953,11 +953,10 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
 .wg-calendario-widget {
   box-sizing: border-box;
   width: 100%;
-  height: 100%;
   padding: 9.5px;
   border-collapse: separate;
   border-spacing: 0 2px;
-  font-size: clamp(12px, min(5.4cqh, 4.6cqw), 26px);
+  font-size: clamp(11px, min(4.2cqh, 4cqw), 22px);
   text-align: center;
 }
 .wg-calendario-widget caption {
@@ -971,7 +970,11 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
 }
 .wg-calendario-widget td {
   padding: 0;
-  line-height: 18px;
+  line-height: 1.4;
+}
+/* RD-216: seis filas de semanas y la de los días caben en lo que queda bajo el mes, sin barra de desplazamiento. */
+.wg-calendario-widget tbody td {
+  height: calc((100cqh - 4.2em - 38px) / 6);
 }
 /* RD-206 (204:22938): el día actual es un cuadro redondeado del tamaño del número, no un óvalo del ancho de la celda.
    §8.2 (TK-05): en `detalle`; en los temas que no lo definen, en la acción. */
@@ -1652,6 +1655,11 @@ button.wg-tarjeta__titulo:focus-visible {
   color: var(--wg-tinta);
   /* RD-207: el contenido del widget se ajusta a su tamaño (unidades `cq`). */
   container-type: size;
+  /* RD-216: siempre una sombra suave, para que el widget se vea como un objeto sobre el escritorio; el interruptor
+     «Sombra» del tema le suma el trazo sólido (`formaDelWidget`). */
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 10%),
+    0 10px 28px rgb(0 0 0 / 18%);
 }
 /* EC-13 (2233:8031): el anillo del widget seleccionado, trazo 2,5 `seleccion` y radio del widget + 3 (D6). No
    recibe el puntero. Sin `seleccion` (temas de tres colores), la acción. */

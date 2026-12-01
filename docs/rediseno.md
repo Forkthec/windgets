@@ -313,6 +313,7 @@ Aprobadas por Paula el 2026-11-22. Valen para toda pantalla que se construya o c
 | RD-213 | 2026-12-01 | P135 | Widgets de Clima y Animación en el escritorio | Pedido por la persona: la condición del clima y sus avisos siguen el tamaño del widget y la píldora «Animación pausada» lleva sombra suave en lugar de borde grueso | Letra fija | Vitest capa |
 | RD-214 | 2026-12-01 | P135 | Etiquetas sin etiquetas (217:17387) | Pedido por la persona: el texto «Aún no tienes etiquetas…» va a la izquierda bajo el título y «Nueva etiqueta» es un «+» arriba a la derecha, en lugar del botón grande centrado | Texto centrado con el botón «Nueva etiqueta» debajo | Vitest Labels.test.tsx |
 | RD-215 | 2026-12-01 | P135 | Mensajes emergentes (217:17700) | Pedido por la persona: el mensaje es una píldora con borde fino del color del tipo en todo su contorno (sin la franja gruesa a la izquierda), fondo `superficie`, texto de 14 (en `texto`, TK-05) y «×» más grande | Franja de 4 px a la izquierda, texto en `texto` | Vitest MensajeResultado.test.tsx |
+| RD-216 | 2026-12-01 | P135 | Widgets del escritorio · sombra siempre y calendario sin barra | Vistos en el escritorio de la persona: el calendario desbordaba (el 30 quedaba cortado, con barra) y los widgets se veían planos sobre el fondo. El calendario reparte sus filas en el alto que le queda y todos los widgets llevan una sombra suave aunque «Sombra» esté apagada | Sombra solo con el interruptor; filas estiradas al 100 % | Vitest capa |
 
 ## Pendiente para la edición final
 
