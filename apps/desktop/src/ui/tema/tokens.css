@@ -2876,3 +2876,65 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
   font-size: 0.75em;
   font-weight: 700;
 }
+
+/* RD-254: Reproductor más vistoso (referencia de la persona): tarjeta con degradado suave del acento, carátula grande
+ * con sombra, título destacado y controles redondos con el de reproducir más grande y con halo. */
+.wg-widget-reproductor {
+  gap: 0.9em;
+  padding: 12px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--wg-superficie) 90%, white),
+    color-mix(in srgb, var(--wg-accion) 16%, var(--wg-superficie))
+  );
+}
+.wg-widget-reproductor__pista img,
+.wg-widget-reproductor__icono {
+  box-shadow: 0 0.35em 0.9em color-mix(in srgb, var(--wg-tinta) 30%, transparent);
+}
+.wg-widget-reproductor__pista img {
+  width: 5em;
+  height: 5em;
+  border-radius: 0.9em;
+}
+.wg-widget-reproductor__icono {
+  width: 4em;
+  height: 4em;
+  border-radius: 0.9em;
+}
+.wg-widget-reproductor__pista p:first-child {
+  font-size: 1.2em;
+  letter-spacing: 0.01em;
+}
+.wg-widget-reproductor__controles {
+  align-items: center;
+  gap: 1em;
+}
+.wg-widget-reproductor__controles button {
+  width: 2.6em;
+  height: 2.6em;
+  background: color-mix(in srgb, var(--wg-accion) 22%, var(--wg-superficie));
+  color: var(--wg-tinta);
+  transition:
+    transform var(--dur-corto) var(--ease-salida),
+    box-shadow var(--dur-corto) var(--ease-salida);
+}
+.wg-widget-reproductor__controles button:not(:disabled):hover {
+  transform: scale(1.08);
+}
+.wg-widget-reproductor__controles .wg-widget-reproductor__play {
+  width: 3.5em;
+  height: 3.5em;
+  background: var(--wg-accion);
+  color: var(--wg-sobre-accion, #fff);
+  box-shadow: 0 0.3em 0.9em color-mix(in srgb, var(--wg-accion) 50%, transparent);
+}
+.wg-widget-reproductor__controles svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.wg-widget-reproductor__controles .wg-widget-reproductor__play svg {
+  width: 1.5em;
+  height: 1.5em;
+}
