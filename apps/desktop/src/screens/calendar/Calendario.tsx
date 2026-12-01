@@ -65,8 +65,10 @@ function EncabezadoDelDia({
   estado,
   fecha,
   enTab = true,
+  etiqueta,
 }: {
   texto: string;
+  etiqueta?: string;
   estado: EstadoDelDia | undefined;
   /** En la rejilla mensual: su fecha, para llevarle el foco con las flechas. */
   fecha?: string;
@@ -75,7 +77,7 @@ function EncabezadoDelDia({
 }) {
   return (
     <span className="wg-fila wg-calendario__encabezado">
-      <button type="button" className="wg-calendario__numero" data-fecha={fecha} tabIndex={enTab ? 0 : -1}>
+      <button type="button" className="wg-calendario__numero" data-fecha={fecha} aria-label={etiqueta} tabIndex={enTab ? 0 : -1}>
         {texto}
       </button>
       {estado?.has_pending && <IconoReloj />}
@@ -159,7 +161,7 @@ function DiaDeLaSemana({
       onClick={alSeleccionar}
     >
       <h3>
-        <EncabezadoDelDia texto={`${nombre} ${fechaVisible(dia.date)}`} estado={dia} fecha={dia.date} />
+        <EncabezadoDelDia texto={`${nombre.slice(0, 3)} ${Number(dia.date.slice(8))}`} etiqueta={`${nombre} ${fechaVisible(dia.date)}`} estado={dia} fecha={dia.date} />
       </h3>
       <Vencidas estado={dia} />
       {dia.cards.length > 0 && (
@@ -355,6 +357,14 @@ export function Calendario() {
         )}
         {!esqueleto && vista.tipo === 'semana' && datos?.tipo === 'semana' && (
           <div className="wg-calendario-semana" data-testid="calendario-semana" aria-label={titulo}>
+            {/* RD-228 (204:1249): la columna de horas, «Todo el día» y de 07:00 a 20:00. */}
+            <div className="wg-calendario-semana__horas" aria-hidden="true">
+              <span className="wg-calendario-semana__cabecera" />
+              <span>Todo el día</span>
+              {Array.from({ length: 14 }, (_, i) => (
+                <span key={i}>{horaVisible(7 + i)}</span>
+              ))}
+            </div>
             {datos.semana.days.map((dia, i) => (
               <DiaDeLaSemana
                 key={dia.date}
