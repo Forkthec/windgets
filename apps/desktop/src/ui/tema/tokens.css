@@ -983,6 +983,41 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   color: var(--wg-sobre-detalle, var(--wg-sobre-accion));
   font-weight: 700;
 }
+/* RD-237 (pedido por la persona, referencia «Aesthetic calendar»): el Calendario del escritorio, más lindo: mes con
+   letras espaciadas y en el color de acción, círculos suaves de adorno, estrellitas y el día de hoy como una flor. */
+.wg-calendario-widget-caja {
+  position: relative;
+  background: radial-gradient(circle at 12% 100%, color-mix(in srgb, var(--wg-accion) 14%, transparent) 0 22%, transparent 23%),
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--wg-accion) 16%, transparent) 0 20%, transparent 21%);
+}
+.wg-calendario-widget-caja::after {
+  position: absolute;
+  top: 7%;
+  right: 6%;
+  color: color-mix(in srgb, var(--wg-accion) 70%, white);
+  font-size: 0.9em;
+  content: '✦';
+  pointer-events: none;
+}
+.wg-calendario-widget caption {
+  color: var(--wg-accion);
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wg-calendario-widget th {
+  color: color-mix(in srgb, var(--wg-accion) 75%, var(--wg-tinta));
+  letter-spacing: 0.08em;
+}
+.wg-calendario-widget__hoy .wg-calendario-widget__dia {
+  width: 2em;
+  height: 2em;
+  border-radius: 0;
+  line-height: 2em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='black'%3E%3Ccircle cx='20' cy='9' r='8'/%3E%3Ccircle cx='30.5' cy='16.6' r='8'/%3E%3Ccircle cx='26.5' cy='29' r='8'/%3E%3Ccircle cx='13.5' cy='29' r='8'/%3E%3Ccircle cx='9.5' cy='16.6' r='8'/%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='black'%3E%3Ccircle cx='20' cy='9' r='8'/%3E%3Ccircle cx='30.5' cy='16.6' r='8'/%3E%3Ccircle cx='26.5' cy='29' r='8'/%3E%3Ccircle cx='13.5' cy='29' r='8'/%3E%3Ccircle cx='9.5' cy='16.6' r='8'/%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
 .wg-calendario-widget__dia {
   min-width: 1.7em;
   height: 1.55em;
