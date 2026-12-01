@@ -7,7 +7,7 @@
   gap: 12px;
   height: 100%;
   min-height: 0;
-  font-size: 14px;
+  font-size: 16px;
 }
 .wg-windi .wg-windi__conversacion {
   display: flex;
@@ -57,13 +57,13 @@
 .wg-windi .wg-windi__texto {
   margin: 0;
   overflow-wrap: anywhere;
-  font-size: 13px;
+  font-size: 15px;
 }
 /* WI-01 y WI-03: los mensajes de Windi con borde de 1, radio 10 y relleno 9/12. */
 .wg-windi .wg-windi__mensaje--assistant > .wg-windi__texto,
 .wg-windi__escribiendo {
   align-self: flex-start;
-  max-width: 266px;
+  max-width: 320px;
   box-sizing: border-box;
   padding: 9px 12px;
   border: 1px solid var(--wg-linea);
@@ -75,7 +75,7 @@
   align-items: baseline;
   gap: 3px;
   color: var(--wg-tinta);
-  font-size: 13px;
+  font-size: 15px;
 }
 /* WI-03 (E5): tres puntos que suben y bajan con 0,15 s de desfase. */
 .wg-windi__punto {
@@ -110,7 +110,7 @@
 .wg-windi__propuesta-etiqueta {
   margin: 0;
   color: var(--wg-texto);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 .wg-windi__propuesta-tarjetas {
@@ -120,7 +120,7 @@
 }
 .wg-windi__propuesta-titulo {
   margin: 6px 0 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
 }
 /* WI-08: chip de 18 de alto, punto de 12 y nombre SemiBold 13/18. */
@@ -129,7 +129,7 @@
   align-items: center;
   gap: 6px;
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 18px;
 }
@@ -146,10 +146,10 @@
 }
 .wg-windi__dato-nombre {
   color: var(--wg-texto);
-  font-size: 12px;
+  font-size: 13px;
 }
 .wg-windi__dato-valor {
-  font-size: 14px;
+  font-size: 16px;
 }
 .wg-windi__propuesta-acciones {
   justify-content: flex-end;
@@ -161,13 +161,13 @@ body[data-sesion] .wg-windi__propuesta-acciones .wg-boton {
   min-height: 36px;
   padding: 0 16px;
   border-radius: 9px;
-  font-size: 14px;
+  font-size: 16px;
 }
 /* WI-07: el aviso de la propuesta, en el color de error. */
 .wg-windi__propuesta .wg-motivo {
   margin: 8px 0 0;
   color: var(--wg-estado-vencida);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 16px;
 }
@@ -213,7 +213,7 @@ body[data-sesion] .wg-windi__propuesta-acciones .wg-boton:not(.wg-boton--princip
   background: transparent;
   color: var(--wg-tinta);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   field-sizing: content;
   resize: none;
 }
@@ -240,7 +240,7 @@ body[data-sesion] .wg-windi__mensaje--assistant .wg-boton[data-testid='windi-rei
   min-height: 36px;
   margin-top: 6px;
   border-radius: 9px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
 }
 /* RD-195: el avatar de Windi a la izquierda de sus mensajes, de «Escribiendo…» y de sus avisos. */
@@ -315,7 +315,7 @@ body[data-sesion] .wg-windi__mensaje--assistant .wg-boton[data-testid='windi-rei
   grid-column: 1;
   grid-row: 2;
   margin: 0 4px 0 auto;
-  font-size: 12px;
+  font-size: 13px;
 }
 .wg-windi__vacio {
   display: flex;
@@ -331,7 +331,7 @@ body[data-sesion] .wg-windi__mensaje--assistant .wg-boton[data-testid='windi-rei
   border: 1px solid var(--wg-tinta);
   border-radius: 10px;
   background: var(--wg-superficie);
-  font-size: 14px;
+  font-size: 16px;
 }
 .wg-windi:has(.wg-windi__vacio) .wg-windi__conversacion {
   flex: none;

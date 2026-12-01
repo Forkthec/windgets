@@ -503,7 +503,7 @@ body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: 351px;
+  width: 400px;
   max-width: calc(100vw - 10px);
   height: calc(100vh - 9px);
   overflow: hidden;
