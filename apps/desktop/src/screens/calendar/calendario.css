@@ -528,3 +528,10 @@ body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__flotante {
   grid-column: 1;
   margin: 1px 2px 0;
 }
+
+/* RD-260: en la semana solo se desplaza la semana entera (`.wg-calendario-semana`). Cada día con `overflow-y: auto` y
+ * alto propio mostraba su barra de desplazamiento y descuadraba las horas de la columna izquierda. */
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__dia {
+  min-height: auto;
+  overflow: visible;
+}

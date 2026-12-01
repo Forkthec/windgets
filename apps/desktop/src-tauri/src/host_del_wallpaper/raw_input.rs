@@ -477,6 +477,16 @@ unsafe extern "system" fn gancho_del_mouse(codigo: i32, wparam: WPARAM, lparam: 
     if codigo >= 0 {
         // SAFETY: con `codigo` >= 0 (HC_ACTION), lparam apunta a un MSLLHOOKSTRUCT válido durante la llamada.
         let datos = unsafe { &*(lparam.0 as *const MSLLHOOKSTRUCT) };
+        // RD-261: el touchpad no pasa por Raw Input de mouse; Windows convierte el desplazamiento con dos dedos en
+        // una rueda inyectada, que solo este gancho ve. Se reenvía igual que la rueda de un mouse físico.
+        if let Some(horizontal) = gancho::rueda_inyectada(wparam.0 as u32, datos.flags) {
+            let banderas = if horizontal {
+                RUEDA_HORIZONTAL
+            } else {
+                RUEDA_VERTICAL
+            };
+            al_girar(banderas, (datos.mouseData >> 16) as u16);
+        }
         // SAFETY: GetSystemMetrics no recibe punteros.
         let intercambiados = unsafe { GetSystemMetrics(SM_SWAPBUTTON) } != 0;
         let boton = gancho::boton(wparam.0 as u32, intercambiados);
