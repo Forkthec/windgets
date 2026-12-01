@@ -500,6 +500,14 @@ body[data-sesion] .wg-reportes .wg-reportes__ver-mas:disabled {
   justify-content: flex-end;
   margin-bottom: 12px;
 }
+/* RD-257: pero la parte de arriba no se mueve al entrar a «Más reportes»: los filtros siguen en la línea del título,
+ * a la derecha, como en Reportes (RD-242), sin la franja vacía que dejaba el flujo; si las etiquetas elegidas son
+ * muchas, envuelven dentro del ancho que queda a la derecha del título. */
+.wg-reportes--mas .wg-reportes__filtros {
+  position: absolute;
+  max-width: calc(100% - 340px);
+  margin-bottom: 0;
+}
 .wg-filtro-etiquetas__panel {
   right: 0;
   left: auto;
