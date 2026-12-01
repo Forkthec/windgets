@@ -272,7 +272,7 @@ fn ca_he_04_hu09_ca01() {
     // HE-04-HU09-CA01 · Con una animación del catálogo (ET02): activa, 320 × 180 en la primera posición libre
     // (ET09). El catálogo trae la miniatura, el nombre y el formato (ET01).
     let (base, servicio) = con_animaciones();
-    let catalogo = bloquear(servicio.animaciones(&base)).unwrap();
+    let catalogo = bloquear(servicio.animaciones(&base, std::path::Path::new(""))).unwrap();
     assert_eq!(
         catalogo.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(),
         ["Olas"]
