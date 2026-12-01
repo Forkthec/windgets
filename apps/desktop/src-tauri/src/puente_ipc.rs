@@ -1044,10 +1044,20 @@ pub async fn catalog_list(
                 .await
         }
         CatalogKind::Palette => {
-            nucleo
+            // RD-253: las paletas pastel viajan en la aplicación; se aseguran antes de listar.
+            match nucleo
                 .personalizacion
-                .paletas(nucleo.planificador.base())
+                .asegurar_paletas_pastel(nucleo.planificador.base())
                 .await
+            {
+                Ok(()) => {
+                    nucleo
+                        .personalizacion
+                        .paletas(nucleo.planificador.base())
+                        .await
+                }
+                Err(e) => Err(e),
+            }
         }
         CatalogKind::Animation => {
             nucleo
