@@ -40,11 +40,11 @@ export const TEMAS_DE_WINDGETS: readonly TemaDeWindgets[] = [
   {
     nombre: 'Enfoque rojo y negro',
     plantilla: 'oscuro',
-    muestra: ['#D1202F', '#1D1A1B'],
+    muestra: ['#C4414B', '#1D1A1B'],
     cambios: {
       template_id: 'oscuro',
 
-      colors: { primary: '#D1202F' as Hex, secondary: '#C9C4BE' as Hex, text: '#FFFFFF' as Hex },
+      colors: { primary: '#C4414B' as Hex, secondary: '#C9C4BE' as Hex, text: '#FFFFFF' as Hex },
       font_id: 'inter',
     },
   },

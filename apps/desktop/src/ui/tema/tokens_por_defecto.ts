@@ -145,11 +145,11 @@ export const TEMAS_DE_WINDGETS: Record<'claro' | 'oscuro' | 'rosa' | 'enfoque', 
     rellenos: { relleno_vencida: '#F1B6B6', relleno_pendiente: '#E2D0B3', relleno_completada: '#B8D7C0' },
   },
   enfoque: {
-    colores: { primary: '#D1202F', secondary: '#C9C4BE', text: '#FFFFFF' },
+    colores: { primary: '#C4414B', secondary: '#C9C4BE', text: '#FFFFFF' },
     tokens: {
-      principal: '#D1202F',
+      principal: '#C4414B',
       secundario: '#C9C4BE',
-      marco: '#D1202F',
+      marco: '#C4414B',
       sobre_marco: '#FFFFFF',
       superficie: '#1E1D22',
       superficie_alta: '#1E1D22',
@@ -157,12 +157,12 @@ export const TEMAS_DE_WINDGETS: Record<'claro' | 'oscuro' | 'rosa' | 'enfoque', 
       linea: '#6E2A2E',
       tinta: '#FFFFFF',
       texto: '#C9C4BE',
-      accion: '#D1202F',
+      accion: '#C4414B',
       sobre_accion: '#FFFFFF',
       borde: '#E0565B',
       sombra: '3px 5px 0 #E0565B',
       error: '#FF8A80',
-      seleccion: '#D1202F',
+      seleccion: '#C4414B',
       velo: '#0000008C',
       borde_campo: '#E0565B',
       burbuja_propia: '#4A1B22',
@@ -172,7 +172,7 @@ export const TEMAS_DE_WINDGETS: Record<'claro' | 'oscuro' | 'rosa' | 'enfoque', 
       principal_legible: '#E16E78',
       sobre_seleccion: '#FFFFFF',
       perilla: '#FFFFFF',
-      informacion: '#D1202F',
+      informacion: '#C4414B',
     },
     estados: { estado_vencida: '#D93226', estado_pendiente: '#D9AC26', estado_completada: '#26D962' },
     rellenos: { relleno_vencida: '#562323', relleno_pendiente: '#564823', relleno_completada: '#205535' },
@@ -185,5 +185,12 @@ export const TEMAS_DE_WINDGETS: Record<'claro' | 'oscuro' | 'rosa' | 'enfoque', 
  */
 export const temaDeWindgets = (colores: TemaDeWindgets['colores']): TemaDeWindgets | undefined =>
   Object.values(TEMAS_DE_WINDGETS).find((tema) =>
-    (['primary', 'secondary', 'text'] as const).every((c) => tema.colores[c] === colores[c].toUpperCase()),
+    (['primary', 'secondary', 'text'] as const).every((c) => {
+      const valor = colores[c].toUpperCase();
+      // RD-220: «Enfoque» suavizó su rojo (#D1202F → #C4414B); los temas ya guardados con el anterior siguen valiendo.
+      return (
+        tema.colores[c] === valor ||
+        (c === 'primary' && tema === TEMAS_DE_WINDGETS.enfoque && valor === '#D1202F')
+      );
+    }),
   );
