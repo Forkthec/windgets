@@ -311,6 +311,7 @@ Aprobadas por Paula el 2026-11-22. Valen para toda pantalla que se construya o c
 | RD-211 | 2026-11-30 | P135 | Cambiar el tamaño de un widget en la vista previa | Pedido por la persona (widget de Imagen): en «4 Widgets» cada widget tiene un asa en la esquina inferior derecha que se arrastra para ampliarlo o reducirlo, o Mayús + flechas; al soltar se guarda y se ve en el escritorio, con el mínimo de su tipo, dentro del monitor y sin superponerse (IPC-LAY-09 `layout_widget_resize`, nuevo) | Solo se movía; el tamaño se cambiaba en la pantalla de edición | Vitest VistaPrevia.test.tsx; `contratos.md` |
 | RD-212 | 2026-12-01 | P135 | Widgets de Windi, Imagen y Carrusel en el escritorio | Pedido por la persona: Windi crece con su widget y se asoma al señalarlo; el contador del carrusel es una píldora con sombra suave, sin borde grueso; la imagen cubre el widget con las esquinas del tema | Dibujo fijo de 64 px | Vitest capa |
 | RD-213 | 2026-12-01 | P135 | Widgets de Clima y Animación en el escritorio | Pedido por la persona: la condición del clima y sus avisos siguen el tamaño del widget y la píldora «Animación pausada» lleva sombra suave en lugar de borde grueso | Letra fija | Vitest capa |
+| RD-214 | 2026-12-01 | P135 | Etiquetas sin etiquetas (217:17387) | Pedido por la persona: el texto «Aún no tienes etiquetas…» va a la izquierda bajo el título y «Nueva etiqueta» es un «+» arriba a la derecha, en lugar del botón grande centrado | Texto centrado con el botón «Nueva etiqueta» debajo | Vitest Labels.test.tsx |
 
 ## Pendiente para la edición final
 
