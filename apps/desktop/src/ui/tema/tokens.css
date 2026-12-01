@@ -1680,6 +1680,22 @@ button.wg-tarjeta__titulo:focus-visible {
   content: '';
   pointer-events: none;
 }
+/* RD-236: «sticker» (imagen con la transparencia al 100 %): el PNG con su propio contorno sobre el escritorio, sin
+   marco, cristal ni caja, con una sombra suave pegada a su forma. */
+.wg-widget[data-sin-fondo] {
+  overflow: visible;
+  border: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none;
+  box-shadow: none !important;
+}
+.wg-widget[data-sin-fondo]::before {
+  display: none;
+}
+.wg-widget[data-sin-fondo] .wg-widget-imagen {
+  object-fit: contain;
+  filter: drop-shadow(2px 5px 5px rgb(60 30 10 / 35%));
+}
 /* RD-227: la barra de desplazamiento de los widgets es fina y redondeada, con el color de la acción del tema y sin
    flechas, en lugar de la gris del sistema. */
 .wg-widget,
