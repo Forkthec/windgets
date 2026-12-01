@@ -1959,6 +1959,50 @@ button.wg-tarjeta__titulo:focus-visible {
   background: var(--wg-superficie-baja, var(--wg-superficie-alta));
   cursor: pointer;
 }
+/* RD-232: pista con carátula grande y título en una línea; controles centrados con el de reproducir redondo. */
+.wg-widget-reproductor__pista {
+  align-items: center;
+  gap: 0.8em;
+  min-width: 0;
+}
+.wg-widget-reproductor__pista > div {
+  min-width: 0;
+}
+.wg-widget-reproductor__pista p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-widget-reproductor__pista p:first-child {
+  font-weight: 700;
+}
+.wg-widget-reproductor__pista p:last-child {
+  color: var(--wg-texto);
+  font-size: 0.85em;
+}
+.wg-widget-reproductor__icono {
+  display: grid;
+  width: 2.8em;
+  height: 2.8em;
+  place-items: center;
+  background: var(--wg-superficie-baja, var(--wg-superficie-alta));
+}
+.wg-widget-reproductor__controles {
+  justify-content: center;
+  gap: 0.8em;
+}
+.wg-widget-reproductor__controles button {
+  width: 2.4em;
+  padding: 0;
+  border-radius: 50%;
+}
+.wg-widget-reproductor__controles .wg-widget-reproductor__play {
+  width: 3em;
+  height: 3em;
+  background: var(--wg-accion);
+  color: var(--wg-sobre-accion, #fff);
+}
 /* Texto (HE-04-HU10; EC-10): rótulo y cuerpo en columna. */
 .wg-widget-texto {
   flex-direction: column;
