@@ -491,3 +491,17 @@ body[data-sesion] .wg-reportes .wg-reportes__ver-mas {
 body[data-sesion] .wg-reportes .wg-reportes__ver-mas:disabled {
   opacity: 0.5;
 }
+
+/* RD-249: en «Más reportes» los filtros bajan al flujo (debajo del título) y envuelven; antes se encimaban con
+ * «Reportes». El desplegable de etiquetas se abre hacia la izquierda para no salirse de la ventana. */
+.wg-reportes--mas .wg-reportes__filtros {
+  position: static;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.wg-filtro-etiquetas__panel {
+  right: 0;
+  left: auto;
+  max-width: calc(100vw - 48px);
+}

@@ -171,7 +171,7 @@ export function Reports() {
   const falloAlAbrir = fallos.inicio === true && rango === null;
   return (
     <main
-      className="wg-reportes"
+      className={`wg-reportes${masReportes ? ' wg-reportes--mas' : ''}`}
       data-testid="reportes"
       aria-label="Reportes"
       aria-busy={meta === null && !falloAlAbrir}
