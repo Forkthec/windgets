@@ -884,3 +884,12 @@ body[data-sesion] .wg-panel-colores__restablecer .wg-boton:not(.wg-boton--princi
   outline: 2px solid var(--wg-tinta);
   outline-offset: 2px;
 }
+
+/* RD-226: con widgets reales la caja solo da la posición y el tamaño; el widget (borde, sombra, radio) va dentro. */
+.wg-vista-previa__widget--real {
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}

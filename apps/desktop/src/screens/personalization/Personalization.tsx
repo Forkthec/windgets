@@ -524,6 +524,7 @@ export function Personalization() {
                   monitor={escritorio?.monitor ?? null}
                   alMover={moverWidget}
                   alRedimensionar={redimensionarWidget}
+                  nucleo={{ invocar, escuchar }}
                 />
               </div>
               <div className="wg-wallpaper__pie" aria-hidden="true" />

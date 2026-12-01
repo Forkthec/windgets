@@ -833,14 +833,17 @@ describe('HE-02-HU09 · Vista previa en tiempo real', () => {
     ]);
     expect(within(vistaPrevia()).getByRole('img', { name: 'Tareas del día' })).toBeTruthy();
     // ET01, ET02: un cambio de color se ve en el wallpaper y en los widgets en cuanto responde el Núcleo.
-    const fondoDelWidget = reloj.style.background;
+    // RD-226: el widget real toma sus colores de las variables del tema en edición, puestas en la vista previa.
+    const fondoDelWidget = vistaPrevia().style.getPropertyValue('--wg-superficie');
     fireEvent.click(within(region('Colores')).getByRole('button', { name: /^Secundario/ }));
     const principal = within(region('Colores')).getByRole('textbox', {
       name: 'Color secundario',
     });
     fireEvent.change(principal, { target: { value: '#204060' } });
     fireEvent.blur(principal);
-    await waitFor(() => expect(reloj.style.background).not.toBe(fondoDelWidget));
+    await waitFor(() =>
+      expect(vistaPrevia().style.getPropertyValue('--wg-superficie')).not.toBe(fondoDelWidget),
+    );
     // El escritorio no cambia: no se aplicó nada.
     expect(llamadasA(nucleo, 'theme_draft_apply')).toEqual([]);
   });
