@@ -260,7 +260,7 @@ pub async fn enviar<N: NubeDeSincronizacion>(
                 "entity_id": entidad,
                 "op": op,
                 "modified_at": modificado,
-                "fields": serde_json::from_str::<serde_json::Value>(campos).ok()?,
+                "fields": con_valor_en_cada_campo(serde_json::from_str::<serde_json::Value>(campos).ok()?),
             }))
             .ok()
         })
@@ -376,6 +376,20 @@ pub async fn enviar<N: NubeDeSincronizacion>(
         }
     }
     Ok(ciclo)
+}
+
+/// Un campo que se vació (por ejemplo, el fondo del catálogo al elegir una imagen propia) se guarda en la cola solo
+/// con su hora de modificación. `FieldChange` exige `value`: sin él el cambio entero no se leía, se descartaba del
+/// envío sin avisar y quedaba «1 pendiente» para siempre. Se envía como `null`.
+fn con_valor_en_cada_campo(mut campos: serde_json::Value) -> serde_json::Value {
+    if let Some(mapa) = campos.as_object_mut() {
+        for campo in mapa.values_mut() {
+            if let Some(objeto) = campo.as_object_mut() {
+                objeto.entry("value").or_insert(serde_json::Value::Null);
+            }
+        }
+    }
+    campos
 }
 
 /// HE-15-HU03-ET05 (CA08): al recuperar la conexión se mide la diferencia entre el reloj del servidor y el del
@@ -731,6 +745,23 @@ async fn dar_sitio_a_la_asignacion(
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    #[test]
+    fn un_campo_vaciado_se_envia_como_null() {
+        let campos = serde_json::json!({
+            "background_source": {"value": "own", "modified_at": "2026-12-01T05:01:05.484Z"},
+            "background_catalog_image_id": {"modified_at": "2026-12-01T05:01:05.484Z"},
+        });
+        let listos = con_valor_en_cada_campo(campos);
+        assert_eq!(listos["background_source"]["value"], "own");
+        assert_eq!(
+            listos["background_catalog_image_id"]["value"],
+            serde_json::Value::Null
+        );
+        let cambio: Result<std::collections::HashMap<String, crate::tipos::FieldChange>, _> =
+            serde_json::from_value(listos);
+        assert!(cambio.is_ok());
+    }
     use crate::repositorios_y_archivos_locales::encolar_cambio;
     use crate::tipos::{SyncChangeResult, SyncChangeStatus, SyncRejectReason};
     use std::sync::Mutex;

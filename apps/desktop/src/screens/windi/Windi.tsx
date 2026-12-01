@@ -216,6 +216,12 @@ export function Windi() {
     else alFallarLaRespuesta(r.error, propuesta, () => void rechazar(propuesta));
     await leer();
   };
+  // RD-247: la conversación es solo el saludo de Windi, sin mensajes de la persona ni propuestas.
+  const soloSaludo =
+    mensajes !== null &&
+    mensajes.length === 1 &&
+    mensajes[0]?.role === 'assistant' &&
+    propuestas.length === 0;
   const largo = [...texto].length;
   const muyLargo = largo > WINDI_MENSAJE_MAX;
   // ET02, ET04, ET12: «Enviar» deshabilitado vacío, con más de 2000 caracteres, sin conexión o mientras responde.
@@ -249,7 +255,20 @@ export function Windi() {
           <p className="wg-windi__globo-vacio">¿Qué organizamos hoy?</p>
         </div>
       )}
-      <ol ref={conversacion} className="wg-windi__conversacion" aria-label="Conversación" aria-live="polite">
+      {/* RD-247: con solo el saludo de Windi, empieza como la conversación vacía (Windi al centro y el saludo en
+          su globo); al enviar el primer mensaje el saludo queda arriba y todo se apila como siempre. */}
+      {soloSaludo && !escribiendo && (
+        <div className="wg-windi__vacio" data-testid="windi-vacio-saludo">
+          <img src={windiCompleto} alt="" width={193} height={120} />
+          <p className="wg-windi__globo-vacio">{sinEmojis(mensajes?.[0]?.text ?? '')}</p>
+        </div>
+      )}
+      <ol
+        ref={conversacion}
+        className={`wg-windi__conversacion${soloSaludo && !escribiendo ? ' wg-windi__conversacion--oculta' : ''}`}
+        aria-label="Conversación"
+        aria-live="polite"
+      >
         {(mensajes ?? []).map((m) => (
           // docs/rediseno.md RD-36 (Figma 76:27 «Tu mensaje», 76:29 a 76:42): tus mensajes en un globo a la derecha;
           // los de Windi a la izquierda, con su ilustración y su nombre.

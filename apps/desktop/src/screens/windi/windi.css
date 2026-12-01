@@ -63,7 +63,7 @@
 .wg-windi .wg-windi__mensaje--assistant > .wg-windi__texto,
 .wg-windi__escribiendo {
   align-self: flex-start;
-  max-width: 320px;
+  max-width: 100%;
   box-sizing: border-box;
   padding: 9px 12px;
   border: 1px solid var(--wg-linea);
@@ -326,7 +326,9 @@ body[data-sesion] .wg-windi__mensaje--assistant .wg-boton[data-testid='windi-rei
   gap: 16px;
 }
 .wg-windi__globo-vacio {
+  max-width: 100%;
   margin: 0;
+  text-align: center;
   padding: 7px 12px;
   border: 1px solid var(--wg-tinta);
   border-radius: 10px;
@@ -336,4 +338,9 @@ body[data-sesion] .wg-windi__mensaje--assistant .wg-boton[data-testid='windi-rei
 .wg-windi:has(.wg-windi__vacio) .wg-windi__conversacion {
   flex: none;
   padding: 0;
+}
+
+/* RD-247: con solo el saludo, el globo del centro lo muestra y la lista no se dibuja. */
+.wg-windi .wg-windi__conversacion--oculta {
+  display: none;
 }
