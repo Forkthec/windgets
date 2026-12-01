@@ -1933,15 +1933,16 @@ button.wg-tarjeta__titulo:focus-visible {
 }
 .wg-widget-carrusel__contador {
   position: absolute;
-  right: 6px;
-  bottom: 6px;
-  min-width: 65px;
-  padding: 3px 8px;
+  right: 8px;
+  bottom: 8px;
+  min-width: 56px;
+  padding: 3px 9px;
   box-sizing: border-box;
-  border: var(--wg-borde-ancho) solid var(--wg-borde);
+  border: 0;
   border-radius: 11px;
   background: var(--wg-superficie-alta);
-  font-size: 11px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  font-size: clamp(11px, 3cqw, 14px);
   text-align: center;
 }
 
@@ -1983,6 +1984,15 @@ button.wg-tarjeta__titulo:focus-visible {
   background: transparent;
   color: var(--wg-accion);
   cursor: pointer;
+  transition: transform var(--dur-corto) var(--ease-salida);
+}
+/* RD-212: Windi crece con el widget (queda al 80 % del ancho o del alto) y se asoma un poco al señalarlo. */
+.wg-widget-windi > svg {
+  width: min(80cqw, 80cqh);
+  height: min(80cqw, 80cqh);
+}
+.wg-widget-windi:hover {
+  transform: scale(1.06);
 }
 
 /* Colores de estado de una tarjeta (RD-73, D-03): ícono y texto con el color de estado del tema (R-12). */
