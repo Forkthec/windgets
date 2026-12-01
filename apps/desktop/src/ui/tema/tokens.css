@@ -2257,6 +2257,13 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
   width: 32px;
   height: 32px;
 }
+/* RD-224 (204:1249): «Hoy» es un botón de texto entre las flechas. */
+.wg-navegacion-fecha .wg-navegacion-fecha__hoy {
+  width: auto;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+}
 .wg-boton-titulo {
   display: inline-flex;
   align-items: center;

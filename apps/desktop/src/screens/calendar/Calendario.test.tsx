@@ -631,8 +631,8 @@ describe('Rediseño · Calendario (P34)', () => {
       'Sáb',
       'Dom',
     ]);
-    // RD-76: «Ir a hoy» es un ícono con el número del día; Mes | Semana arriba, con la vista actual resaltada.
-    expect(screen.getByRole('button', { name: 'Ir a hoy' }).textContent).toBe('14');
+    // RD-224: «Ir a hoy» es el botón de texto «Hoy»; Mes | Semana arriba, con la vista actual resaltada.
+    expect(screen.getByRole('button', { name: 'Ir a hoy' }).textContent).toBe('Hoy');
     const vistas = screen.getByRole('group', { name: 'Vista del calendario' });
     expect(within(vistas).getByRole('button', { name: 'Mes' }).getAttribute('aria-pressed')).toBe('true');
     expect(within(vistas).getByRole('button', { name: 'Semana' }).getAttribute('aria-pressed')).toBe('false');
