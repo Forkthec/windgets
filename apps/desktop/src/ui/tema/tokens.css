@@ -1680,6 +1680,35 @@ button.wg-tarjeta__titulo:focus-visible {
   content: '';
   pointer-events: none;
 }
+/* RD-227: la barra de desplazamiento de los widgets es fina y redondeada, con el color de la acción del tema y sin
+   flechas, en lugar de la gris del sistema. */
+.wg-widget,
+.wg-widget * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--wg-borde) 55%, transparent) transparent;
+}
+.wg-widget ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.wg-widget ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.wg-widget ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wg-borde) 55%, transparent);
+  background-clip: content-box;
+}
+.wg-widget ::-webkit-scrollbar-thumb:hover {
+  background: var(--wg-borde);
+  background-clip: content-box;
+}
+.wg-widget ::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
 /* EC-13 (2233:8031): el anillo del widget seleccionado, trazo 2,5 `seleccion` y radio del widget + 3 (D6). No
    recibe el puntero. Sin `seleccion` (temas de tres colores), la acción. */
 .wg-widget-anillo {
@@ -1763,7 +1792,7 @@ button.wg-tarjeta__titulo:focus-visible {
   width: 100%;
   height: 100%;
   padding: 9.5px;
-  overflow: auto;
+  overflow: hidden auto;
 }
 .wg-widget-tareas .wg-planificador {
   display: flex;
