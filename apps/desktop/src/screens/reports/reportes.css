@@ -426,3 +426,68 @@ body[data-sesion] .wg-reportes .wg-reportes__ver-mas:disabled {
   font-size: 56px;
   font-weight: 700;
 }
+
+/* RD-242 (Figma 204:1005): los filtros van a la derecha, en la línea del título; las tarjetas con borde fino; el aviso
+ * del recorte y la etiqueta «Rango de fechas» (que sigue para los lectores de pantalla) no restan alto. */
+body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='reports'] {
+  position: static;
+}
+.wg-reportes {
+  padding-top: 0;
+}
+.wg-reportes__filtros {
+  position: absolute;
+  top: 44px;
+  right: 24px;
+  z-index: 3;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.wg-reportes__filtros .wg-campo__etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wg-reportes__filtros .wg-campo__entrada {
+  height: 36px;
+  min-height: 0;
+  border: 1.5px solid var(--wg-tinta);
+  border-radius: 8px;
+  background-color: transparent;
+  font-size: 14px;
+}
+body[data-sesion] .wg-reportes__filtros .wg-boton {
+  height: 36px;
+  min-height: 0;
+  border: 1.5px solid var(--wg-tinta);
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+}
+body[data-sesion] .wg-reportes .wg-reportes__ver-mas {
+  margin-left: 4px;
+  color: var(--wg-seleccion, var(--wg-accion));
+  font-weight: 600;
+  opacity: 1;
+}
+.wg-reportes .wg-seccion,
+.wg-reportes__lista-estado {
+  border: 1px solid color-mix(in srgb, var(--wg-tinta) 22%, transparent);
+  background: var(--wg-superficie);
+}
+.wg-reportes__recorte {
+  font-size: 12px;
+  color: var(--wg-texto);
+}
+
+/* RD-244: «Ver más reportes ›» con el color de acento oscurecido, legible sobre el fondo claro. */
+body[data-sesion] .wg-reportes .wg-reportes__ver-mas {
+  color: color-mix(in srgb, var(--wg-accion) 45%, var(--wg-tinta));
+}
+body[data-sesion] .wg-reportes .wg-reportes__ver-mas:disabled {
+  opacity: 0.5;
+}

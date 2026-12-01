@@ -178,9 +178,16 @@ export function Agenda() {
 
   useEffect(() => {
     if (!ubicar || !agenda || agenda.date !== dia) return;
-    if (agenda.current_hour !== null)
+    if (agenda.current_hour !== null && agenda.current_hour >= 7) {
       // RD-79: solo se desplaza la cuadrícula de horas; la cabecera queda a la vista.
       bloques.current[agenda.current_hour]?.scrollIntoView?.({ block: 'nearest' });
+    } else {
+      // RD-243: de madrugada o en otro día, la cuadrícula abre una hora antes de la primera tarjeta del día o, si no
+      // hay, a las 7:00 (la jornada), y no en las 00:00.
+      const primera = agenda.blocks.find((b) => b.cards.length > 0)?.hour;
+      const nodo = bloques.current[Math.max((primera ?? 8) - 1, 0)];
+      if (nodo?.parentElement) nodo.parentElement.scrollTop = nodo.offsetTop - nodo.parentElement.offsetTop;
+    }
     setUbicar(false);
   }, [agenda, dia, ubicar]);
 
