@@ -226,7 +226,7 @@ body[data-sesion] .wg-agenda-diaria .wg-tarjeta .wg-boton {
   padding: 0 12px;
   font-size: 13px;
   opacity: 0;
-  transition: opacity var(--dur-corto, 150ms) ease;
+  transition: opacity var(--dur-corto) var(--ease-salida);
 }
 .wg-agenda-diaria .wg-agenda__bloque:hover .wg-boton,
 .wg-agenda-diaria .wg-agenda__bloque:focus-within .wg-boton,
