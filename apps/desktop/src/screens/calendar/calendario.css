@@ -342,3 +342,16 @@ body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__flotante {
   right: 0;
   left: auto;
 }
+
+/* RD-222: dentro de cada día de la semana, las tarjetas se ubican por la hora de inicio (14 filas de hora y una de
+ * «todo el día») con una guía por hora. */
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__horas {
+  display: grid;
+  grid-template-rows: repeat(15, minmax(18px, auto));
+  background: repeating-linear-gradient(to bottom, transparent 0 17px, var(--wg-linea) 17px 18px);
+  background-position: 0 18px;
+  background-size: 100% 18px;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__horas > li {
+  align-self: start;
+}

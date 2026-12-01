@@ -163,9 +163,14 @@ function DiaDeLaSemana({
       </h3>
       <Vencidas estado={dia} />
       {dia.cards.length > 0 && (
-        <ul className="wg-calendario__tarjetas">
+        <ul className="wg-calendario__tarjetas wg-calendario__horas">
           {dia.cards.map(({ card, start_hour }) => (
-            <li key={card.id} className="wg-calendario__tarjeta wg-fila">
+            // RD-222 (204:1249): fila 1 «todo el día»; de la 2 a la 15, las horas 07:00 a 20:00.
+            <li
+              key={card.id}
+              className="wg-calendario__tarjeta wg-fila"
+              style={{ gridRow: start_hour === null ? 1 : Math.min(15, Math.max(2, start_hour - 5)) }}
+            >
               {start_hour !== null && <span>{horaVisible(start_hour)}</span>}
               <span>{card.title}</span>
             </li>
