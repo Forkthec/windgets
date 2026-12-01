@@ -34,8 +34,16 @@ fn base64(bytes: &[u8]) -> String {
             | u32::from(*trozo.get(2).unwrap_or(&0));
         s.push(char::from(T[(n >> 18) as usize & 63]));
         s.push(char::from(T[(n >> 12) as usize & 63]));
-        s.push(if trozo.len() > 1 { char::from(T[(n >> 6) as usize & 63]) } else { '=' });
-        s.push(if trozo.len() > 2 { char::from(T[n as usize & 63]) } else { '=' });
+        s.push(if trozo.len() > 1 {
+            char::from(T[(n >> 6) as usize & 63])
+        } else {
+            '='
+        });
+        s.push(if trozo.len() > 2 {
+            char::from(T[n as usize & 63])
+        } else {
+            '='
+        });
     }
     s
 }
@@ -54,8 +62,16 @@ fn leer_caratula(
     lector.LoadAsync(tamano).ok()?.join().ok()?;
     let mut bytes = vec![0u8; tamano as usize];
     lector.ReadBytes(&mut bytes).ok()?;
-    let tipo = flujo.ContentType().ok().map(|t| t.to_string_lossy()).filter(|t| t.starts_with("image/"));
-    Some(format!("data:{};base64,{}", tipo.unwrap_or_else(|| "image/jpeg".into()), base64(&bytes)))
+    let tipo = flujo
+        .ContentType()
+        .ok()
+        .map(|t| t.to_string_lossy())
+        .filter(|t| t.starts_with("image/"));
+    Some(format!(
+        "data:{};base64,{}",
+        tipo.unwrap_or_else(|| "image/jpeg".into()),
+        base64(&bytes)
+    ))
 }
 
 pub fn leer() -> windows::core::Result<MediaSession> {
@@ -74,7 +90,10 @@ pub fn leer() -> windows::core::Result<MediaSession> {
     };
     let titulo = texto(propiedades.Title()?);
     let artista = texto(propiedades.Artist()?);
-    let clave = (titulo.clone().unwrap_or_default(), artista.clone().unwrap_or_default());
+    let clave = (
+        titulo.clone().unwrap_or_default(),
+        artista.clone().unwrap_or_default(),
+    );
     let caratula = {
         let mut guardada = CARATULA.lock().unwrap_or_else(|e| e.into_inner());
         match guardada.as_ref() {

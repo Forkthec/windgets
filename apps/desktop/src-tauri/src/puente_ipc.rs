@@ -3203,7 +3203,13 @@ pub async fn layout_widget_resize(
                 .redimensionar_widget(
                     nucleo.planificador.base(),
                     &user_id,
-                    (&params.widget_id.0, params.x, params.y, params.width, params.height),
+                    (
+                        &params.widget_id.0,
+                        params.x,
+                        params.y,
+                        params.width,
+                        params.height,
+                    ),
                     &nucleo.host.monitores(),
                     ahora,
                 )
