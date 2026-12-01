@@ -74,6 +74,22 @@ fn leer_caratula(
     ))
 }
 
+/// Lee la carátula en otro hilo y espera a lo más 2 s: si la aplicación de música no entrega el flujo, la lectura
+/// no puede dejar colgado al Núcleo (la sesión se revisa cada segundo).
+fn leer_caratula_con_limite(
+    propiedades: &windows::Media::Control::GlobalSystemMediaTransportControlsSessionMediaProperties,
+) -> Option<String> {
+    let propiedades = propiedades.clone();
+    let (envio, recibo) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = envio.send(leer_caratula(&propiedades));
+    });
+    recibo
+        .recv_timeout(std::time::Duration::from_secs(2))
+        .ok()
+        .flatten()
+}
+
 pub fn leer() -> windows::core::Result<MediaSession> {
     let gestor = Gestor::RequestAsync()?.join()?;
     // Sin sesión actual, Windows devuelve un error o una sesión vacía.
@@ -97,9 +113,10 @@ pub fn leer() -> windows::core::Result<MediaSession> {
     let caratula = {
         let mut guardada = CARATULA.lock().unwrap_or_else(|e| e.into_inner());
         match guardada.as_ref() {
-            Some((t, a, c)) if (t, a) == (&clave.0, &clave.1) && c.is_some() => c.clone(),
+            // Una canción se intenta una sola vez: si la carátula no llega, no se vuelve a pedir cada segundo.
+            Some((t, a, c)) if (t, a) == (&clave.0, &clave.1) => c.clone(),
             _ => {
-                let nueva = leer_caratula(&propiedades);
+                let nueva = leer_caratula_con_limite(&propiedades);
                 *guardada = Some((clave.0, clave.1, nueva.clone()));
                 nueva
             }
