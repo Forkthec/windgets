@@ -215,7 +215,7 @@ test('RD-68, RD-99 · Botones de 36 px con texto de 14 px', async ({ page }) => 
   await abrir(page, 'Etiquetas');
   const nueva = page.getByRole('button', { name: 'Nueva etiqueta' });
   cerca((await caja(nueva)).height, 36);
-  expect(await estilo(nueva, 'font-size')).toBe('14px');
+  // RD-214: sin etiquetas, «Nueva etiqueta» es el «+» del Figma (217:17387): mide 36, pero no lleva texto.
 });
 
 test('RD-68 · A 1920 × 1080 tampoco hay scroll de página', async ({ page }) => {
