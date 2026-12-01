@@ -2748,3 +2748,131 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
   background: var(--wg-superficie);
   color: var(--wg-tinta);
 }
+
+/* RD-241: Tareas del día y Noticias más llamativos. Tareas: rótulo con acento, tarjetas con barra de color según la
+   prioridad, hora y prioridad como pastillas. Noticias: encabezado con acento, titulares numerados con la fuente en
+   una pastilla, a lo más dos líneas para que quepan los cinco. */
+.wg-widget-tareas .wg-widget__rotulo {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.2em;
+  font-size: 1.15em;
+}
+.wg-widget-tareas .wg-widget__rotulo::before {
+  width: 0.45em;
+  height: 1.1em;
+  border-radius: 0.3em;
+  background: var(--wg-accion);
+  content: '';
+}
+.wg-widget-tareas .wg-planificador > li {
+  position: relative;
+  gap: 0.6em;
+  height: 2.3em;
+  min-height: 2.3em;
+  padding: 0 0.6em 0 0.9em;
+  border-radius: 0.7em;
+  background: color-mix(in srgb, var(--wg-superficie) 55%, white);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+.wg-widget-tareas .wg-planificador > li::before {
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 0.3em;
+  width: 0.28em;
+  border-radius: 0.2em;
+  background: var(--wg-accion);
+  content: '';
+}
+.wg-widget-tareas .wg-planificador > li:has([data-prioridad='high'])::before {
+  background: #c0392b;
+}
+.wg-widget-tareas .wg-planificador > li:has([data-prioridad='medium'])::before {
+  background: #d99a1e;
+}
+.wg-widget-tareas .wg-planificador > li:has([data-prioridad='low'])::before {
+  background: #3f9d6b;
+}
+.wg-widget-tareas .wg-tarjeta__titulo {
+  font-weight: 600;
+}
+.wg-widget-tareas__hora {
+  color: var(--wg-texto);
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.wg-widget-tareas__prioridad {
+  padding: 0.1em 0.65em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wg-accion) 22%, white);
+  font-size: 0.78em;
+  font-weight: 700;
+}
+.wg-widget-tareas__prioridad[data-prioridad='high'] {
+  background: #f7d4cf;
+  color: #8e2417;
+}
+.wg-widget-tareas__prioridad[data-prioridad='medium'] {
+  background: #fbe8bd;
+  color: #7a5200;
+}
+.wg-widget-tareas__prioridad[data-prioridad='low'] {
+  background: #d3efe0;
+  color: #1f5f3f;
+}
+.wg-widget-noticias {
+  counter-reset: noticia;
+  gap: calc(var(--wg-unidad) * 1.5);
+}
+.wg-widget-noticias__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.2em;
+}
+.wg-widget-noticias__cabecera::before {
+  width: 0.45em;
+  height: 1.1em;
+  border-radius: 0.3em;
+  background: var(--wg-accion);
+  content: '';
+}
+.wg-widget-noticias li {
+  counter-increment: noticia;
+}
+.wg-widget-noticias__titular {
+  position: relative;
+  padding: 0.55em 0.7em 0.55em 2.3em;
+  border-left: 0;
+  background: color-mix(in srgb, var(--wg-superficie) 55%, white);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+.wg-widget-noticias__titular::before {
+  position: absolute;
+  top: 0.55em;
+  left: 0.55em;
+  display: grid;
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background: var(--wg-accion);
+  color: var(--wg-sobre-accion, #fff);
+  content: counter(noticia);
+  font-size: 0.8em;
+  font-weight: 700;
+  place-items: center;
+}
+.wg-widget-noticias__titular > span:first-child {
+  -webkit-line-clamp: 2;
+}
+.wg-widget-noticias__titular > span:last-child {
+  align-self: flex-start;
+  padding: 0.05em 0.6em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wg-accion) 20%, white);
+  font-size: 0.75em;
+  font-weight: 700;
+}

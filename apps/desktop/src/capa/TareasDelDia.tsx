@@ -77,8 +77,12 @@ function Elemento({ item, fecha, invocar, alCambiar, alFallar }: ElementoProps) 
         />
       </label>
       <span className="wg-tarjeta__titulo">{card.title}</span>
-      {hour !== null && <span>{horaVisible(hour)}</span>}
-      {card.priority && <span>{NOMBRE_DE_PRIORIDAD[card.priority]}</span>}
+      {hour !== null && <span className="wg-widget-tareas__hora">{horaVisible(hour)}</span>}
+      {card.priority && (
+        <span className="wg-widget-tareas__prioridad" data-prioridad={card.priority}>
+          {NOMBRE_DE_PRIORIDAD[card.priority]}
+        </span>
+      )}
     </li>
   );
 }
