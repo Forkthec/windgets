@@ -35,15 +35,16 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Paletas (HE-02-HU07-ET02): tres colores cada una
 INSERT INTO public.catalog_palette (id, name, color_primary, color_secondary, color_text, sort_order) VALUES
-  -- 0015: ocho paletas pastel al inicio.
-  ('rosa-chicle',      'Rosa chicle',       '#FCE4EC', '#C2185B', '#3A1528', 1),
-  ('atardecer-pastel', 'Atardecer pastel',  '#F7C6D9', '#8F3A66', '#3A1528', 2),
-  ('algodon',          'Algodón de azúcar', '#FDE2F3', '#B02A7E', '#3A1030', 3),
-  ('lila-nube',        'Lila nube',         '#F1E8FF', '#7B4BC7', '#2A1747', 4),
-  ('menta-suave',      'Menta suave',       '#E3F6EE', '#1D7F5A', '#12352A', 5),
-  ('durazno',          'Durazno',           '#FFE9DC', '#C4501F', '#4A2012', 6),
-  ('cielo-bebe',       'Cielo bebé',        '#E3F1FF', '#2B72B8', '#12294A', 7),
-  ('mantequilla',      'Mantequilla',       '#FFF6D6', '#8F6508', '#3D2E05', 8),
+  -- 0015: nueve paletas pastel al inicio.
+  ('petalo-palo-rosa', 'Pétalo y palo de rosa', '#FBE3EA', '#A84B5B', '#3A1823', 1),
+  ('vainilla-salvia', 'Vainilla y salvia', '#FFF6E6', '#5F7A4F', '#2B3322', 2),
+  ('cielo-mantequilla', 'Cielo y mantequilla', '#FFF4C9', '#3F6FB5', '#1B2A4A', 3),
+  ('malva-bruma', 'Malva y bruma', '#F1E4F0', '#8A4F86', '#2D1B33', 4),
+  ('rosa-polvo', 'Rosa polvo', '#F6DDD3', '#A8554C', '#3B1D18', 5),
+  ('reina-rosa', 'Reina rosa', '#F4DCE7', '#B0405F', '#3A1424', 6),
+  ('nenufar', 'Nenúfar', '#F7F4D5', '#1D6B73', '#0F2D2A', 7),
+  ('duraznos', 'Duraznos', '#FFE5D6', '#C24E2F', '#4A1F12', 8),
+  ('atardecer-pastel', 'Atardecer pastel', '#F7C6D9', '#8F3A66', '#3A1528', 9),
   ('windgets', 'Windgets',  '#00D9E2', '#DC026C', '#FFFFFF', 21),
   ('amanecer', 'Amanecer',  '#DCBA04', '#DC026C', '#121216', 22),
   ('oceano',   'Océano',    '#0B6E99', '#00D9E2', '#FFFFFF', 23),
