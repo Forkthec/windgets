@@ -233,3 +233,34 @@ body[data-sesion] .wg-agenda-diaria .wg-tarjeta .wg-boton {
 .wg-agenda-diaria .wg-agenda__bloque .wg-boton:focus-visible {
   opacity: 1;
 }
+
+/* RD-256: la tarjeta de un bloque ocupa siempre una sola línea, así la hora, el título y el estado quedan centrados en
+ * la fila. «Quitar del horario» (invisible en reposo) ocupaba una segunda línea y estiraba el bloque; ahora va encima,
+ * a la derecha, y solo recibe el puntero cuando se ve. */
+.wg-agenda-diaria .wg-agenda__bloque .wg-tarjeta {
+  position: relative;
+  flex-wrap: nowrap;
+}
+.wg-agenda-diaria .wg-agenda__bloque .wg-tarjeta__titulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-agenda-diaria .wg-agenda__bloque .wg-estado {
+  flex: none;
+  white-space: nowrap;
+}
+body[data-sesion] .wg-agenda-diaria .wg-agenda__bloque .wg-tarjeta .wg-boton {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  margin: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.wg-agenda-diaria .wg-agenda__bloque:hover .wg-boton,
+.wg-agenda-diaria .wg-agenda__bloque:focus-within .wg-boton,
+body[data-sesion] .wg-agenda-diaria .wg-agenda__bloque .wg-tarjeta .wg-boton:focus-visible {
+  pointer-events: auto;
+}

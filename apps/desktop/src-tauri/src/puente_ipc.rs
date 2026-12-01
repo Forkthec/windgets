@@ -1062,7 +1062,7 @@ pub async fn catalog_list(
         CatalogKind::Animation => {
             nucleo
                 .personalizacion
-                .animaciones(nucleo.planificador.base())
+                .animaciones(nucleo.planificador.base(), &carpeta_de_archivos())
                 .await
         }
     }))

@@ -56,7 +56,9 @@ pub fn abrir(app: &AppHandle) {
 pub const RESULTADO_DE_LA_EDICION: &str = "layout_edit_result";
 
 /// Destruye la ventana de edición (no queda oculta), muestra de nuevo la ventana principal al frente, le pide la
-/// pantalla Widgets (EV-23 `navigate_requested`) y le pasa el mensaje de resultado, si lo hay.
+/// pantalla Personalización (EV-23 `navigate_requested`; RD-259: la lista de widgets desde la que se abrió la edición
+/// vive en su paso 4, y pedir la pantalla Widgets dejaba a la persona fuera del recorrido) y le pasa el mensaje de
+/// resultado, si lo hay.
 pub fn cerrar(app: &AppHandle, mensaje: Option<ResultMessage>) {
     if let Some(edicion) = app.get_webview_window(VENTANA_DE_EDICION) {
         let _ = edicion.destroy();
@@ -70,7 +72,7 @@ pub fn cerrar(app: &AppHandle, mensaje: Option<ResultMessage>) {
     let _ = app.emit(
         "navigate_requested",
         EventMapNavigateRequested {
-            screen: ScreenId::Widgets,
+            screen: ScreenId::Personalization,
             params: None,
         },
     );

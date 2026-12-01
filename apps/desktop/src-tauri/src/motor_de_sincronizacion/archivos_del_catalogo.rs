@@ -42,19 +42,27 @@ pub fn ruta_del_catalogo_valida(ruta: &str) -> bool {
         && !ruta.contains(':')
 }
 
-/// Los archivos que debe tener el computador: `(kind de local_file, id del catálogo, ruta en Storage)`.
+/// Los archivos que debe tener el computador: `(kind de local_file, id del catálogo, ruta en Storage)`. Las
+/// animaciones también (RD-255): sin ellas «Agregar widget > Animación» mostraba miniaturas rotas y el widget no tenía
+/// video. Su miniatura va como `catalog_thumbnail` con el id «animation:{id}»: `local_file.kind` no tiene un valor
+/// propio y el id de una animación puede repetir el de una imagen («degradado-oceano»).
 const ARCHIVOS: &str = "\
     SELECT 'template_thumbnail' AS kind, id, thumbnail_path AS ruta FROM catalog_template \
       WHERE is_active = 1 AND id <> 'default' \
     UNION ALL SELECT 'template_bundle', id, default_background_path FROM catalog_template \
       WHERE is_active = 1 AND id <> 'default' \
     UNION ALL SELECT 'catalog_thumbnail', id, thumbnail_path FROM catalog_image WHERE is_active = 1 \
-    UNION ALL SELECT 'catalog_image', id, storage_path FROM catalog_image WHERE is_active = 1";
+    UNION ALL SELECT 'catalog_image', id, storage_path FROM catalog_image WHERE is_active = 1 \
+    UNION ALL SELECT 'catalog_thumbnail', 'animation:' || id, thumbnail_path FROM catalog_animation \
+      WHERE is_active = 1 \
+    UNION ALL SELECT 'animation', id, storage_path FROM catalog_animation WHERE is_active = 1";
 
 /// La clase de catálogo que cambia al bajar un archivo de ese `kind` (para EV-25 `catalog_updated`).
 fn clase(kind: &str) -> CatalogKind {
     if kind.starts_with("template") {
         CatalogKind::Template
+    } else if kind.starts_with("animation") {
+        CatalogKind::Animation
     } else {
         CatalogKind::Image
     }
@@ -195,6 +203,8 @@ mod pruebas {
             "templates/claro/background.jpg",
             "images/mar.jpg",
             "images/mar-t.jpg",
+            "animations/01.webm",
+            "animations/01.png",
         ]
         .into_iter()
         .map(|r| (r.to_string(), format!("bytes de {r}").into_bytes()))
@@ -222,6 +232,9 @@ mod pruebas {
                 "INSERT OR IGNORE INTO catalog_image (id, name, storage_path, thumbnail_path, width, height, \
                  fetched_at) VALUES ('mar', 'Mar', 'images/mar.jpg', 'images/mar-t.jpg', 1920, 1080, \
                  '2026-11-23T00:00:00.000Z')",
+                "INSERT OR IGNORE INTO catalog_animation (id, name, storage_path, thumbnail_path, format, \
+                 sort_order, fetched_at) VALUES ('degradado-cian', 'Degradado cian', 'animations/01.webm', \
+                 'animations/01.png', 'webm', 1, '2026-11-23T00:00:00.000Z')",
             ] {
                 sqlx::query(sql).execute(pool).await.unwrap();
             }
@@ -270,7 +283,8 @@ mod pruebas {
             0,
         ))
         .unwrap();
-        assert_eq!(cambiadas, [CatalogKind::Template, CatalogKind::Image]);
+        assert_eq!(cambiadas.len(), 3);
+        assert!(cambiadas.contains(&CatalogKind::Animation));
         let miniatura = bloquear(ruta_local(
             &base,
             carpeta.path(),
@@ -286,6 +300,8 @@ mod pruebas {
             ("template_bundle", "claro"),
             ("catalog_thumbnail", "mar"),
             ("catalog_image", "mar"),
+            ("catalog_thumbnail", "animation:degradado-cian"),
+            ("animation", "degradado-cian"),
         ] {
             assert!(
                 bloquear(ruta_local(&base, carpeta.path(), kind, id))

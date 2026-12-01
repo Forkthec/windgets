@@ -488,3 +488,43 @@ body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__flotante {
 .wg-calendario-pantalla .wg-calendario td.wg-calendario__dia--vencida {
   z-index: 1;
 }
+
+/* RD-258 (Figma 204:1249): la semana con las horas alineadas. Antes las tarjetas «todo el día» de una misma fila se
+ * repartían en columnas y aprietaban a las demás del día (solo se veía la hora), «Todo el día» se partía en dos líneas
+ * y «N vencidas» se montaba sobre el nombre del día. Ahora la columna de horas mide 64, la cabecera 44 y cada hora ocupa
+ * las líneas de 22 que pide el día con más tarjetas en esa hora; las de una misma hora se apilan y la columna de horas
+ * se estira igual. */
+.wg-calendario-pantalla .wg-calendario-semana {
+  grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+}
+.wg-calendario-semana__horas > span {
+  white-space: nowrap;
+}
+.wg-calendario-pantalla .wg-calendario-semana h3 {
+  height: 44px;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__dia--vencida h3 {
+  padding-bottom: 16px;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__vencidas {
+  top: 26px;
+  right: 0;
+  left: 0;
+  justify-content: center;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__horas {
+  display: contents;
+}
+.wg-calendario-semana .wg-calendario__guia {
+  grid-column: 1;
+  border-bottom: 1px solid var(--wg-linea);
+  pointer-events: none;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__horas > li {
+  grid-column: 1;
+  margin: 1px 2px 0;
+}

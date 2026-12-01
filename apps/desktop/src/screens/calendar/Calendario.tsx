@@ -156,17 +156,51 @@ function rangoCorto(lunes: Date): string {
   return `${ini}${anio} – ${fin.getDate()} ${mes(fin)} ${fin.getFullYear()}`;
 }
 
+/**
+ * RD-258: la fila de la semana de una tarjeta: 0 = «todo el día» y de 1 a 14, de 07:00 a 20:00 (RD-222, 204:1249).
+ */
+function filaDeLaSemana(horaDeInicio: number | null): number {
+  return horaDeInicio === null ? 0 : Math.min(14, Math.max(1, horaDeInicio - 6));
+}
+
+/**
+ * RD-258: cuántas líneas necesita cada fila de la semana (la mayor cantidad de tarjetas de un día en esa hora, al menos
+ * una) y la línea donde empieza. Las tarjetas de una misma hora se apilan en vez de repartirse el ancho del día, y la
+ * columna de horas se estira igual para que las horas sigan alineadas con las filas.
+ */
+function medidasDeLaSemana(semana: CalendarWeek): { altos: number[]; inicios: number[]; total: number } {
+  const altos = Array.from({ length: 15 }, () => 1);
+  for (const dia of semana.days) {
+    const cuenta = Array.from({ length: 15 }, () => 0);
+    for (const { start_hour } of dia.cards) {
+      const fila = filaDeLaSemana(start_hour);
+      cuenta[fila] = (cuenta[fila] ?? 0) + 1;
+      altos[fila] = Math.max(altos[fila] ?? 1, cuenta[fila] ?? 1);
+    }
+  }
+  let total = 0;
+  const inicios = altos.map((alto) => {
+    const inicio = total + 1;
+    total += alto;
+    return inicio;
+  });
+  return { altos, inicios, total };
+}
+
 function DiaDeLaSemana({
   nombre,
   dia,
   esHoy,
+  medidas,
   alSeleccionar,
 }: {
   nombre: string;
   dia: CalendarWeekDay;
   esHoy: boolean;
+  medidas: { altos: number[]; inicios: number[]; total: number };
   alSeleccionar: () => void;
 }) {
+  const usadas = Array.from({ length: 15 }, () => 0);
   return (
     // HE-10-HU03-ET08: también en la vista semanal, cualquier parte del día abre el Panel del día.
     <section
@@ -185,21 +219,33 @@ function DiaDeLaSemana({
         />
       </h3>
       <Vencidas estado={dia} />
-      {dia.cards.length > 0 && (
-        <ul className="wg-calendario__tarjetas wg-calendario__horas">
-          {dia.cards.map(({ card, start_hour }) => (
-            // RD-222 (204:1249): fila 1 «todo el día»; de la 2 a la 15, las horas 07:00 a 20:00.
-            <li
-              key={card.id}
-              className="wg-calendario__tarjeta wg-fila"
-              style={{ gridRow: start_hour === null ? 1 : Math.min(15, Math.max(2, start_hour - 5)) }}
-            >
-              {start_hour !== null && <span>{horaVisible(start_hour)}</span>}
-              <span>{card.title}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* RD-258: el cuerpo del día es una cuadrícula de líneas de 22; una guía por hora y las tarjetas encima. */}
+      <div className="wg-calendario__cuerpo" style={{ gridTemplateRows: `repeat(${medidas.total}, 22px)` }}>
+        {medidas.altos.map((alto, fila) => (
+          <i
+            key={fila}
+            className="wg-calendario__guia"
+            aria-hidden="true"
+            style={{ gridRow: `${medidas.inicios[fila]} / span ${alto}` }}
+          />
+        ))}
+        {dia.cards.length > 0 && (
+          <ul className="wg-calendario__tarjetas wg-calendario__horas">
+            {dia.cards.map(({ card, start_hour }) => {
+              // RD-222 (204:1249): fila 0 «todo el día»; de la 1 a la 14, las horas 07:00 a 20:00.
+              const fila = filaDeLaSemana(start_hour);
+              const linea = (medidas.inicios[fila] ?? 1) + (usadas[fila] ?? 0);
+              usadas[fila] = (usadas[fila] ?? 0) + 1;
+              return (
+                <li key={card.id} className="wg-calendario__tarjeta wg-fila" style={{ gridRow: linea }}>
+                  {start_hour !== null && <span>{horaVisible(start_hour)}</span>}
+                  <span>{card.title}</span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }
@@ -392,13 +438,27 @@ export function Calendario() {
         )}
         {!esqueleto && vista.tipo === 'semana' && datos?.tipo === 'semana' && (
           <div className="wg-calendario-semana" data-testid="calendario-semana" aria-label={titulo}>
-            {/* RD-228 (204:1249): la columna de horas, «Todo el día» y de 07:00 a 20:00. */}
-            <div className="wg-calendario-semana__horas" aria-hidden="true">
+            {/* RD-228 (204:1249): la columna de horas, «Todo el día» y de 07:00 a 20:00. RD-258: cada hora ocupa las
+                líneas que pide el día con más tarjetas en esa hora. */}
+            <div
+              className="wg-calendario-semana__horas"
+              aria-hidden="true"
+              style={{ gridTemplateRows: `44px repeat(${medidasDeLaSemana(datos.semana).total}, 22px)` }}
+            >
               <span className="wg-calendario-semana__cabecera" />
-              <span>Todo el día</span>
-              {Array.from({ length: 14 }, (_, i) => (
-                <span key={i}>{horaVisible(7 + i)}</span>
-              ))}
+              {Array.from({ length: 15 }, (_, fila) => {
+                const medidas = medidasDeLaSemana(datos.semana);
+                return (
+                  <span
+                    key={fila}
+                    style={{
+                      gridRow: `${(medidas.inicios[fila] ?? 1) + 1} / span ${medidas.altos[fila] ?? 1}`,
+                    }}
+                  >
+                    {fila === 0 ? 'Todo el día' : horaVisible(6 + fila)}
+                  </span>
+                );
+              })}
             </div>
             {datos.semana.days.map((dia, i) => (
               <DiaDeLaSemana
@@ -406,6 +466,7 @@ export function Calendario() {
                 nombre={DIAS[i] ?? ''}
                 dia={dia}
                 esHoy={dia.date === hoyEs}
+                medidas={medidasDeLaSemana(datos.semana)}
                 alSeleccionar={() => setDiaAbierto(dia.date)}
               />
             ))}

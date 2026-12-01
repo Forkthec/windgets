@@ -1060,38 +1060,45 @@ impl ServicioDePersonalizacion {
     }
 
     /// IPC-CAT-01 `catalog_list` con `kind: 'animation'`: las animaciones activas del catálogo, con su miniatura,
-    /// su nombre y su formato (HE-04-HU09-ET01, ET02).
-    pub async fn animaciones(&self, base: &BaseLocal) -> Result<Vec<CatalogItem>, AppError> {
+    /// su nombre y su formato (HE-04-HU09-ET01, ET02). `thumbnail_url` es la miniatura descargada (INT-09,
+    /// `archivos_del_catalogo`); mientras no está, va vacía con `is_cached: false` (RD-255).
+    pub async fn animaciones(
+        &self,
+        base: &BaseLocal,
+        archivos: &std::path::Path,
+    ) -> Result<Vec<CatalogItem>, AppError> {
         let pool = base.pool().await.map_err(de_sqlx)?;
-        let filas = sqlx::query(
-            "SELECT id, name, thumbnail_path, format FROM catalog_animation WHERE is_active = 1 \
+        let filas: Vec<(String, String, String)> = sqlx::query_as(
+            "SELECT id, name, format FROM catalog_animation WHERE is_active = 1 \
              ORDER BY sort_order, name",
         )
         .fetch_all(pool)
         .await
         .map_err(de_sqlx)?;
-        filas
-            .iter()
-            .map(|f| {
-                let formato: String = f.try_get("format")?;
-                Ok(CatalogItem {
-                    id: f.try_get("id")?,
-                    name: f.try_get("name")?,
-                    thumbnail_url: f.try_get("thumbnail_path")?,
-                    is_cached: true,
-                    hex: None,
-                    color_primary: None,
-                    color_secondary: None,
-                    color_text: None,
-                    format: Some(if formato == "lottie" {
-                        crate::tipos::CatalogItemFormat::Lottie
-                    } else {
-                        crate::tipos::CatalogItemFormat::Webm
-                    }),
-                })
-            })
-            .collect::<Result<Vec<_>, sqlx::Error>>()
-            .map_err(de_sqlx)
+        let mut lista = Vec::with_capacity(filas.len());
+        for (id, name, formato) in filas {
+            let ref_id = format!("animation:{id}");
+            let miniatura =
+                archivos_del_catalogo::ruta_local(base, archivos, "catalog_thumbnail", &ref_id)
+                    .await
+                    .map_err(de_sqlx)?;
+            lista.push(CatalogItem {
+                id,
+                name,
+                is_cached: miniatura.is_some(),
+                thumbnail_url: miniatura.unwrap_or_default(),
+                hex: None,
+                color_primary: None,
+                color_secondary: None,
+                color_text: None,
+                format: Some(if formato == "lottie" {
+                    crate::tipos::CatalogItemFormat::Lottie
+                } else {
+                    crate::tipos::CatalogItemFormat::Webm
+                }),
+            });
+        }
+        Ok(lista)
     }
 
     /// Solo para las pruebas y para las HU que editan: el contenido del borrador.
