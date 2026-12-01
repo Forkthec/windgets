@@ -43,8 +43,9 @@ pub fn ruta_del_catalogo_valida(ruta: &str) -> bool {
 }
 
 /// Los archivos que debe tener el computador: `(kind de local_file, id del catálogo, ruta en Storage)`. Las
-/// animaciones y sus miniaturas también (RD-255): sin ellas «Agregar widget > Animación» mostraba miniaturas rotas y
-/// el widget no tenía video.
+/// animaciones también (RD-255): sin ellas «Agregar widget > Animación» mostraba miniaturas rotas y el widget no tenía
+/// video. Su miniatura va como `catalog_thumbnail` con el id «animation:{id}»: `local_file.kind` no tiene un valor
+/// propio y el id de una animación puede repetir el de una imagen («degradado-oceano»).
 const ARCHIVOS: &str = "\
     SELECT 'template_thumbnail' AS kind, id, thumbnail_path AS ruta FROM catalog_template \
       WHERE is_active = 1 AND id <> 'default' \
@@ -52,7 +53,7 @@ const ARCHIVOS: &str = "\
       WHERE is_active = 1 AND id <> 'default' \
     UNION ALL SELECT 'catalog_thumbnail', id, thumbnail_path FROM catalog_image WHERE is_active = 1 \
     UNION ALL SELECT 'catalog_image', id, storage_path FROM catalog_image WHERE is_active = 1 \
-    UNION ALL SELECT 'animation_thumbnail', id, thumbnail_path FROM catalog_animation \
+    UNION ALL SELECT 'catalog_thumbnail', 'animation:' || id, thumbnail_path FROM catalog_animation \
       WHERE is_active = 1 \
     UNION ALL SELECT 'animation', id, storage_path FROM catalog_animation WHERE is_active = 1";
 
@@ -299,7 +300,7 @@ mod pruebas {
             ("template_bundle", "claro"),
             ("catalog_thumbnail", "mar"),
             ("catalog_image", "mar"),
-            ("animation_thumbnail", "degradado-cian"),
+            ("catalog_thumbnail", "animation:degradado-cian"),
             ("animation", "degradado-cian"),
         ] {
             assert!(

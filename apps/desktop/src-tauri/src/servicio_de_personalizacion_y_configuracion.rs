@@ -1077,8 +1077,9 @@ impl ServicioDePersonalizacion {
         .map_err(de_sqlx)?;
         let mut lista = Vec::with_capacity(filas.len());
         for (id, name, formato) in filas {
+            let ref_id = format!("animation:{id}");
             let miniatura =
-                archivos_del_catalogo::ruta_local(base, archivos, "animation_thumbnail", &id)
+                archivos_del_catalogo::ruta_local(base, archivos, "catalog_thumbnail", &ref_id)
                     .await
                     .map_err(de_sqlx)?;
             lista.push(CatalogItem {
