@@ -1815,6 +1815,8 @@ button.wg-tarjeta__titulo:focus-visible {
   flex-direction: column;
   justify-content: center;
   gap: var(--wg-unidad);
+  padding: 9.5px;
+  font-size: clamp(13px, min(8cqh, 5cqw), 22px); /* RD-213: condición y avisos siguen el tamaño del widget */
 }
 .wg-widget-clima__ciudad {
   font-size: clamp(13px, min(9cqh, 6cqw), 24px);
@@ -1919,10 +1921,11 @@ button.wg-tarjeta__titulo:focus-visible {
   min-height: 43px;
   padding: 4px 14px;
   transform: translate(-50%, -50%);
-  border: var(--wg-borde-ancho) solid var(--wg-borde);
+  border: 0;
   border-radius: 22px;
   background: var(--wg-superficie-alta);
-  font-size: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  font-size: clamp(12px, 3.5cqw, 15px);
   line-height: 16px;
   white-space: nowrap;
 }
