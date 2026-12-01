@@ -445,3 +445,18 @@ body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__flotante {
   font-size: 11px;
   line-height: 18px;
 }
+
+/* RD-228: el rango de la semana como el selector del prototipo: ícono de calendario y «23 – 29 nov 2026». */
+.wg-calendario__rango {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--wg-borde);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
