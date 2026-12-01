@@ -610,10 +610,16 @@ body[data-sesion] * {
 }
 /* P131: el título «Bloque horario» ocupa su propia línea (un `legend` no obedece la rejilla). */
 body[data-sesion] .wg-formulario--tarjeta .wg-formulario__bloque > legend {
-  float: left;
-  width: 100%;
-  margin-bottom: 0;
+  /* RD-218 (204:1915): el boceto no dibuja el título; se conserva para el lector de pantalla. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
+/* RD-218: «Sin prioridad, Alta, Media, Baja» caben en una sola línea de la columna, como el boceto. */
+
 /* P132 (204:1915): el calendario va dentro del campo de fecha, a la izquierda. */
 body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha {
   position: relative;
@@ -820,9 +826,9 @@ body[data-sesion] .wg-detalle__fila:is([data-testid='detalle-tipo'], [data-testi
 /* P134 (204:1915): las fichas de Tipo y Prioridad, de 32 de alto con borde de tinta. */
 body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'] {
   min-height: 32px;
-  padding-inline: 10px;
+  padding-inline: 6px;
   border-color: var(--wg-tinta);
-  font-size: 13px;
+  font-size: 12px; /* RD-218: «Sin prioridad, Alta, Media, Baja» en una sola línea */
 }
 body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'][aria-checked='true'] {
   border-color: var(--wg-detalle, var(--wg-accion));

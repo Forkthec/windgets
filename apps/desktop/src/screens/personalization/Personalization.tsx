@@ -522,12 +522,12 @@ export function Personalization() {
                   tamano={PIXELES_DEL_TAMANO[borrador.content.font.size]}
                   widgets={escritorio?.widgets ?? []}
                   monitor={escritorio?.monitor ?? null}
-                  alMover={paso === 4 ? moverWidget : undefined}
-                  alRedimensionar={paso === 4 ? redimensionarWidget : undefined}
+                  alMover={moverWidget}
+                  alRedimensionar={redimensionarWidget}
                 />
               </div>
               <div className="wg-wallpaper__pie" aria-hidden="true" />
-              {paso === 4 && <p className="wg-wallpaper__ayuda">{AYUDA_PARA_MOVER}</p>}
+              <p className="wg-wallpaper__ayuda">{AYUDA_PARA_MOVER}</p>
               {/* HE-02-HU05-ET17: el aviso de contraste va debajo de la vista previa. */}
               {aviso && (
                 <p className="wg-aviso" aria-live="polite">
