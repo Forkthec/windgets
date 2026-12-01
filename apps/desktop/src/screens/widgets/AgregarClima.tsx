@@ -77,7 +77,9 @@ export function AgregarClima({ alRegresar, alIrAWidgets }: AgregarClimaProps) {
           <Boton principal type="submit" disabled={!lugar || enCurso}>
             Agregar
           </Boton>
-          <Boton onClick={alRegresar}>Regresar</Boton>
+          <Boton className="wg-boton--regresar" onClick={alRegresar}>
+            Regresar
+          </Boton>
         </div>
       </form>
     </main>

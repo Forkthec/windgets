@@ -189,12 +189,12 @@ export function IconoProhibido(props: IconoProps) {
   return <IconoDeTrazo trazo="M9 1.8a7.2 7.2 0 1 0 0 14.4a7.2 7.2 0 1 0 0-14.4M5.4 9H12.6" {...props} />;
 }
 
-/** Los tres puntos del botón de acciones. */
+/** Los tres puntos del botón de acciones (RD-217: en horizontal, como el Figma 204:704; el nombre se conserva). */
 export function IconoOpcionesVerticales(props: IconoProps) {
   // Tres puntos gruesos: con trazo se veían como motas.
   return (
     <IconoDeTrazo
-      trazo="M9 3a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8M9 8.1a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8M9 13.2a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8"
+      trazo="M3 8.1a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0M8.1 8.1a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0M13.2 8.1a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0"
       {...props}
     />
   );

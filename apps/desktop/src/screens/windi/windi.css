@@ -272,3 +272,68 @@ body[data-sesion] .wg-windi__mensaje--assistant .wg-boton[data-testid='windi-rei
   position: relative;
   margin-left: 50px;
 }
+
+/* RD-210 (204:2427, 204:2511, 204:2513, 204:2515): el campo con borde propio, el avión de papel a su lado y el
+ * contador debajo, a la derecha; sin mensajes, Windi completo con su globo. */
+.wg-windi .wg-windi__escribir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.wg-windi .wg-windi__escribir:has(textarea[aria-invalid='true']) {
+  border: 0;
+}
+.wg-windi .wg-windi__escribir textarea {
+  box-sizing: border-box;
+  grid-column: 1;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--wgm-linea-windi, var(--wg-borde));
+  border-radius: 9px;
+  background: var(--wgm-campo-windi, var(--wg-superficie));
+}
+.wg-windi .wg-windi__escribir textarea[aria-invalid='true'] {
+  border-color: var(--wg-estado-vencida);
+}
+.wg-windi .wg-windi__escribir textarea:focus-visible {
+  outline: 2px solid var(--wg-tinta);
+  outline-offset: 2px;
+}
+.wg-windi .wg-windi__escribir .wg-windi__pie {
+  display: contents;
+}
+.wg-windi .wg-windi__pie > button {
+  grid-column: 2;
+  grid-row: 1;
+}
+.wg-windi .wg-windi__pie .wg-windi__contador,
+.wg-windi .wg-windi__pie .wg-motivo {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0 4px 0 auto;
+  font-size: 12px;
+}
+.wg-windi__vacio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.wg-windi__globo-vacio {
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--wg-tinta);
+  border-radius: 10px;
+  background: var(--wg-superficie);
+  font-size: 14px;
+}
+.wg-windi:has(.wg-windi__vacio) .wg-windi__conversacion {
+  flex: none;
+  padding: 0;
+}

@@ -145,16 +145,20 @@ body[data-sesion] .wg-calendario-pantalla .wg-escribir-anio__cancelar {
   margin-top: 18px;
 }
 
-/* Mes: celdas compactas que reparten el alto. */
+/* Mes (RD-228, 204:1316): cuadrícula de líneas finas sin huecos; el día arriba a la izquierda, las tarjetas como
+ * etiquetas de una línea con una barra a la izquierda y los días con relleno y borde de su estado. */
 .wg-calendario-pantalla .wg-calendario {
   width: 100%;
   height: 100%;
   table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 4px;
+  border-collapse: collapse;
+}
+.wg-calendario-pantalla .wg-calendario tbody tr {
+  height: 1px; /* el alto sobrante se reparte por igual entre las semanas */
 }
 .wg-calendario-pantalla .wg-calendario th {
-  padding: 0 0 2px 6px;
+  height: 22px;
+  padding: 0 0 4px 6px;
   border: 0;
   color: var(--wg-texto);
   font-size: 12px;
@@ -164,14 +168,43 @@ body[data-sesion] .wg-calendario-pantalla .wg-escribir-anio__cancelar {
 .wg-calendario-pantalla .wg-calendario td {
   padding: 4px 6px;
   overflow: hidden;
-  border: 0;
-  border-radius: 6px;
+  border: 1px solid var(--wg-linea);
+  border-radius: 0;
   vertical-align: top;
 }
 .wg-calendario-pantalla .wg-calendario td.wg-calendario__celda {
-  border: 1px solid transparent;
-  background: var(--wgm-columna);
+  background: transparent;
   cursor: pointer;
+}
+.wg-calendario-pantalla .wg-calendario .wg-calendario__tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 3px 0 0;
+}
+.wg-calendario-pantalla .wg-calendario .wg-calendario__tarjeta {
+  padding: 0 0 0 5px;
+  border-left: 3px solid var(--wg-accion);
+  border-radius: 1px;
+  font-size: 11px;
+  line-height: 14px;
+}
+.wg-calendario-pantalla .wg-calendario .wg-calendario__mas {
+  color: var(--wg-accion);
+  font-weight: 500;
+}
+/* Hoy: el número va en un círculo de la acción. */
+.wg-calendario-pantalla .wg-calendario__dia--hoy .wg-calendario__numero {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--wg-accion);
+  color: var(--wg-sobre-accion);
+}
+.wg-calendario-pantalla .wg-calendario td.wg-calendario__dia--hoy {
+  outline: 0;
 }
 .wg-calendario-pantalla .wg-calendario__numero {
   padding: 0;
@@ -252,7 +285,22 @@ body[data-sesion] .wg-calendario-pantalla .wg-escribir-anio__cancelar {
   margin-top: 2px;
   padding: 2px 4px;
   border-radius: 4px;
+  border-left: 3px solid var(--wg-accion);
+  background: color-mix(in srgb, var(--wg-accion) 14%, var(--wg-superficie));
+}
+/* RD-220 (204:1249): la semana se lee como columnas de agenda: el día en la cabecera y la hoy con relleno de acción. */
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__dia {
+  border-color: var(--wg-linea);
   background: var(--wg-superficie);
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__dia--hoy {
+  outline: 0;
+  border-color: var(--wg-accion);
+  box-shadow: inset 0 3px 0 var(--wg-accion);
+}
+.wg-calendario-pantalla .wg-calendario-semana h3 {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--wg-linea);
 }
 
 /* Panel del día (RD-78; PL-04, huella 204-1316): 325 de ancho, `superficie_alta`, filas de 293 × 34 con paso 38 y
@@ -326,4 +374,89 @@ body[data-sesion] .wg-calendario-pantalla .wg-panel-del-dia .wg-tarjeta__titulo 
 body[data-sesion] .wg-calendario-pantalla .wg-selector-mes__flotante {
   right: 0;
   left: auto;
+}
+
+/* RD-222: dentro de cada día de la semana, las tarjetas se ubican por la hora de inicio (14 filas de hora y una de
+ * «todo el día») con una guía por hora. */
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__horas {
+  display: grid;
+  grid-template-rows: repeat(15, minmax(18px, auto));
+  background: repeating-linear-gradient(to bottom, transparent 0 17px, var(--wg-linea) 17px 18px);
+  background-position: 0 18px;
+  background-size: 100% 18px;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__horas > li {
+  align-self: start;
+}
+
+/* RD-228: la semana con la columna de horas a la izquierda; la cabecera de cada día mide 34 y cada fila de hora 22. */
+.wg-calendario-pantalla .wg-calendario-semana {
+  grid-template-columns: 52px repeat(7, minmax(0, 1fr));
+  gap: 0;
+  align-content: start;
+  overflow-y: auto;
+}
+.wg-calendario-semana__horas {
+  display: grid;
+  grid-template-rows: 34px repeat(15, 22px);
+  color: var(--wg-texto);
+  font-size: 11px;
+}
+.wg-calendario-semana__horas > span {
+  padding-right: 6px;
+  line-height: 22px;
+  text-align: right;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__dia {
+  position: relative;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  border-left: 1px solid var(--wg-linea);
+  background: transparent;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__dia--hoy {
+  box-shadow: none;
+}
+.wg-calendario-pantalla .wg-calendario-semana h3 {
+  display: grid;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border-bottom: 1px solid var(--wg-linea);
+  font-size: 12px;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__vencidas {
+  position: absolute;
+  top: 18px;
+  right: 4px;
+  font-size: 10px;
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__horas {
+  grid-template-rows: repeat(15, 22px);
+  padding: 0 2px;
+  background: repeating-linear-gradient(to bottom, transparent 0 21px, var(--wg-linea) 21px 22px);
+}
+.wg-calendario-pantalla .wg-calendario-semana .wg-calendario__horas > li {
+  min-height: 20px;
+  margin: 1px 0 0;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+/* RD-228: el rango de la semana como el selector del prototipo: ícono de calendario y «23 – 29 nov 2026». */
+.wg-calendario__rango {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--wg-borde);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
 }

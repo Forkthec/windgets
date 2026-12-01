@@ -31,6 +31,7 @@ import { useTemaAplicado } from '@/ui/tema/temaAplicado';
 import { AvisoDeRecordatorio } from './AvisoDeRecordatorio';
 import { AvisoDelWallpaper } from './AvisoDelWallpaper';
 import { bloquearZoom } from './bloquearZoom';
+import { escalarMarco } from './escalaDelMarco';
 import { EncabezadoDePantalla } from './EncabezadoDePantalla';
 import { IndicadorSincronizacion } from './IndicadorSincronizacion';
 import { PanelDeWindi } from './PanelDeWindi';
@@ -322,6 +323,8 @@ export function VentanaPrincipal({
   }, [sesion]);
   // RD-69 (D-04): sin zoom de la página.
   useEffect(() => bloquearZoom(), []);
+  // RD-198: el marco se ve como el prototipo a cualquier tamaño de ventana (escala proporcional).
+  useEffect(() => (sesion === 'con_sesion' ? escalarMarco() : undefined), [sesion]);
   // D-25 (RD-65): el menú contraído se recuerda en este computador (IPC-DESK-17, IPC-DESK-18).
   const [menuContraido, setMenuContraido] = useState(false);
   useEffect(() => {

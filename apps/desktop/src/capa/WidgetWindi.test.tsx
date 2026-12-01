@@ -16,7 +16,8 @@ describe('RD-71 · Widget Windi', () => {
     const boton = screen.getByRole('button', { name: 'Abrir Windi' });
     // EC-12: el widget lleva su data-testid.
     expect(boton.dataset.testid).toBe('widget-windi');
-    expect(boton.querySelectorAll('ellipse')).toHaveLength(2);
+    // RD-233: la mascota completa, la misma del botón flotante.
+    expect(boton.querySelector('img.wg-widget-windi__figura')).not.toBeNull();
     fireEvent.click(boton);
     expect(pedidos).toEqual([['app_open_screen', { screen: 'windi' }]]);
   });

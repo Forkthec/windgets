@@ -619,13 +619,12 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   box-sizing: border-box;
   min-height: 42px;
   max-width: min(480px, calc(100vw - 32px));
-  padding: 5px 3px 5px 12px;
+  padding: 5px 6px 5px 14px;
   border: 1px solid var(--wg-resultado-color);
-  border-left-width: 4px;
   border-radius: 21px;
-  background: var(--wg-superficie-alta);
-  color: var(--wg-texto);
-  font-size: 13px;
+  background: var(--wg-superficie);
+  color: var(--wg-texto); /* TK-05 D1 y P2: texto en `texto`; el tipo solo en borde e ícono */
+  font-size: 14px;
   box-shadow: var(--wg-sombra);
   pointer-events: auto;
   /* A-05: entra desde arriba; A-06: sale con un fundido. */
@@ -665,9 +664,9 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--wg-texto);
+  color: var(--wg-tinta);
   font: inherit;
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
 }
@@ -884,45 +883,157 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
 .wg-columna__cantidad {
   margin-left: auto;
 }
-/* Widget Kanban de la capa (HE-06-HU05): columnas que se reparten el ancho del widget. */
+/* Widget Kanban de la capa (HE-06-HU05; RD-206, 204:22938): título «Kanban», columnas teñidas que se reparten el ancho,
+   encabezado en una línea y tarjetas blancas que bajan de línea; cada columna mide lo que sus tarjetas. */
+.wg-widget-kanban {
+  box-sizing: border-box;
+  padding: 9.5px;
+}
+.wg-widget__rotulo--kanban {
+  margin-bottom: 8px;
+}
 .wg-tablero--widget {
+  align-items: flex-start;
   overflow-y: visible; /* como antes de HE-09-HU02-ET14: el widget Kanban no cambia */
   padding-block: 0;
-  gap: calc(var(--wg-unidad) * 2);
+  gap: 4px;
 }
 .wg-columna--widget {
   flex: 1 1 0;
   min-width: 0;
-  padding: calc(var(--wg-unidad) * 2);
+  padding: 5px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--wg-superficie-baja, var(--wg-superficie));
 }
-.wg-columna--widget .wg-tarjeta__titulo {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.wg-columna--widget .wg-columna__encabezado {
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 0 0 4px;
+  font-size: 13px;
   white-space: nowrap;
 }
+.wg-columna--widget .wg-columna__encabezado > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-columna--widget .wg-muestra-color {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: 0;
+}
+.wg-columna--widget .wg-columna__cantidad {
+  flex: none;
+  color: var(--wg-texto);
+  font-size: 12px;
+  font-weight: 400;
+}
+.wg-columna--widget .wg-columna__tarjetas {
+  gap: 4px;
+}
+.wg-columna--widget .wg-tarjeta__titulo {
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border: 1px solid var(--wg-linea, var(--wg-borde));
+  border-radius: 5px;
+  background: var(--wg-superficie);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14px;
+  overflow-wrap: anywhere;
+}
 .wg-columna__mas {
-  margin: calc(var(--wg-unidad) * 2) 0 0;
+  margin: 4px 0 0;
+  padding: 0 2px;
+  color: var(--wg-texto);
+  font-size: 12px;
 }
 /* Widget Calendario de la capa (HE-06-HU07): el mes actual; el día actual va resaltado (ET01). */
 .wg-calendario-widget {
+  box-sizing: border-box;
   width: 100%;
-  border-collapse: collapse;
+  padding: 9.5px;
+  border-collapse: separate;
+  border-spacing: 0 2px;
+  font-size: clamp(11px, min(4.2cqh, 4cqw), 22px);
   text-align: center;
 }
 .wg-calendario-widget caption {
-  margin-bottom: calc(var(--wg-unidad) * 2);
-  font-weight: 600;
+  padding: 9.5px 9.5px 4px;
+  font-weight: 500;
+  text-align: left;
 }
-.wg-calendario-widget td,
 .wg-calendario-widget th {
-  padding: var(--wg-unidad);
+  padding: 0 0 2px;
+  font-weight: 700;
 }
-.wg-calendario-widget__hoy {
-  border-radius: 50%;
-  /* §8.2 (TK-05): el día actual va en `detalle`; en los temas que no lo definen, en la acción. */
+.wg-calendario-widget td {
+  padding: 0;
+  line-height: 1.4;
+}
+/* RD-216: seis filas de semanas y la de los días caben en lo que queda bajo el mes, sin barra de desplazamiento. */
+.wg-calendario-widget tbody td {
+  height: calc((100cqh - 4.2em - 38px) / 6);
+}
+/* RD-206 (204:22938): el día actual es un cuadro redondeado del tamaño del número, no un óvalo del ancho de la celda.
+   §8.2 (TK-05): en `detalle`; en los temas que no lo definen, en la acción. */
+.wg-calendario-widget__hoy .wg-calendario-widget__dia {
   background: var(--wg-detalle, var(--wg-accion));
   color: var(--wg-sobre-detalle, var(--wg-sobre-accion));
   font-weight: 700;
+}
+/* RD-237 (pedido por la persona, referencia «Aesthetic calendar»): el Calendario del escritorio, más lindo: mes con
+   letras espaciadas y en el color de acción, círculos suaves de adorno, estrellitas y el día de hoy como una flor. */
+.wg-calendario-widget-caja {
+  position: relative;
+  background:
+    radial-gradient(
+      circle at 12% 100%,
+      color-mix(in srgb, var(--wg-accion) 14%, transparent) 0 22%,
+      transparent 23%
+    ),
+    radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--wg-accion) 16%, transparent) 0 20%,
+      transparent 21%
+    );
+}
+.wg-calendario-widget-caja::after {
+  position: absolute;
+  top: 7%;
+  right: 6%;
+  color: color-mix(in srgb, var(--wg-accion) 70%, white);
+  font-size: 0.9em;
+  content: '✦';
+  pointer-events: none;
+}
+.wg-calendario-widget caption {
+  color: var(--wg-accion);
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wg-calendario-widget th {
+  color: color-mix(in srgb, var(--wg-accion) 75%, var(--wg-tinta));
+  letter-spacing: 0.08em;
+}
+.wg-calendario-widget__hoy .wg-calendario-widget__dia {
+  width: 2em;
+  height: 2em;
+  border-radius: 0;
+  line-height: 2em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='black'%3E%3Ccircle cx='20' cy='9' r='8'/%3E%3Ccircle cx='30.5' cy='16.6' r='8'/%3E%3Ccircle cx='26.5' cy='29' r='8'/%3E%3Ccircle cx='13.5' cy='29' r='8'/%3E%3Ccircle cx='9.5' cy='16.6' r='8'/%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3C/g%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='black'%3E%3Ccircle cx='20' cy='9' r='8'/%3E%3Ccircle cx='30.5' cy='16.6' r='8'/%3E%3Ccircle cx='26.5' cy='29' r='8'/%3E%3Ccircle cx='13.5' cy='29' r='8'/%3E%3Ccircle cx='9.5' cy='16.6' r='8'/%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3C/g%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.wg-calendario-widget__dia {
+  min-width: 1.7em;
+  height: 1.55em;
+  border-radius: 0.45em;
+  line-height: 1.55em;
 }
 .wg-columna__tarjetas {
   display: flex;
@@ -1588,6 +1699,77 @@ button.wg-tarjeta__titulo:focus-visible {
   border-radius: var(--wg-radio);
   background: var(--wg-superficie);
   color: var(--wg-tinta);
+  /* RD-207: el contenido del widget se ajusta a su tamaño (unidades `cq`). */
+  container-type: size;
+  /* RD-216: siempre una sombra suave, para que el widget se vea como un objeto sobre el escritorio; el interruptor
+     «Sombra» del tema le suma el trazo sólido (`formaDelWidget`). */
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 10%),
+    0 10px 28px rgb(0 0 0 / 18%);
+}
+/* RD-225: el widget se ve como un cristal sobre el escritorio y no como una tarjeta pegada: el borde del tema más fino y
+   suave, el fondo un poco translúcido y un brillo diagonal que sube de la esquina. La transparencia propia del widget
+   (PW-12) sigue mandando porque va en línea. */
+.wg-widget {
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, var(--wg-borde) 62%, transparent);
+  background: color-mix(in srgb, var(--wg-superficie) 93%, transparent);
+  backdrop-filter: blur(14px) saturate(1.15);
+  isolation: isolate;
+}
+.wg-widget::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 0%) 46%);
+  content: '';
+  pointer-events: none;
+}
+/* RD-236: «sticker» (imagen con la transparencia al 100 %): el PNG con su propio contorno sobre el escritorio, sin
+   marco, cristal ni caja, con una sombra suave pegada a su forma. */
+.wg-widget[data-sin-fondo] {
+  overflow: visible;
+  border: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none;
+  box-shadow: none !important;
+}
+.wg-widget[data-sin-fondo]::before {
+  display: none;
+}
+.wg-widget[data-sin-fondo] .wg-widget-imagen {
+  object-fit: contain;
+  filter: drop-shadow(2px 5px 5px rgb(60 30 10 / 35%));
+}
+/* RD-227: la barra de desplazamiento de los widgets es fina y redondeada, con el color de la acción del tema y sin
+   flechas, en lugar de la gris del sistema. */
+.wg-widget,
+.wg-widget * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--wg-borde) 55%, transparent) transparent;
+}
+.wg-widget ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.wg-widget ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.wg-widget ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wg-borde) 55%, transparent);
+  background-clip: content-box;
+}
+.wg-widget ::-webkit-scrollbar-thumb:hover {
+  background: var(--wg-borde);
+  background-clip: content-box;
+}
+.wg-widget ::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 /* EC-13 (2233:8031): el anillo del widget seleccionado, trazo 2,5 `seleccion` y radio del widget + 3 (D6). No
    recibe el puntero. Sin `seleccion` (temas de tres colores), la acción. */
@@ -1660,7 +1842,7 @@ button.wg-tarjeta__titulo:focus-visible {
 /* Rótulo de un widget («Tareas del día», «Texto personal»). */
 .wg-widget__rotulo {
   margin: 0;
-  font-size: 13px;
+  font-size: clamp(13px, min(4.3cqw, 9cqh), 20px);
   font-weight: 700;
 }
 .wg-widget-tareas {
@@ -1668,10 +1850,11 @@ button.wg-tarjeta__titulo:focus-visible {
   flex-direction: column;
   box-sizing: border-box;
   gap: 4px;
+  font-size: clamp(13px, min(4.3cqw, 11cqh), 22px); /* RD-208: el texto sigue al tamaño del widget */
   width: 100%;
   height: 100%;
   padding: 9.5px;
-  overflow: auto;
+  overflow: hidden auto;
 }
 .wg-widget-tareas .wg-planificador {
   display: flex;
@@ -1687,15 +1870,15 @@ button.wg-tarjeta__titulo:focus-visible {
   align-items: center;
   box-sizing: border-box;
   gap: 6px;
-  min-height: 24px;
-  height: 24px;
+  min-height: 1.85em;
+  height: 1.85em;
   margin: 0;
-  padding: 0 6px;
+  padding: 0 0.5em;
   border: 0;
-  border-radius: 7px;
+  border-radius: 0.55em;
   background: var(--wg-superficie-baja, var(--wg-superficie));
   box-shadow: none;
-  font-size: 13px;
+  font-size: inherit;
   white-space: nowrap;
 }
 .wg-widget-tareas .wg-tarjeta__titulo {
@@ -1724,7 +1907,9 @@ button.wg-tarjeta__titulo:focus-visible {
 /* EC-03 (204:22964): ciudad Bold 13, hora Bold 41 y fecha Regular 13, en `tinta`, con 9,5 de relleno (A12: 13 y 41). */
 .wg-reloj {
   flex-direction: column;
+  align-items: center; /* RD-235: centrado, pedido por la persona */
   justify-content: center;
+  text-align: center;
   padding: 9.5px;
   color: var(--wg-tinta);
 }
@@ -1732,29 +1917,34 @@ button.wg-tarjeta__titulo:focus-visible {
   margin: 0;
 }
 .wg-reloj__ciudad {
-  font-size: 13px;
+  font-size: clamp(13px, min(10cqh, 6cqw), 28px);
   font-weight: 700;
 }
 .wg-reloj__hora {
-  font-size: 41px;
+  font-size: clamp(28px, min(30cqh, 17cqw), 120px);
   font-weight: 700;
   line-height: 1.1;
 }
 .wg-reloj__fecha {
-  font-size: 13px;
+  font-size: clamp(13px, min(9cqh, 5.5cqw), 26px);
   font-weight: 400;
 }
 /* Clima (HE-04-HU05): ciudad, temperatura destacada y condición. */
 .wg-widget-clima {
   flex-direction: column;
+  align-items: center; /* RD-235 */
   justify-content: center;
+  text-align: center;
   gap: var(--wg-unidad);
+  padding: 9.5px;
+  font-size: clamp(13px, min(8cqh, 5cqw), 22px); /* RD-213: condición y avisos siguen el tamaño del widget */
 }
 .wg-widget-clima__ciudad {
+  font-size: clamp(13px, min(9cqh, 6cqw), 24px);
   font-weight: 600;
 }
 .wg-widget-clima__temperatura {
-  font-size: calc(var(--wg-unidad) * 8);
+  font-size: clamp(32px, min(32cqh, 22cqw), 96px);
   font-weight: 700;
   line-height: 1.1;
 }
@@ -1762,7 +1952,9 @@ button.wg-tarjeta__titulo:focus-visible {
 .wg-widget-noticias {
   flex-direction: column;
   gap: calc(var(--wg-unidad) * 2);
+  padding: 12px;
   overflow-y: auto;
+  font-size: clamp(12px, min(4cqw, 6cqh), 18px); /* RD-209: como Tareas del día, el texto sigue al widget */
 }
 .wg-widget-noticias ul {
   display: flex;
@@ -1772,20 +1964,33 @@ button.wg-tarjeta__titulo:focus-visible {
   padding: 0;
   list-style: none;
 }
+/* RD-231: Noticias con encabezado, titulares en tarjetas claras con barra de acento y a lo más tres líneas. */
+.wg-widget-noticias__cabecera {
+  margin: 0;
+  color: var(--wg-tinta);
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.wg-widget-noticias__titular > span:first-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
 .wg-widget-noticias__titular {
   display: flex;
   flex-direction: column;
   gap: calc(var(--wg-unidad) / 2);
   width: 100%;
-  padding: calc(var(--wg-unidad) * 2);
-  border: var(--wg-borde-ancho) solid transparent;
-  border-radius: var(--wg-radio);
-  background: none;
+  padding: 0.5em 0.7em;
+  border: 0;
+  border-left: 3px solid var(--wg-accion);
+  border-radius: 0.55em;
+  background: color-mix(in srgb, var(--wg-superficie) 70%, white);
   text-align: left;
   cursor: pointer;
 }
 .wg-widget-noticias__titular:hover {
-  border-color: var(--wg-borde);
   background: var(--wg-superficie-alta);
 }
 .wg-widget-noticias__titular > span:first-child {
@@ -1800,6 +2005,8 @@ button.wg-tarjeta__titulo:focus-visible {
   flex-direction: column;
   justify-content: center;
   gap: calc(var(--wg-unidad) * 2);
+  padding: 9.5px;
+  font-size: clamp(13px, min(4.3cqw, 8cqh), 20px);
 }
 /* EC-11 (huella 2233-9574): sin música, los tres controles al 0,4. */
 .wg-widget-reproductor--sin-musica button:disabled {
@@ -1813,10 +2020,60 @@ button.wg-tarjeta__titulo:focus-visible {
 .wg-widget-reproductor button {
   min-height: var(--wg-grosor-control);
   padding: 0 calc(var(--wg-unidad) * 3);
-  border: var(--wg-borde-ancho) solid var(--wg-borde);
-  border-radius: var(--wg-radio);
-  background: var(--wg-superficie-alta);
+  border: 0;
+  border-radius: 0.6em;
+  background: var(--wg-superficie-baja, var(--wg-superficie-alta));
   cursor: pointer;
+}
+/* RD-232: pista con carátula grande y título en una línea; controles centrados con el de reproducir redondo. */
+.wg-widget-reproductor__pista {
+  align-items: center;
+  gap: 0.8em;
+  min-width: 0;
+}
+.wg-widget-reproductor__pista > div {
+  min-width: 0;
+}
+.wg-widget-reproductor__pista p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wg-widget-reproductor__pista p:first-child {
+  font-weight: 700;
+}
+.wg-widget-reproductor__pista p:last-child {
+  color: var(--wg-texto);
+  font-size: 0.85em;
+}
+.wg-widget-reproductor__pista img {
+  width: 3.6em;
+  height: 3.6em;
+  object-fit: cover;
+  border-radius: 0.6em;
+}
+.wg-widget-reproductor__icono {
+  display: grid;
+  width: 2.8em;
+  height: 2.8em;
+  place-items: center;
+  background: var(--wg-superficie-baja, var(--wg-superficie-alta));
+}
+.wg-widget-reproductor__controles {
+  justify-content: center;
+  gap: 0.8em;
+}
+.wg-widget-reproductor__controles button {
+  width: 2.4em;
+  padding: 0;
+  border-radius: 50%;
+}
+.wg-widget-reproductor__controles .wg-widget-reproductor__play {
+  width: 3em;
+  height: 3em;
+  background: var(--wg-accion);
+  color: var(--wg-sobre-accion, #fff);
 }
 /* Texto (HE-04-HU10; EC-10): rótulo y cuerpo en columna. */
 .wg-widget-texto {
@@ -1825,7 +2082,7 @@ button.wg-tarjeta__titulo:focus-visible {
   overflow-y: auto;
 }
 .wg-widget-texto__cuerpo {
-  font-size: 13px;
+  font-size: clamp(13px, min(4.3cqw, 8cqh), 24px);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -1849,10 +2106,11 @@ button.wg-tarjeta__titulo:focus-visible {
   min-height: 43px;
   padding: 4px 14px;
   transform: translate(-50%, -50%);
-  border: var(--wg-borde-ancho) solid var(--wg-borde);
+  border: 0;
   border-radius: 22px;
   background: var(--wg-superficie-alta);
-  font-size: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  font-size: clamp(12px, 3.5cqw, 15px);
   line-height: 16px;
   white-space: nowrap;
 }
@@ -1863,15 +2121,16 @@ button.wg-tarjeta__titulo:focus-visible {
 }
 .wg-widget-carrusel__contador {
   position: absolute;
-  right: 6px;
-  bottom: 6px;
-  min-width: 65px;
-  padding: 3px 8px;
+  right: 8px;
+  bottom: 8px;
+  min-width: 56px;
+  padding: 3px 9px;
   box-sizing: border-box;
-  border: var(--wg-borde-ancho) solid var(--wg-borde);
+  border: 0;
   border-radius: 11px;
   background: var(--wg-superficie-alta);
-  font-size: 11px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  font-size: clamp(11px, 3cqw, 14px);
   text-align: center;
 }
 
@@ -1913,6 +2172,20 @@ button.wg-tarjeta__titulo:focus-visible {
   background: transparent;
   color: var(--wg-accion);
   cursor: pointer;
+  transition: transform var(--dur-corto) var(--ease-salida);
+}
+/* RD-212: Windi crece con el widget (queda al 80 % del ancho o del alto) y se asoma un poco al señalarlo. */
+.wg-widget-windi > svg {
+  width: min(80cqw, 80cqh);
+  height: min(80cqw, 80cqh);
+}
+/* RD-233: la mascota completa y a color (la del botón flotante), de 78 × 49, al 84 % del ancho del widget. */
+.wg-widget-windi__figura {
+  width: min(84cqw, 132cqh);
+  height: auto;
+}
+.wg-widget-windi:hover {
+  transform: scale(1.06);
 }
 
 /* Colores de estado de una tarjeta (RD-73, D-03): ícono y texto con el color de estado del tema (R-12). */
@@ -2166,6 +2439,13 @@ body[data-sesion] .wg-boton.wg-boton--texto-peligro:not(:disabled) {
 .wg-navegacion-fecha .wg-icono-boton {
   width: 32px;
   height: 32px;
+}
+/* RD-224 (204:1249): «Hoy» es un botón de texto entre las flechas. */
+.wg-navegacion-fecha .wg-navegacion-fecha__hoy {
+  width: auto;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
 }
 .wg-boton-titulo {
   display: inline-flex;

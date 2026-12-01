@@ -3187,6 +3187,51 @@ pub async fn layout_widget_move(
     Ok(leido(r))
 }
 
+/// IPC-LAY-09 `layout_widget_resize` (RD-211): cambia el tamaño de un widget del tema aplicado desde la vista
+/// previa. Avisa con EV-12.
+#[tauri::command]
+pub async fn layout_widget_resize(
+    app: AppHandle,
+    nucleo: State<'_, Nucleo>,
+    params: LayoutEditResizeParams,
+) -> Result<IpcResult<LayoutEditRectResult>, ()> {
+    let ahora = RelojDelSistema.ahora_ms();
+    let r = match usuario(&nucleo) {
+        Ok(user_id) => {
+            nucleo
+                .personalizacion
+                .redimensionar_widget(
+                    nucleo.planificador.base(),
+                    &user_id,
+                    (
+                        &params.widget_id.0,
+                        params.x,
+                        params.y,
+                        params.width,
+                        params.height,
+                    ),
+                    &nucleo.host.monitores(),
+                    ahora,
+                )
+                .await
+        }
+        Err(e) => Err(e),
+    };
+    if let Ok(cambiado) = &r
+        && !cambiado.collided
+    {
+        let _ = app.emit(
+            "widgets_changed",
+            EventMapWidgetsChanged {
+                widget_ids: vec![cambiado.rect.widget_id.clone()],
+                op: ChangeOp::Upsert,
+                origin: OriginKind::Local,
+            },
+        );
+    }
+    Ok(leido(r))
+}
+
 /// IPC-LAY-03 `layout_edit_resize` (HE-05-HU03): redimensiona un widget en la distribución en edición. Avisa con
 /// EV-15.
 #[tauri::command]

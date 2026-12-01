@@ -92,7 +92,7 @@ body[data-sesion] .wg-kanban .wg-kanban__barra-superior .wg-segmentado__opcion {
   white-space: nowrap;
 }
 .wg-kanban .wg-columna__cantidad {
-  margin-left: auto;
+  margin-left: 2px; /* RD-217: la cantidad va junto al nombre y «+» y «⋯» a la derecha */
   color: var(--wg-texto);
   font-size: calc(var(--wg-tamano-fuente) * 13 / 14);
   font-weight: 400;
@@ -349,4 +349,8 @@ body[data-sesion] .wg-kanban .wg-columna__encabezado .wg-menu-acciones .wg-boton
 /* P132: mientras se arrastra, las columnas ocupan todo el alto, para poder soltar en cualquier punto. */
 .wg-kanban:has(.wg-kanban__copia--arrastrada, .wg-kanban__copia--soltada, .wg-columna--destino) .wg-columna {
   align-self: stretch;
+}
+
+.wg-kanban .wg-columna__cantidad + * {
+  margin-left: auto;
 }

@@ -8,6 +8,9 @@ const TOLERANCIA = 2;
 
 async function entrar(page: Page, tamano: { width: number; height: number }, titulos: string[]) {
   await page.setViewportSize(tamano);
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, boolean>).__WG_SIN_ESCALA__ = true; // RD-198: medir 1:1 contra el Figma
+  });
   await page.goto('/');
   await page.getByLabel('Correo electrónico').fill('usuario.prueba@example.com');
   await page.getByLabel('Contraseña', { exact: true }).fill('Clave123');

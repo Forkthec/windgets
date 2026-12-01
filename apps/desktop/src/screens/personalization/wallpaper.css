@@ -401,17 +401,33 @@ body[data-sesion] .wg-wallpaper__acciones .wg-boton:not(.wg-boton--principal):no
 /* P133 (203:6362 a 203:6607): la pantalla va sin tarjeta, como las del Planificador. */
 body[data-sesion] .wg-ventana-principal__pantalla[data-pantalla='personalization'] {
   margin-bottom: 0;
+  margin-left: -4px; /* RD-202: el contenido empieza a 20 px del menú (203:6440) */
   padding: 0;
   border: 0;
   background: transparent;
 }
+/* RD-202 (203:6517): sobre «Aplicar», el botón de Windi sube a y = 454 del marco y se alinea con el borde derecho. */
+body:has(.wg-ventana-principal__pantalla[data-pantalla='personalization']) .wg-windi-flotante {
+  right: var(--wgm-derecha);
+  bottom: 58px;
+}
 body[data-sesion] .wg-wallpaper {
   box-sizing: border-box;
   min-height: 100%;
-  padding: 0 24px;
+  /* RD-202 (203:6440): el contenido empieza en x = 20 junto al menú y termina en el margen de 24 de la derecha. */
+  padding: 0;
+}
+/* RD-202: el indicador de sincronización va en y = 20 sin empujar el título (miga en y = 20, título en y = 49). */
+.wg-ventana-principal__principal > .wg-solo-sincronizacion {
+  position: absolute;
+  top: 20px;
+  right: var(--wgm-derecha);
+  margin: 0;
+  padding: 0;
 }
 .wg-wallpaper__miga {
-  margin: 0 0 6px;
+  margin: 0 0 11px;
+  line-height: 18px;
   color: var(--wg-texto);
   font-size: 13px;
 }
@@ -461,9 +477,9 @@ body[data-sesion] .wg-wallpaper {
 /* La vista previa sin marco de monitor y «Tema en edición» en una línea. */
 .wg-wallpaper__cuerpo {
   flex: 1;
-  grid-template-columns: minmax(0, 1fr) 272px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   align-items: stretch;
-  margin-top: 8px;
+  margin-top: 18px;
 }
 @media (width < 900px) {
   .wg-wallpaper__cuerpo {
@@ -471,7 +487,8 @@ body[data-sesion] .wg-wallpaper {
   }
 }
 .wg-wallpaper__previa-titulo {
-  font-size: 14px;
+  font-size: 18px;
+  line-height: 22px;
   font-weight: 400;
 }
 .wg-wallpaper__tema {
@@ -537,7 +554,7 @@ body[data-sesion] .wg-wallpaper__acciones .wg-boton:not(.wg-boton--principal):no
   background: var(--wg-superficie);
 }
 .wg-wallpaper__cabecera {
-  padding-top: 24px;
+  padding-top: 1px;
 }
 /* P133 (203:6362): «Guardar como tema» delineado y cada tema en una fila con borde. */
 body[data-sesion] .wg-wallpaper__filas > .wg-boton:not(.wg-boton--principal) {
@@ -573,8 +590,306 @@ body[data-sesion] .wg-wallpaper__filas > .wg-boton:not(.wg-boton--principal) {
   outline: 2px solid var(--wg-tinta);
   outline-offset: 2px;
 }
+.wg-vista-previa__widget {
+  position: absolute; /* ya lo era; el asa se ancla a su esquina */
+}
+/* RD-211: el asa para cambiar el tamaño, en la esquina inferior derecha de cada widget de la vista previa. */
+.wg-vista-previa__asa {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  border-radius: 0 0 3px;
+  cursor: nwse-resize;
+  touch-action: none;
+  opacity: 0.6;
+}
+.wg-vista-previa__asa:hover {
+  opacity: 1;
+}
 .wg-wallpaper__ayuda {
   margin: 6px 0 0;
   color: var(--wg-texto);
   font-size: 12px;
+}
+
+/* RD-201 (203:6494 «Panel · 2 Fondo»): el catálogo es un campo de 276 × 36 con borde, «Subir imagen» y «Sin imagen»
+ * son botones con el ancho de su texto, y «Oscurecer» y «Desenfocar» son deslizadores (riel de 136 × 4, perilla de 16). */
+.wg-wallpaper__opciones--fondo {
+  align-items: flex-start;
+  gap: 8px;
+}
+body[data-sesion] .wg-wallpaper__filas .wg-wallpaper__opciones--fondo .wg-boton:not(.wg-boton--principal) {
+  width: auto;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 500;
+}
+.wg-wallpaper__campo-catalogo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wg-wallpaper__campo-valor {
+  color: var(--wg-texto);
+  font-size: 13px;
+}
+.wg-deslizador {
+  display: grid;
+  grid-template-columns: 96px 136px 1fr;
+  align-items: center;
+  column-gap: 0;
+  min-height: 36px;
+  margin-top: 8px;
+  color: var(--wg-tinta);
+  font-size: 14px;
+}
+.wg-deslizador__valor {
+  justify-self: end;
+  color: var(--wg-texto);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.wg-deslizador__control {
+  width: 136px;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+.wg-deslizador__control::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--wg-linea);
+}
+.wg-deslizador__control::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 1.5px solid var(--wg-tinta);
+  border-radius: 50%;
+  background: var(--wg-superficie-alta, var(--wg-superficie));
+  appearance: none;
+}
+.wg-deslizador__control:focus-visible {
+  outline: 2px solid var(--wgm-seleccion-texto);
+  outline-offset: 3px;
+}
+
+/* RD-203 (203:6520, 203:10565, 203:10640): el panel del paso 3. Cabeza con el título a 12 px del borde; filas
+ * de 36 px con borde de 1,5 y radio 8; las paletas en dos columnas de 8 px de separación. */
+.wg-panel-colores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.wg-panel-colores__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wg-panel-colores__cabeza h2.wg-wallpaper__encabezado-seccion {
+  padding: 8px 0;
+}
+.wg-panel-colores__atras {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wg-tinta);
+  cursor: pointer;
+}
+.wg-panel-colores__atras:hover {
+  background: var(--wg-superficie-baja);
+}
+.wg-panel-colores > h2.wg-wallpaper__encabezado-seccion {
+  padding: 8px 0;
+}
+.wg-panel-colores .wg-lista.wg-paletas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-panel-colores .wg-lista.wg-paletas > li > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--wg-superficie-baja);
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wg-panel-colores .wg-lista.wg-paletas > li > button[aria-pressed='true'] {
+  background: var(--wgm-seleccion-fondo);
+}
+/* El Figma muestra solo el nombre; los tres colores de la paleta están en la leyenda al elegirla. */
+.wg-panel-colores .wg-paletas__muestras {
+  display: none;
+}
+.wg-panel-colores__enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wg-panel-colores__valor {
+  color: var(--wg-texto);
+  font-size: 12px;
+}
+.wg-panel-colores__leyenda {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 5px;
+  list-style: none;
+  font-size: 13px;
+}
+.wg-panel-colores__leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wg-panel-colores__leyenda .wg-muestra-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.wg-panel-colores__restablecer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+body[data-sesion] .wg-panel-colores__restablecer .wg-boton:not(.wg-boton--principal) {
+  width: auto;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+.wg-panel-colores__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-panel-colores__fila {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.wg-panel-colores__fila[aria-pressed='true'] {
+  border-color: var(--wg-detalle, var(--wg-accion));
+  outline: 1px solid var(--wg-detalle, var(--wg-accion));
+}
+.wg-panel-colores__tamanos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.wg-panel-colores__tamano {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1.5px solid var(--wg-borde);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wg-tinta);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wg-panel-colores__tamano[aria-pressed='true'] {
+  border-color: var(--wg-detalle, var(--wg-accion));
+  outline: 1px solid var(--wg-detalle, var(--wg-accion));
+}
+.wg-panel-colores__editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wg-panel-colores__editor .wg-campo__etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wg-panel-colores button:focus-visible {
+  outline: 2px solid var(--wg-tinta);
+  outline-offset: 2px;
+}
+
+/* RD-226: con widgets reales la caja solo da la posición y el tamaño; el widget (borde, sombra, radio) va dentro. */
+.wg-vista-previa__widget--real {
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }

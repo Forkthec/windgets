@@ -10,6 +10,9 @@ const REFERENCIA = { width: 1093, height: 560 };
 
 async function entrar(page: Page, tamano = REFERENCIA) {
   await page.setViewportSize(tamano);
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, boolean>).__WG_SIN_ESCALA__ = true; // RD-198
+  });
   await page.goto('/');
   await page.getByLabel('Correo electrónico').fill('usuario.prueba@example.com');
   await page.getByLabel('Contraseña', { exact: true }).fill('Clave123');
@@ -160,6 +163,9 @@ test('RD-105 · A 1200 × 800 el título y los controles van en la misma fila y 
 
   // Con más controles de los que caben junto al título: segunda línea, a la derecha y sin scroll horizontal.
   await page.setViewportSize({ width: 960, height: 600 });
+  await page.addInitScript(() => {
+    (window as unknown as Record<string, boolean>).__WG_SIN_ESCALA__ = true; // RD-198
+  });
   await page.evaluate(() => {
     const acc = document.querySelector('.wg-encabezado-pantalla__acciones');
     for (let i = 3; i <= 6; i += 1) {
@@ -209,7 +215,7 @@ test('RD-68, RD-99 · Botones de 36 px con texto de 14 px', async ({ page }) => 
   await abrir(page, 'Etiquetas');
   const nueva = page.getByRole('button', { name: 'Nueva etiqueta' });
   cerca((await caja(nueva)).height, 36);
-  expect(await estilo(nueva, 'font-size')).toBe('14px');
+  // RD-214: sin etiquetas, «Nueva etiqueta» es el «+» del Figma (217:17387): mide 36, pero no lleva texto.
 });
 
 test('RD-68 · A 1920 × 1080 tampoco hay scroll de página', async ({ page }) => {

@@ -12,9 +12,9 @@ Fuente: MEDIDO, F0 §1.2 (modos Windgets claro 200:0, Rosa pastel 200:1, Enfoque
 
 | variable | claro | oscuro | rosa | enfoque | token del codigo | alias en F0 | nota | uso |
 |---|---|---|---|---|---|---|---|---|
-| principal | #00d9e2 | #00d9e2 | #f2b3cb | #d1202f | principal | - | solo claro y oscuro | Color de marca; relleno de accion e informacion (cian en Windgets) |
+| principal | #00d9e2 | #00d9e2 | #f2b3cb | #c4414b | principal | - | solo claro y oscuro | Color de marca; relleno de accion e informacion (cian en Windgets) |
 | secundario | #6604e6 | #d3b2ff | #6b3550 | #c9c4be | secundario | - | solo claro y oscuro | Segundo color de marca; origen de detalle |
-| marco | #f5f0ff | #201b2b | #f2b3cb | #d1202f | marco | rosa→principal, enfoque→principal | - | Fondo de la barra lateral y del marco de la ventana |
+| marco | #f5f0ff | #201b2b | #f2b3cb | #c4414b | marco | rosa→principal, enfoque→principal | - | Fondo de la barra lateral y del marco de la ventana |
 | sobre_marco | #17131d | #f8f5ff | #3a1528 | #ffffff | sobre_marco | - | - | Texto e iconos sobre marco |
 | superficie | #ffffff | #2b2534 | #fbeff3 | #1e1d22 | superficie | - | - | Relleno de campos, botones secundarios, paneles |
 | superficie_alta | #fffbea | #302d38 | #fbeff3 | #1e1d22 | superficie_alta | - | - | Relleno de avisos, papel de dialogos, tarjeta de Windi |
@@ -22,7 +22,7 @@ Fuente: MEDIDO, F0 §1.2 (modos Windgets claro 200:0, Rosa pastel 200:1, Enfoque
 | linea | #d9d0e6 | #5d566b | #f2b3cb | #6e2a2e | linea | - | - | Separadores y trazos decorativos de 1 px |
 | tinta | #17131d | #f8f5ff | #3a1528 | #ffffff | tinta | - | - | Texto principal, anillo de foco, hover de campo |
 | texto | #554f5e | #cec7d6 | #6b3550 | #c9c4be | texto | - | - | Texto secundario |
-| accion | #00d9e2 | #00d9e2 | #f2b3cb | #d1202f | accion | claro→principal, rosa→principal, enfoque→principal, oscuro→principal | - | Relleno del boton principal |
+| accion | #00d9e2 | #00d9e2 | #f2b3cb | #c4414b | accion | claro→principal, rosa→principal, enfoque→principal, oscuro→principal | - | Relleno del boton principal |
 | sobre_accion | #0b2a2e | #0b2a2e | #3a1528 | #ffffff | sobre_accion | - | DECIDIDO P3: sobre relleno cian el texto es #0b2a2e (8,68); F0 trae #17131d | Texto sobre accion |
 | borde | #241c30 | #afa1c0 | #b04f7d | #e0565b | borde | - | - | Borde de controles y sombra dura |
 | sombra | #241c30 | #100d15 | #b04f7d | #e0565b | sombra | rosa→borde, enfoque→borde | solo claro y oscuro; el código guarda `3px 5px 0 #241C30` (claro) y `3px 5px 0 #100D15` (oscuro): se compara como `3,5,0,0,#hex` | Color de la sombra dura (desplazamiento 3,5) |
@@ -35,8 +35,8 @@ Fuente: MEDIDO, F0 §1.2 (modos Windgets claro 200:0, Rosa pastel 200:1, Enfoque
 | principal_legible | #6604e6 | #00d9e2 | #905f75 | #e16e78 | FALTA | oscuro→principal | - | Interruptor encendido, trazo de la fila seleccionada (en oscuro la fila usa `tinta`, P1) |
 | sobre_seleccion | #ffffff | #0b2a2e | #3a1528 | #ffffff | FALTA | rosa→sobre_accion, enfoque→sobre_accion | DECIDIDO P3: en oscuro (relleno cian) #0b2a2e; F0 trae #2b2534 (alias de superficie) | Texto sobre seleccion |
 | perilla | #ffffff | #ffffff | #ffffff | #ffffff | FALTA | - | F0 trae blanca en oscuro sobre cian (1,75, falla): PROPUESTA #0b2a2e (8,68), pendiente de Paula (8.3) | Perilla del interruptor |
-| informacion | #00d9e2 | #00d9e2 | #f2b3cb | #d1202f | FALTA | - | - | Borde e icono del aviso de Informacion (D1, P2); el texto del aviso va en `texto` |
-| seleccion | #6604e6 | #00d9e2 | #f2b3cb | #d1202f | FALTA | rosa→accion, enfoque→accion, oscuro→accion | - | Casilla marcada, opcion elegida, trazo de arrastre |
+| informacion | #00d9e2 | #00d9e2 | #f2b3cb | #c4414b | FALTA | - | - | Borde e icono del aviso de Informacion (D1, P2); el texto del aviso va en `texto` |
+| seleccion | #6604e6 | #00d9e2 | #f2b3cb | #c4414b | FALTA | rosa→accion, enfoque→accion, oscuro→accion | - | Casilla marcada, opcion elegida, trazo de arrastre |
 | estado_vencida | #d93226 | #d93226 | #d93226 | #d93226 | estado_vencida | - | - | Texto y punto de vencida |
 | relleno_vencida | #f4c2be | #5f2930 | #f1b6b6 | #562323 | relleno_vencida | - | - | Relleno de vencida |
 | estado_pendiente | #b28d1f | #d9ac26 | #a9861e | #d9ac26 | estado_pendiente | - | - | Texto y punto de pendiente; aviso de Advertencia (D1) |
@@ -239,10 +239,10 @@ Fórmula: luminancia relativa `L = 0,2126 R + 0,7152 G + 0,0722 B`, con cada can
 | tinta/superficie_alta | texto | 4.5 | 17.64 | 12.51 | 14.22 | 16.75 |
 | tinta/superficie_baja | texto | 4.5 | 14.85 | 10.62 | 9.17 | 14.22 |
 | tinta/fondo | texto | 4.5 | 18.30 | 15.56 | 14.22 | 16.75 |
-| tinta/marco | texto | 4.5 | 16.38 | 15.56 | 9.17 | 5.30 |
-| sobre_marco/marco | texto | 4.5 | 16.38 | 15.56 | 9.17 | 5.30 |
-| sobre_accion/accion | texto | 4.5 | 8.68 | 8.68 | 9.17 | 5.30 |
-| sobre_seleccion/seleccion | texto | 4.5 | 7.71 | 8.68 | 9.17 | 5.30 |
+| tinta/marco | texto | 4.5 | 16.38 | 15.56 | 9.17 | 4.99 |
+| sobre_marco/marco | texto | 4.5 | 16.38 | 15.56 | 9.17 | 4.99 |
+| sobre_accion/accion | texto | 4.5 | 8.68 | 8.68 | 9.17 | 4.99 |
+| sobre_seleccion/seleccion | texto | 4.5 | 7.71 | 8.68 | 9.17 | 4.99 |
 | sobre_detalle/detalle | texto | 4.5 | 2.38 FALLA | 10.09 | 9.33 | 10.69 |
 | tinta/burbuja_propia | texto | 4.5 | 15.37 | 9.26 | 12.49 | 14.28 |
 | principal_legible/superficie | texto | 4.5 | 7.71 | 8.49 | 4.59 | 5.35 |
@@ -265,13 +265,13 @@ Fórmula: luminancia relativa `L = 0,2126 R + 0,7152 G + 0,0722 B`, con cada can
 | linea/superficie | borde | 3.0 | 1.49 FALLA | 2.12 FALLA | 1.55 FALLA | 1.62 FALLA |
 | tinta/superficie (anillo de foco) | borde | 3.0 | 18.30 | 13.76 | 14.22 | 16.75 |
 | tinta/fondo (anillo de foco) | borde | 3.0 | 18.30 | 15.56 | 14.22 | 16.75 |
-| tinta/marco (anillo de foco) | borde | 3.0 | 16.38 | 15.56 | 9.17 | 5.30 |
+| tinta/marco (anillo de foco) | borde | 3.0 | 16.38 | 15.56 | 9.17 | 4.99 |
 | tinta/superficie_baja (trazo y casilla, P1) | borde | 3.0 | 14.85 | 10.62 | 9.17 | 14.22 |
-| informacion/superficie_alta (borde e icono del aviso) | borde | 3.0 | 1.68 FALLA | 7.72 | 1.55 FALLA | 3.16 |
+| informacion/superficie_alta (borde e icono del aviso) | borde | 3.0 | 1.68 FALLA | 7.72 | 1.55 FALLA | 3.35 |
 | principal_legible/superficie (interruptor, fila seleccionada) | borde | 3.0 | 7.71 | 8.49 | 4.59 | 5.35 |
 | principal_legible/superficie_baja (trazo de fila) | borde | 3.0 | 6.25 | 6.55 | 2.96 FALLA | 4.54 |
-| seleccion/superficie | borde | 3.0 | 7.71 | 8.49 | 1.55 FALLA | 3.16 |
-| seleccion/superficie_baja (casilla sobre fila) | borde | 3.0 | 6.25 | 6.55 | 1.00 FALLA | 2.68 FALLA |
+| seleccion/superficie | borde | 3.0 | 7.71 | 8.49 | 1.55 FALLA | 3.35 |
+| seleccion/superficie_baja (casilla sobre fila) | borde | 3.0 | 6.25 | 6.55 | 1.00 FALLA | 2.85 FALLA |
 | perilla/principal_legible | borde | 3.0 | 7.71 | 1.75 FALLA | 5.15 | 3.13 |
 
 #### 6.2 Avisos (D1, P2): el texto va en `texto`; el color de estado solo en borde e ícono
@@ -285,7 +285,7 @@ El título del aviso va en `texto` y el cuerpo en `tinta` (C2, C18, P2). `estado
 | Aviso Exito: borde e icono estado_completada/superficie_alta | 3.0 | 2.96 FALLA, aceptada en C1 (pendiente) | 7.18 | 3.04 | 8.92 |
 | Aviso Advertencia: borde e icono estado_pendiente/superficie_alta | 3.0 | 3.01 | 6.34 | 3.06 | 7.88 |
 | Aviso Error: borde e icono error/superficie_alta | 3.0 | 6.30 | 5.90 | 5.83 | 7.34 |
-| Aviso Informacion: borde e icono informacion/superficie_alta | 3.0 | 1.68 FALLA | 7.72 | 1.55 FALLA | 3.16 |
+| Aviso Informacion: borde e icono informacion/superficie_alta | 3.0 | 1.68 FALLA | 7.72 | 1.55 FALLA | 3.35 |
 
 #### 6.3 Resumen de fallos
 
@@ -311,7 +311,7 @@ El título del aviso va en `texto` y el cuerpo en `tinta` (C2, C18, P2). `estado
 | principal_legible/superficie_baja (trazo de fila) | rosa | 2.96 | 3.0 | falla; sin decision, pendiente de Paula |
 | seleccion/superficie | rosa | 1.55 | 3.0 | falla; PROPUESTA: la casilla lleva ademas trazo borde de 1,5, pendiente de Paula |
 | seleccion/superficie_baja (casilla sobre fila) | rosa | 1.00 | 3.0 | falla; PROPUESTA: la casilla lleva ademas trazo borde de 1,5, pendiente de Paula |
-| seleccion/superficie_baja (casilla sobre fila) | enfoque | 2.68 | 3.0 | falla; PROPUESTA: la casilla lleva ademas trazo borde de 1,5, pendiente de Paula |
+| seleccion/superficie_baja (casilla sobre fila) | enfoque | 2.85 | 3.0 | falla; PROPUESTA: la casilla lleva ademas trazo borde de 1,5, pendiente de Paula |
 | perilla/principal_legible | oscuro | 1.75 | 3.0 | falla; PROPUESTA perilla #0b2a2e en oscuro (8.68), pendiente de Paula |
 Total de fallos en 6.1: 22 de 168 comprobaciones.
 
@@ -431,13 +431,13 @@ Hoy el código no define ninguno (`tokens_por_defecto.ts:42-82` solo tiene claro
 | tema | los 32 colores |
 |---|---|
 | rosa | `principal` #f2b3cb, `secundario` #6b3550, `marco` #f2b3cb, `sobre_marco` #3a1528, `superficie` #fbeff3, `superficie_alta` #fbeff3, `superficie_baja` #f2b3cb, `linea` #f2b3cb, `tinta` #3a1528, `texto` #6b3550, `accion` #f2b3cb, `sobre_accion` #3a1528, `borde` #b04f7d, `sombra` #b04f7d, `error` #b3261e, `borde_campo` #b04f7d, `burbuja_propia` #fadce7, `fondo` #fbeff3, `detalle` #6b3550, `sobre_detalle` #ffffff, `principal_legible` #905f75, `sobre_seleccion` #3a1528, `perilla` #ffffff, `informacion` #f2b3cb, `seleccion` #f2b3cb, `estado_vencida` #d93226, `relleno_vencida` #f1b6b6, `estado_pendiente` #a9861e, `relleno_pendiente` #e2d0b3, `estado_completada` #1ca048, `relleno_completada` #b8d7c0, `velo` #3a152866 |
-| enfoque | `principal` #d1202f, `secundario` #c9c4be, `marco` #d1202f, `sobre_marco` #ffffff, `superficie` #1e1d22, `superficie_alta` #1e1d22, `superficie_baja` #2b2a30, `linea` #6e2a2e, `tinta` #ffffff, `texto` #c9c4be, `accion` #d1202f, `sobre_accion` #ffffff, `borde` #e0565b, `sombra` #e0565b, `error` #ff8a80, `borde_campo` #e0565b, `burbuja_propia` #4a1b22, `fondo` #1e1d22, `detalle` #c9c4be, `sobre_detalle` #141316, `principal_legible` #e16e78, `sobre_seleccion` #ffffff, `perilla` #ffffff, `informacion` #d1202f, `seleccion` #d1202f, `estado_vencida` #d93226, `relleno_vencida` #562323, `estado_pendiente` #d9ac26, `relleno_pendiente` #564823, `estado_completada` #26d962, `relleno_completada` #205535, `velo` #0000008c |
+| enfoque | `principal` #c4414b, `secundario` #c9c4be, `marco` #c4414b, `sobre_marco` #ffffff, `superficie` #1e1d22, `superficie_alta` #1e1d22, `superficie_baja` #2b2a30, `linea` #6e2a2e, `tinta` #ffffff, `texto` #c9c4be, `accion` #c4414b, `sobre_accion` #ffffff, `borde` #e0565b, `sombra` #e0565b, `error` #ff8a80, `borde_campo` #e0565b, `burbuja_propia` #4a1b22, `fondo` #1e1d22, `detalle` #c9c4be, `sobre_detalle` #141316, `principal_legible` #e16e78, `sobre_seleccion` #ffffff, `perilla` #ffffff, `informacion` #c4414b, `seleccion` #c4414b, `estado_vencida` #d93226, `relleno_vencida` #562323, `estado_pendiente` #d9ac26, `relleno_pendiente` #564823, `estado_completada` #26d962, `relleno_completada` #205535, `velo` #0000008c |
 
 ### 8.2 Nombres distintos
 
 | en el código | en F0 o decisiones | detalle |
 |---|---|---|
-| `--wg-secundario` y `--wg-sobre-secundario` (`tokens.css:1443-1446`; `tokens.ts:47-49`) | `seleccion` y `sobre_seleccion` | Es la opción elegida del selector segmentado (`.wg-segmentado__opcion[aria-pressed='true']`, con respaldo `--wg-accion` y `--wg-sobre-accion`). `--wg-sobre-secundario` lo fija el código a `superficie` (RD-99). F0 da `seleccion` `#6604e6`, `#00d9e2`, `#f2b3cb`, `#d1202f` y `sobre_seleccion` `#ffffff`, `#0b2a2e` (P3), `#3a1528`, `#ffffff`. |
+| `--wg-secundario` y `--wg-sobre-secundario` (`tokens.css:1443-1446`; `tokens.ts:47-49`) | `seleccion` y `sobre_seleccion` | Es la opción elegida del selector segmentado (`.wg-segmentado__opcion[aria-pressed='true']`, con respaldo `--wg-accion` y `--wg-sobre-accion`). `--wg-sobre-secundario` lo fija el código a `superficie` (RD-99). F0 da `seleccion` `#6604e6`, `#00d9e2`, `#f2b3cb`, `#c4414b` y `sobre_seleccion` `#ffffff`, `#0b2a2e` (P3), `#3a1528`, `#ffffff`. |
 | `--wg-accion` y `--wg-sobre-accion` en el día actual del Calendario (`tokens.css:638-641` y `1085-1088`) | `detalle` y `sobre_detalle` | El código pinta el día actual con la acción (cian). F0 lo pinta con `detalle` (alias de `secundario`: morado en claro) y `sobre_detalle`. `detalle` y `sobre_detalle` serán variables nuevas (8.1); el día actual deja de usar `accion`. |
 | `--wg-mensaje-exito`, `--wg-mensaje-advertencia`, `--wg-mensaje-error`, `--wg-sobre-mensaje` (`tokens.css:340-343`) | D1: `estado_completada`, `estado_pendiente`, `error`, `informacion` (borde e ícono); título en `texto` (P2) | D1 manda variables de estado en los avisos. |
 | `tamano_fuente` (`tokens.ts:22`) | `Tipografía del tema` | Mismo concepto, otro nombre y otra unidad (ver 8.3). |

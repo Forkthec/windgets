@@ -31,6 +31,7 @@ import type {
   Monitor,
   ThemeContent,
   WidgetRect,
+  WidgetSettings,
   WidgetType,
 } from '@/types';
 
@@ -129,6 +130,55 @@ export function aEscala(w: WidgetRect, monitor: Monitor, origen = { x: 0, y: 0 }
 interface Pintado {
   estado: LayerInitialState;
   imagen: string | null;
+}
+
+/**
+ * El contenido de un widget según su tipo. Lo usan la capa del escritorio y la vista previa de Personalización
+ * (RD-226), para que la miniatura sea el widget de verdad y no una caja con su nombre.
+ */
+export function ContenidoDelWidget({
+  w,
+  ajustes,
+  invocar,
+  escuchar,
+  escucharArrastre,
+}: {
+  w: WidgetRect;
+  ajustes: WidgetSettings | undefined;
+  invocar: Invoke;
+  escuchar: Escuchar;
+  escucharArrastre: EscucharArrastre;
+}) {
+  return (
+    <>
+      {w.type === 'clock' && <Reloj invocar={invocar} escuchar={escuchar} ciclo={ajustes?.hour_cycle} />}
+      {w.type === 'daily_tasks' && <TareasDelDia invocar={invocar} escuchar={escuchar} />}
+      {w.type === 'kanban' && (
+        <WidgetKanban invocar={invocar} escuchar={escuchar} escucharArrastre={escucharArrastre} />
+      )}
+      {w.type === 'calendar' && (
+        <WidgetCalendario
+          invocar={invocar}
+          escuchar={escuchar}
+          desdeDomingo={ajustes?.week_start === 'sunday'}
+        />
+      )}
+      {w.type === 'weather' && <WidgetClima widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />}
+      {w.type === 'news' && <WidgetNoticias widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />}
+      {w.type === 'static_image' && (
+        <WidgetImagen widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
+      )}
+      {w.type === 'image_carousel' && (
+        <WidgetCarrusel widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
+      )}
+      {w.type === 'animation' && (
+        <WidgetAnimacion widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
+      )}
+      {w.type === 'text' && <WidgetTexto widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />}
+      {w.type === 'music_player' && <WidgetReproductor invocar={invocar} escuchar={escuchar} />}
+      {w.type === 'windi' && <WidgetWindi invocar={invocar} />}
+    </>
+  );
 }
 
 export interface CapaProps {
@@ -288,6 +338,10 @@ export function Capa({
           data-widget-id={w.widget_id}
           data-testid={`capa-widget-${w.widget_id}`}
           data-interactivo={INTERACTIVOS.includes(w.type)}
+          // RD-236: una imagen al 100 % de transparencia es un «sticker»: sin marco, sombra ni cristal.
+          data-sin-fondo={
+            w.type === 'static_image' && ajustesDe(w.widget_id)?.opacity_pct === 100 ? true : undefined
+          }
           style={{
             position: 'absolute',
             ...aEscala(w, monitorPrincipal(pintado.estado.monitors)),
@@ -296,38 +350,13 @@ export function Capa({
             ...estiloDeLosAjustes(ajustesDe(w.widget_id)),
           }}
         >
-          {w.type === 'clock' && (
-            <Reloj invocar={invocar} escuchar={escuchar} ciclo={ajustesDe(w.widget_id)?.hour_cycle} />
-          )}
-          {w.type === 'daily_tasks' && <TareasDelDia invocar={invocar} escuchar={escuchar} />}
-          {w.type === 'kanban' && (
-            <WidgetKanban invocar={invocar} escuchar={escuchar} escucharArrastre={escucharArrastre} />
-          )}
-          {w.type === 'calendar' && (
-            <WidgetCalendario
-              invocar={invocar}
-              escuchar={escuchar}
-              desdeDomingo={ajustesDe(w.widget_id)?.week_start === 'sunday'}
-            />
-          )}
-          {w.type === 'weather' && (
-            <WidgetClima widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
-          )}
-          {w.type === 'news' && (
-            <WidgetNoticias widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
-          )}
-          {w.type === 'static_image' && (
-            <WidgetImagen widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
-          )}
-          {w.type === 'image_carousel' && (
-            <WidgetCarrusel widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
-          )}
-          {w.type === 'animation' && (
-            <WidgetAnimacion widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />
-          )}
-          {w.type === 'text' && <WidgetTexto widgetId={w.widget_id} invocar={invocar} escuchar={escuchar} />}
-          {w.type === 'music_player' && <WidgetReproductor invocar={invocar} escuchar={escuchar} />}
-          {w.type === 'windi' && <WidgetWindi invocar={invocar} />}
+          <ContenidoDelWidget
+            w={w}
+            ajustes={ajustesDe(w.widget_id)}
+            invocar={invocar}
+            escuchar={escuchar}
+            escucharArrastre={escucharArrastre}
+          />
         </section>
       ))}
       {/* EC-13 (2233:8031): anillo `seleccion` de 2,5 por fuera del widget interactivo seleccionado. Va aparte del

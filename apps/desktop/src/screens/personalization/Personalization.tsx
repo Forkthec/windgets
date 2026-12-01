@@ -20,18 +20,18 @@ import { EstadoVacio } from '@/ui/EstadoVacio/EstadoVacio';
 import { useMensajeDeResultado, useMostrarError } from '@/ui/MensajeResultado/MensajeResultado';
 import { useAvisoDeLectura } from '@/ui/MensajeResultado/useAvisoDeLectura';
 import { Segmentado } from '@/ui/Segmentado/Segmentado';
+import { Deslizador } from './Deslizador';
 import { Selector } from '@/ui/Selector/Selector';
 import { Interruptor } from '@/ui/Interruptor/Interruptor';
 import { useGuardiaDeSalida, useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { AjusteDelFondo } from './AjusteDelFondo';
-import { Colores, type CampoDeColor } from './Colores';
+import { type CampoDeColor } from './Colores';
+import { PanelDeColores } from './PanelDeColores';
 import { GuardarComoTema } from './GuardarComoTema';
 import { NOMBRES, PasosDePersonalizacion, SECCIONES_DEL_PASO, type Paso } from './Pasos';
-import { Paletas } from './Paletas';
 import { VistaPrevia } from './VistaPrevia';
 import { AHI_HAY_OTRO_WIDGET, AYUDA_PARA_MOVER } from './textosDeLaVista';
 import { familia, PIXELES_DEL_TAMANO } from '@/ui/tema/temaAplicado';
-import { Tipografia } from './Tipografia';
 import { Themes } from '../themes/Themes';
 import { GUARDA_O_CANCELA_ANTES, type TemaDeWindgets } from '../themes/temasWindgets';
 import { Widgets } from '../widgets/Widgets';
@@ -61,8 +61,8 @@ export function avisoDeContraste(legibilidad: Legibility): string | null {
 const miniaturaDelCatalogo = (ruta: string | undefined) => (ruta ? urlDeArchivo(ruta) : undefined);
 
 /** PW-07: los pasos decididos de «Oscurecer» (tope 60 %) y de «Desenfocar». */
-const PASOS_DE_OSCURECER = [0, 15, 30, 45, 60].map((n) => ({ valor: String(n), texto: `${n} %` }));
-const PASOS_DE_DESENFOCAR = [0, 2, 4].map((n) => ({ valor: String(n), texto: `${n} px` }));
+const PASOS_DE_OSCURECER = [0, 15, 30, 45, 60];
+const PASOS_DE_DESENFOCAR = [0, 2, 4];
 
 const FORMAS = [
   { valor: 'rectas', texto: 'Rectas' },
@@ -174,6 +174,16 @@ export function Personalization() {
   // RD-196: soltar un widget en la vista previa lo mueve en el escritorio.
   const moverWidget = async (widget_id: string, x: number, y: number) => {
     const r = await invocar('layout_widget_move', { widget_id, x, y });
+    if (!r.ok) mostrarError(r.error);
+    else if (r.value.collided) mostrarResultado(AHI_HAY_OTRO_WIDGET, 'advertencia');
+    await leerEscritorio();
+  };
+
+  // RD-211: el asa de la esquina de un widget de la vista previa cambia su tamaño en el escritorio.
+  const redimensionarWidget = async (widget_id: string, width: number, height: number) => {
+    const actual = escritorio?.widgets.find((w) => w.widget_id === widget_id);
+    if (!actual) return;
+    const r = await invocar('layout_widget_resize', { widget_id, x: actual.x, y: actual.y, width, height });
     if (!r.ok) mostrarError(r.error);
     else if (r.value.collided) mostrarResultado(AHI_HAY_OTRO_WIDGET, 'advertencia');
     await leerEscritorio();
@@ -512,11 +522,13 @@ export function Personalization() {
                   tamano={PIXELES_DEL_TAMANO[borrador.content.font.size]}
                   widgets={escritorio?.widgets ?? []}
                   monitor={escritorio?.monitor ?? null}
-                  alMover={paso === 4 ? moverWidget : undefined}
+                  alMover={moverWidget}
+                  alRedimensionar={redimensionarWidget}
+                  nucleo={{ invocar, escuchar }}
                 />
               </div>
               <div className="wg-wallpaper__pie" aria-hidden="true" />
-              {paso === 4 && <p className="wg-wallpaper__ayuda">{AYUDA_PARA_MOVER}</p>}
+              <p className="wg-wallpaper__ayuda">{AYUDA_PARA_MOVER}</p>
               {/* HE-02-HU05-ET17: el aviso de contraste va debajo de la vista previa. */}
               {aviso && (
                 <p className="wg-aviso" aria-live="polite">
@@ -528,10 +540,61 @@ export function Personalization() {
               {/* PW-01, PW-10: en el paso 4, la lista de widgets encabeza el panel. */}
               {paso === 4 && (
                 <div className="wg-wallpaper__widgets">
-                  <Widgets incrustado />
+                  <Widgets
+                    incrustado
+                    forma={{
+                      valor: { rectas: 'Rectas', suaves: 'Suaves', redondas: 'Redondas' }[
+                        borrador.content.widget_shape
+                      ],
+                      contenido: (
+                        // PW-13 (203:10717): se guarda con el tema (IPC-THEME-05, S13); la vista previa cambia en vivo.
+                        <>
+                          <Segmentado
+                            etiqueta="Esquinas"
+                            testId="forma-esquinas"
+                            opciones={FORMAS}
+                            valor={borrador.content.widget_shape}
+                            alCambiar={(forma) => void cambiar({ widget_shape: forma })}
+                          />
+                          <Interruptor
+                            etiqueta="Sombra"
+                            testId="forma-sombra"
+                            activo={borrador.content.widget_shadow}
+                            alCambiar={(sombra) => void cambiar({ widget_shadow: sombra })}
+                          />
+                        </>
+                      ),
+                    }}
+                  />
                 </div>
               )}
-              {SECCIONES_DEL_PASO[paso].map((nombre) => (
+              {paso === 3 && (
+                // RD-203 (203:6520): un solo panel que entra y vuelve; antes eran tres secciones abiertas.
+                <PanelDeColores
+                  paletas={paletas}
+                  paletaActual={borrador.content.palette_id}
+                  alElegirPaleta={(id) => void elegirPaleta(id)}
+                  mensajeDePaleta={mensajeDePaleta || undefined}
+                  colores={borrador.content.colors}
+                  mensajesDeColor={{
+                    primary: mensajesDeColor.primary?.message,
+                    secondary: mensajesDeColor.secondary?.message,
+                    text: mensajesDeColor.text?.message,
+                  }}
+                  alCambiarColor={(campo, valor) => void cambiarColor(campo, valor)}
+                  fuentes={fuentes}
+                  tipografia={borrador.content.font}
+                  alElegirFuente={(id) => void cambiar({ font_id: id })}
+                  alElegirTamano={(tamano) => void cambiar({ font_size: tamano })}
+                  restablecerColores={
+                    <Boton onClick={() => void restablecer('colors')}>Restablecer colores</Boton>
+                  }
+                  restablecerTipografia={
+                    <Boton onClick={() => void restablecer('typography')}>Restablecer tipografía</Boton>
+                  }
+                />
+              )}
+              {(paso === 3 ? [] : SECCIONES_DEL_PASO[paso]).map((nombre) => (
                 <section key={nombre} aria-label={nombre} className="wg-wallpaper__seccion">
                   <h2 className="wg-wallpaper__encabezado-seccion">{nombre}</h2>
                   <div className="wg-wallpaper__filas">
@@ -600,39 +663,49 @@ export function Personalization() {
                     {nombre === 'Imagen de fondo' && (
                       // HE-02-HU03-ET01, ET02: la imagen actual y las tres opciones.
                       <>
-                        <p className="wg-wallpaper__fila">
-                          {fondo?.source === 'template_default'
-                            ? 'Imagen de fondo de la plantilla'
-                            : fondo?.source === 'own'
-                              ? 'Imagen propia'
-                              : 'Imagen del catálogo de imágenes'}
-                        </p>
-                        <div className="wg-wallpaper__opciones">
+                        <div className="wg-wallpaper__opciones wg-wallpaper__opciones--fondo">
+                          {/* RD-201 (203:6496): el catálogo es un campo con la imagen actual a la derecha. */}
+                          <button
+                            type="button"
+                            className="wg-wallpaper__campo-catalogo"
+                            aria-label="Catálogo de imágenes"
+                            onClick={() => void abrirCatalogoDeImagenes()}
+                          >
+                            <span>Catálogo de imágenes</span>
+                            <span className="wg-wallpaper__campo-valor">
+                              {fondo?.source === 'template_default'
+                                ? 'Plantilla'
+                                : fondo?.source === 'own'
+                                  ? 'Propia'
+                                  : (imagenes?.find((i) => i.id === fondo?.catalog_image_id)?.name ?? '')}
+                            </span>
+                          </button>
                           <Boton onClick={() => void subirImagen()}>Subir imagen</Boton>
-                          <Boton onClick={() => void abrirCatalogoDeImagenes()}>Catálogo de imágenes</Boton>
                           {/* HE-02-HU04: vuelve a la imagen de la plantilla (ET01); con ella, deshabilitada (ET02). */}
                           <Boton
                             disabled={fondo?.source === 'template_default'}
                             motivo={textos.FONDO_YA_POR_DEFECTO}
                             onClick={() => void cambiar({ background: { source: 'template_default' } })}
                           >
-                            Quitar imagen
+                            Sin imagen
                           </Boton>
                         </div>
                         {/* PW-07: se guardan con el tema (IPC-THEME-05, S13). */}
-                        <Segmentado
-                          etiqueta={`Oscurecer · ${borrador.content.background_dim} %`}
+                        <Deslizador
+                          etiqueta="Oscurecer"
                           testId="fondo-oscurecer"
-                          opciones={PASOS_DE_OSCURECER}
-                          valor={String(borrador.content.background_dim)}
-                          alCambiar={(v) => void cambiar({ background_dim: Number(v) })}
+                          pasos={PASOS_DE_OSCURECER}
+                          unidad="%"
+                          valor={borrador.content.background_dim}
+                          alCambiar={(v) => void cambiar({ background_dim: v })}
                         />
-                        <Segmentado
-                          etiqueta={`Desenfocar · ${borrador.content.background_blur_px} px`}
+                        <Deslizador
+                          etiqueta="Desenfocar"
                           testId="fondo-desenfocar"
-                          opciones={PASOS_DE_DESENFOCAR}
-                          valor={String(borrador.content.background_blur_px)}
-                          alCambiar={(v) => void cambiar({ background_blur_px: Number(v) })}
+                          pasos={PASOS_DE_DESENFOCAR}
+                          unidad="px"
+                          valor={borrador.content.background_blur_px}
+                          alCambiar={(v) => void cambiar({ background_blur_px: v })}
                         />
                         {/* HE-02-HU14 (P29): el ajuste de la imagen en cada monitor, propio de este computador. */}
                         <AjusteDelFondo invocar={invocar} escuchar={escuchar} />
@@ -676,57 +749,6 @@ export function Personalization() {
                           </ul>
                         )}
                       </>
-                    )}
-                    {nombre === 'Colores' && (
-                      <Colores
-                        colores={borrador.content.colors}
-                        mensajes={{
-                          primary: mensajesDeColor.primary?.message,
-                          secondary: mensajesDeColor.secondary?.message,
-                          text: mensajesDeColor.text?.message,
-                        }}
-                        alCambiar={(campo, valor) => void cambiarColor(campo, valor)}
-                        restablecer={
-                          <Boton onClick={() => void restablecer('colors')}>Restablecer colores</Boton>
-                        }
-                      />
-                    )}
-                    {nombre === 'Tipografía' && (
-                      <Tipografia
-                        fuentes={fuentes}
-                        tipografia={borrador.content.font}
-                        alElegirFuente={(id) => void cambiar({ font_id: id })}
-                        alElegirTamano={(tamano) => void cambiar({ font_size: tamano })}
-                        restablecer={
-                          <Boton onClick={() => void restablecer('typography')}>Restablecer tipografía</Boton>
-                        }
-                      />
-                    )}
-                    {nombre === 'Forma de los widgets' && (
-                      // PW-13 (203:10717): se guarda con el tema (IPC-THEME-05, S13); la vista previa cambia en vivo.
-                      <>
-                        <Segmentado
-                          etiqueta="Esquinas"
-                          testId="forma-esquinas"
-                          opciones={FORMAS}
-                          valor={borrador.content.widget_shape}
-                          alCambiar={(forma) => void cambiar({ widget_shape: forma })}
-                        />
-                        <Interruptor
-                          etiqueta="Sombra"
-                          testId="forma-sombra"
-                          activo={borrador.content.widget_shadow}
-                          alCambiar={(sombra) => void cambiar({ widget_shadow: sombra })}
-                        />
-                      </>
-                    )}
-                    {nombre === 'Paletas' && (
-                      <Paletas
-                        paletas={paletas}
-                        actual={borrador.content.palette_id}
-                        alElegir={(id) => void elegirPaleta(id)}
-                        mensaje={mensajeDePaleta || undefined}
-                      />
                     )}
                   </div>
                 </section>

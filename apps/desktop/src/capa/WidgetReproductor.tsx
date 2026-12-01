@@ -52,7 +52,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
       {fallo ? (
         <p role="alert">{textos.WIDGET_NO_CARGA}</p>
       ) : hay ? (
-        <div className="wg-fila" data-testid="reproductor-pista">
+        <div className="wg-fila wg-widget-reproductor__pista" data-testid="reproductor-pista">
           {sesion?.thumbnail_url ? (
             <img src={sesion.thumbnail_url} alt="" width={64} height={64} />
           ) : (
@@ -70,7 +70,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
       )}
       {aviso && <p role="alert">{aviso}</p>}
       {/* ET07: sin sesión, los controles deshabilitados (RT-04). */}
-      <div className="wg-fila">
+      <div className="wg-fila wg-widget-reproductor__controles">
         <button
           type="button"
           data-testid="reproductor-anterior"
@@ -82,6 +82,7 @@ export function WidgetReproductor({ invocar, escuchar }: WidgetReproductorProps)
         </button>
         <button
           type="button"
+          className="wg-widget-reproductor__play"
           data-testid="reproductor-play"
           aria-label={sesion?.status === 'playing' ? 'Pausar' : 'Reproducir'}
           disabled={!hay || !sesion?.can_play_pause}

@@ -30,7 +30,11 @@ export function WidgetCalendario({ invocar, escuchar, desdeDomingo = false }: Wi
   const titulo = nombreDelMes(anio, mes);
   const dias = desdeDomingo ? [...DIAS.slice(6), ...DIAS.slice(0, 6)] : DIAS;
   return (
-    <div style={{ width: '100%', height: '100%', overflow: 'auto' }} data-testid="widget-calendario">
+    <div
+      className="wg-calendario-widget-caja"
+      style={{ width: '100%', height: '100%', overflow: 'auto' }}
+      data-testid="widget-calendario"
+    >
       <table className="wg-calendario-widget" aria-label={titulo}>
         <caption>
           {/* HE-06-HU08-CA06: el nombre del mes abre el Calendario en vista mensual. */}

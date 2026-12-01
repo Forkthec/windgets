@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Confirmacion } from '@/ui/Confirmacion/Confirmacion';
 import type { AppError, Label } from '@/types';
 import { Esqueleto, useEsqueleto } from '@/ui/Esqueleto/Esqueleto';
-import { IconoLapiz, IconoPapelera } from '@/ui/Iconos/Iconos';
+import { IconoLapiz, IconoMas, IconoPapelera } from '@/ui/Iconos/Iconos';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 import textos from '@/types/messages.es.json';
 import { Boton } from '@/ui/Boton/Boton';
@@ -107,11 +107,14 @@ export function Labels() {
         etiquetas &&
         (etiquetas.length === 0 ? (
           // ET04: en lugar de la lista, el estado vacío con «Nueva etiqueta».
-          <div data-testid="etiquetas-vacio">
-            <EstadoVacio
-              texto="Aún no tienes etiquetas. Crea una para clasificar tus tarjetas."
-              accion={nueva}
-            />
+          // RD-214 (217:17387): el texto a la izquierda bajo el título y «Nueva etiqueta» es un «+» arriba a la derecha.
+          <div data-testid="etiquetas-vacio" className="wg-etiquetas__vacio">
+            <NombreEmergente texto="Nueva etiqueta">
+              <Boton variante="icono" aria-label="Nueva etiqueta" onClick={() => setCreando(true)}>
+                <IconoMas />
+              </Boton>
+            </NombreEmergente>
+            <EstadoVacio texto="Aún no tienes etiquetas. Crea una para clasificar tus tarjetas." />
           </div>
         ) : (
           <>

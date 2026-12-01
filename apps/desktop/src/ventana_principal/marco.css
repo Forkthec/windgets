@@ -54,7 +54,10 @@ body[data-sesion] .wg-ventana-principal {
   display: grid;
   grid-template-columns: var(--wgm-menu) minmax(0, 1fr);
   gap: 0;
-  height: 100vh;
+  /* RD-198: el marco mide la ventana dividida entre la escala y se amplía con `zoom` (escalaDelMarco.ts). */
+  zoom: var(--wgm-escala, 1);
+  width: var(--wgm-ancho, 100vw);
+  height: var(--wgm-alto, 100vh);
   padding: 0;
   overflow: hidden;
   background: var(--wg-marco);
@@ -189,8 +192,9 @@ body[data-sesion] .wg-menu {
   line-height: 23px;
   white-space: nowrap;
 }
+/* RD-200: contraído, el logo y la flecha van centrados en la barra de 56 px, uno sobre otro, en el eje de los iconos. */
 .wg-ventana-principal--menu-contraido .wg-menu__marca {
-  left: 3px;
+  left: 16px;
 }
 .wg-menu__simbolo {
   flex: none;
@@ -213,8 +217,9 @@ body[data-sesion] .wg-menu {
   cursor: pointer;
 }
 .wg-ventana-principal--menu-contraido .wg-menu__ocultar {
-  left: 26px;
-  width: 30px;
+  top: 41px;
+  left: 8px;
+  width: 40px;
 }
 .wg-menu__ocultar:hover {
   background: var(--wg-superficie-baja);
@@ -227,10 +232,11 @@ body[data-sesion] .wg-menu {
  * Configuración en 464 y «Cerrar sesión» en 506. Si los bloques crecen, el pie los sigue a 8 px. */
 .wg-menu__navegacion {
   display: flex;
-  flex: none;
+  flex: 1 1 auto; /* RD-199: el pie baja hasta el fondo de la barra, 20 px sobre el borde, como el Figma */
   flex-direction: column;
   box-sizing: border-box;
-  min-height: calc(540px - 63px);
+  min-height: calc(560px - 63px);
+  padding-bottom: 20px;
 }
 .wg-ventana-principal--menu-contraido .wg-menu__navegacion {
   padding-top: 19px; /* sin títulos, las opciones siguen en y = 82 */
@@ -604,10 +610,16 @@ body[data-sesion] * {
 }
 /* P131: el título «Bloque horario» ocupa su propia línea (un `legend` no obedece la rejilla). */
 body[data-sesion] .wg-formulario--tarjeta .wg-formulario__bloque > legend {
-  float: left;
-  width: 100%;
-  margin-bottom: 0;
+  /* RD-218 (204:1915): el boceto no dibuja el título; se conserva para el lector de pantalla. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
+/* RD-218: «Sin prioridad, Alta, Media, Baja» caben en una sola línea de la columna, como el boceto. */
+
 /* P132 (204:1915): el calendario va dentro del campo de fecha, a la izquierda. */
 body[data-sesion] .wg-formulario--tarjeta .wg-formulario__fecha {
   position: relative;
@@ -814,9 +826,9 @@ body[data-sesion] .wg-detalle__fila:is([data-testid='detalle-tipo'], [data-testi
 /* P134 (204:1915): las fichas de Tipo y Prioridad, de 32 de alto con borde de tinta. */
 body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'] {
   min-height: 32px;
-  padding-inline: 10px;
+  padding-inline: 6px;
   border-color: var(--wg-tinta);
-  font-size: 13px;
+  font-size: 12px; /* RD-218: «Sin prioridad, Alta, Media, Baja» en una sola línea */
 }
 body[data-sesion] .wg-formulario--tarjeta [role='radiogroup'] [role='radio'][aria-checked='true'] {
   border-color: var(--wg-detalle, var(--wg-accion));

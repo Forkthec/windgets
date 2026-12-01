@@ -195,6 +195,7 @@ export function WidgetKanban({ invocar, escuchar, escucharArrastre }: WidgetKanb
     <div
       ref={raiz}
       data-testid="widget-kanban"
+      className="wg-widget-kanban"
       style={{ width: '100%', height: '100%', overflow: 'auto' }}
       // HE-06-HU08-CA03, ET05: una tarjeta abre su detalle en el Tablero Kanban. CA04, ET04: el encabezado de una
       // columna, «+N más» y los espacios sin tarjetas abren el tablero.
@@ -208,6 +209,7 @@ export function WidgetKanban({ invocar, escuchar, escucharArrastre }: WidgetKanb
       {sinTarjetas && <EstadoVacio texto="Tu tablero no tiene tarjetas." />}
       {falloDeLectura && <p role="alert">{textos.WIDGET_NO_CARGA}</p>}
       {aviso && <p role="alert">{aviso}</p>}
+      <p className="wg-widget__rotulo wg-widget__rotulo--kanban">Kanban</p>
       <div className="wg-tablero wg-tablero--widget">
         {tablero.columns.map((c) => (
           <Columna key={c.column.id} columna={c} arrastre={arrastre} />

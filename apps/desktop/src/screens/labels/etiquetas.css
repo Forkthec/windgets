@@ -53,3 +53,28 @@ body[data-sesion] .wg-etiquetas .wg-lista__elemento .wg-icono-boton {
 .wg-etiquetas__fallo > p {
   margin: 0;
 }
+
+/* RD-214 (217:17387): sin etiquetas, el texto va a la izquierda y «Nueva etiqueta» es un «+» a la derecha, en la misma fila
+ * (la pantalla recorta lo que sale de ella, así que el «+» no sube hasta la fila del título). */
+.wg-etiquetas__vacio {
+  position: relative;
+  min-height: 36px;
+}
+.wg-etiquetas__vacio > .wg-boton {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.wg-etiquetas__vacio .wg-vacio {
+  display: block;
+  min-height: 0;
+  padding: 8px 48px 0 8px;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+}
+.wg-etiquetas__vacio .wg-vacio p {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+}

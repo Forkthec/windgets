@@ -5,6 +5,7 @@ import type { AppError, Label, WindiMessage, WindiProposal } from '@/types';
 import textos from '@/types/messages.es.json';
 import { Aviso } from '@/ui/Aviso/Aviso';
 import { Boton } from '@/ui/Boton/Boton';
+import { IconoEnviar } from '@/ui/Iconos/Iconos';
 import { NombreEmergente } from '@/ui/NombreEmergente/NombreEmergente';
 import { useNucleo } from '@/ventana_principal/VentanaPrincipal';
 import { Propuesta } from './Propuesta';
@@ -241,6 +242,13 @@ export function Windi() {
       {/* WI-04: sin los nombres de las etiquetas se avisa; las propuestas no muestran ids. */}
       {etiquetas === null && <Aviso texto={textos.SERVICIO_NO_DISPONIBLE} />}
       {/* ET01: el área de conversación. */}
+      {/* RD-210 (204:2427): sin mensajes, Windi completo al centro y su globo debajo. */}
+      {mensajes !== null && mensajes.length === 0 && !escribiendo && (
+        <div className="wg-windi__vacio" data-testid="windi-vacio">
+          <img src={windiCompleto} alt="" width={193} height={120} />
+          <p className="wg-windi__globo-vacio">¿Qué organizamos hoy?</p>
+        </div>
+      )}
       <ol ref={conversacion} className="wg-windi__conversacion" aria-label="Conversación" aria-live="polite">
         {(mensajes ?? []).map((m) => (
           // docs/rediseno.md RD-36 (Figma 76:27 «Tu mensaje», 76:29 a 76:42): tus mensajes en un globo a la derecha;
@@ -328,8 +336,9 @@ export function Windi() {
           >{`${largo} / ${WINDI_MENSAJE_MAX}`}</span>
           {/* WI-11 (2048:669): su nombre emergente. */}
           <NombreEmergente texto="Enviar">
-            <Boton principal disabled={!puedeEnviar} onClick={enviarCampo}>
-              Enviar
+            {/* RD-210 (204:2513): «Enviar» es el avión de papel al lado del campo. */}
+            <Boton variante="icono" aria-label="Enviar" disabled={!puedeEnviar} onClick={enviarCampo}>
+              <IconoEnviar />
             </Boton>
           </NombreEmergente>
         </div>

@@ -215,6 +215,30 @@ impl ServicioDePersonalizacion {
         resultado
     }
 
+    /// IPC-LAY-09 `layout_widget_resize` (RD-211): cambia el tamaño de un widget desde la vista previa y lo guarda de
+    /// una vez, con las reglas de `layout_edit_resize` (mínimo de su tipo, dentro del monitor, sin superponerse). No
+    /// toca una edición abierta.
+    pub async fn redimensionar_widget(
+        &self,
+        base: &BaseLocal,
+        user_id: &str,
+        nuevo: (&str, i64, i64, i64, i64),
+        monitores: &[Monitor],
+        ahora_ms: i64,
+    ) -> Result<LayoutEditRectResult, AppError> {
+        let previa = self.con_edicion(Option::take);
+        let (widget_id, x, y, ancho, alto) = nuevo;
+        let resultado = async {
+            self.abrir_edicion(base, user_id, monitores).await?;
+            let cambiado = self.redimensionar_en_edicion(widget_id, x, y, ancho, alto)?;
+            self.guardar_edicion(base, user_id, ahora_ms).await?;
+            Ok(cambiado)
+        }
+        .await;
+        self.con_edicion(|e| *e = previa);
+        resultado
+    }
+
     /// IPC-LAY-03 `layout_edit_resize` (HE-05-HU03): el mínimo de su tipo (ET02), máximo hasta el borde del área
     /// visible (ET03) y se detiene en el borde de otro widget, con `collided` (ET04; D-042).
     pub fn redimensionar_en_edicion(

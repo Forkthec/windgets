@@ -65,8 +65,10 @@ function EncabezadoDelDia({
   estado,
   fecha,
   enTab = true,
+  etiqueta,
 }: {
   texto: string;
+  etiqueta?: string;
   estado: EstadoDelDia | undefined;
   /** En la rejilla mensual: su fecha, para llevarle el foco con las flechas. */
   fecha?: string;
@@ -75,7 +77,13 @@ function EncabezadoDelDia({
 }) {
   return (
     <span className="wg-fila wg-calendario__encabezado">
-      <button type="button" className="wg-calendario__numero" data-fecha={fecha} tabIndex={enTab ? 0 : -1}>
+      <button
+        type="button"
+        className="wg-calendario__numero"
+        data-fecha={fecha}
+        aria-label={etiqueta}
+        tabIndex={enTab ? 0 : -1}
+      >
         {texto}
       </button>
       {estado?.has_pending && <IconoReloj />}
@@ -138,6 +146,16 @@ function DiaDelMes({
 }
 
 /** Un día de la vista semanal: todas sus tarjetas, con la hora de inicio de su bloque (HE-10-HU02-ET03, ET05). */
+const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+/** RD-228 (204:1249): «23 – 29 nov 2026». */
+function rangoCorto(lunes: Date): string {
+  const fin = masDias(lunes, 6);
+  const mes = (d: Date) => MESES_CORTOS[d.getMonth()];
+  const ini = lunes.getMonth() === fin.getMonth() ? `${lunes.getDate()}` : `${lunes.getDate()} ${mes(lunes)}`;
+  const anio = lunes.getFullYear() === fin.getFullYear() ? '' : ` ${lunes.getFullYear()}`;
+  return `${ini}${anio} – ${fin.getDate()} ${mes(fin)} ${fin.getFullYear()}`;
+}
+
 function DiaDeLaSemana({
   nombre,
   dia,
@@ -159,13 +177,23 @@ function DiaDeLaSemana({
       onClick={alSeleccionar}
     >
       <h3>
-        <EncabezadoDelDia texto={`${nombre} ${fechaVisible(dia.date)}`} estado={dia} fecha={dia.date} />
+        <EncabezadoDelDia
+          texto={`${nombre.slice(0, 3)} ${Number(dia.date.slice(8))}`}
+          etiqueta={`${nombre} ${fechaVisible(dia.date)}`}
+          estado={dia}
+          fecha={dia.date}
+        />
       </h3>
       <Vencidas estado={dia} />
       {dia.cards.length > 0 && (
-        <ul className="wg-calendario__tarjetas">
+        <ul className="wg-calendario__tarjetas wg-calendario__horas">
           {dia.cards.map(({ card, start_hour }) => (
-            <li key={card.id} className="wg-calendario__tarjeta wg-fila">
+            // RD-222 (204:1249): fila 1 «todo el día»; de la 2 a la 15, las horas 07:00 a 20:00.
+            <li
+              key={card.id}
+              className="wg-calendario__tarjeta wg-fila"
+              style={{ gridRow: start_hour === null ? 1 : Math.min(15, Math.max(2, start_hour - 5)) }}
+            >
               {start_hour !== null && <span>{horaVisible(start_hour)}</span>}
               <span>{card.title}</span>
             </li>
@@ -299,7 +327,21 @@ export function Calendario() {
               alElegir={(anio, mes) => setVista({ tipo: 'mes', anio, mes })}
             />
           ) : (
-            <h2 className="wg-calendario__titulo">{titulo}</h2>
+            <h2 className="wg-calendario__titulo wg-calendario__rango" aria-label={titulo}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M3 10h18M8 3v4M16 3v4" />
+              </svg>
+              <span aria-hidden="true">{rangoCorto(vista.lunes)}</span>
+            </h2>
           )
         }
         anterior={esMes ? 'Mes anterior' : 'Semana anterior'}
@@ -350,6 +392,14 @@ export function Calendario() {
         )}
         {!esqueleto && vista.tipo === 'semana' && datos?.tipo === 'semana' && (
           <div className="wg-calendario-semana" data-testid="calendario-semana" aria-label={titulo}>
+            {/* RD-228 (204:1249): la columna de horas, «Todo el día» y de 07:00 a 20:00. */}
+            <div className="wg-calendario-semana__horas" aria-hidden="true">
+              <span className="wg-calendario-semana__cabecera" />
+              <span>Todo el día</span>
+              {Array.from({ length: 14 }, (_, i) => (
+                <span key={i}>{horaVisible(7 + i)}</span>
+              ))}
+            </div>
             {datos.semana.days.map((dia, i) => (
               <DiaDeLaSemana
                 key={dia.date}

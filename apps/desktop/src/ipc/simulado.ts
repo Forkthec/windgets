@@ -367,6 +367,10 @@ const respuestas: Respuestas = {
       collided: false,
     },
   }),
+  layout_widget_resize: ({ widget_id, x, y, width, height }) => ({
+    ok: true,
+    value: { rect: { widget_id, type: 'clock', x, y, width, height, is_active: true }, collided: false },
+  }),
   theme_draft_select: ({ theme_id }) =>
     theme_id === TEMA_ELIMINADO ? conTemaSimulado(theme_id) : { ok: true, value: TEMA_SIMULADO },
   connectivity_get: () => ({ ok: true, value: { online: true } }),

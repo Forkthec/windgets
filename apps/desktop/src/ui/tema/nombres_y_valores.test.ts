@@ -58,7 +58,7 @@ describe('TK-05 · nombres distintos (§8.2)', () => {
   });
 
   it('el día actual del widget Calendario y del Calendario va en `detalle`', () => {
-    const widget = regla('.wg-calendario-widget__hoy');
+    const widget = regla('.wg-calendario-widget__hoy .wg-calendario-widget__dia');
     expect(widget).toContain('background: var(--wg-detalle, var(--wg-accion));');
     expect(widget).toContain('color: var(--wg-sobre-detalle, var(--wg-sobre-accion));');
     expect(regla('.wg-calendario__dia--hoy')).toContain('var(--wg-detalle, var(--wg-accion))');
