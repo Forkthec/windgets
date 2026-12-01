@@ -23,6 +23,26 @@ pub const WM_LBUTTONDOWN: u32 = 0x0201;
 pub const WM_LBUTTONUP: u32 = 0x0202;
 pub const WM_RBUTTONDOWN: u32 = 0x0204;
 pub const WM_RBUTTONUP: u32 = 0x0205;
+pub const WM_MOUSEWHEEL: u32 = 0x020A;
+pub const WM_MOUSEHWHEEL: u32 = 0x020E;
+
+/// `LLMHF_INJECTED`: el mensaje no vino de un mouse físico sino que Windows lo generó, como hace con el
+/// desplazamiento con dos dedos de un touchpad de precisión.
+pub const MOUSE_INYECTADO: u32 = 0x01;
+
+/// Un giro de la rueda que Raw Input no ve: el que Windows inyecta desde un touchpad (RD-261). Devuelve
+/// `Some(horizontal)` si el mensaje es una rueda inyectada; las de un mouse físico llegan por Raw Input y aquí se
+/// ignoran para no reenviar dos veces el mismo giro.
+pub fn rueda_inyectada(mensaje: u32, banderas: u32) -> Option<bool> {
+    if banderas & MOUSE_INYECTADO == 0 {
+        return None;
+    }
+    match mensaje {
+        WM_MOUSEWHEEL => Some(false),
+        WM_MOUSEHWHEEL => Some(true),
+        _ => None,
+    }
+}
 
 /// Lo que importa de un mensaje del mouse: presionar o soltar el botón principal; lo demás (movimiento, rueda,
 /// botón secundario) se deja pasar siempre.
@@ -202,6 +222,16 @@ mod pruebas {
         assert_eq!(boton(WM_RBUTTONUP, true), Boton::SoltarPrincipal);
         assert_eq!(boton(WM_LBUTTONDOWN, true), Boton::Otro);
         assert_eq!(boton(0x0200, false), Boton::Otro); // WM_MOUSEMOVE
+    }
+
+    #[test]
+    fn rd_261_rueda_del_touchpad() {
+        // RD-261 · El desplazamiento con dos dedos del touchpad llega como rueda inyectada y se reenvía; la rueda de
+        // un mouse físico ya la reenvía Raw Input y aquí se ignora.
+        assert_eq!(rueda_inyectada(WM_MOUSEWHEEL, MOUSE_INYECTADO), Some(false));
+        assert_eq!(rueda_inyectada(WM_MOUSEHWHEEL, MOUSE_INYECTADO), Some(true));
+        assert_eq!(rueda_inyectada(WM_MOUSEWHEEL, 0), None);
+        assert_eq!(rueda_inyectada(WM_LBUTTONDOWN, MOUSE_INYECTADO), None);
     }
 
     #[test]
