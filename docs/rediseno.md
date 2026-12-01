@@ -312,7 +312,7 @@ Aprobadas por Paula el 2026-11-22. Valen para toda pantalla que se construya o c
 | RD-212 | 2026-12-01 | P135 | Widgets de Windi, Imagen y Carrusel en el escritorio | Pedido por la persona: Windi crece con su widget y se asoma al señalarlo; el contador del carrusel es una píldora con sombra suave, sin borde grueso; la imagen cubre el widget con las esquinas del tema | Dibujo fijo de 64 px | Vitest capa |
 | RD-213 | 2026-12-01 | P135 | Widgets de Clima y Animación en el escritorio | Pedido por la persona: la condición del clima y sus avisos siguen el tamaño del widget y la píldora «Animación pausada» lleva sombra suave en lugar de borde grueso | Letra fija | Vitest capa |
 | RD-214 | 2026-12-01 | P135 | Etiquetas sin etiquetas (217:17387) | Pedido por la persona: el texto «Aún no tienes etiquetas…» va a la izquierda bajo el título y «Nueva etiqueta» es un «+» arriba a la derecha, en lugar del botón grande centrado | Texto centrado con el botón «Nueva etiqueta» debajo | Vitest Labels.test.tsx |
-| RD-215 | 2026-12-01 | P135 | Mensajes emergentes (217:17700) | Pedido por la persona: el mensaje es una píldora con borde fino del color del tipo en todo su contorno (sin la franja gruesa a la izquierda), fondo `superficie`, texto en `tinta` de 14 y «×» más grande | Franja de 4 px a la izquierda, texto en `texto` | Vitest MensajeResultado.test.tsx |
+| RD-215 | 2026-12-01 | P135 | Mensajes emergentes (217:17700) | Pedido por la persona: el mensaje es una píldora con borde fino del color del tipo en todo su contorno (sin la franja gruesa a la izquierda), fondo `superficie`, texto de 14 (en `texto`, TK-05) y «×» más grande | Franja de 4 px a la izquierda, texto en `texto` | Vitest MensajeResultado.test.tsx |
 
 ## Pendiente para la edición final
 

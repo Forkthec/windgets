@@ -623,9 +623,7 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   border: 1px solid var(--wg-resultado-color);
   border-radius: 21px;
   background: var(--wg-superficie);
-  color: var(
-    --wg-tinta
-  ); /* RD-215 (217:17700): texto en `tinta`, el color del tipo solo en el borde y el ícono */
+  color: var(--wg-texto); /* TK-05 D1 y P2: texto en `texto`; el tipo solo en borde e ícono */
   font-size: 14px;
   box-shadow: var(--wg-sombra);
   pointer-events: auto;
