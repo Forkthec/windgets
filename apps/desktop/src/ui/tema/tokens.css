@@ -619,13 +619,14 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   box-sizing: border-box;
   min-height: 42px;
   max-width: min(480px, calc(100vw - 32px));
-  padding: 5px 3px 5px 12px;
+  padding: 5px 6px 5px 14px;
   border: 1px solid var(--wg-resultado-color);
-  border-left-width: 4px;
   border-radius: 21px;
-  background: var(--wg-superficie-alta);
-  color: var(--wg-texto);
-  font-size: 13px;
+  background: var(--wg-superficie);
+  color: var(
+    --wg-tinta
+  ); /* RD-215 (217:17700): texto en `tinta`, el color del tipo solo en el borde y el ícono */
+  font-size: 14px;
   box-shadow: var(--wg-sombra);
   pointer-events: auto;
   /* A-05: entra desde arriba; A-06: sale con un fundido. */
@@ -665,9 +666,9 @@ body[data-sesion] .wg-emergente .wg-detalle__eliminar {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--wg-texto);
+  color: var(--wg-tinta);
   font: inherit;
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
 }
