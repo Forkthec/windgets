@@ -217,3 +217,19 @@ body[data-sesion] .wg-agenda-diaria .wg-tarjeta .wg-boton {
     grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
   }
 }
+
+/* RD-245 (Figma 204:916): las tarjetas de la agenda en reposo se ven limpias, solo título y estado; «Quitar del horario»
+ * aparece con el puntero encima o con el foco (el teclado lo sigue alcanzando). */
+.wg-agenda-diaria .wg-agenda__bloque .wg-boton {
+  min-height: 0;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity var(--dur-corto, 150ms) ease;
+}
+.wg-agenda-diaria .wg-agenda__bloque:hover .wg-boton,
+.wg-agenda-diaria .wg-agenda__bloque:focus-within .wg-boton,
+.wg-agenda-diaria .wg-agenda__bloque .wg-boton:focus-visible {
+  opacity: 1;
+}
