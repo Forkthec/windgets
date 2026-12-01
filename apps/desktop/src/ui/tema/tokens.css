@@ -2107,6 +2107,11 @@ button.wg-tarjeta__titulo:focus-visible {
   width: min(80cqw, 80cqh);
   height: min(80cqw, 80cqh);
 }
+/* RD-233: la mascota completa y a color (la del botón flotante), de 78 × 49, al 84 % del ancho del widget. */
+.wg-widget-windi__figura {
+  width: min(84cqw, 132cqh);
+  height: auto;
+}
 .wg-widget-windi:hover {
   transform: scale(1.06);
 }

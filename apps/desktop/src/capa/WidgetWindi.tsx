@@ -1,5 +1,5 @@
 import type { Invoke } from '@/types';
-import { DibujoDeWindi } from '@/ui/OjosDeWindi/DibujoDeWindi';
+import windiCompleto from '@/screens/cuenta/activos/windi-saludo.svg';
 import { abrirPantalla } from './abrirPantalla';
 
 // Widget de escritorio «Windi» (docs/rediseno_final_backend.md §5.5, D-07; docs/rediseno.md RD-71): el dibujo de
@@ -14,7 +14,7 @@ export function WidgetWindi({ invocar }: { invocar: Invoke }) {
       data-testid="widget-windi"
       onClick={() => abrirPantalla(invocar, 'windi')}
     >
-      <DibujoDeWindi tamano={64} />
+      <img className="wg-widget-windi__figura" src={windiCompleto} alt="" width={78} height={49} />
     </button>
   );
 }
