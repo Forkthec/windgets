@@ -251,15 +251,69 @@ const COLUMNAS_DEL_TEMA: &str = "template_id, background_source, background_cata
 /// RD-253: paletas pastel, elegidas de tableros de Pinterest; el mismo contenido de `0015_paletas_pastel.sql`.
 /// Texto 7:1 o más sobre el principal y secundario 3:1 o más (R-13). (id, nombre, principal, secundario, texto).
 const PALETAS_PASTEL: [(&str, &str, &str, &str, &str); 9] = [
-    ("petalo-palo-rosa", "Pétalo y palo de rosa", "#FBE3EA", "#A84B5B", "#3A1823"),
-    ("vainilla-salvia", "Vainilla y salvia", "#FFF6E6", "#5F7A4F", "#2B3322"),
-    ("cielo-mantequilla", "Cielo y mantequilla", "#FFF4C9", "#3F6FB5", "#1B2A4A"),
-    ("malva-bruma", "Malva y bruma", "#F1E4F0", "#8A4F86", "#2D1B33"),
-    ("rosa-polvo", "Rosa polvo", "#F6DDD3", "#A8554C", "#3B1D18"),
-    ("reina-rosa", "Reina rosa", "#F4DCE7", "#B0405F", "#3A1424"),
-    ("nenufar", "Nenúfar", "#F7F4D5", "#1D6B73", "#0F2D2A"),
-    ("duraznos", "Duraznos", "#FFE5D6", "#C24E2F", "#4A1F12"),
-    ("atardecer-pastel", "Atardecer pastel", "#F7C6D9", "#8F3A66", "#3A1528"),
+    (
+        "petalo-palo-rosa",
+        "Pétalo y palo de rosa",
+        "#FBE3EA",
+        "#A84B5B",
+        "#3A1823",
+    ),
+    (
+        "vainilla-salvia",
+        "Vainilla y salvia",
+        "#FFF6E6",
+        "#5F7A4F",
+        "#2B3322",
+    ),
+    (
+        "cielo-mantequilla",
+        "Cielo y mantequilla",
+        "#FFF4C9",
+        "#3F6FB5",
+        "#1B2A4A",
+    ),
+    (
+        "malva-bruma",
+        "Malva y bruma",
+        "#F1E4F0",
+        "#8A4F86",
+        "#2D1B33",
+    ),
+    (
+        "rosa-polvo",
+        "Rosa polvo",
+        "#F6DDD3",
+        "#A8554C",
+        "#3B1D18",
+    ),
+    (
+        "reina-rosa",
+        "Reina rosa",
+        "#F4DCE7",
+        "#B0405F",
+        "#3A1424",
+    ),
+    (
+        "nenufar",
+        "Nenúfar",
+        "#F7F4D5",
+        "#1D6B73",
+        "#0F2D2A",
+    ),
+    (
+        "duraznos",
+        "Duraznos",
+        "#FFE5D6",
+        "#C24E2F",
+        "#4A1F12",
+    ),
+    (
+        "atardecer-pastel",
+        "Atardecer pastel",
+        "#F7C6D9",
+        "#8F3A66",
+        "#3A1528",
+    ),
 ];
 
 impl ServicioDePersonalizacion {
