@@ -518,9 +518,10 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1.5px solid var(--wgc-campo-borde);
+  /* RD-223 (84:22): la flecha de volver va sola, sin caja. */
+  border: 0;
   border-radius: 9px;
-  background: var(--wg-superficie);
+  background: none;
   color: var(--wg-tinta);
   cursor: pointer;
 }
