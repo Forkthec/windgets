@@ -99,7 +99,7 @@ export function AgregarAnimacion({ alRegresar, alIrAWidgets }: AgregarAnimacionP
         <Boton principal disabled={!elegida || enCurso} onClick={() => void ejecutar()}>
           Agregar
         </Boton>
-        <Boton onClick={alRegresar}>Regresar</Boton>
+        <Boton className="wg-boton--regresar" onClick={alRegresar}>Regresar</Boton>
       </div>
     </main>
   );

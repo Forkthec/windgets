@@ -327,6 +327,16 @@ body[data-sesion] .wg-wallpaper__inspector .wg-subpantalla-widget__acciones .wg-
 }
 .wg-wallpaper__inspector
   .wg-subpantalla-widget__acciones
-  .wg-boton:not(.wg-boton--principal):not(:disabled):not([type='submit']) {
+  .wg-boton--regresar {
   display: none;
+}
+
+/* RD-230: el motivo de un widget ya agregado va debajo de su botón, no a su lado, y el botón ocupa todo el ancho. */
+.wg-subpantalla-widget__catalogo > li > span.wg-fila {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.wg-subpantalla-widget__catalogo > li > span.wg-fila > .wg-boton {
+  width: 100%;
 }

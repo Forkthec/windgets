@@ -68,7 +68,7 @@ export function AgregarTexto({ alRegresar, alIrAWidgets }: AgregarTextoProps) {
         <Boton principal disabled={deshabilitada || enCurso} onClick={() => void ejecutar()}>
           Agregar
         </Boton>
-        <Boton onClick={alRegresar}>Regresar</Boton>
+        <Boton className="wg-boton--regresar" onClick={alRegresar}>Regresar</Boton>
       </div>
     </main>
   );

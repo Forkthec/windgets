@@ -116,7 +116,7 @@ export function AgregarImagenEstatica({ alRegresar, alIrAWidgets }: AgregarImage
         <Boton principal disabled={!imagen || enCurso} onClick={() => void ejecutar()}>
           Agregar
         </Boton>
-        <Boton onClick={alRegresar}>Regresar</Boton>
+        <Boton className="wg-boton--regresar" onClick={alRegresar}>Regresar</Boton>
       </div>
     </main>
   );

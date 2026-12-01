@@ -200,7 +200,7 @@ export function AgregarCarrusel({ alRegresar, alIrAWidgets }: AgregarCarruselPro
         >
           Agregar
         </Boton>
-        <Boton onClick={alRegresar}>Regresar</Boton>
+        <Boton className="wg-boton--regresar" onClick={alRegresar}>Regresar</Boton>
       </div>
     </main>
   );
